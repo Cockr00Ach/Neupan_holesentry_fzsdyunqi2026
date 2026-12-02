@@ -1,0 +1,15 @@
+{
+  "readonly": true,
+  "serial_opened": false,
+  "topic": "/neupan_comm_preview/cmd_vel",
+  "seconds": 5.00334591,
+  "observed_frames": 350,
+  "successful_original_reads": 974,
+  "last_original": {
+    "vx": 0,
+    "vy": 0,
+    "wz": 0
+  },
+  "returncode": 0,
+  "scope": "Real simulation ChassisCmd -> VELOCITY-only isolated preview -> unmodified supplied C++ subscriber. Robot stopped; received velocities zero. No serial I/O."
+}

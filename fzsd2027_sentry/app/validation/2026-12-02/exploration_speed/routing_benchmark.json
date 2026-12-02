@@ -1,0 +1,15 @@
+{
+  "scope": "Production scalar DDA + batch routing, offline captured late map",
+  "seconds": 0.7559972249998737,
+  "reason": "selected",
+  "searches": 1,
+  "batch_released": true,
+  "goal": [
+    -0.5249997097998857,
+    8.17500034533441
+  ],
+  "length": 19.537660521416218,
+  "gain": 0.5927710825933554,
+  "segments_safe": true,
+  "segments_safe_frozen_vector_reference": true
+}

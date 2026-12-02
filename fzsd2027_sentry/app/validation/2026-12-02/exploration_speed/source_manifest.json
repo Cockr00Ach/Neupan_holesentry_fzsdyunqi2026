@@ -1,0 +1,19 @@
+{
+  "scope": "Optimized blank-map exploration; controller receives no reference PGM",
+  "mapping_max_linear": 1.8,
+  "mapping_max_linear_accel": 1.8,
+  "lidar_height": 0.506,
+  "map_publish_seconds": 0.5,
+  "files": {
+    "autonomous_mapper.py": "b9c97b1ab974d0f51400c34e3606f4066e1f3174ff5a769f737b80013122a780",
+    "mapping_evidence.py": "7faab33289e9c642b67365aecf3c1ec2bf15b8f08c0dff56f898ec347269b37d",
+    "mapping_planner.yaml": "4d41196a76cebce6726abc2a58c82c446673381442f7bbd8aa67442b58eadd85",
+    "run_mapping.sh": "7de7dcd8bef3cbdde0ba1da3405d6802828a7e27af8d213cb919f9a01cc45adc",
+    "run_sim.sh": "f47c9da51f0171c61abde207e205d9d1f6f97b5efd52c4750aef1f83699ad2a5",
+    "neupan_ros2_bridge.py": "517a92cb1a4936562de0907a41681571b130846438223e990bc0be4ed41d6594",
+    "web/map_builder.py": "8cb3ddd7d97b95c91fedccf1713b9ecee01cbcde9c00bb488d843fc6a2708e25",
+    "web/static/index.html": "d41616567af360d1267b8846ab1fc1d31ad0ef3264871eef489470e01f9e32d4",
+    "scan_pose.py": "4f0cc93c1683b76097015a6f2896ff61754b696bb797991b699f27e38c96099f",
+    "test_sim_exploration.py": "0e18b073c7817ae7c4e249031b9bfb437a76bc6056e1054ac5e48073e62c7f38"
+  }
+}

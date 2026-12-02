@@ -1,0 +1,15 @@
+{"astar": [389, 437], "seconds": 0.527413997999929, "cells": 374, "reason": "ready", "expanded": null}
+{"astar": [389, 463], "seconds": 0.34581522100006623, "cells": 364, "reason": "selected", "expanded": null}
+{"astar": [391, 151], "seconds": 0.5445594640000309, "cells": 432, "reason": "selected", "expanded": null}
+{"astar": [393, 127], "seconds": 0.76166341499993, "cells": 456, "reason": "selected", "expanded": null}
+{"astar": [70, 38], "seconds": 1.735986505000028, "cells": 698, "reason": "selected", "expanded": null}
+{"astar": [41, 69], "seconds": 1.7463765909999438, "cells": 715, "reason": "selected", "expanded": null}
+{"astar": [167, 364], "seconds": 1.1041215349998765, "cells": 586, "reason": "selected", "expanded": null}
+{"production_timing": 11.31719664000002, "astar_calls": 7, "line_calls": 8328}
+{"astar": [389, 437], "seconds": 4.078507253999987, "cells": 374, "reason": "ready", "expanded": 34061}
+{"astar": [389, 463], "seconds": 3.0024490619998687, "cells": 364, "reason": "selected", "expanded": 25298}
+{"astar": [391, 151], "seconds": 4.356178070999931, "cells": 432, "reason": "selected", "expanded": 34250}
+{"astar": [393, 127], "seconds": 6.146870572000125, "cells": 456, "reason": "selected", "expanded": 48245}
+{"astar": [70, 38], "seconds": 13.176755938000042, "cells": 698, "reason": "selected", "expanded": 102678}
+{"astar": [41, 69], "seconds": 13.294400271999848, "cells": 715, "reason": "selected", "expanded": 103918}
+{"astar": [167, 364], "seconds": 8.706595990000096, "cells": 586, "reason": "selected", "expanded": 72893}

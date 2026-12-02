@@ -1,0 +1,17 @@
+leg 1/6 goal=(15.0, 0.0) pose=[1.59 0.  ] distance=13.41 mode=driving
+leg 1/6 goal=(15.0, 0.0) pose=[13.89  0.04] distance=1.11 mode=driving
+{"goal": [15.0, 0.0], "sim_seconds": 21.66, "metres": 31.71, "min_static_clearance": 1.219, "min_peer_clearance": 0.715, "cruise_speed": 1.76, "command_reversals": 0, "solve_ms_p95": 68.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/6 goal=(-15.0, 0.0) pose=[-2.93  0.04] distance=12.07 mode=driving
+{"goal": [-15.0, 0.0], "sim_seconds": 17.33, "metres": 29.81, "min_static_clearance": 2.109, "min_peer_clearance": 2.458, "cruise_speed": 1.92, "command_reversals": 0, "solve_ms_p95": 67.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 3/6 goal=(15.0, 10.0) pose=[0.2  2.51] distance=16.59 mode=driving
+leg 3/6 goal=(15.0, 10.0) pose=[14.96  9.75] distance=0.25 mode=arrived
+{"goal": [15.0, 10.0], "sim_seconds": 20.38, "metres": 31.8, "min_static_clearance": 0.675, "min_peer_clearance": 2.732, "cruise_speed": 1.85, "command_reversals": 0, "solve_ms_p95": 63.4, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 4/6 goal=(-15.0, -10.0) pose=[6.42 2.11] distance=24.60 mode=driving
+leg 4/6 goal=(-15.0, -10.0) pose=[-5.14 -8.58] distance=9.97 mode=driving
+leg 4/6 goal=(-15.0, -10.0) pose=[-14.79  -9.07] distance=0.95 mode=driving
+{"goal": [-15.0, -10.0], "sim_seconds": 31.67, "metres": 42.47, "min_static_clearance": 0.57, "min_peer_clearance": 0.562, "cruise_speed": 1.63, "command_reversals": 0, "solve_ms_p95": 65.7, "max_tilt_degrees": 0.0, "map_guard_interventions": 1, "passed": true}
+leg 5/6 goal=(15.0, -10.0) pose=[-0.22 -9.63] distance=15.22 mode=driving
+{"goal": [15.0, -10.0], "sim_seconds": 19.26, "metres": 30.78, "min_static_clearance": 0.567, "min_peer_clearance": 1.752, "cruise_speed": 1.92, "command_reversals": 0, "solve_ms_p95": 62.6, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 6/6 goal=(-15.0, 10.0) pose=[11.67 -3.19] distance=29.75 mode=driving
+leg 6/6 goal=(-15.0, 10.0) pose=[-3.63  3.8 ] distance=12.95 mode=driving
+{"goal": [-15.0, 10.0], "sim_seconds": 28.65, "metres": 40.9, "min_static_clearance": 0.443, "min_peer_clearance": 1.39, "cruise_speed": 1.74, "command_reversals": 0, "solve_ms_p95": 67.8, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}

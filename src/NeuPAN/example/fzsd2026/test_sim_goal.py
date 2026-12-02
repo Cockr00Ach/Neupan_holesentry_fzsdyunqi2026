@@ -95,13 +95,22 @@ def main():
     deadline = time.time() + args.timeout
     reached_at = None
     min_speed_after = None
+    arrived_since = None
     while time.time() < deadline:
         rclpy.spin_once(node, timeout_sec=0.05)
         if node.goal_count and node.pose is not None:
             dist = math.hypot(node.pose[0] - args.goal[0], node.pose[1] - args.goal[1])
+            # Require the robot to stay inside the tolerance at low speed for a moment:
+            # a single fast sample can catch it while it is still driving through the
+            # circle, which made the "stopped after arrival" check flaky.
             if dist < args.tolerance and node.speed < 0.05:
-                reached_at = time.time()
-                break
+                if arrived_since is None:
+                    arrived_since = time.time()
+                elif time.time() - arrived_since >= 0.5:
+                    reached_at = time.time()
+                    break
+            else:
+                arrived_since = None
 
     if reached_at is None:
         print('[test] FAILED: goal not reached before the timeout')

@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "legs": [
+    {
+      "goal": [
+        19,
+        14
+      ],
+      "sim_seconds": 0.0,
+      "metres": 0.0,
+      "min_static_clearance": 0.236,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 0.0,
+      "command_reversals": 0,
+      "solve_ms_p95": 47.3,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": false
+    }
+  ],
+  "blue_robots": {},
+  "blue_pair_clearance": 100.0
+}

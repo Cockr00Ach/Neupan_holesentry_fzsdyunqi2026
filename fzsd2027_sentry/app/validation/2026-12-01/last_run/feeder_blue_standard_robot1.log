@@ -1,0 +1,3 @@
+[INFO] [1796061111.006833071] [blue_standard_robot1.blue_goal_feeder]: goal feeder ready: blue_standard_robot1, 2 goals, period 60.0s
+[INFO] [1796061111.900618534] [blue_standard_robot1.blue_goal_feeder]: goal 1/2: (-8.00, 4.00)
+[INFO] [1796061192.354970580] [blue_standard_robot1.blue_goal_feeder]: goal 2/2: (-8.00, -10.00)

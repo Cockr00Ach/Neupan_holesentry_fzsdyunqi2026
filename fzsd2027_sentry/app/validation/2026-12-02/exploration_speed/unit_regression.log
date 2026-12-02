@@ -1,0 +1,10 @@
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+test_omni_cartesian.py: 120 warnings
+  Warning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+258 passed, 120 warnings in 35.30s

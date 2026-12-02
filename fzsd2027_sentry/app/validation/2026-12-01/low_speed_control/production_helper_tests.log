@@ -1,0 +1,11 @@
+plant axis=0 request=-0.3 old=-0.1 PI=-0.299376 travelled=-1.55093 stop_m=0.0220243
+plant axis=0 request=-0.15 old=0 PI=-0.149202 travelled=-0.65096 stop_m=0.00711601
+plant axis=0 request=0.15 old=0 PI=0.149202 travelled=0.65096 stop_m=0.00711601
+plant axis=0 request=0.3 old=0.1 PI=0.299376 travelled=1.55093 stop_m=0.0220243
+plant axis=0 request=2 old=1.8 PI=1.99993 travelled=11.3922 stop_m=0.360057
+plant axis=1 request=-0.3 old=-0.11258 PI=-0.298962 travelled=-1.56721 stop_m=0.0112758
+plant axis=1 request=-0.15 old=0 PI=-0.148846 travelled=-0.667197 stop_m=0.00365941
+plant axis=1 request=0.15 old=0 PI=0.148846 travelled=0.667197 stop_m=0.00365941
+plant axis=1 request=0.3 old=0.11258 PI=0.298962 travelled=1.56721 stop_m=0.0112758
+plant axis=1 request=2 old=1.81258 PI=1.99926 travelled=11.5913 stop_m=0.181699
+All production PlanarIntegral checks passed

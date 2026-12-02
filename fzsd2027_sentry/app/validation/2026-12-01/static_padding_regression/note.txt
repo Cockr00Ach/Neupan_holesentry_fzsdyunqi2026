@@ -1,0 +1,1 @@
+padding=.45 / old static guard margin=.08: coverage leg2 min footprint clearance .236 m, below new .25 acceptance criterion. Test stopped before contact; later wall/unmapped tasks inherited same tight pose and immediately failed, not independent task failures. Bridge guard margin subsequently raised to .30.

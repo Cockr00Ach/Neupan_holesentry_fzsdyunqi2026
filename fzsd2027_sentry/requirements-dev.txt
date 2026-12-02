@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest
+matplotlib
+Shapely
+ir-sim>=2.4.0

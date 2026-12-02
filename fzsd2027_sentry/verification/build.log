@@ -1,0 +1,90 @@
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {},
+  "errors": []
+}
+Starting >>> rmoss_gz_resources
+Starting >>> rmoss_gz_plugins
+Finished <<< rmoss_gz_resources [0.06s]
+Starting >>> rmoss_interfaces
+Finished <<< rmoss_gz_plugins [0.07s]
+Starting >>> sdformat_tools
+/home/baymaxwish/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:288: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/baymaxwish/.local/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Apache Software License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+Finished <<< rmoss_interfaces [0.40s]
+Starting >>> rmoss_gz_base
+Finished <<< rmoss_gz_base [0.14s]
+--- stderr: sdformat_tools
+/home/baymaxwish/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:288: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/baymaxwish/.local/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Apache Software License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+---
+Finished <<< sdformat_tools [1.17s]
+Starting >>> fzsd2026_robot_description
+Finished <<< fzsd2026_robot_description [0.04s]
+Starting >>> rmu_gazebo_simulator
+Finished <<< rmu_gazebo_simulator [0.05s]
+
+Summary: 7 packages finished [1.48s]
+  1 package had stderr output: sdformat_tools
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {
+    "rmoss_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/rmoss_interfaces",
+    "rmu_gazebo_simulator": "/home/baymaxwish/fzsd2027_sentry/install/rmu_gazebo_simulator",
+    "rmoss_gz_plugins": "/home/baymaxwish/fzsd2027_sentry/install/rmoss_gz_plugins",
+    "fzsd2026_robot_description": "/home/baymaxwish/fzsd2027_sentry/install/fzsd2026_robot_description"
+  },
+  "errors": []
+}

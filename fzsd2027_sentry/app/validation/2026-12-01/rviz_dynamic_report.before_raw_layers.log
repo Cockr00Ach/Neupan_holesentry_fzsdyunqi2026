@@ -1,0 +1,9 @@
+[INFO] [1796091142.676149155] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091142.676348067] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796091142.707819220] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091144.478100753] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091144.540878090] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[ERROR] [1796091144.590208528] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1796091242.924910694] [rviz]: Message Filter dropping message: frame 'front_mid360' at time 50.500 for reason 'discarding message because the queue is full'
+[INFO] [1796091290.284541716] [rviz]: Message Filter dropping message: frame 'front_mid360' at time 70.900 for reason 'discarding message because the queue is full'

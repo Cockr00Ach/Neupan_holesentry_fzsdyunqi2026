@@ -1,0 +1,57 @@
+{
+  "git_head": "64131137053c9cd534e69b5c1242f881c255c0f8",
+  "note": "Uncommitted workspace changes; external patches and frozen files are included in external_changes. Sim navigation observer alone reads SDF/peer odometry. Controller receives its own odometry, PGM and live cloud.",
+  "sha256": {
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/planner.yaml": "dceb861615b5473897e6b2089130e7eb465ad682feb25acef7c190bf733b27f2",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping_planner.yaml": "f595ea561678d543ee0a3268c4d1f735608406483de0f15deffa8c18b06a66dc",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/bridge_params.yaml": "200bfc35fc94da8b2ea7417129089949597dbafd93c3c97f3347f772d7b7794f",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/global_planner.py": "4ee4db037281d6a65bc0aa53e78d368057c0895c6094b535f0edf0aa5d4f1935",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/neupan_ros2_bridge.py": "78548d1ca33a7c870d7a2d43779568f339ca852a97e12c0ec403803975dee633",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py": "8e058e2c7d344250a2bd69419edd48c7dcfcb2010bae0b55b7a5caa26f92759c",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/web/map_builder.py": "dd28f726939cdb739e762b2097336e7d40a883881972871a3901108cf3c416da",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/web/web_server.py": "e999e0deb7b0ad7b481851d80a8fb635ea917561b30cbcb801ee6c00f83398c8",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/web/static/index.html": "c2520f2845a6e9c36d91af8fdeed7efef78fc1569fba079971ab3c5f8226b5b0",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/run_sim.sh": "ff99a023a47af867be9575775e89ac91cc820f27010abe7d3007563a9c34b2a6",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/run_mapping.sh": "7de7dcd8bef3cbdde0ba1da3405d6802828a7e27af8d213cb919f9a01cc45adc",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/run_nav.sh": "6df18f580e834d5f5f7d922561f6ef29d24393fafbdf305ab72a17d9d1766ce2",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/blue_goal_feeder.py": "481e43f87595d26c21e0f837e1be27c5ae60ea750c8f80d309841eafc2cfbcb3",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/neupan.rviz": "8a90e72769bd07de1f9d9e2247a87253d2940c3f13dd7124982d3cc3f45532b2",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping.rviz": "2f3aeb11e58e78415cb10b4af611173465e77c91efccf8e6336502764f9a20cd",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml": "eceefe5c51096407511ccdba5d71238819b6a8f070182d4338925ba7c44c9f43",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.pgm": "55ec8d01b996bc018ef8db69bf4199cf1153c2426bbbc546abecb5a1bb631312",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/neupan/robot/robot.py": "9e322894db9e00c97f4dddeeaf081f4a24054ca3969b6ca9e5c258f57bfb557a",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/neupan/blocks/initial_path.py": "733653c9e379ec1d6b05903f8924f7c96483e38b7f3b1828a2d75095e527ef82",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/neupan/blocks/pan.py": "68fee3f5cf5624455ee438b0078107a8d6dc2885785d7ccefbafacd1834e18b7",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/neupan/neupan.py": "b61e0d1c877b2a16dc3d2e65c69cc72b6b5dd5bc0b5162800bb3704b7bacaeab",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_gazebo_simulator/rmoss_gazebo/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc": "07433faf730b3cc90b09647e4b33eba78fec14cc1ffd6cfb686ae5e1a2218e0b",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_gazebo_simulator/rmoss_gazebo/rmoss_gz_base/src/chassis_controller.cpp": "ecb0544a9a605a04f424dff81cd7282582c0daaa4e5131745ca92453703db079",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_robot_description/resource/xmacro/fzsd2026_sentry_robot.sdf.xmacro": "f736b80132c0b47ed36e996dca36f11838d28df77d3f9907dfa93e1b25af0888",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_gazebo_simulator/rmu_gazebo_simulator/launch/spawn_robots.launch.py": "df8550dffc93e4d2dd4e385b6498d991a9ac19ab267397ce17e7ea4a9d26bc80",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_global_guidance.py": "a8ab7253e8f36f4d112d630e4c3b43ecff5aeca85e78cfa15f334365f4a94291",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_bridge_handoff.py": "bf59a54fc99ab8dc13b0b221e3e4743c724815a1d8c860d919c869e90fc17bc5",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_sim_arena.py": "edc0dff2e90201eb5a0ef199130862ee3b672c6100e75d8842abd31783b0045c",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_sim_mapping.py": "6ee573ccacd673bf55238a3ea2e74b822511fbbb83cffd9d31f29a2ab7bdccf6",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/check_arena.sh": "ff7483af80c8429c06b1df6e575ade5a782b1d4dfdc91b49d658d780dbeeb819",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/plot_navigation_run.py": "21109d2459efedc894e14c6e0e8fcb3e5d153330735d467ab4bbdf559ccd87db",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_d2be6c0a.yaml": "8148bfd255cab221b3f8e2fb89b250217ba6b8cd3b9a55be27f850eba5ebbbac",
+    "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_d2be6c0a.pgm": "e5abf598a32dc5a9f2d33217e1fc068668a6d982863e03a1b185ed917cbbaf4c"
+  },
+  "final_parameters": {
+    "unknown_obstacle_padding": 0.45,
+    "map_guard_margin": 0.3,
+    "inflation_radius": 0.75,
+    "max_linear_speed": 2.0,
+    "ground_clearance": 0.1
+  },
+  "validation": {
+    "navigation_legs": 29,
+    "navigation_metres": 841.06,
+    "unit_tests": 117,
+    "mapping_metres": 54.25
+  },
+  "external_git_heads": {
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_gazebo_simulator/rmoss_gazebo": "e3fc585e4e5303edd74843175189f6ef18844394",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_gazebo_simulator/rmu_gazebo_simulator": "e09b39fed519f0f0f4cf9013fb134b574675e27a",
+    "/home/baymaxwish/fzsd2026/src/fzsd2026_robot_description": "2543d91e1b5bc70fd2d6cfb259f651642d8c1f73"
+  }
+}

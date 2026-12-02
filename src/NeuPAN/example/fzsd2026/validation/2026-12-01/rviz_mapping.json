@@ -1,0 +1,564 @@
+{
+  "wall_duration_seconds": 6.00039898,
+  "last_sim_clock": 211.852,
+  "topics": {
+    "/neupan_obstacles": {
+      "messages": 60,
+      "wall_hz": 9.97,
+      "stamp_hz": 10.0,
+      "latest_stamp": 211.75,
+      "last": {
+        "width": 611,
+        "height": 1,
+        "points": 611
+      },
+      "frames": [
+        "map"
+      ],
+      "age_p95_sim_seconds": 0.047,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_map_builder",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        },
+        {
+          "node": "/neupan_web",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/tf_static": {
+      "messages": 2,
+      "wall_hz": 477.25,
+      "stamp_hz": 0,
+      "latest_stamp": 0.0,
+      "last": {
+        "transforms": 12
+      },
+      "frames": [],
+      "age_p95_sim_seconds": null,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        },
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [],
+      "other_subscribers": [
+        {
+          "node": "/transform_listener_impl_5a20819894a0",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/tf": {
+      "messages": 240,
+      "wall_hz": 39.92,
+      "stamp_hz": 39.91,
+      "latest_stamp": 211.85,
+      "last": {
+        "transforms": 1
+      },
+      "frames": [],
+      "age_p95_sim_seconds": 0.018,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        },
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [],
+      "other_subscribers": [
+        {
+          "node": "/transform_listener_impl_5a20819894a0",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/red_standard_robot1/robot_description": {
+      "messages": 1,
+      "wall_hz": 0,
+      "stamp_hz": 0,
+      "latest_stamp": null,
+      "last": {
+        "characters": 20210
+      },
+      "frames": [],
+      "age_p95_sim_seconds": null,
+      "publishers": [
+        {
+          "node": "/red_standard_robot1/robot_state_publisher",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": []
+    },
+    "/neupan_plan": {
+      "messages": 60,
+      "wall_hz": 9.97,
+      "stamp_hz": 10.0,
+      "latest_stamp": 211.85,
+      "last": {
+        "poses": 11
+      },
+      "frames": [
+        "map"
+      ],
+      "age_p95_sim_seconds": 0.002,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_web",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/neupan_ref_state": {
+      "messages": 60,
+      "wall_hz": 9.97,
+      "stamp_hz": 10.0,
+      "latest_stamp": 211.85,
+      "last": {
+        "poses": 11
+      },
+      "frames": [
+        "map"
+      ],
+      "age_p95_sim_seconds": 0.003,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_web",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/neupan_initial_path": {
+      "messages": 59,
+      "wall_hz": 9.97,
+      "stamp_hz": 10.0,
+      "latest_stamp": 211.75,
+      "last": {
+        "poses": 46
+      },
+      "frames": [
+        "map"
+      ],
+      "age_p95_sim_seconds": 0.005,
+      "publishers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_web",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/red_standard_robot1/livox/lidar": {
+      "messages": 59,
+      "wall_hz": 9.97,
+      "stamp_hz": 10.0,
+      "latest_stamp": 211.8,
+      "last": {
+        "width": 400,
+        "height": 32,
+        "points": 12800
+      },
+      "frames": [
+        "front_mid360"
+      ],
+      "age_p95_sim_seconds": 0.016,
+      "publishers": [
+        {
+          "node": "/red_standard_robot1/ros_gz_bridge",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_bridge",
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    },
+    "/neupan_map": {
+      "messages": 4,
+      "wall_hz": 0.9,
+      "stamp_hz": 0.67,
+      "latest_stamp": 211.5,
+      "last": {
+        "width": 800,
+        "height": 600,
+        "resolution": 0.05000000074505806,
+        "origin": [
+          -20.0,
+          -15.0
+        ],
+        "occupied": 5040,
+        "free": 304071,
+        "unknown": 170889
+      },
+      "frames": [
+        "map"
+      ],
+      "age_p95_sim_seconds": 0.075,
+      "publishers": [
+        {
+          "node": "/neupan_map_builder",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "rviz_subscribers": [
+        {
+          "node": "/rviz",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ],
+      "other_subscribers": [
+        {
+          "node": "/neupan_autonomous_mapper",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        },
+        {
+          "node": "/neupan_web",
+          "qos": {
+            "reliability": "RELIABLE",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0
+          }
+        }
+      ]
+    }
+  },
+  "tf_edges": {
+    "map -> odom": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> front_left_wheel": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "chassis -> front_right_wheel": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "gimbal_yaw -> gimbal_pitch": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "chassis -> gimbal_yaw": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "chassis -> rear_left_wheel": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "chassis -> rear_right_wheel": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.811,
+      "stamp_hz": 20.0
+    },
+    "armor_support_frame_0 -> armor_0": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "armor_support_frame_1 -> armor_1": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "armor_support_frame_2 -> armor_2": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "armor_support_frame_3 -> armor_3": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> armor_support_frame_0": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> armor_support_frame_1": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> armor_support_frame_2": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> armor_support_frame_3": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "base_footprint -> chassis": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> front_mid360": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "chassis -> light_indicator": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "gimbal_pitch -> speed_monitor": {
+      "topic": "/tf_static",
+      "count": 1,
+      "latest_stamp": 0.0,
+      "stamp_hz": 0
+    },
+    "odom -> base_footprint": {
+      "topic": "/tf",
+      "count": 120,
+      "latest_stamp": 211.85,
+      "stamp_hz": 20.0
+    }
+  },
+  "mode": "mapping",
+  "processes": [
+    "  12027    3970     219 ign gazebo -v 2 -r -s /home/baymaxwish/fzsd2026/install/rmu_gazebo_simulator/share/rmu_gazebo_simulator/resource/worlds/big_arena_world.sdf",
+    "  12046    3970     217 ign gazebo -g",
+    "  13656    6896      42 rviz2 -d /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping.rviz --ros-args -p use_sim_time:=true"
+  ],
+  "rviz_log": "[INFO] [1796090920.951876595] [rviz2]: Stereo is NOT SUPPORTED\n[INFO] [1796090920.952016071] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)\n[INFO] [1796090920.981271573] [rviz2]: Stereo is NOT SUPPORTED\n[INFO] [1796090921.233669870] [rviz2]: Stereo is NOT SUPPORTED\n[INFO] [1796090922.176827582] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches\n[ERROR] [1796090922.201562109] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : \nactive samplers with a different type refer to the same texture image unit\n",
+  "native_visual_confirmation": "not_verified: native CUA unavailable; topics and logs do not prove pixels rendered",
+  "shader_link_warning_present": true
+}

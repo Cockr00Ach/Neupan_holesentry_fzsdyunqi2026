@@ -45,7 +45,9 @@
             </horizontal>
             <vertical>
               <samples>32</samples>
-              <min_angle>-0.12217304764</min_angle>
+              <!-- sim-only: widen the vertical FOV downward so low barriers (0.2-0.3 m)
+                   are seen at close range; the real Mid360 is -7 deg .. +52 deg -->
+              <min_angle>-0.45</min_angle>
               <max_angle>0.90757121104</max_angle>
             </vertical>
           </scan>

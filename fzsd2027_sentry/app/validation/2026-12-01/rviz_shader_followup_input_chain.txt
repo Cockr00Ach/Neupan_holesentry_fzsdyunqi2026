@@ -1,0 +1,155 @@
+Read-only nav RViz audit
+Latest simulation clock: 768.196
+Processes:
+  15440    3963    1156 ign gazebo -v 2 -r -s /home/baymaxwish/fzsd2026/install/rmu_gazebo_simulator/share/rmu_gazebo_simulator/resource/worlds/big_arena_world.sdf
+  15593    3963    1153 ign gazebo -g
+Topics:
+/neupan_plan: 101 messages, 12.61 Hz wall / 19.42 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_ref_state: 101 messages, 12.61 Hz wall / 19.42 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_initial_path: 101 messages, 12.61 Hz wall / 19.42 Hz simulation, frames=['map'], last={'poses': 34}
+/tf_static: 2 messages, 1028.43 Hz wall / 0 Hz simulation, frames=[], last={'transforms': 12}
+/neupan_global_map: 1 messages, 0 Hz wall / 0 Hz simulation, frames=['map'], last={'width': 800, 'height': 600, 'resolution': 0.05000000074505806, 'origin': [-20.0, -15.0], 'occupied': 26546, 'free': 453454, 'unknown': 0}
+/red_standard_robot1/robot_description: 1 messages, 0 Hz wall / 0 Hz simulation, frames=[], last={'characters': 20210}
+/neupan_obstacles: 54 messages, 6.7 Hz wall / 10.29 Hz simulation, frames=['map'], last={'width': 540, 'height': 1, 'points': 540}
+/red_standard_robot1/livox/lidar: 52 messages, 6.5 Hz wall / 10.0 Hz simulation, frames=['front_mid360'], last={'width': 400, 'height': 32, 'points': 12800}
+/tf: 206 messages, 25.9 Hz wall / 39.81 Hz simulation, frames=[], last={'transforms': 6}
+Verification scope: ROS input chain and RViz configuration/subscriptions only; native pixels have not been visually verified
+Input chain checks: {"latched_pgm_content_matches": true, "filtered_cloud_in_map_frame": true, "rviz_subscribes_filtered_cloud": true, "rviz_raw_cloud_subscription_disabled": true, "map_to_odom_present": true, "odom_to_robot_present": true, "scene_clock_did_not_reset": true}
+Default cloud layers: {"LaserScan": {"enabled": false, "value": false, "topic": "/red_standard_robot1/rplidar_a2/scan"}, "PointCloud2": {"enabled": false, "value": false, "topic": "/red_standard_robot1/livox/lidar"}, "NeuPAN Obstacles": {"enabled": true, "value": true, "topic": "/neupan_obstacles"}}
+RViz time panel: {"Class": "rviz_common/Time", "Experimental": false, "Name": "Time", "SyncMode": 0, "SyncSource": "NeuPAN Obstacles"}
+Late join first map delay: 0.06591842700026973
+Loaded PGM comparison: {"yaml": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml", "pgm": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.pgm", "actual_shape": [600, 800], "expected_shape": [600, 800], "mismatching_cells": 0, "metadata_match": true, "exact_content_match": true, "first_map_stamp": 160.694}
+RViz map layers: [{"name": "PGM Global Map", "enabled": true, "topic": "/neupan_global_map", "reliability": "Reliable", "durability": "Transient Local"}, {"name": "Online Mapping Map", "enabled": false, "topic": "/neupan_map", "reliability": "Reliable", "durability": "Transient Local"}]
+TF edges:
+{
+  "map -> odom": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_0 -> armor_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_1 -> armor_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_2 -> armor_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_3 -> armor_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "base_footprint -> chassis": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_mid360": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> light_indicator": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "gimbal_pitch -> speed_monitor": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_left_wheel": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "chassis -> front_right_wheel": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "gimbal_yaw -> gimbal_pitch": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "chassis -> gimbal_yaw": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_left_wheel": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_right_wheel": {
+    "topic": "/tf",
+    "count": 104,
+    "latest_stamp": 768.163,
+    "stamp_hz": 20.0
+  },
+  "odom -> base_footprint": {
+    "topic": "/tf",
+    "count": 102,
+    "latest_stamp": 768.15,
+    "stamp_hz": 19.8
+  }
+}
+Native visual confirmation: not_verified: native CUA unavailable; topics and logs do not prove pixels rendered
+Shader sampler warning present: False
+RViz log:
+[neupan_rviz_resources] {"status": "explicit_bindings", "reason": "OpenGL/GLSL and explicit sampler bindings are supported", "overlay": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/.cache/rviz_resources/8920276544d66510173d2167", "graphics": {"gl": [["3", "3"]], "glsl": [["4", "60"]], "renderers": ["RENOIR (renoir, LLVM 15.0.7, DRM 3.57, 6.8.0-149-generic)"], "binding_extension": true}, "source_share": "/opt/ros/humble/share/rviz_rendering"}
+[INFO] [1796110732.583081765] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796110732.583243940] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796110732.611592016] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796110732.876427843] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796110732.984402566] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+

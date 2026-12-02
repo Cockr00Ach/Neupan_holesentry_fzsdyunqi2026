@@ -1,0 +1,11 @@
+{
+  "source_files": 557,
+  "source_and_asset_bytes": 1541916283,
+  "source_copy_sha256_match": true,
+  "symlinks": 0,
+  "excluded_directories_found": [],
+  "recordings_outside_retained_map_assets": [],
+  "colcon_list_returncode": 0,
+  "colcon_list_packages": [],
+  "scope": "Archive only; no build, sensor, motor, serial or upstream Nav2 execution"
+}

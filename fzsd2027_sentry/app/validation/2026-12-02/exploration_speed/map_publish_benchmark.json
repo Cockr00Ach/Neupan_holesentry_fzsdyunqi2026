@@ -1,0 +1,11 @@
+{
+  "list_assignment_median_ms": 53.50585200017122,
+  "typed_int8_assignment_median_ms": 0.055103500017139595,
+  "message_fields_identical": true,
+  "both_cdr_roundtrips_exact": true,
+  "cdr_differing_offsets": [
+    17,
+    18
+  ],
+  "note": "CDR padding bytes may be unspecified; fields and all 480000 signed cells were compared, including serialize/deserialize."
+}

@@ -1,0 +1,30 @@
+Offline moving-box padding comparison (recorded 2026-12-01)
+
+Controller inputs: robot pose, current visible 3D returns, known PGM surfaces. No peer odometry or actor velocity is provided.
+Box: 0.6 x 0.5 m footprint, moves along x=0 at 0.8 m/s until y=2.4. Robot: (-5,0) -> (5,0).
+All parameters: parameters.json; frozen planner, DUNE checkpoint and PGM are included.
+
+start_y  padding  arrived  collision  min_clearance_m  sim_s  path_m  comfort>=.25m
+   -2.4     0.00  True     True                0.0000   8.10  10.781  False
+   -2.4     0.25  True     False               0.5206   9.15  12.033  True
+   -2.0     0.00  True     False               0.6509   7.80   9.793  True
+   -2.0     0.25  True     False               0.8914   8.05   9.945  True
+   -2.8     0.00  True     False               0.1777   7.40  10.310  False
+   -2.8     0.25  True     False               0.0685   7.80  10.602  False
+   -2.4     0.35  True     False               0.6876   8.90  11.884  True
+   -2.0     0.35  True     False               0.9894   8.10  10.028  True
+   -2.8     0.35  True     False               0.1188   8.30  10.906  False
+   -2.8     0.45  True     False               0.3332  10.40  12.932  True
+
+Not run: padding .45 with start_y -2.4 or -2.0.
+
+Padding .25 greatly improves two crossing timings, including removal of a baseline collision, but is not uniformly comfortable: the late crossing has .0685m clearance. Padding .45 achieved .3332m on that difficult timing. Actual Gazebo validation is still required; .45 was not evaluated offline on the other two timings.
+
+This is an offline model benchmark, not a Gazebo/real-robot safety guarantee.
+The PGM parser now blocks unknown gray; the black/white arena snapshot is unaffected.
+
+Replay the 10 recorded cases:
+python3 validation/2026-12-01/dynamic_padding_offline/offline_padding_benchmark.py --output /tmp/dynamic_padding_replay
+Optional --full-matrix also runs the two .45 cases not present in this report.
+
+Frozen runtime_snapshot/, checkpoint, map and configuration are included; the directory can be copied alone and replayed with the recorded Python dependencies. No ROS is required.

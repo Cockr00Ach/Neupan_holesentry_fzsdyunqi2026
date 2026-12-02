@@ -85,6 +85,7 @@ class PAN(torch.nn.Module):
         self.no_obs = (nrmp_max_num == 0 or dune_max_num == 0)
         self.nrmp_max_num = nrmp_max_num
         self.dune_max_num = dune_max_num
+        self.point_selection = kwargs.get('point_selection', 'decimation')
 
         if not self.no_obs:
             self.dune_layer = DUNE(
@@ -170,8 +171,23 @@ class PAN(torch.nn.Module):
 
         if obs_points.shape[1] > self.dune_max_num:
             self.print_once(f"down sample the obs points from {obs_points.shape[1]} to {self.dune_max_num}") 
-            obs_points = downsample_decimation(obs_points, self.dune_max_num)
-            point_velocities = downsample_decimation(point_velocities, self.dune_max_num)
+            if self.point_selection == 'nearest':
+                # Prefer points near the swept robot, not scan ordering.  Uniform
+                # strides can skip a low barrier or the near corner of a large box.
+                centers = nom_s[:2].T
+                delta = obs_points[:2].T[:, None] - centers[None]
+                if obs_points.shape[0] == 3:
+                    dz = torch.clamp(torch.abs(obs_points[2] - self.robot.z_robot)
+                                     - self.robot.height / 2.0, min=0.0)
+                    score = torch.min(torch.sum(delta ** 2, dim=2), dim=1).values + dz ** 2
+                else:
+                    score = torch.min(torch.sum(delta ** 2, dim=2), dim=1).values
+                indices = torch.argsort(score)[:self.dune_max_num]
+                obs_points = obs_points[:, indices]
+                point_velocities = point_velocities[:, indices]
+            else:
+                obs_points = downsample_decimation(obs_points, self.dune_max_num)
+                point_velocities = downsample_decimation(point_velocities, self.dune_max_num)
 
 
         obs_points_list = []

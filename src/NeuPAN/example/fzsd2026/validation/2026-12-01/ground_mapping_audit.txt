@@ -1,0 +1,16 @@
+Read-only mapping ground endpoint audit
+20 frames maximum; no publisher, control command, UI or process changes.
+Captured frames: 20
+Unique .05m low-band cells: 2761
+Unprotected cells inside actual static SDF: 36, max penetration 0.025691 m
+Same-frame raw obstacle neighborhood exclusion: {"0.05": {"unique_05m_xy_cells": 2686, "inside_actual_sdf_occupied": 0, "ground_endpoints_in_saved_unknown_cells": 86, "ground_endpoints_in_saved_occupied_cells": 0}, "0.1": {"unique_05m_xy_cells": 2685, "inside_actual_sdf_occupied": 0, "ground_endpoints_in_saved_unknown_cells": 86, "ground_endpoints_in_saved_occupied_cells": 0}, "0.15": {"unique_05m_xy_cells": 2677, "inside_actual_sdf_occupied": 0, "ground_endpoints_in_saved_unknown_cells": 84, "ground_endpoints_in_saved_occupied_cells": 0}}
+Ground range on first frame: [1.0326346677324487, 1.3288193375405517, 1.8125349205021621, 3.4143516219163237, 10.30520168847916]
+Historical hole nearest current low return: 2.536896 m
+Recommendation: publish a separate map-only endpoint cloud after existing floor/self classification; reject endpoints within .10m XY of any same-frame un-decimated obstacle return. Do not change NeuPAN obstacle inputs. Deduplicate .05m cells and add at most one free log-odds increment per frame; preserve existing positive evidence and same-frame obstacle endpoints.
+Do not ray-carve the complete inclined floor ray: it can pass above a low obstacle.
+This current viewpoint does not observe the old .7m-away hole; ground returns start at roughly 1.03m from the sensor, so filling those near-car cells relies on observations accumulated while driving, not invented local free space.
+Only one stationary viewpoint was captured.
+The height read from status is rounded to .001 m; production should reuse the full internal calibration.
+The existing .10 m ground classification is assumed; low obstacles below it need separate terrain calibration.
+The unguarded low band contains vertical near-floor wall returns and must not be force-cleared.
+Endpoint-free evidence must not override occupied or positive occupancy evidence, and should accumulate log-odds rather than force-clear.

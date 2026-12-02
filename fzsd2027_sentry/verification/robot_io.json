@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "synthetic_inputs": true,
+  "physical_hardware_tested": false,
+  "serial_started": false,
+  "preview_frames": 213,
+  "max_preview_linear": 0.2872538116792948,
+  "last_preview": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "known_map_cells": 1182,
+  "web_health": {
+    "mode": "driving",
+    "ok": true,
+    "ros": true,
+    "seq": 68
+  },
+  "robot_entry": {
+    "profile": "real_ros_inputs",
+    "dry_run": true,
+    "command_topic": "/fzsd2027_sentry/preview/cmd_vel",
+    "internal_command_topic": "/fzsd2027_sentry/chassis_cmd",
+    "cancel_topic": "/fzsd2027_sentry/cancel",
+    "ros_domain_id": 43,
+    "odometry": "/robot/odometry",
+    "points": "/robot/lidar/points",
+    "config": "/home/baymaxwish/fzsd2027_sentry/config/robot.yaml",
+    "mapping": true,
+    "serial_started": false,
+    "gazebo_started": false,
+    "physical_hardware_verified": false
+  }
+}

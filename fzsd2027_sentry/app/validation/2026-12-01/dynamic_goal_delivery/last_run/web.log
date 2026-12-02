@@ -1,0 +1,9 @@
+[INFO] [1796061120.261468356] [neupan_web]: web bridge ready
+[INFO] [1796061120.811061472] [neupan_web]: web: showing planner map /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml
+[web] NeuPAN web view on http://127.0.0.1:8088/
+ * Serving Flask app 'web_server'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8088
+Press CTRL+C to quit
+127.0.0.1 - - [01/Dec/2026 01:52:30] "GET /api/state HTTP/1.1" 200 -

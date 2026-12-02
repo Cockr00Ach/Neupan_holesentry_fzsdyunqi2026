@@ -17,8 +17,10 @@
 
         <pose>0 0 0.15 0 0 0</pose>
         <xmacro_block name="rmua19_standard_robot" sticker_type="${global_armor_sticker_type}"/>
-        <!-- Livox Mid360 3D雷达 - 居中朝前，水平放置，固定在底盘 -->
-        <xmacro_block name="livox" prefix="front_" parent="chassis" pose="0 0 0.3 0 0 0" update_rate="10" samples="400" visualize="true"/>
+        <!-- Keep the ray origin above the gimbal housing (top z=0.3731 in chassis).
+             The old z=0.3 + sensor offset 0.03 placed it inside that housing and
+             occluded the whole front sector.  Height is calibrated from the floor. -->
+        <xmacro_block name="livox" prefix="front_" parent="chassis" pose="0 0 0.4 0 0 0" update_rate="10" samples="400" visualize="true"/>
         
         <!--industrial camera - 工业相机安装在gimbal_pitch上-->
         <xmacro_block name="industrial_camera" prefix="front_" parent="gimbal_pitch" pose="0.1 0 0.045 0 0 0" update_rate="30" horizontal_fov="1" width="1920" height="1080" condition="${global_camera}"/>
@@ -49,6 +51,12 @@
             <front_right_joint>front_right_wheel_joint</front_right_joint>
             <rear_left_joint>rear_left_wheel_joint</rear_left_joint>
             <rear_right_joint>rear_right_wheel_joint</rear_right_joint>
+            <!-- Bounded velocity integral overcomes the real wheel friction at
+                 low probe speeds; other plugin models remain P-only by default. -->
+            <linear_i_gain_x>80</linear_i_gain_x>
+            <linear_i_gain_y>160</linear_i_gain_y>
+            <linear_i_max_x>45</linear_i_max_x>
+            <linear_i_max_y>55</linear_i_max_y>
         </plugin>
 
         <!--plugin for gimbal control-->

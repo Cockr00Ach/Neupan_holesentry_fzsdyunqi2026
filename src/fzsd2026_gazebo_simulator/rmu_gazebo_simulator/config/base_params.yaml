@@ -3,6 +3,8 @@
     world_name: "default"
     chassis_controller:
       follow_yaw: true
+      max_follow_yaw_speed: 2.0
+      max_follow_yaw_accel: 4.0
       follow_yaw_pid:
         p: 5.0
         i: 0.0

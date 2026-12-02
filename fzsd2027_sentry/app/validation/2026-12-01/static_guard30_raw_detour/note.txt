@@ -1,0 +1,1 @@
+PGM guard margin .30 retained .348 m independent clearance but failed coverage goal2 after 100 sim seconds. Raw-only live detour remained narrower than MPC padded envelope. Fixed next: same .45 envelope in local fused guidance and alternate 8m anchor when 5m is blocked.

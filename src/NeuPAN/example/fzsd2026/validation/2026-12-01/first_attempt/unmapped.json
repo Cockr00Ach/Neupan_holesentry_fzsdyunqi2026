@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "legs": [
+    {
+      "goal": [
+        15.0,
+        0.0
+      ],
+      "sim_seconds": 8.4,
+      "metres": 14.46,
+      "min_static_clearance": 0.0,
+      "min_peer_clearance": 15.557,
+      "cruise_speed": 1.9,
+      "command_reversals": 0,
+      "solve_ms_p95": 47.2,
+      "max_tilt_degrees": 0.53,
+      "map_guard_interventions": 0,
+      "passed": false
+    }
+  ],
+  "blue_robots": {
+    "blue_standard_robot1": {
+      "metres": 0.0,
+      "min_static_clearance": 4.36,
+      "max_tilt_degrees": 0.0
+    },
+    "blue_standard_robot2": {
+      "metres": 0.0,
+      "min_static_clearance": 1.795,
+      "max_tilt_degrees": 0.0
+    }
+  },
+  "blue_pair_clearance": 9.5
+}

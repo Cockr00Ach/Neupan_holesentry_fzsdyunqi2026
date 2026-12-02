@@ -1,0 +1,84 @@
+diff --git a/rmoss_gz_base/src/chassis_controller.cpp b/rmoss_gz_base/src/chassis_controller.cpp
+index d9bd284..4dbcc5b 100644
+--- a/rmoss_gz_base/src/chassis_controller.cpp
++++ b/rmoss_gz_base/src/chassis_controller.cpp
+@@ -60,8 +60,9 @@ void ChassisController::update()
+     result_vel.angular.z = chassis_pid_.Update(-cur_yaw_, DT);
+   } else {
+     result_vel.angular.z = target_vel_.angular.z;
+-    result_vel.linear.x =  target_vel_.linear.x * std::cos(-cur_yaw_) + target_vel_.linear.y * std::sin(-cur_yaw_);
+-    result_vel.linear.y = -target_vel_.linear.x * std::sin(-cur_yaw_) + target_vel_.linear.y * std::cos(-cur_yaw_);
++    // VELOCITY (and cmd_vel) is already expressed in the chassis frame;
++    // rotating it by the gimbal joint angle would rotate the command twice.
++    result_vel.linear = target_vel_.linear;
+   }
+   // publish CMD
+   chassis_actuator_->set(result_vel);
+diff --git a/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc b/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc
+index 27b003a..4c0b0d4 100644
+--- a/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc
++++ b/rmoss_gz_plugins/plugins/mecanum_drive2/MecanumDrive2.cc
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#include <cmath>
+ #include <mutex>
+ #include <ignition/common/Util.hh>
+ #include <ignition/common/Profiler.hh>
+@@ -131,8 +132,8 @@ void MecanumDrive2::Configure(const Entity &_entity,
+     this->dataPtr->odomChildFrameId = this->dataPtr->model.Name(_ecm) + "/" + ignition::common::replaceAll(this->dataPtr->chassisLinkName, "::", "/");
+     //init PID
+     this->dataPtr->xPid.Init(100, 0, 0, 0, 0, 100, -100, 0);
+-    this->dataPtr->yPid.Init(500, 0, 0, 0, 0, 200, -200, 0);
+-    this->dataPtr->wPid.Init(200, 0, 0, 0, 0, 100, -100, 0);
++    this->dataPtr->yPid.Init(200, 0, 0, 0, 0, 200, -200, 0);
++    this->dataPtr->wPid.Init(50, 0, 0, 0, 0, 80, -80, 0);
+ }
+ 
+ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
+@@ -167,18 +168,21 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
+         this->dataPtr->initPose = chassisPose;
+         this->dataPtr->initFlag = true;
+     }
++    // Gazebo's LinearVelocity is BODY-fixed (WorldLinearVelocity is a separate
++    // component).  ChassisCmd is body-fixed too.  Rotating this measurement again
++    // reverses the feedback at yaw=pi and accelerates even an idle blue robot.
++    const auto &bodyVel = linearVel;
+     //for linear velocity control
+-    double xErr = linearVel.X() - targetVel.linear().x();
++    double xErr = bodyVel.X() - targetVel.linear().x();
+     double xCmd = this->dataPtr->xPid.Update(xErr, _info.dt);
+-    double yErr = linearVel.Y() - targetVel.linear().y();
++    double yErr = bodyVel.Y() - targetVel.linear().y();
+     double yCmd = this->dataPtr->yPid.Update(yErr, _info.dt);
+     //for angular velocity control
+     double wErr = angularVel.Z() - targetVel.angular().z();
+     double wCmd = this->dataPtr->wPid.Update(wErr, _info.dt);
+-    //force and torque on chassis link frame
++    //force and torque in the chassis link frame, then rotated to the world frame
+     math::Vector3d tmpForce(xCmd, yCmd, 0);
+     math::Vector3d tmpTorque(0, 0, wCmd);
+-    // transform to world frame
+     auto force = chassisPose.Rot().RotateVector(tmpForce);
+     auto torque = chassisPose.Rot().RotateVector(tmpTorque);
+     // ignmsg << "MecanumDrive2 (force,torque):[" << force << "], [" << torque << "]" << std::endl;
+@@ -217,8 +221,9 @@ void MecanumDrive2Private::UpdateOdometry(const ignition::gazebo::UpdateInfo &_i
+     msgs::Odometry msg;
+     msg.mutable_pose()->mutable_position()->set_x(chassisPose.X());
+     msg.mutable_pose()->mutable_position()->set_y(chassisPose.Y());
+-    math::Quaterniond orientation(0, 0, chassisPose.Yaw());
+-    msgs::Set(msg.mutable_pose()->mutable_orientation(), orientation);
++    msg.mutable_pose()->mutable_position()->set_z(chassisPose.Z());
++    // Keep the actual 3D pose so consumers can detect chassis tilt or rollover.
++    msgs::Set(msg.mutable_pose()->mutable_orientation(), chassisPose.Rot());
+ 
+     msg.mutable_twist()->mutable_linear()->set_x(linearVel.X());
+     msg.mutable_twist()->mutable_linear()->set_y(linearVel.Y());
+@@ -243,4 +248,4 @@ IGNITION_ADD_PLUGIN(MecanumDrive2,
+                     MecanumDrive2::ISystemPreUpdate,
+                     MecanumDrive2::ISystemPostUpdate)
+ 
+-IGNITION_ADD_PLUGIN_ALIAS(MecanumDrive2, "ignition::gazebo::systems::MecanumDrive2")
+\ No newline at end of file
++IGNITION_ADD_PLUGIN_ALIAS(MecanumDrive2, "ignition::gazebo::systems::MecanumDrive2")

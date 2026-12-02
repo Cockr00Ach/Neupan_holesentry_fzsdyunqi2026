@@ -1,0 +1,16 @@
+RViz 地图 shader 后续调查（2026-12-01）
+
+根因已按 OGRE 1.12.1 源码及同硬件离屏 GL 实验复现：compileAndLink 在链接后调用 logObjectInfo，而 getObjectInfo 在读取日志前调用 glValidateProgram。此时材质参数尚未上传，两个不同类型的 sampler 默认都指向纹理单元 0；验证失败，但并非链接失败。随后材质正常上传 0/1 后，同程序验证通过。
+
+证据：rviz_shader_followup.egl.json；复现：g++ -std=c++17 rviz_shader_followup.cpp -lEGL -lGL -o /tmp/rviz_shader_followup，然后 MESA_GL_VERSION_OVERRIDE=3.3 /tmp/rviz_shader_followup。使用 surfaceless EGL pbuffer，没有桌面窗口或截图。实际 AMD RENOIR / Mesa 23.2.1 / OpenGL3.3。
+
+原 shader 首次 sampler 值[0,0]、验证失败且日志逐字匹配；上传[0,1]后验证通过。候选 shader 使用 GLSL130 + ARB_shading_language_420pack 显式 binding，使链接后的初始值即[0,1]，首次验证通过且日志为空。256 个地图/调色板索引离屏输出与正确配置后的原 shader 逐字节相同，1024 个 RGBA 字节零差异，与预期调色板亦零差异，GL error=0。
+
+建议实现项目内可撤销的 ament 资源 overlay，仅影响 RViz 的地图 fragment shader；不改 /opt、不屏蔽日志。需要 GL3/420pack 支持，否则保留系统原资源。已向 root 提交方案，实际 RViz A/B 需协调后重启 RViz，当前尚未实施，不宣称原生窗口像素已确认。
+
+一手来源：
+https://raw.githubusercontent.com/OGRECave/ogre/v1.12.1/RenderSystems/GL/src/GLSL/src/OgreGLSLLinkProgram.cpp
+https://raw.githubusercontent.com/OGRECave/ogre/v1.12.1/RenderSystems/GL/src/GLSL/src/OgreGLSLExtSupport.cpp
+https://raw.githubusercontent.com/ros2/rviz/humble/rviz_rendering/src/rviz_rendering/render_system.cpp
+https://registry.khronos.org/OpenGL/extensions/ARB/ARB_shading_language_420pack.txt
+https://github.com/ros2/rviz/issues/463

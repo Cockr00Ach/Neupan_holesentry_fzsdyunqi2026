@@ -1,0 +1,1 @@
+{"serial_opened": false, "input_topic": "/red_standard_robot1/robot_base/chassis_cmd", "output_topic": "/neupan_comm_preview/cmd_vel", "accepted": 161, "rejected": 0, "last_reason": "velocity", "seconds": 8.000201371000003}

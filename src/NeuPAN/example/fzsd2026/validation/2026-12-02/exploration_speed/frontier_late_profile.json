@@ -1,0 +1,276 @@
+{
+  "scope": "Read-only offline captured map. No simulations or ROS nodes started.",
+  "source_sha256": "b9c97b1ab974d0f51400c34e3606f4066e1f3174ff5a769f737b80013122a780",
+  "map": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/validation/2026-12-02/exploration_optimized_v1.map.npz",
+  "pose": [
+    17.634862801264436,
+    13.28929620012946
+  ],
+  "production_timing": {
+    "profiled_astar": false,
+    "total_wall_seconds": 11.31719664000002,
+    "reason": "selected",
+    "line_calls": 8328,
+    "line_wall_seconds": 4.362072285999602,
+    "astar_calls": 7,
+    "astar": [
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          389,
+          437
+        ],
+        "wall_seconds": 0.527413997999929,
+        "cells": 374,
+        "reason": "ready"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          389,
+          463
+        ],
+        "wall_seconds": 0.34581522100006623,
+        "cells": 364,
+        "reason": "selected"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          391,
+          151
+        ],
+        "wall_seconds": 0.5445594640000309,
+        "cells": 432,
+        "reason": "selected"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          393,
+          127
+        ],
+        "wall_seconds": 0.76166341499993,
+        "cells": 456,
+        "reason": "selected"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          70,
+          38
+        ],
+        "wall_seconds": 1.735986505000028,
+        "cells": 698,
+        "reason": "selected"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          41,
+          69
+        ],
+        "wall_seconds": 1.7463765909999438,
+        "cells": 715,
+        "reason": "selected"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          167,
+          364
+        ],
+        "wall_seconds": 1.1041215349998765,
+        "cells": 586,
+        "reason": "selected"
+      }
+    ],
+    "selected": {
+      "goal": [
+        -0.5249997097998857,
+        8.17500034533441
+      ],
+      "length": 19.37645877267005,
+      "gain": 0.5927710825933554,
+      "path": [
+        [
+          17.634862801264436,
+          13.28929620012946
+        ],
+        [
+          5.475000379607081,
+          12.07500040344894
+        ],
+        [
+          -0.5249997097998857,
+          8.17500034533441
+        ]
+      ]
+    }
+  },
+  "profiled_expansions": {
+    "profiled_astar": true,
+    "total_wall_seconds": 57.26741703199991,
+    "reason": "selected",
+    "line_calls": 8328,
+    "line_wall_seconds": 4.339242666011387,
+    "astar_calls": 7,
+    "astar": [
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          389,
+          437
+        ],
+        "wall_seconds": 4.078507253999987,
+        "cells": 374,
+        "reason": "ready",
+        "closed_expansions": 34061,
+        "budget_reached": false,
+        "profile": "         1333788 function calls in 4.073 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    2.173    2.173    4.073    4.073 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   270041    0.403    0.000    0.403    0.000 {method 'get' of 'dict' objects}\n   272488    0.399    0.000    0.399    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   270041    0.369    0.000    0.369    0.000 {built-in method builtins.max}\n   270041    0.357    0.000    0.357    0.000 {built-in method math.hypot}\n    53278    0.110    0.000    0.110    0.000 {built-in method _heapq.heappop}\n    55093    0.075    0.000    0.075    0.000 {built-in method math.dist}\n    55092    0.074    0.000    0.074    0.000 {built-in method _heapq.heappush}\n    53278    0.068    0.000    0.068    0.000 {built-in method builtins.len}\n    34061    0.044    0.000    0.044    0.000 {method 'add' of 'set' objects}\n      373    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          389,
+          463
+        ],
+        "wall_seconds": 3.0024490619998687,
+        "cells": 364,
+        "reason": "selected",
+        "closed_expansions": 25298,
+        "budget_reached": false,
+        "profile": "         986870 function calls in 2.999 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    1.603    1.603    2.999    2.999 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   202384    0.297    0.000    0.297    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   200600    0.293    0.000    0.293    0.000 {method 'get' of 'dict' objects}\n   200600    0.274    0.000    0.274    0.000 {built-in method builtins.max}\n   200600    0.265    0.000    0.265    0.000 {built-in method math.hypot}\n    38448    0.077    0.000    0.077    0.000 {built-in method _heapq.heappop}\n    40064    0.055    0.000    0.055    0.000 {built-in method math.dist}\n    40063    0.053    0.000    0.053    0.000 {built-in method _heapq.heappush}\n    38448    0.049    0.000    0.049    0.000 {built-in method builtins.len}\n    25298    0.033    0.000    0.033    0.000 {method 'add' of 'set' objects}\n      363    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          391,
+          151
+        ],
+        "wall_seconds": 4.356178070999931,
+        "cells": 432,
+        "reason": "selected",
+        "closed_expansions": 34250,
+        "budget_reached": false,
+        "profile": "         1401910 function calls in 4.348 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    2.308    2.308    4.348    4.348 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   272594    0.423    0.000    0.423    0.000 {method 'get' of 'dict' objects}\n   274000    0.404    0.000    0.404    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   272594    0.375    0.000    0.375    0.000 {built-in method builtins.max}\n   272594    0.361    0.000    0.361    0.000 {built-in method math.hypot}\n    66848    0.153    0.000    0.153    0.000 {built-in method _heapq.heappop}\n    70875    0.097    0.000    0.097    0.000 {built-in method math.dist}\n    70874    0.095    0.000    0.095    0.000 {built-in method _heapq.heappush}\n    66848    0.085    0.000    0.085    0.000 {built-in method builtins.len}\n    34250    0.045    0.000    0.045    0.000 {method 'add' of 'set' objects}\n      431    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          393,
+          127
+        ],
+        "wall_seconds": 6.146870572000125,
+        "cells": 456,
+        "reason": "selected",
+        "closed_expansions": 48245,
+        "budget_reached": false,
+        "profile": "         1968057 function calls in 6.137 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    3.248    3.248    6.137    6.137 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   383946    0.607    0.000    0.607    0.000 {method 'get' of 'dict' objects}\n   385960    0.568    0.000    0.568    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   383946    0.540    0.000    0.540    0.000 {built-in method builtins.max}\n   383946    0.509    0.000    0.509    0.000 {built-in method math.hypot}\n    93782    0.219    0.000    0.219    0.000 {built-in method _heapq.heappop}\n    96997    0.132    0.000    0.132    0.000 {built-in method math.dist}\n    96996    0.130    0.000    0.130    0.000 {built-in method _heapq.heappush}\n    93782    0.119    0.000    0.119    0.000 {built-in method builtins.len}\n    48245    0.063    0.000    0.063    0.000 {method 'add' of 'set' objects}\n      455    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          70,
+          38
+        ],
+        "wall_seconds": 13.176755938000042,
+        "cells": 698,
+        "reason": "selected",
+        "closed_expansions": 102678,
+        "budget_reached": false,
+        "profile": "         4173512 function calls in 13.149 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    6.925    6.925   13.149   13.149 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   813868    1.345    0.000    1.345    0.000 {method 'get' of 'dict' objects}\n   821424    1.211    0.000    1.211    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   813868    1.153    0.000    1.153    0.000 {built-in method builtins.max}\n   813868    1.080    0.000    1.080    0.000 {built-in method math.hypot}\n   199590    0.490    0.000    0.490    0.000 {built-in method _heapq.heappop}\n   203964    0.279    0.000    0.279    0.000 {built-in method math.dist}\n   203963    0.274    0.000    0.274    0.000 {built-in method _heapq.heappush}\n   199590    0.255    0.000    0.255    0.000 {built-in method builtins.len}\n   102678    0.137    0.000    0.137    0.000 {method 'add' of 'set' objects}\n      697    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          41,
+          69
+        ],
+        "wall_seconds": 13.294400271999848,
+        "cells": 715,
+        "reason": "selected",
+        "closed_expansions": 103918,
+        "budget_reached": false,
+        "profile": "         4221769 function calls in 13.266 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    6.988    6.988   13.266   13.266 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   823172    1.354    0.000    1.354    0.000 {method 'get' of 'dict' objects}\n   831344    1.224    0.000    1.224    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   823172    1.160    0.000    1.160    0.000 {built-in method builtins.max}\n   823172    1.093    0.000    1.093    0.000 {built-in method math.hypot}\n   201435    0.491    0.000    0.491    0.000 {built-in method _heapq.heappop}\n   206703    0.282    0.000    0.282    0.000 {built-in method math.dist}\n   206702    0.277    0.000    0.277    0.000 {built-in method _heapq.heappush}\n   201435    0.257    0.000    0.257    0.000 {built-in method builtins.len}\n   103918    0.139    0.000    0.139    0.000 {method 'add' of 'set' objects}\n      714    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      },
+      {
+        "start": [
+          752,
+          565
+        ],
+        "goal": [
+          167,
+          364
+        ],
+        "wall_seconds": 8.706595990000096,
+        "cells": 586,
+        "reason": "selected",
+        "closed_expansions": 72893,
+        "budget_reached": false,
+        "profile": "         2834345 function calls in 8.690 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    4.610    4.610    8.690    8.690 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:281(_astar)\n   575222    0.893    0.000    0.893    0.000 {method 'get' of 'dict' objects}\n   583144    0.854    0.000    0.854    0.000 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/autonomous_mapper.py:188(_inside)\n   575222    0.782    0.000    0.782    0.000 {built-in method builtins.max}\n   575222    0.757    0.000    0.757    0.000 {built-in method math.hypot}\n   111953    0.250    0.000    0.250    0.000 {built-in method _heapq.heappop}\n   114075    0.155    0.000    0.155    0.000 {built-in method math.dist}\n   114074    0.151    0.000    0.151    0.000 {built-in method _heapq.heappush}\n   111953    0.142    0.000    0.142    0.000 {built-in method builtins.len}\n    72893    0.095    0.000    0.095    0.000 {method 'add' of 'set' objects}\n      585    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n"
+      }
+    ],
+    "selected": {
+      "goal": [
+        -0.5249997097998857,
+        8.17500034533441
+      ],
+      "length": 19.37645877267005,
+      "gain": 0.5927710825933554,
+      "path": [
+        [
+          17.634862801264436,
+          13.28929620012946
+        ],
+        [
+          5.475000379607081,
+          12.07500040344894
+        ],
+        [
+          -0.5249997097998857,
+          8.17500034533441
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mask_shape": [
+    400,
+    400
+  ],
+  "factory_median_ms": 9.192192999989857,
+  "factory_p95_ms": 12.022030899697711,
+  "constrain_median_ms": 1.379871499921137,
+  "constrain_p95_ms": 1.7743148498766455,
+  "safe": [
+    0.0,
+    0.6
+  ],
+  "scope": "Offline geometry/timing only, not physical simulation acceptance"
+}

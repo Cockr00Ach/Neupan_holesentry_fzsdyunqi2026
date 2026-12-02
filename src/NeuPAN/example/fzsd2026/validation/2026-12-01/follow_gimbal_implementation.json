@@ -1,0 +1,41 @@
+{
+  "implemented": true,
+  "physical_follow_tested": false,
+  "code_default_mode": "velocity",
+  "opt_in_ros_parameters": {
+    "chassis_mode": "follow_gimbal",
+    "gimbal_state_timeout": 0.4
+  },
+  "base_parameters": {
+    "chassis_controller.max_follow_yaw_speed": 2.0,
+    "chassis_controller.max_follow_yaw_accel": 4.0
+  },
+  "status_fields": [
+    "chassis_mode",
+    "follow_state",
+    "gimbal_relative_yaw",
+    "chassis_command_type"
+  ],
+  "semantics": {
+    "ordinary_arrival_or_no_goal": "zero translation in FOLLOW_GIMBAL when head state is fresh",
+    "cancel": "suspend follow and zero all axes via VELOCITY until a new goal/path",
+    "failed_plan_collision_stale_sensor_or_control_error": "full VELOCITY zero, valid later motion resumes follow",
+    "frame": "world -> body -> rebased smoothing and PGM constraint -> gimbal-relative wire velocity; controller rotates gimbal -> body once"
+  },
+  "unit_tests": {
+    "follow_gimbal": 31,
+    "existing_bridge_handoff": 13,
+    "total_run": 44,
+    "result": "passed"
+  },
+  "build": "colcon build --packages-select rmoss_gz_base --symlink-install passed in 23.2s",
+  "clock_limiter": "production C++ helper tested for 2rad/s speed, 4rad/s^2 slew, paused sim clock, backward/large-forward jumps, mode reentry, nonfinite PID output",
+  "external_new_file": "src/fzsd2026_gazebo_simulator/rmoss_gazebo/rmoss_gz_base/include/rmoss_gz_base/follow_yaw_limiter.hpp",
+  "remaining_acceptance": [
+    "Gazebo joint/world heading convergence with world-stabilized head reference",
+    "world-fixed translation through nonzero head/body yaw including 45deg",
+    "all-axis cancel and safe restart with fresh/stale head state",
+    "complete arena behavior when intentionally using follow_gimbal mode"
+  ],
+  "no_ros_process_actions": "This agent neither started nor stopped any ROS/Gazebo process."
+}

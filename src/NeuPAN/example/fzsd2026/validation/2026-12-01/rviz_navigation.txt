@@ -1,0 +1,162 @@
+Read-only nav RViz audit
+Latest simulation clock: 0.5880000000000001
+Processes:
+  16944   16810       3 ign gazebo -v 2 -r -s /home/baymaxwish/fzsd2026/install/rmu_gazebo_simulator/share/rmu_gazebo_simulator/resource/worlds/big_arena_world.sdf
+  16963   16810       1 ign gazebo -g
+Topics:
+/neupan_global_map: 1 messages, 0 Hz wall / 0 Hz simulation, frames=['map'], last={'width': 800, 'height': 600, 'resolution': 0.05000000074505806, 'origin': [-20.0, -15.0], 'occupied': 5094, 'free': 474906, 'unknown': 0}
+/neupan_plan: 41 messages, 11.5 Hz wall / 19.05 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_ref_state: 41 messages, 11.5 Hz wall / 19.05 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_initial_path: 41 messages, 11.5 Hz wall / 19.05 Hz simulation, frames=['map'], last={'poses': 34}
+/tf: 85 messages, 24.02 Hz wall / 20.48 Hz simulation, frames=[], last={'transforms': 6}
+/tf_static: 2 messages, 721.27 Hz wall / 1.57 Hz simulation, frames=[], last={'transforms': 12}
+/red_standard_robot1/robot_description: 2 messages, 0.13 Hz wall / 0 Hz simulation, frames=[], last={'characters': 20210}
+/neupan_obstacles: 28 messages, 7.73 Hz wall / 12.86 Hz simulation, frames=['map'], last={'width': 541, 'height': 1, 'points': 541}
+/red_standard_robot1/livox/lidar: 21 messages, 6.02 Hz wall / 10.0 Hz simulation, frames=['front_mid360'], last={'width': 400, 'height': 32, 'points': 12800}
+Late join first map delay: 0.059178328999905716
+Loaded PGM comparison: {"yaml": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_d2be6c0a.yaml", "pgm": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_d2be6c0a.pgm", "actual_shape": [600, 800], "expected_shape": [600, 800], "mismatching_cells": 0, "metadata_match": true, "exact_content_match": true, "first_map_stamp": 0.0}
+RViz map layers: [{"name": "PGM Global Map", "enabled": true, "topic": "/neupan_global_map", "reliability": "Reliable", "durability": "Transient Local"}, {"name": "Online Mapping Map", "enabled": false, "topic": "/neupan_map", "reliability": "Reliable", "durability": "Transient Local"}]
+TF edges:
+{
+  "odom -> base_footprint": {
+    "topic": "/tf",
+    "count": 42,
+    "latest_stamp": 58.8,
+    "stamp_hz": 19.52
+  },
+  "map -> odom": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_0 -> armor_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_1 -> armor_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_2 -> armor_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_3 -> armor_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "base_footprint -> chassis": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> front_mid360": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> light_indicator": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "gimbal_pitch -> speed_monitor": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.637,
+    "stamp_hz": 0
+  },
+  "chassis -> front_left_wheel": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  },
+  "chassis -> front_right_wheel": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  },
+  "gimbal_yaw -> gimbal_pitch": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  },
+  "chassis -> gimbal_yaw": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_left_wheel": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_right_wheel": {
+    "topic": "/tf",
+    "count": 43,
+    "latest_stamp": 58.8,
+    "stamp_hz": 20.0
+  }
+}
+Native visual confirmation: not_verified: native CUA unavailable; topics and logs do not prove pixels rendered
+Shader sampler warning present: True
+RViz log:
+[INFO] [1796091022.865217521] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091022.865436129] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796091022.894462752] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091023.158166764] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796091024.799108863] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[ERROR] [1796091024.833625892] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1796091042.058432997] [rviz]: Message Filter dropping message: frame 'front_mid360' at time 3.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+802] [rviz]: Message Filter dropping message: frame 'front_mid360' at time 0.900 for reason 'discarding message because the queue is full'
+[INFO] [1796091038.395376127] [rviz]: Message Filter dropping message: frame 'front_mid360' at time 1.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1796091062.603696647] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+
+
+Observation boundary note:
+Scene restart occurred at the end of observation; late-join PGM comparison is valid, but final process/graph snapshot overlaps the next scene startup.
+Do not use the full wall-time frequency as a steady-state performance measurement.
+The latched PGM was received once in 0.059178328999905716 seconds, and all 480000 cells match the loaded map exactly.
+Actual RViz /rviz use_sim_time parameter: true (read-only ros2 param get).

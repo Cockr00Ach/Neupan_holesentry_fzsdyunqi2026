@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "test_global_guidance.py",
+    "test_omni_cartesian.py",
+    "test_map_builder.py",
+    "test_autonomous_mapper.py",
+    "test_bridge_handoff.py",
+    "test_follow_gimbal.py",
+    "test_rviz_resources.py",
+    "test_mapping_evidence.py",
+    "test_scan_pose.py",
+    "test_mecanum_integral.py",
+    "--junitxml=validation/2026-12-02/unit_regression.xml"
+  ],
+  "started_utc": "2026-12-01T18:30:06.806835+00:00",
+  "elapsed_seconds": 32.174,
+  "exit_code": 0,
+  "tests": 221,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

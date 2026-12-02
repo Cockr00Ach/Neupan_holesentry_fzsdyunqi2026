@@ -1,0 +1,37 @@
+{
+  "reason": "205 unknown gray must not be below free threshold; old navigation roundtrip did not enforce this",
+  "changes": [
+    {
+      "path": "map/rmul_2025_slam.yaml",
+      "old_free_thresh": 0.25,
+      "new_free_thresh": 0.196,
+      "gray_cells": 193199,
+      "original_metadata": "validation/2026-12-01/saved_map_threshold/original_metadata/map/rmul_2025_slam.yaml",
+      "pgm_sha256": "0ecd031d9331727a0319dfcab0e8cc1bc95367e3187732cc0814513a54391b8d"
+    },
+    {
+      "path": "map/generated/big_arena_mapping_latest.yaml",
+      "old_free_thresh": 0.25,
+      "new_free_thresh": 0.196,
+      "gray_cells": 140449,
+      "original_metadata": "validation/2026-12-01/saved_map_threshold/original_metadata/map/generated/big_arena_mapping_latest.yaml",
+      "pgm_sha256": "5d2490ef1b2d09ad42201bcb45c106b3b2cb167db36f7727622414852267cefd"
+    },
+    {
+      "path": "map/generated/mapping_validation_d2be6c0a.yaml",
+      "old_free_thresh": 0.25,
+      "new_free_thresh": 0.196,
+      "gray_cells": 171131,
+      "original_metadata": "validation/2026-12-01/saved_map_threshold/original_metadata/map/generated/mapping_validation_d2be6c0a.yaml",
+      "pgm_sha256": "e5abf598a32dc5a9f2d33217e1fc068668a6d982863e03a1b185ed917cbbaf4c"
+    },
+    {
+      "path": "map/generated/mapping_validation_36a57d13.yaml",
+      "old_free_thresh": 0.25,
+      "new_free_thresh": 0.196,
+      "gray_cells": 320112,
+      "original_metadata": "validation/2026-12-01/saved_map_threshold/original_metadata/map/generated/mapping_validation_36a57d13.yaml",
+      "pgm_sha256": "2bbbf693fac455f7239f87ffb20d04216ee9003db9198f4a6729d171688204fa"
+    }
+  ]
+}

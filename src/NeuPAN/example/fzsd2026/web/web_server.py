@@ -36,16 +36,18 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import threading
 import time
 
 import numpy as np
 import rclpy
+import yaml
 from flask import Flask, Response, jsonify, request, send_from_directory
 from geometry_msgs.msg import PoseStamped
-from geometry_msgs.msg import PoseStamped
-from nav_msgs.msg import OccupancyGrid, Path
+from nav_msgs.msg import OccupancyGrid, Odometry, Path
+from PIL import Image
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
@@ -55,6 +57,43 @@ from visualization_msgs.msg import MarkerArray
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, 'static')
+MAP_DIR = os.path.realpath(os.path.join(os.path.dirname(HERE), 'map'))
+MAP_SAVE_TIMEOUT = 3.0
+MAP_SAVE_LOCK = threading.Lock()
+MAP_SAVING = set()
+
+
+def map_path(path):
+    """Resolve YAML paths only within this application's controlled map directory."""
+    if not isinstance(path, str) or not path:
+        raise ValueError('请选择地图列表中的地图。')
+    resolved = os.path.realpath(path if os.path.isabs(path) else os.path.join(MAP_DIR, path))
+    if (os.path.commonpath([MAP_DIR, resolved]) != MAP_DIR
+            or os.path.splitext(resolved)[1].lower() not in ('.yaml', '.yml')):
+        raise ValueError('请选择地图列表中的地图。')
+    return resolved
+
+
+def map_metadata(path):
+    path = map_path(path)
+    with open(path, 'r') as stream:
+        cfg = yaml.safe_load(stream)
+    image_path = os.path.realpath(os.path.join(os.path.dirname(path), cfg['image']))
+    if (os.path.commonpath([MAP_DIR, image_path]) != MAP_DIR
+            or os.path.splitext(image_path)[1].lower() != '.pgm'):
+        raise ValueError('地图必须使用地图目录中的 PGM 文件。')
+    resolution = float(cfg['resolution'])
+    origin = [float(value) for value in cfg['origin']]
+    if resolution <= 0.0 or not math.isfinite(resolution) or len(origin) < 3 or not all(map(math.isfinite, origin)):
+        raise ValueError('地图尺寸或原点无效。')
+    with Image.open(image_path) as image:
+        width, height = image.size
+        image.verify()
+    if width <= 0 or height <= 0:
+        raise ValueError('地图尺寸无效。')
+    return {'path': path, 'name': os.path.splitext(os.path.basename(path))[0],
+            'width': width, 'height': height, 'resolution': resolution,
+            'origin': origin, 'modified_at': os.path.getmtime(path)}
 
 # Live-tunable NeuPAN parameters: name, label, range and what it does. Served to the
 # UI so the sliders and the topic share one definition.
@@ -131,6 +170,9 @@ class Store:
             'ref': [],
             'initial': [],
             'astar': [],
+            'blue': {},
+            'blue_goals': {},
+            'exploration': None,
         }
 
     def update(self, **kwargs):
@@ -174,14 +216,36 @@ class WebBridge(Node):
                                      lambda msg, k=key: self.on_markers(k, msg), 10)
 
         self.goal_pub = self.create_publisher(PoseStamped, '/goal_pose', 10)
+        self.path_pub = self.create_publisher(Path, '/initial_path', 10)
         self.cancel_pub = self.create_publisher(Empty, '/neupan_cancel', 10)
+        self.exploration_pub = self.create_publisher(String, '/neupan_explore_control', 10)
+        self.exploration_status = None
+        self.exploration_received_at = None
+        self.create_subscription(String, '/neupan_exploration_status',
+                                 self.on_exploration_status, 10)
         self.map_pub = None  # set below (kept for clarity)
         self.save_map_pub = self.create_publisher(String, '/neupan_save_map', 10)
         self.set_map_pub = self.create_publisher(String, '/neupan_set_map', 10)
         self.map_msg = None
         self.map_version = 0
+        self._status_map_path = None
+        self._status_map_errors = set()
         self.create_subscription(OccupancyGrid, '/neupan_map', self.on_map, 2)
         self.create_subscription(PoseStamped, '/neupan_guide', self.on_guide, 10)
+
+        # Blue sentries: positions/exploration goals from the auto_explorer nodes.
+        self.blue = {}
+        self.blue_goals = {}
+        for ns in ('blue_standard_robot1', 'blue_standard_robot2'):
+            self.create_subscription(
+                Odometry, f'/{ns}/chassis_odometry_gt',
+                lambda msg, n=ns: self.on_blue_odom(msg, n), 10)
+            self.create_subscription(
+                PoseStamped, f'/{ns}/explore_goal',
+                lambda msg, n=ns: self.on_blue_goal(msg, n), 10)
+            self.create_subscription(
+                PoseStamped, f'/{ns}/goal_pose',
+                lambda msg, n=ns: self.on_blue_goal(msg, n), 10)
         self.params_pub = self.create_publisher(String, '/neupan_set_params', 10)
         self.get_logger().info('web bridge ready')
 
@@ -191,7 +255,50 @@ class WebBridge(Node):
             status = json.loads(msg.data)
         except ValueError:
             return
-        STORE.update(status=status)
+        if not isinstance(status, dict):
+            return
+        distance = status.get('min_dist')
+        if isinstance(distance, (int, float)) and not math.isfinite(distance):
+            # Python accepts Infinity/NaN when decoding ROS JSON, but browsers
+            # reject them in the SSE frame's JSON.parse.
+            status['min_dist'] = None
+        map_path = status.get('global_map')
+        if (isinstance(map_path, str) and map_path
+                and (map_path != self._status_map_path or self.map_msg is None)
+                and map_path not in self._status_map_errors):
+            self._load_status_map(map_path)
+        self._status_map_path = map_path
+        update = {'status': status}
+        if status.get('points', 1) == 0:
+            # the bridge has no obstacle points right now; do not keep an old cloud
+            update['cloud'] = []
+        STORE.update(**update)
+
+    def on_exploration_status(self, msg: String):
+        try:
+            status = json.loads(msg.data, parse_constant=lambda _value: None)
+        except (TypeError, ValueError):
+            return
+        if (not isinstance(status, dict) or status.get('mode')
+                not in ('idle', 'exploring', 'paused', 'complete', 'failed')):
+            return
+        self.exploration_status = status
+        self.exploration_received_at = time.monotonic()
+        STORE.update(exploration=dict(status, received_at=time.time()))
+
+    def on_blue_odom(self, msg: Odometry, ns: str):
+        p = msg.pose.pose
+        q = p.orientation
+        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y),
+                         1.0 - 2.0 * (q.z * q.z + q.y * q.y))
+        self.blue[ns] = [round(p.position.x, 3), round(p.position.y, 3),
+                         round(yaw, 3)]
+        STORE.update(blue=dict(self.blue))
+
+    def on_blue_goal(self, msg: PoseStamped, ns: str):
+        self.blue_goals[ns] = [round(msg.pose.position.x, 3),
+                               round(msg.pose.position.y, 3)]
+        STORE.update(blue_goals=dict(self.blue_goals))
 
     def on_cloud(self, msg: PointCloud2):
         now = time.time()
@@ -199,10 +306,13 @@ class WebBridge(Node):
             return
         self._last_cloud_time = now
         arr = decode_xyz(msg)
-        if arr is None:
+        if arr is None or len(arr) == 0:
+            # never leave a stale cloud on the canvas when the bridge has no obstacles
+            STORE.update(cloud=[])
             return
         pts = arr.tolist()
         if not pts:
+            STORE.update(cloud=[])
             return
         if len(pts) > self.cloud_max:
             step = int(math.ceil(len(pts) / self.cloud_max))
@@ -220,6 +330,7 @@ class WebBridge(Node):
 
     # ---- commands --------------------------------------------------------- #
     def send_goal(self, x, y, yaw=0.0):
+        self.exploration_control('manual')
         msg = PoseStamped()
         msg.header.frame_id = 'map'
         msg.header.stamp = self.get_clock().now().to_msg()
@@ -230,9 +341,44 @@ class WebBridge(Node):
         self.goal_pub.publish(msg)
         self.get_logger().info(f'web goal: ({x:.2f}, {y:.2f})')
 
+    def send_path(self, points):
+        """Publish a hand-drawn route on /initial_path (manual reference)."""
+        self.exploration_control('manual')
+        msg = Path()
+        msg.header.frame_id = 'map'
+        msg.header.stamp = self.get_clock().now().to_msg()
+        n = len(points)
+        for i, (x, y) in enumerate(points):
+            ps = PoseStamped()
+            ps.header = msg.header
+            ps.pose.position.x = float(x)
+            ps.pose.position.y = float(y)
+            if i + 1 < n:
+                yaw = math.atan2(points[i + 1][1] - y, points[i + 1][0] - x)
+            elif i > 0:
+                yaw = math.atan2(y - points[i - 1][1], x - points[i - 1][0])
+            else:
+                yaw = 0.0
+            ps.pose.orientation.z = math.sin(yaw / 2.0)
+            ps.pose.orientation.w = math.cos(yaw / 2.0)
+            msg.poses.append(ps)
+        self.path_pub.publish(msg)
+        self.get_logger().info(f'manual path: {n} points')
+
     def cancel(self):
+        self.exploration_control('manual')
         self.cancel_pub.publish(Empty())
         self.get_logger().info('web cancel')
+
+    def exploration_control(self, action):
+        msg = String()
+        msg.data = action
+        self.exploration_pub.publish(msg)
+        self.get_logger().info(f'web exploration: {action}')
+
+    def exploration_ready(self):
+        return (self.exploration_received_at is not None
+                and time.monotonic() - self.exploration_received_at < 6.0)
 
     def on_guide(self, msg: PoseStamped):
         import math as _m
@@ -246,11 +392,55 @@ class WebBridge(Node):
         self.map_version += 1
         STORE.update(map_version=self.map_version)
 
+    def _load_status_map(self, path):
+        """Display the PGM already accepted by the planner, once per map change.
+
+        This is only called from ROS planner status, never directly from an HTTP
+        payload.  Subsequent SLAM /neupan_map messages remain free to replace it.
+        """
+        try:
+            if not os.path.isabs(path):
+                raise ValueError('planner global_map must be an absolute YAML path')
+            with open(path, 'r') as stream:
+                cfg = yaml.safe_load(stream)
+            resolution = float(cfg['resolution'])
+            origin = [float(v) for v in cfg['origin']]
+            occupied_thresh = float(cfg.get('occupied_thresh', 0.65))
+            free_thresh = float(cfg.get('free_thresh', 0.196))
+            if (resolution <= 0.0 or not math.isfinite(resolution)
+                    or len(origin) < 3 or not all(math.isfinite(v) for v in origin)
+                    or not 0.0 <= free_thresh < occupied_thresh <= 1.0):
+                raise ValueError('invalid map resolution, origin or occupancy thresholds')
+            image_path = os.path.join(os.path.dirname(path), cfg['image'])
+            with Image.open(image_path) as image:
+                pixels = np.asarray(image.convert('L'), dtype=np.float64) / 255.0
+            occupancy = pixels if int(cfg.get('negate', 0)) else 1.0 - pixels
+            grid = np.full(pixels.shape, -1, dtype=np.int8)
+            grid[occupancy < free_thresh] = 0
+            grid[occupancy >= occupied_thresh] = 100
+            msg = OccupancyGrid()
+            msg.header.frame_id = 'map'
+            msg.info.resolution = resolution
+            msg.info.height, msg.info.width = grid.shape
+            msg.info.origin.position.x, msg.info.origin.position.y = origin[:2]
+            msg.info.origin.orientation.z = math.sin(origin[2] / 2.0)
+            msg.info.origin.orientation.w = math.cos(origin[2] / 2.0)
+            # PGM row zero is north; OccupancyGrid starts at the south-west cell.
+            msg.data = grid[::-1, :].reshape(-1).tolist()
+            self.on_map(msg)
+            self.get_logger().info(f'web: showing planner map {path}')
+        except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
+            self._status_map_errors.add(path)
+            self.get_logger().warn(f'web: cannot show planner map {path}: {exc}')
+
     def save_map(self, prefix: str):
         msg = String()
         msg.data = prefix
         self.save_map_pub.publish(msg)
         self.get_logger().info(f'web: save map -> {prefix}')
+
+    def save_map_available(self):
+        return self.save_map_pub.get_subscription_count() > 0
 
     def load_map(self, path: str):
         msg = String()
@@ -322,6 +512,8 @@ app = Flask(__name__, static_folder=None)
 
 
 @app.route('/')
+@app.route('/nav')
+@app.route('/mapping')
 def index():
     return send_from_directory(STATIC, 'index.html')
 
@@ -368,12 +560,39 @@ def api_goal():
     return jsonify({'ok': True, 'goal': [x, y, yaw]})
 
 
+@app.route('/api/path', methods=['POST'])
+def api_path():
+    payload = request.get_json(silent=True) or {}
+    pts = payload.get('points')
+    if not isinstance(pts, list) or len(pts) < 2:
+        return jsonify({'ok': False, 'error': 'at least two points are required'}), 400
+    try:
+        points = [(float(p[0]), float(p[1])) for p in pts]
+    except (TypeError, ValueError, IndexError):
+        return jsonify({'ok': False, 'error': 'points must be [[x, y], ...]'}), 400
+    if NODE is None:
+        return jsonify({'ok': False, 'error': 'ROS node not ready'}), 503
+    NODE.send_path(points)
+    return jsonify({'ok': True, 'points': len(points)})
+
+
 @app.route('/api/stop', methods=['POST'])
 def api_stop():
     if NODE is None:
         return jsonify({'ok': False, 'error': 'ROS node not ready'}), 503
     NODE.cancel()
     return jsonify({'ok': True})
+
+
+@app.route('/api/exploration', methods=['POST'])
+def api_exploration():
+    payload = request.get_json(silent=True) or {}
+    if not isinstance(payload, dict) or payload.get('action') not in ('start', 'pause', 'stop'):
+        return jsonify({'ok': False, 'error': 'action must be start, pause or stop'}), 400
+    if NODE is None or not NODE.exploration_ready():
+        return jsonify({'ok': False, 'error': '自主探索节点未连接，请先启动建图环境。'}), 503
+    NODE.exploration_control(payload['action'])
+    return jsonify({'ok': True, 'action': payload['action']})
 
 
 @app.route('/api/map', methods=['GET'])
@@ -389,14 +608,60 @@ def api_map():
 
 @app.route('/api/map/save', methods=['POST'])
 def api_map_save():
-    if NODE is None:
-        return jsonify({'ok': False, 'error': 'ROS node not ready'}), 503
+    if NODE is None or not NODE.save_map_available():
+        return jsonify({'ok': False, 'error': '建图节点未连接，请先启动建图环境。'}), 503
     payload = request.get_json(silent=True) or {}
-    prefix = payload.get('prefix') or str(payload.get('name') or 'rmul_2025_slam')
-    if not os.path.isabs(prefix):
-        prefix = os.path.join(os.path.dirname(HERE), 'map', prefix)
-    NODE.save_map(prefix)
-    return jsonify({'ok': True, 'prefix': prefix})
+    name = payload.get('name') if isinstance(payload, dict) else None
+    if not isinstance(name, str) or not re.fullmatch(r'[\w\-\u4e00-\u9fff]{1,80}', name):
+        return jsonify({'ok': False, 'error': '请输入新的地图名称，只使用汉字、字母、数字、短横线或下划线。'}), 400
+    directory = os.path.realpath(os.path.join(MAP_DIR, 'generated'))
+    if os.path.commonpath([MAP_DIR, directory]) != MAP_DIR:
+        return jsonify({'ok': False, 'error': '地图保存目录不可用。'}), 503
+    prefix = os.path.join(directory, name)
+    paths = [prefix + '.pgm', prefix + '.yaml']
+    with MAP_SAVE_LOCK:
+        if prefix in MAP_SAVING or any(os.path.lexists(path) for path in paths):
+            return jsonify({'ok': False, 'error': '该地图名称已存在，请换一个新名称。'}), 409
+        MAP_SAVING.add(prefix)
+    try:
+        os.makedirs(directory, exist_ok=True)
+        NODE.save_map(prefix)
+        deadline = time.monotonic() + MAP_SAVE_TIMEOUT
+        # This HTTP worker waits for the mapper's actual file output.  ROS callbacks
+        # continue in their executor thread; sending the request alone is not success.
+        while time.monotonic() < deadline:
+            try:
+                if all(os.path.isfile(path) and os.path.getsize(path) > 0 for path in paths):
+                    metadata = map_metadata(paths[1])
+                    return jsonify({'ok': True, 'saved': True, 'prefix': prefix,
+                                    'path': paths[1], 'map': metadata})
+            except (OSError, ValueError, TypeError, KeyError, SyntaxError, yaml.YAMLError):
+                pass  # the mapper may still be finishing one of the two files
+            time.sleep(0.05)
+        return jsonify({'ok': False, 'error': '地图尚未保存，请确认建图节点正在运行后重试。'}), 504
+    except OSError:
+        return jsonify({'ok': False, 'error': '地图保存目录不可写。'}), 503
+    finally:
+        with MAP_SAVE_LOCK:
+            MAP_SAVING.discard(prefix)
+
+
+@app.route('/api/maps', methods=['GET'])
+def api_maps():
+    maps = []
+    for directory in (MAP_DIR, os.path.join(MAP_DIR, 'generated')):
+        if not os.path.isdir(directory):
+            continue
+        for name in os.listdir(directory):
+            if os.path.splitext(name)[1].lower() not in ('.yaml', '.yml'):
+                continue
+            try:
+                maps.append(map_metadata(os.path.join(directory, name)))
+            except (OSError, ValueError, TypeError, KeyError, SyntaxError, yaml.YAMLError):
+                continue
+    maps.sort(key=lambda item: item['modified_at'], reverse=True)
+    return jsonify({'ok': True, 'maps': maps,
+                    'current': STORE.snapshot().get('status', {}).get('global_map')})
 
 
 @app.route('/api/map/load', methods=['POST'])
@@ -404,11 +669,14 @@ def api_map_load():
     if NODE is None:
         return jsonify({'ok': False, 'error': 'ROS node not ready'}), 503
     payload = request.get_json(silent=True) or {}
-    path = payload.get('path') or ''
-    if path and not os.path.isabs(path):
-        path = os.path.join(os.path.dirname(HERE), 'map', path)
+    try:
+        metadata = map_metadata(payload.get('path') if isinstance(payload, dict) else None)
+    except (OSError, ValueError, TypeError, KeyError, SyntaxError, yaml.YAMLError):
+        return jsonify({'ok': False, 'error': '请选择地图列表中有效的 PGM 地图。'}), 400
+    path = metadata['path']
     NODE.load_map(path)
-    return jsonify({'ok': True, 'path': path})
+    return jsonify({'ok': True, 'queued': True, 'path': path,
+                    'message': '地图加载请求已发送。'})
 
 
 @app.route('/api/params', methods=['GET'])
@@ -491,7 +759,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8088)
-    parser.add_argument('--cloud-max', type=int, default=300,
+    parser.add_argument('--cloud-max', type=int, default=600,
                         help='max obstacle points sent to the browser')
     parser.add_argument('--point-rate', type=float, default=10.0,
                         help='max obstacle cloud update rate [Hz]')

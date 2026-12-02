@@ -1,0 +1,102 @@
+{
+  "mode": "driving",
+  "event": "reversing out (stalled, try 2)",
+  "pose": [
+    13.529,
+    4.955,
+    0.001
+  ],
+  "cmd": [
+    0.147,
+    0.019
+  ],
+  "raw_action": [
+    0.329,
+    0.047
+  ],
+  "measured_speed": 0.006,
+  "solve_ms": 41.48,
+  "map_guard_count": 270,
+  "global_map": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml",
+  "goal": [
+    15.0,
+    11.0,
+    0.0
+  ],
+  "min_dist": 0.362,
+  "points": 739,
+  "dune_points": 180,
+  "nrmp_points": 20,
+  "lidar_height": 0.557,
+  "box": [
+    0.6,
+    0.5,
+    0.5
+  ],
+  "z_robot": 0.25,
+  "max_linear": 2.0,
+  "kinematics": "omni",
+  "adjust": {
+    "q_s": 2.0,
+    "p_u": 1.0,
+    "eta": 12.0,
+    "d_max": 0.65,
+    "d_min": 0.15
+  },
+  "adjust_defaults": {
+    "q_s": 2.0,
+    "p_u": 1.0,
+    "eta": 12.0,
+    "d_max": 0.65,
+    "d_min": 0.15
+  },
+  "ref_speed": 2.0,
+  "ref_speed_default": 2.0,
+  "live": {
+    "max_linear": 2.0,
+    "max_angular": 2.2,
+    "collision_threshold": 0.03,
+    "goal_tolerance": 0.35,
+    "local_inflation": 0.45,
+    "slowdown_distance": 0.8,
+    "min_ref_speed": 0.6,
+    "replan_interval": 0.8,
+    "max_path_deviation": 2.0,
+    "speed_adapt": true,
+    "align_yaw": false,
+    "align_yaw_gain": 1.5,
+    "guidance_mode": false,
+    "guide_lookahead": 3.0,
+    "guide_window": 7.0,
+    "vfh_range": 4.0,
+    "vfh_clearance": 0.9,
+    "vfh_w_goal": 1.0,
+    "vfh_w_clear": 1.6,
+    "vfh_w_smooth": 0.5
+  },
+  "guide": null,
+  "live_defaults": {
+    "max_linear": 2.0,
+    "max_angular": 2.2,
+    "collision_threshold": 0.03,
+    "goal_tolerance": 0.35,
+    "local_inflation": 0.45,
+    "slowdown_distance": 0.8,
+    "min_ref_speed": 0.6,
+    "replan_interval": 0.8,
+    "max_path_deviation": 2.0,
+    "speed_adapt": true,
+    "align_yaw": false,
+    "align_yaw_gain": 1.5,
+    "guidance_mode": false,
+    "guide_lookahead": 3.0,
+    "guide_window": 7.0,
+    "freeze_route": false,
+    "freeze_window": 4.0,
+    "vfh_range": 4.0,
+    "vfh_clearance": 0.9,
+    "vfh_w_goal": 1.0,
+    "vfh_w_clear": 1.6,
+    "vfh_w_smooth": 0.5
+  }
+}

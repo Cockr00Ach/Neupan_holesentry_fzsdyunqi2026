@@ -68,6 +68,9 @@ class robot:
         self.L = wheelbase
 
         self.kinematics = kinematics
+        # Cartesian controls give an omni chassis exact linear dynamics.  Keep the
+        # original speed/bearing representation as the default for existing users.
+        self.omni_cartesian = kinematics == 'omni' and kwargs.get('omni_control', 'polar') == 'cartesian'
         self.max_speed = np.c_[max_speed] if isinstance(max_speed, list) else max_speed
         self.max_acce = np.c_[max_acce] if isinstance(max_acce, list) else max_acce
 
@@ -110,7 +113,8 @@ class robot:
 
         self.para_s = cp.Parameter((3, self.T+1), name='para_state') 
         self.para_gamma_a = cp.Parameter((3, self.T+1), name='para_gamma_a') 
-        self.para_gamma_b = cp.Parameter((self.T,), name='para_gamma_b')
+        self.para_gamma_b = cp.Parameter(
+            (2, self.T) if self.omni_cartesian else (self.T,), name='para_gamma_b')
 
         self.para_A_list = [ cp.Parameter((3, 3), name='para_A_'+str(t)) for t in range(self.T)]
         self.para_B_list = [ cp.Parameter((3, 2), name='para_B_'+str(t)) for t in range(self.T)]
@@ -159,7 +163,8 @@ class robot:
         para_q_s: weight of state cost (scalar or 3-element vector for x, y, theta)
         '''
 
-        diff_u = para_p_u * self.indep_u[0, :] - self.para_gamma_b
+        controls = self.indep_u if self.omni_cartesian else self.indep_u[0, :]
+        diff_u = para_p_u * controls - self.para_gamma_b
 
         # Support both scalar and vector para_q_s
         # If para_q_s is a vector (3,1), use element-wise multiplication
@@ -241,7 +246,10 @@ class robot:
         constraints = []
 
         constraints += [ cp.abs(self.indep_u[:, 1:] - self.indep_u[:, :-1] ) <= self.acce_bound ] 
-        constraints += [ cp.abs(self.indep_u) <= self.speed_bound]
+        if self.omni_cartesian:
+            constraints += [cp.norm(self.indep_u, 2, axis=0) <= float(self.max_speed[0, 0])]
+        else:
+            constraints += [cp.abs(self.indep_u) <= self.speed_bound]
         constraints += [ self.indep_s[:, 0:1] == self.para_s[:, 0:1] ]
 
         return constraints
@@ -313,6 +321,11 @@ class robot:
         return to_device(A), to_device(B), to_device(C) 
     
     def linear_omni_model(self, nom_u, dt):
+
+        if self.omni_cartesian:
+            return (to_device(torch.eye(3)),
+                    to_device(torch.tensor([[dt, 0.0], [0.0, dt], [0.0, 0.0]])),
+                    to_device(torch.zeros((3, 1))))
 
         if torch.is_tensor(nom_u):
             nom_u = nom_u.detach()  # building the matrices only needs the values

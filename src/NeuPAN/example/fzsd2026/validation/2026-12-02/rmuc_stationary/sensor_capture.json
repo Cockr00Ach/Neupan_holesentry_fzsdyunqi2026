@@ -1,0 +1,10 @@
+{
+  "frame": "front_mid360",
+  "width": 400,
+  "height": 32,
+  "point_step": 32,
+  "frames": 12,
+  "scope": "Readonly ROS subscribers only; no command publishers or simulator changes",
+  "maximum_actual_speed": 9.855440824338905e-06,
+  "maximum_scan_odom_source_skew": 0.06299999999998818
+}

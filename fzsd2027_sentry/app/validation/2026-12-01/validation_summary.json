@@ -1,0 +1,149 @@
+{
+  "navigation_runs": {
+    "coverage": {
+      "passed": true,
+      "legs": 12,
+      "metres": 316.28,
+      "sim_seconds": 210.68,
+      "min_static_clearance": 0.563,
+      "min_peer_clearance": 1.02,
+      "cruise_range": [
+        1.63,
+        1.94
+      ],
+      "command_reversals": 0
+    },
+    "walls": {
+      "passed": true,
+      "legs": 6,
+      "metres": 205.41,
+      "sim_seconds": 139.2,
+      "min_static_clearance": 0.552,
+      "min_peer_clearance": 3.203,
+      "cruise_range": [
+        1.43,
+        1.88
+      ],
+      "command_reversals": 0
+    },
+    "unmapped": {
+      "passed": true,
+      "legs": 2,
+      "metres": 63.84,
+      "sim_seconds": 42.56,
+      "min_static_clearance": 1.005,
+      "min_peer_clearance": 4.324,
+      "cruise_range": [
+        1.73,
+        1.8
+      ],
+      "command_reversals": 0
+    },
+    "dynamic": {
+      "passed": true,
+      "legs": 6,
+      "metres": 205.43,
+      "sim_seconds": 139.11,
+      "min_static_clearance": 0.519,
+      "min_peer_clearance": 0.634,
+      "cruise_range": [
+        1.75,
+        1.94
+      ],
+      "command_reversals": 0
+    },
+    "generated_map_navigation": {
+      "passed": true,
+      "legs": 3,
+      "metres": 50.1,
+      "sim_seconds": 35.14,
+      "min_static_clearance": 0.693,
+      "min_peer_clearance": 8.321,
+      "cruise_range": [
+        1.57,
+        1.82
+      ],
+      "command_reversals": 0
+    }
+  },
+  "navigation_legs": 29,
+  "navigation_metres": 841.06,
+  "minimum_acceptance_clearance": 0.25,
+  "controller_inputs": "own odometry, PGM prior when navigation, live lidar; peer odometry and SDF are observer-only",
+  "mapping": {
+    "passed": true,
+    "phases": {
+      "exploration": {
+        "mode": "exploring",
+        "known_area": 737.835,
+        "known_fraction": 0.61486,
+        "goals_sent": 25,
+        "goal": [
+          -2.424999738112092,
+          -8.624999905005097
+        ],
+        "reason": "following_frontier_route",
+        "metres": 50.0,
+        "known_area_growth": 674.17
+      },
+      "pause": {
+        "passed": true,
+        "speed": 0.08
+      },
+      "manual": {
+        "passed": true,
+        "goal": [
+          -0.3322352806058975,
+          -9.38115226540286
+        ]
+      },
+      "resume": {
+        "passed": true,
+        "metres": 3.01
+      },
+      "save": {
+        "passed": true,
+        "yaml": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_d2be6c0a.yaml"
+      }
+    },
+    "metrics": {
+      "goal": [
+        -3.5277427129207375,
+        -8.564518893763204
+      ],
+      "sim_seconds": 135.11,
+      "metres": 54.25,
+      "min_static_clearance": 0.414,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 0.74,
+      "command_reversals": 0,
+      "solve_ms_p95": 55.7,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0
+    },
+    "exploration": {
+      "mode": "idle",
+      "known_area": 770.123,
+      "known_fraction": 0.64177,
+      "goals_sent": 27,
+      "goal": null,
+      "reason": "stopped_by_user"
+    }
+  },
+  "unit_tests": {
+    "passed": 117,
+    "log": "unit_tests_final.log"
+  },
+  "irsim": {
+    "arrived": true,
+    "step": 76,
+    "closest_obstacle": 0.599,
+    "stopped_steps": 0
+  },
+  "rviz": {
+    "input_chain_verified": true,
+    "report": "rviz_dynamic_final.json",
+    "native_pixels_visually_verified": false,
+    "remaining_observation": "initial indexed map shader link log"
+  }
+}

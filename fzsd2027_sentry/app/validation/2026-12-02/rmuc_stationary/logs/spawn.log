@@ -1,0 +1,35 @@
+[INFO] [launch]: All log files can be found below /home/baymaxwish/.ros/log/2026-12-02-12-49-59-154105-baymaxwish-Lenovo-Legion-R7000P2021-20823
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [create-1]: process started with pid [20867]
+[INFO] [rmua19_robot_base-2]: process started with pid [20869]
+[INFO] [robot_state_publisher-3]: process started with pid [20871]
+[INFO] [parameter_bridge-4]: process started with pid [20873]
+[robot_state_publisher-3] [INFO] [1796186999.344739050] [red_standard_robot1.robot_state_publisher]: got segment armor_0
+[robot_state_publisher-3] [INFO] [1796186999.344845910] [red_standard_robot1.robot_state_publisher]: got segment armor_1
+[robot_state_publisher-3] [INFO] [1796186999.344860158] [red_standard_robot1.robot_state_publisher]: got segment armor_2
+[robot_state_publisher-3] [INFO] [1796186999.344870774] [red_standard_robot1.robot_state_publisher]: got segment armor_3
+[robot_state_publisher-3] [INFO] [1796186999.344882158] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_0
+[robot_state_publisher-3] [INFO] [1796186999.344894032] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_1
+[robot_state_publisher-3] [INFO] [1796186999.344905556] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_2
+[robot_state_publisher-3] [INFO] [1796186999.344916940] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_3
+[robot_state_publisher-3] [INFO] [1796186999.344928394] [red_standard_robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1796186999.344939849] [red_standard_robot1.robot_state_publisher]: got segment chassis
+[robot_state_publisher-3] [INFO] [1796186999.344951722] [red_standard_robot1.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-3] [INFO] [1796186999.344962827] [red_standard_robot1.robot_state_publisher]: got segment front_mid360
+[robot_state_publisher-3] [INFO] [1796186999.344974141] [red_standard_robot1.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-3] [INFO] [1796186999.344985107] [red_standard_robot1.robot_state_publisher]: got segment gimbal_pitch
+[robot_state_publisher-3] [INFO] [1796186999.344996212] [red_standard_robot1.robot_state_publisher]: got segment gimbal_yaw
+[robot_state_publisher-3] [INFO] [1796186999.345007526] [red_standard_robot1.robot_state_publisher]: got segment light_indicator
+[robot_state_publisher-3] [INFO] [1796186999.345018981] [red_standard_robot1.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-3] [INFO] [1796186999.345030086] [red_standard_robot1.robot_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-3] [INFO] [1796186999.345041330] [red_standard_robot1.robot_state_publisher]: got segment speed_monitor
+[create-1] [INFO] [1796186999.356872992] [ros_gz_sim]: Requesting list of world names.
+[create-1] [INFO] [1796186999.659593574] [ros_gz_sim]: Requested creation of entity.
+[create-1] [INFO] [1796186999.659654128] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-1]: process has finished cleanly [pid 20867]
+[parameter_bridge-4] [INFO] [1796187000.389552930] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/red_standard_robot1/odometry (ignition.msgs.Odometry) -> /red_standard_robot1/chassis_odometry_gt (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796187000.392157650] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/joint_state (ignition.msgs.Model) -> /red_standard_robot1/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796187000.393531389] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/image (ignition.msgs.Image) -> /red_standard_robot1/front_industrial_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796187000.394161512] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_mid360/sensor/front_mid360_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /red_standard_robot1/livox/lidar (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796187000.394784510] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /red_standard_robot1/livox/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796187000.395459751] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/camera_info (ignition.msgs.CameraInfo) -> /red_standard_robot1/front_industrial_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)

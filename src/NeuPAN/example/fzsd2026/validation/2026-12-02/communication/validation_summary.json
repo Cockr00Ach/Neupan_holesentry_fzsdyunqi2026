@@ -1,0 +1,27 @@
+{
+  "scope": "ROS-only communication diagnostics; hardware serial unavailable",
+  "files": {
+    "communication/.gitignore": "3ac39dc1011034435f0a897eca558e4a9ca37459a0695d389cfdce696ff9ac85",
+    "communication/CMakeLists.txt": "2052f0ce13fd36c2d62990d86fd546ef89617a46ac3155a25b364ce19a0e4ac2",
+    "communication/README.md": "be004e0c4269f34857d4e43184bdead65ebd608916a596924749baf681087b18",
+    "communication/subscribe_readonly.cpp": "2b6bed667cf1c01d470c47284b036b9b81db7a7d43667a1aee8c1fd6ae5a547b",
+    "communication/test_ros_roundtrip.py": "f85233e06ada891e04c4abdf194e95a61a51acabda07baaa45426c794e7b2e93",
+    "communication/test_velocity_preview.py": "a8302e5de81645a1920c488a60055fb321dceaf438efba3d77231f0992d86ab2",
+    "communication/velocity_preview.py": "3ecf2411478378e0ac0a3fffb457509c2f013da7f805573680ad0de695cf71a2",
+    "communication/vendor/handover_subscribe_test/cpp/serial.hpp": "58b84dc78235c2067eefa415c3bbf4d8354d5433035718e2564597c4b6beeccf",
+    "communication/vendor/handover_subscribe_test/cpp/subscribe2nav.cpp": "81d909a1136a2009118f1e32c31f317cffbbec606cc4efacf71046602915697b",
+    "communication/vendor/handover_subscribe_test/cpp/subscribe2nav.hpp": "ff9f0988262f7d44a8da24aa7cafe4764f247c0599db76a852dc2af3ee4c59e4",
+    "communication/vendor/handover_subscribe_test/cpp/subscribe_test.cpp": "9e5f6ae9c348ac29f44e7849a3144986ad3b8925a8db5dd3bc8a26f8cb9f54ff",
+    "communication/vendor/source_manifest.json": "9488093974b01cd1a1a2b170837b58d90dabc31dc4e5b76511e1c0d70a06f0d5"
+  },
+  "live_graph": "live_graph_probe.json",
+  "live_original_subscriber": "live_roundtrip.json",
+  "isolated_vectors_and_watchdog": "isolated_roundtrip.json",
+  "hardware_serial_connected": false,
+  "missing": [
+    "matching io::Serial implementation",
+    "matching afzsd.yaml/device/baud settings",
+    "identified attached communication device",
+    "confirmed wire framing/checksum/endianness and FOLLOW semantics"
+  ]
+}

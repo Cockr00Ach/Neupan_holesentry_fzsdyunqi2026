@@ -20,6 +20,7 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "rmoss_gz_base/pid.hpp"
+#include "rmoss_gz_base/follow_yaw_limiter.hpp"
 #include "rmoss_interfaces/msg/chassis_cmd.hpp"
 #include "geometry_msgs/msg/twist.hpp"
 #include "rmoss_interfaces/msg/gimbal.hpp"
@@ -64,6 +65,9 @@ private:
   double cur_yaw_{0};
   PidParam chassis_pid_param_;
   ignition::math::PID chassis_pid_;
+  FollowYawLimiter follow_yaw_limiter_;
+  double max_follow_yaw_speed_{2.0};
+  double max_follow_yaw_accel_{4.0};
   // flag
   bool update_pid_flag_{true};
   bool follow_mode_flag_{true};

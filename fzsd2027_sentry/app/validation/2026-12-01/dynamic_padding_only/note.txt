@@ -1,0 +1,1 @@
+Intermediate pass: unknown padding .45 with old PGM guard .08, raw blockage trigger and PGM-only cached joins. Six dynamic legs passed (.562m peer/.443m static), but stationary-vehicle bottleneck regressed. Final tests follow after shared trigger/field/join/warm-start fix and PGM guard margin .30.

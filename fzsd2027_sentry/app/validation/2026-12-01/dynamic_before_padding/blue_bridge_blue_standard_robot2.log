@@ -1,0 +1,117 @@
+[INFO] [1796061246.601516249] [neupan_bridge_blue_standard_robot2]: loading NeuPAN config: /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/planner.yaml
+[INFO] [1796061246.755433995] [neupan_bridge_blue_standard_robot2]: global planner ready: /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml (800x600 cells, 0.05 m)
+[INFO] [1796061246.769472099] [neupan_bridge_blue_standard_robot2]: planner has 3 initial waypoints; the reference path will start at the robot pose
+[INFO] [1796061246.769814047] [neupan_bridge_blue_standard_robot2]: NeuPAN bridge ready: omni=True box=(0.60x0.50x0.50) z_robot=0.25 lidar_height=auto
+[INFO] [1796061246.771241345] [neupan_bridge_blue_standard_robot2]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796061246.840330451] [neupan_bridge_blue_standard_robot2]: local occupancy grid: 400x400 cells at 0.1 m around (15.000000000002368, 5.000000000114893)
+[INFO] [1796061251.771492902] [neupan_bridge_blue_standard_robot2]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796061253.111344006] [neupan_bridge_blue_standard_robot2]: new goal (9.00, 8.00, 0.00)
+[INFO] [1796061253.239055018] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061253.296347961] [neupan_bridge_blue_standard_robot2]: pose=(15.00, 5.00, 3.14) min_dist=1.796 points=700 lidar_h=0.56 v=(0.02, -0.02)
+[INFO] [1796061253.511806536] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.24 m/s, moved 0.003 m in 1.0 s, oscillating=False
+[INFO] [1796061255.830071143] [neupan_bridge_blue_standard_robot2]: pose=(14.29, 5.95, 3.14) min_dist=0.927 points=613 lidar_h=0.56 v=(0.36, -0.93)
+[INFO] [1796061258.625006031] [neupan_bridge_blue_standard_robot2]: pose=(13.38, 7.25, 3.14) min_dist=0.694 points=781 lidar_h=0.56 v=(0.96, -0.23)
+[INFO] [1796061261.518365457] [neupan_bridge_blue_standard_robot2]: pose=(11.49, 7.56, 3.13) min_dist=0.623 points=732 lidar_h=0.56 v=(0.96, -0.27)
+[INFO] [1796061264.005716395] [neupan_bridge_blue_standard_robot2]: new goal (8.00, -10.00, 0.00)
+[INFO] [1796061264.287755772] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061264.367387796] [neupan_bridge_blue_standard_robot2]: pose=(9.65, 7.67, 3.14) min_dist=1.374 points=637 lidar_h=0.56 v=(-0.01, 0.06)
+[INFO] [1796061264.972264335] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.45 m/s, moved 0.206 m in 1.0 s, oscillating=False
+[INFO] [1796061267.209289807] [neupan_bridge_blue_standard_robot2]: pose=(9.63, 6.60, 3.13) min_dist=1.105 points=822 lidar_h=0.56 v=(0.05, 1.00)
+[INFO] [1796061270.058679997] [neupan_bridge_blue_standard_robot2]: pose=(9.48, 4.96, 3.13) min_dist=1.245 points=641 lidar_h=0.56 v=(0.08, 1.00)
+[INFO] [1796061272.905561409] [neupan_bridge_blue_standard_robot2]: pose=(9.30, 3.32, 3.13) min_dist=2.503 points=550 lidar_h=0.56 v=(0.08, 1.00)
+[INFO] [1796061273.783006101] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061275.801599234] [neupan_bridge_blue_standard_robot2]: pose=(9.12, 1.68, 3.14) min_dist=3.142 points=860 lidar_h=0.56 v=(0.07, 1.00)
+[INFO] [1796061278.641546127] [neupan_bridge_blue_standard_robot2]: pose=(9.14, 0.28, 3.14) min_dist=0.327 points=547 lidar_h=0.56 v=(-0.16, -0.22)
+[INFO] [1796061278.840491054] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.33 m/s, moved 0.265 m in 1.0 s, oscillating=False
+[INFO] [1796061280.303409988] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (live blockage, global A* (map) + live local detour): 297 waypoints
+[INFO] [1796061280.958403697] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.60 m/s, moved 0.107 m in 1.0 s, oscillating=False
+[INFO] [1796061281.435764528] [neupan_bridge_blue_standard_robot2]: pose=(8.86, 0.35, 3.14) min_dist=0.771 points=499 lidar_h=0.56 v=(0.88, 0.06)
+[INFO] [1796061283.240640567] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.66 m/s, moved 0.261 m in 1.0 s, oscillating=False
+[INFO] [1796061284.231486594] [neupan_bridge_blue_standard_robot2]: pose=(8.03, -0.06, 3.14) min_dist=2.962 points=849 lidar_h=0.56 v=(0.25, 0.52)
+[INFO] [1796061285.386750632] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.63 m/s, moved 0.237 m in 1.0 s, oscillating=False
+[INFO] [1796061287.011615679] [neupan_bridge_blue_standard_robot2]: pose=(8.21, -0.66, -3.14) min_dist=2.474 points=874 lidar_h=0.56 v=(0.05, 0.37)
+[INFO] [1796061287.553401424] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.37 m/s, moved 0.129 m in 1.0 s, oscillating=False
+[INFO] [1796061289.681734055] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.83 m/s, moved 0.186 m in 1.0 s, oscillating=False
+[INFO] [1796061289.795284892] [neupan_bridge_blue_standard_robot2]: pose=(8.18, -1.12, 3.14) min_dist=2.060 points=467 lidar_h=0.56 v=(-0.08, 0.92)
+[INFO] [1796061292.666570823] [neupan_bridge_blue_standard_robot2]: pose=(8.32, -2.72, -3.14) min_dist=1.054 points=728 lidar_h=0.56 v=(-0.05, 1.00)
+[INFO] [1796061294.893425021] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map) + live local detour): 17 waypoints
+[INFO] [1796061295.472986701] [neupan_bridge_blue_standard_robot2]: pose=(8.43, -4.37, -3.13) min_dist=0.878 points=722 lidar_h=0.56 v=(-0.05, 1.00)
+[INFO] [1796061298.329469666] [neupan_bridge_blue_standard_robot2]: pose=(8.30, -6.00, -3.13) min_dist=1.200 points=873 lidar_h=0.56 v=(0.14, 0.99)
+[INFO] [1796061301.175223823] [neupan_bridge_blue_standard_robot2]: pose=(8.03, -7.63, -3.13) min_dist=0.657 points=776 lidar_h=0.56 v=(0.16, 0.99)
+[INFO] [1796061303.383627685] [neupan_bridge_blue_standard_robot2]: new goal (9.00, 8.00, 0.00)
+[INFO] [1796061303.607349489] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061303.997423317] [neupan_bridge_blue_standard_robot2]: pose=(7.97, -8.97, -3.13) min_dist=0.783 points=724 lidar_h=0.56 v=(-0.01, -0.28)
+[INFO] [1796061304.133835663] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.33 m/s, moved 0.192 m in 1.0 s, oscillating=False
+[INFO] [1796061306.817891165] [neupan_bridge_blue_standard_robot2]: pose=(7.99, -7.72, -3.13) min_dist=0.678 points=743 lidar_h=0.56 v=(-0.12, -0.99)
+[INFO] [1796061309.702769350] [neupan_bridge_blue_standard_robot2]: pose=(8.15, -6.08, -3.13) min_dist=1.172 points=697 lidar_h=0.56 v=(-0.06, -1.00)
+[INFO] [1796061312.474897527] [neupan_bridge_blue_standard_robot2]: pose=(8.26, -4.43, -3.12) min_dist=1.059 points=741 lidar_h=0.56 v=(-0.06, -1.00)
+[INFO] [1796061313.017651471] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061315.244156813] [neupan_bridge_blue_standard_robot2]: pose=(8.36, -2.79, -3.13) min_dist=1.057 points=782 lidar_h=0.56 v=(-0.05, -1.00)
+[INFO] [1796061318.089414054] [neupan_bridge_blue_standard_robot2]: pose=(8.46, -1.15, -3.13) min_dist=2.119 points=485 lidar_h=0.56 v=(-0.06, -1.00)
+[INFO] [1796061320.923464272] [neupan_bridge_blue_standard_robot2]: pose=(8.56, 0.50, -3.14) min_dist=3.369 points=870 lidar_h=0.56 v=(-0.05, -1.00)
+[INFO] [1796061321.360776710] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061323.766233987] [neupan_bridge_blue_standard_robot2]: pose=(8.65, 2.14, -3.14) min_dist=2.815 points=453 lidar_h=0.56 v=(-0.05, -1.00)
+[INFO] [1796061326.622663707] [neupan_bridge_blue_standard_robot2]: pose=(8.76, 3.79, 3.14) min_dist=2.545 points=557 lidar_h=0.56 v=(-0.05, -1.00)
+[INFO] [1796061329.446376977] [neupan_bridge_blue_standard_robot2]: pose=(8.86, 5.43, 3.13) min_dist=1.771 points=580 lidar_h=0.56 v=(-0.04, -1.00)
+[INFO] [1796061332.303982052] [neupan_bridge_blue_standard_robot2]: pose=(8.95, 7.07, 3.13) min_dist=0.785 points=813 lidar_h=0.56 v=(-0.04, -1.00)
+[INFO] [1796061332.399230291] [neupan_bridge_blue_standard_robot2]: new goal (8.00, -10.00, 0.00)
+[INFO] [1796061332.595948468] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061333.068577835] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.30 m/s, moved 0.237 m in 1.0 s, oscillating=False
+[INFO] [1796061335.181598039] [neupan_bridge_blue_standard_robot2]: pose=(8.94, 6.35, 3.12) min_dist=1.204 points=699 lidar_h=0.56 v=(0.07, 1.00)
+[INFO] [1796061338.085285441] [neupan_bridge_blue_standard_robot2]: pose=(8.81, 4.70, 3.12) min_dist=1.949 points=579 lidar_h=0.56 v=(0.03, 1.00)
+[INFO] [1796061340.934632353] [neupan_bridge_blue_standard_robot2]: pose=(8.72, 3.06, 3.11) min_dist=2.821 points=513 lidar_h=0.56 v=(0.02, 1.00)
+[INFO] [1796061342.145487288] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061343.724518351] [neupan_bridge_blue_standard_robot2]: pose=(8.63, 1.42, 3.11) min_dist=2.978 points=849 lidar_h=0.56 v=(0.02, 1.00)
+[INFO] [1796061346.465296517] [neupan_bridge_blue_standard_robot2]: pose=(8.54, -0.23, 3.10) min_dist=3.030 points=875 lidar_h=0.56 v=(0.01, 1.00)
+[INFO] [1796061349.328683071] [neupan_bridge_blue_standard_robot2]: pose=(8.44, -1.87, 3.09) min_dist=1.621 points=552 lidar_h=0.56 v=(0.00, 1.00)
+[INFO] [1796061350.350289141] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061352.185666777] [neupan_bridge_blue_standard_robot2]: pose=(8.35, -3.51, 3.09) min_dist=0.987 points=607 lidar_h=0.56 v=(0.00, 1.00)
+[INFO] [1796061355.107625780] [neupan_bridge_blue_standard_robot2]: pose=(8.26, -5.15, 3.08) min_dist=1.604 points=788 lidar_h=0.56 v=(-0.01, 1.00)
+[INFO] [1796061357.951225634] [neupan_bridge_blue_standard_robot2]: pose=(8.14, -6.80, 3.08) min_dist=0.748 points=722 lidar_h=0.56 v=(0.03, 1.00)
+[INFO] [1796061358.758333622] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 6 waypoints
+[INFO] [1796061360.832136568] [neupan_bridge_blue_standard_robot2]: pose=(7.95, -8.43, 3.07) min_dist=0.665 points=836 lidar_h=0.56 v=(-0.11, 0.99)
+[INFO] [1796061361.601449077] [neupan_bridge_blue_standard_robot2]: new goal (9.00, 8.00, 0.00)
+[INFO] [1796061361.819442935] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061362.332028538] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.31 m/s, moved 0.216 m in 1.0 s, oscillating=False
+[INFO] [1796061363.732417399] [neupan_bridge_blue_standard_robot2]: pose=(7.95, -8.46, 3.07) min_dist=0.663 points=785 lidar_h=0.56 v=(-0.01, -0.99)
+[INFO] [1796061366.651156337] [neupan_bridge_blue_standard_robot2]: pose=(8.09, -6.83, 3.07) min_dist=0.770 points=725 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061369.602958613] [neupan_bridge_blue_standard_robot2]: pose=(8.19, -5.19, 3.07) min_dist=1.376 points=842 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061371.611940668] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061372.502935528] [neupan_bridge_blue_standard_robot2]: pose=(8.29, -3.55, 3.07) min_dist=1.022 points=628 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061375.426611502] [neupan_bridge_blue_standard_robot2]: pose=(8.39, -1.91, 3.07) min_dist=1.498 points=585 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061378.330658873] [neupan_bridge_blue_standard_robot2]: pose=(8.49, -0.26, 3.07) min_dist=2.925 points=854 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061380.118600857] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061381.191894385] [neupan_bridge_blue_standard_robot2]: pose=(8.59, 1.38, 3.07) min_dist=2.990 points=851 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061384.069272848] [neupan_bridge_blue_standard_robot2]: pose=(8.69, 3.02, 3.07) min_dist=2.788 points=494 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061386.974596181] [neupan_bridge_blue_standard_robot2]: pose=(8.79, 4.66, 3.07) min_dist=2.013 points=571 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061389.884584019] [neupan_bridge_blue_standard_robot2]: pose=(8.89, 6.30, 3.07) min_dist=1.771 points=634 lidar_h=0.56 v=(0.01, -1.00)
+[INFO] [1796061391.358428021] [neupan_bridge_blue_standard_robot2]: new goal (8.00, -10.00, 0.00)
+[INFO] [1796061391.554412575] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061392.053558766] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.31 m/s, moved 0.219 m in 1.0 s, oscillating=False
+[INFO] [1796061392.756801523] [neupan_bridge_blue_standard_robot2]: pose=(8.94, 7.08, 3.07) min_dist=1.538 points=803 lidar_h=0.56 v=(-0.02, 0.86)
+[INFO] [1796061395.627670863] [neupan_bridge_blue_standard_robot2]: pose=(8.86, 5.50, 3.07) min_dist=1.748 points=590 lidar_h=0.56 v=(-0.01, 1.00)
+[INFO] [1796061398.539747362] [neupan_bridge_blue_standard_robot2]: pose=(8.76, 3.86, 3.08) min_dist=2.425 points=553 lidar_h=0.56 v=(-0.00, 1.00)
+[INFO] [1796061401.201065747] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061401.436527624] [neupan_bridge_blue_standard_robot2]: pose=(8.67, 2.22, 3.08) min_dist=2.823 points=456 lidar_h=0.56 v=(-0.00, 1.00)
+[INFO] [1796061404.347707799] [neupan_bridge_blue_standard_robot2]: pose=(8.58, 0.57, 3.09) min_dist=3.780 points=876 lidar_h=0.56 v=(0.00, 1.00)
+[INFO] [1796061407.240712604] [neupan_bridge_blue_standard_robot2]: pose=(8.48, -1.07, 3.09) min_dist=2.267 points=465 lidar_h=0.56 v=(0.01, 1.00)
+[INFO] [1796061409.663894232] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061410.101734349] [neupan_bridge_blue_standard_robot2]: pose=(8.39, -2.71, 3.10) min_dist=1.133 points=701 lidar_h=0.56 v=(0.01, 1.00)
+[INFO] [1796061412.882370958] [neupan_bridge_blue_standard_robot2]: pose=(8.30, -4.36, 3.11) min_dist=0.993 points=704 lidar_h=0.56 v=(0.02, 1.00)
+[INFO] [1796061415.777388911] [neupan_bridge_blue_standard_robot2]: pose=(8.20, -6.00, 3.11) min_dist=1.240 points=897 lidar_h=0.56 v=(0.04, 1.00)
+[INFO] [1796061417.916732381] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 6 waypoints
+[INFO] [1796061418.646426553] [neupan_bridge_blue_standard_robot2]: pose=(8.04, -7.64, 3.11) min_dist=0.662 points=778 lidar_h=0.56 v=(0.11, 0.99)
+[INFO] [1796061420.848801647] [neupan_bridge_blue_standard_robot2]: new goal (9.00, 8.00, 0.00)
+[INFO] [1796061421.077968897] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (new goal, global A* (map)): 19 waypoints
+[INFO] [1796061421.558148486] [neupan_bridge_blue_standard_robot2]: progress: commanded 0.29 m/s, moved 0.221 m in 1.0 s, oscillating=False
+[INFO] [1796061421.559921517] [neupan_bridge_blue_standard_robot2]: pose=(8.00, -8.94, 3.11) min_dist=0.742 points=734 lidar_h=0.56 v=(0.06, -0.33)
+[INFO] [1796061424.401778433] [neupan_bridge_blue_standard_robot2]: pose=(8.02, -7.65, 3.11) min_dist=0.672 points=746 lidar_h=0.56 v=(-0.08, -1.00)
+[INFO] [1796061427.331631051] [neupan_bridge_blue_standard_robot2]: pose=(8.16, -6.01, 3.12) min_dist=1.184 points=697 lidar_h=0.56 v=(-0.03, -1.00)
+[INFO] [1796061430.239551100] [neupan_bridge_blue_standard_robot2]: pose=(8.27, -4.36, 3.12) min_dist=1.042 points=730 lidar_h=0.56 v=(-0.03, -1.00)
+[INFO] [1796061430.759080212] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061433.118320288] [neupan_bridge_blue_standard_robot2]: pose=(8.36, -2.72, 3.12) min_dist=1.069 points=738 lidar_h=0.56 v=(-0.03, -1.00)
+[INFO] [1796061436.062483295] [neupan_bridge_blue_standard_robot2]: pose=(8.46, -1.08, 3.13) min_dist=2.181 points=485 lidar_h=0.56 v=(-0.04, -1.00)
+[INFO] [1796061438.932843651] [neupan_bridge_blue_standard_robot2]: pose=(8.56, 0.57, 3.12) min_dist=3.347 points=865 lidar_h=0.56 v=(-0.03, -1.00)
+[INFO] [1796061439.262479017] [neupan_bridge_blue_standard_robot2]: reference path rebuilt (rolling window, global A* (map)): 19 waypoints
+[INFO] [1796061441.798921733] [neupan_bridge_blue_standard_robot2]: pose=(8.66, 2.21, 3.14) min_dist=2.810 points=454 lidar_h=0.56 v=(-0.04, -1.00)
+[INFO] [1796061444.687138042] [neupan_bridge_blue_standard_robot2]: pose=(8.76, 3.85, 3.13) min_dist=2.499 points=542 lidar_h=0.56 v=(-0.04, -1.00)

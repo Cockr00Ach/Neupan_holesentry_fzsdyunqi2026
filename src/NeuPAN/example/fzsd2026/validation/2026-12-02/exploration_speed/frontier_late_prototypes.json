@@ -1,0 +1,60 @@
+{
+  "scope": "Offline experimental subclasses only; production source unchanged.",
+  "dda_equivalence_random_masks": 10000,
+  "runs": [
+    {
+      "class": "ScalarDDA",
+      "wall_seconds": 7.337886061999825,
+      "reason": "selected",
+      "selected": {
+        "goal": [
+          -0.5249997097998857,
+          8.17500034533441
+        ],
+        "length": 19.37645877267005,
+        "gain": 0.5927710825933554,
+        "all_segments_original_validator_safe": true
+      },
+      "graph_nodes": null,
+      "graph_edges": null,
+      "tree_build_seconds": null,
+      "tree_search_seconds": null
+    },
+    {
+      "class": "SingleSource",
+      "wall_seconds": 6.132200842999964,
+      "reason": "selected",
+      "selected": {
+        "goal": [
+          -0.5249997097998857,
+          8.17500034533441
+        ],
+        "length": 19.537660521416218,
+        "gain": 0.5927710825933554,
+        "all_segments_original_validator_safe": true
+      },
+      "graph_nodes": 380384,
+      "graph_edges": 3009984,
+      "tree_build_seconds": 0.08703919899994617,
+      "tree_search_seconds": 0.1282957250000436
+    },
+    {
+      "class": "Combined",
+      "wall_seconds": 0.8418513159999748,
+      "reason": "selected",
+      "selected": {
+        "goal": [
+          -0.5249997097998857,
+          8.17500034533441
+        ],
+        "length": 19.537660521416218,
+        "gain": 0.5927710825933554,
+        "all_segments_original_validator_safe": true
+      },
+      "graph_nodes": 380384,
+      "graph_edges": 3009984,
+      "tree_build_seconds": 0.08396219399992333,
+      "tree_search_seconds": 0.1160244979998879
+    }
+  ]
+}

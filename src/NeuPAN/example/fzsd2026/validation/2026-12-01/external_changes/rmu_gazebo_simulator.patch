@@ -1,0 +1,122 @@
+diff --git a/launch/spawn_robots.launch.py b/launch/spawn_robots.launch.py
+index 1a877c8..11b9fb5 100644
+--- a/launch/spawn_robots.launch.py
++++ b/launch/spawn_robots.launch.py
+@@ -21,34 +21,60 @@ def generate_launch_description():
+     remappings = [("/tf", "tf"), ("/tf_static", "tf_static")]
+ 
+     pkg_simulator = get_package_share_directory("rmu_gazebo_simulator")
+-    pkg_pb2025_robot_description = get_package_share_directory(
+-        "pb2025_robot_description"
++    pkg_fzsd2026_robot_description = get_package_share_directory(
++        "fzsd2026_robot_description"
+     )
+ 
+     robot_xmacro_path = os.path.join(
+-        pkg_pb2025_robot_description,
++        pkg_fzsd2026_robot_description,
+         "resource",
+         "xmacro",
+-        "pb2025_sentry_robot.sdf.xmacro",
++        "fzsd2026_sentry_robot.sdf.xmacro",
+     )
+     bridge_config = os.path.join(pkg_simulator, "config", "ros_gz_bridge.yaml")
+     robot_config = os.path.join(pkg_simulator, "config", "base_params.yaml")
+ 
+-    # Get spawn robot init pose
+-    gz_world_path = os.path.join(pkg_simulator, "config", "gz_world.yaml")
++    # Get spawn robot init pose.  run_sim.sh passes the selected world through
++    # GZ_WORLD_NAME (the launch arguments are not available at generation time);
++    # without it the top-level `world:` key keeps the old rmul behaviour.
++    gz_world_path = os.environ.get(
++        "GZ_WORLD_YAML", os.path.join(pkg_simulator, "config", "gz_world.yaml"))
+     with open(gz_world_path) as file:
+         config = yaml.safe_load(file)
+-        selected_world = config.get("world")
++        selected_world = os.environ.get("GZ_WORLD_NAME") or config.get("world")
+         robots = config["robots"].get(selected_world)
++    if robots is None:
++        raise RuntimeError(
++            f"no robots for world {selected_world!r} in {gz_world_path}")
++
++    # Mapping runs can spawn just the mapping robot so parked peers do not
++    # become permanent obstacles in the saved map.  Leave normal launches intact.
++    requested_robots = os.environ.get("NEUPAN_SPAWN_ROBOTS")
++    if requested_robots is not None:
++        requested_names = set(requested_robots.replace(",", " ").split())
++        available_names = [robot["name"] for robot in robots]
++        robots = [robot for robot in robots if robot["name"] in requested_names]
++        if not robots:
++            raise RuntimeError(
++                f"NEUPAN_SPAWN_ROBOTS={requested_robots!r} matches no robots "
++                f"for world {selected_world!r}; available: {available_names}")
+ 
+     xmacro = XMLMacro4sdf()
+     xmacro.set_xml_file(robot_xmacro_path)
+ 
+     ld = LaunchDescription()
+ 
++    # The 1080p camera is the most expensive sensor of the robot; navigation-only runs
++    # (NeuPAN, A*, ...) do not need it and the whole simulation runs ~20-30% faster
++    # without it. Set GAZEBO_DISABLE_CAMERA=1 to spawn the robots without a camera.
++    disable_camera = os.environ.get("GAZEBO_DISABLE_CAMERA", "0") in ("1", "true", "True")
++
+     for robot in robots:
+         # Generate SDF from xmacro
+-        xmacro.generate({"global_initial_color": robot["color"]})
++        xmacro.generate({
++            "global_initial_color": robot["color"],
++            "global_camera": "False" if disable_camera else "True",
++        })
+         robot_xml = xmacro.to_string()
+ 
+         # Generate URDF from SDF
+@@ -87,7 +113,13 @@ def generate_launch_description():
+             package="rmoss_gz_base",
+             executable="rmua19_robot_base",
+             namespace=robot["name"],
+-            parameters=[robot_config, {"robot_name": robot["name"]}],
++            parameters=[robot_config, {
++                "robot_name": robot["name"],
++                # Velocity commands already define the chassis motion.  Leaving the
++                # default follow_yaw=True makes a robot without a command (e.g. a
++                # parked blue car) spin to follow the gimbal and tip over.
++                "chassis_controller.follow_yaw": False,
++            }],
+         )
+ 
+         robot_state_publisher = Node(
+@@ -110,30 +142,13 @@ def generate_launch_description():
+             parameters=[{"config_file": aft_replace_ros_bridge_params}],
+         )
+ 
+-        # Execute service call after spawning robots
+-        # https://gazebosim.org/api/gazebo/6.9/levels.html#Runtime-performers
+-        set_performer_service = ExecuteProcess(
+-            cmd=[
+-                "ign",
+-                "service",
+-                "-s",
+-                "/world/default/level/set_performer",
+-                "--reqtype",
+-                "ignition.msgs.StringMsg",
+-                "--reptype",
+-                "ignition.msgs.Boolean",
+-                "--timeout",
+-                "2000",
+-                "--req",
+-                f'data: "{robot["name"]}"',
+-            ],
+-            output="screen",
+-        )
++        # Note: the old /world/default/level/set_performer call is intentionally not
++        # used anymore.  The RMUL world (and the primitive big_arena world) have no
++        # <level> elements, so the service does not exist and only delays the launch.
+ 
+         ld.add_action(spawn_robot)
+         ld.add_action(robot_base)
+         ld.add_action(robot_state_publisher)
+         ld.add_action(robot_ign_bridge)
+-        ld.add_action(set_performer_service)
+ 
+     return ld

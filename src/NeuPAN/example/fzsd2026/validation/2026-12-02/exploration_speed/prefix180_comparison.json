@@ -1,0 +1,16 @@
+{
+  "exploration_height_baseline_180": {
+    "duration": 179.98900000000003,
+    "stop_fraction": 0.43159859769208075,
+    "mean_speed": 0.38975984826346555,
+    "metres": 70.14283343219145,
+    "min_clearance": 0.6437185401451757
+  },
+  "exploration_optimized_v1": {
+    "duration": 180.003,
+    "stop_fraction": 0.44230929484508574,
+    "mean_speed": 0.5686376684712989,
+    "metres": 102.34957569352778,
+    "min_clearance": 0.440717033631649
+  }
+}

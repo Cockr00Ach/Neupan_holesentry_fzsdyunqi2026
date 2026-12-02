@@ -1,0 +1,1 @@
+{"serial_opened": false, "input_topic": "/fzsd2027_sentry/chassis_cmd", "output_topic": "/fzsd2027_sentry/preview/cmd_vel", "accepted": 101, "rejected": 0, "last_reason": "velocity", "seconds": 5.1971083519999866}

@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only live simulation subscribers; no ROS publishers or serial device opened",
+  "usb_serial_devices": [],
+  "chassis": {
+    "topic": "/red_standard_robot1/robot_base/chassis_cmd",
+    "frames": 121,
+    "arrival_hz": 19.998,
+    "last_fields": [
+      1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "publishers": [
+      {
+        "node": "neupan_bridge",
+        "namespace": "/",
+        "type": "rmoss_interfaces/msg/ChassisCmd"
+      }
+    ]
+  },
+  "original_twist": {
+    "topic": "/red_standard_robot1/cmd_vel",
+    "frames": 0,
+    "arrival_hz": 0,
+    "last_fields": null,
+    "publishers": []
+  }
+}

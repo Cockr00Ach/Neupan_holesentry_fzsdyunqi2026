@@ -122,6 +122,12 @@ class InitialPath:
         gear_array = np.array(gear_list)
 
         ref_us = gear_array * ref_speed
+        if self.robot.omni_cartesian:
+            delta = np.diff(ref_s[:2], axis=1)
+            norm = np.linalg.norm(delta, axis=0)
+            # The path increments already carry travel direction, including a
+            # reverse gear.  Multiplying by its sign again would reverse twice.
+            ref_us = delta / np.maximum(norm, 1e-8) * np.abs(ref_us)
 
         return nom_s, nom_u, ref_s, ref_us
 
@@ -435,8 +441,11 @@ class InitialPath:
 
         assert robot_state.shape[0] >= 2 and vel.shape == (2, 1)
 
-        vx = vel[0, 0] * cos(vel[1, 0])
-        vy = vel[0, 0] * sin(vel[1, 0])
+        if self.robot.omni_cartesian:
+            vx, vy = vel[:, 0]
+        else:
+            vx = vel[0, 0] * cos(vel[1, 0])
+            vy = vel[0, 0] * sin(vel[1, 0])
         omni_vel = np.array([[vx], [vy], [0]])
 
         next_state = robot_state + sample_time * omni_vel

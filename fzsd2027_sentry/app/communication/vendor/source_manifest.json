@@ -1,0 +1,10 @@
+{
+  "archive": "/home/baymaxwish/Downloads/subscribe_test.tar.gz",
+  "archive_sha256": "877ac755f76410979b3455a10e1859841e16ebf58b25c4fb1f9e5ec9a51ccca8",
+  "files": {
+    "handover_subscribe_test/cpp/serial.hpp": "58b84dc78235c2067eefa415c3bbf4d8354d5433035718e2564597c4b6beeccf",
+    "handover_subscribe_test/cpp/subscribe2nav.cpp": "81d909a1136a2009118f1e32c31f317cffbbec606cc4efacf71046602915697b",
+    "handover_subscribe_test/cpp/subscribe2nav.hpp": "ff9f0988262f7d44a8da24aa7cafe4764f247c0599db76a852dc2af3ee4c59e4",
+    "handover_subscribe_test/cpp/subscribe_test.cpp": "9e5f6ae9c348ac29f44e7849a3144986ad3b8925a8db5dd3bc8a26f8cb9f54ff"
+  }
+}

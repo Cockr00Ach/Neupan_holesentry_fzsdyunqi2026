@@ -1,0 +1,16 @@
+[INFO] [1796129904.583481999] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping_planner.yaml
+[INFO] [1796129904.671108516] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796129904.671424539] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.50x0.50) z_robot=0.25 lidar_height=auto
+[INFO] [1796129904.672757071] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796129904.733239803] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (-15.000000000002153, -1.1487902216487669e-10)
+[INFO] [1796129909.720549259] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796129913.662792651] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796129913.663296681] [neupan_bridge]: planner parameters: d_max=0.65, d_min=0.15, eta=12, p_u=1, q_s=2, ref_speed=0.3
+[INFO] [1796129913.663631491] [neupan_bridge]: live parameters: max_linear=0.3, min_ref_speed=0.1
+[INFO] [1796129914.543858733] [neupan_bridge]: external reference path (2 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796129914.676918030] [neupan_bridge]: pose=(-15.00, -0.00, 0.00) min_dist=4.426 points=585 lidar_h=0.56 v=(-0.01, -0.02)
+[INFO] [1796129916.642737823] [neupan_bridge]: pose=(-15.05, -0.06, -0.00) min_dist=4.447 points=583 lidar_h=0.56 v=(0.01, -0.19)
+[INFO] [1796129918.681873192] [neupan_bridge]: pose=(-15.05, -0.06, -0.00) min_dist=4.453 points=583 lidar_h=0.56 v=(-0.00, -0.19)
+[INFO] [1796129919.606989504] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796129920.549124761] [neupan_bridge]: planner parameters: d_max=0.65, d_min=0.15, eta=12, p_u=1, q_s=2, ref_speed=1
+[INFO] [1796129920.549569917] [neupan_bridge]: live parameters: max_linear=1, min_ref_speed=0.6

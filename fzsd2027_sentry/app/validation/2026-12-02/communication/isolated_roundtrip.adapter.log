@@ -1,0 +1,13 @@
+[WARN] [1796149946.664056999] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149946.693798874] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149946.733988070] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149946.778327728] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149946.823362947] [neupan_communication_preview]: Rejected command; published zero: nonfinite
+[WARN] [1796149946.868352979] [neupan_communication_preview]: Rejected command; published zero: nonfinite
+[WARN] [1796149946.908798986] [neupan_communication_preview]: Rejected command; published zero: nonfinite
+[WARN] [1796149946.948959128] [neupan_communication_preview]: Rejected command; published zero: nonfinite
+[WARN] [1796149946.993836154] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149947.038017195] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149947.083174563] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+[WARN] [1796149947.123703119] [neupan_communication_preview]: Rejected command; published zero: unsupported_type
+{"serial_opened": false, "input_topic": "/neupan_comm_test/chassis_cmd", "output_topic": "/neupan_comm_test/cmd_vel", "accepted": 40, "rejected": 12, "last_reason": "timeout", "seconds": 9.872688175000121}

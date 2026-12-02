@@ -1,0 +1,14 @@
+
+# Generated outputs are rebuilt on the target robot.
+build/
+install/
+log/
+run/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.egg-info/
+.native_build.json
+._*

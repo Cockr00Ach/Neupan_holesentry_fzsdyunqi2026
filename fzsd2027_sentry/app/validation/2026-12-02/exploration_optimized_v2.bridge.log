@@ -1,0 +1,322 @@
+[INFO] [1796186419.652555339] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping_planner.yaml
+[INFO] [1796186419.777186721] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796186419.777526027] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.50x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796186419.779053953] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796186419.857257595] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (-15.000000000002153, -1.1487902216993646e-10)
+[INFO] [1796186424.787776965] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796186425.317935564] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186425.318480145] [neupan_bridge]: planner parameters: d_max=0.65, d_min=0.15, eta=12, p_u=1, q_s=2, ref_speed=0.3
+[INFO] [1796186425.318797869] [neupan_bridge]: live parameters: max_linear=0.3, min_ref_speed=0.1
+[INFO] [1796186425.440834865] [neupan_bridge]: external reference path (2 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186425.579630638] [neupan_bridge]: pose=(-15.00, -0.00, 0.00) min_dist=4.419 points=569 lidar_h=0.51 v=(-0.01, -0.04)
+[INFO] [1796186427.543995209] [neupan_bridge]: pose=(-15.09, -0.26, 0.00) min_dist=4.414 points=567 lidar_h=0.51 v=(-0.03, -0.18)
+[INFO] [1796186429.238680396] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186429.473798257] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186429.689010065] [neupan_bridge]: planner parameters: d_max=0.65, d_min=0.15, eta=12, p_u=1, q_s=2, ref_speed=1.8
+[INFO] [1796186429.689357683] [neupan_bridge]: live parameters: max_linear=1.8, min_ref_speed=0.6
+[INFO] [1796186429.930997934] [neupan_bridge]: external reference path (7 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186429.978447015] [neupan_bridge]: pose=(-15.20, -0.65, 0.00) min_dist=4.303 points=596 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186432.043651242] [neupan_bridge]: pose=(-13.76, -0.72, -0.00) min_dist=4.197 points=550 lidar_h=0.51 v=(0.56, 1.59)
+[INFO] [1796186433.057809119] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186433.368557750] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186434.053550174] [neupan_bridge]: pose=(-12.90, 0.62, -0.01) min_dist=3.626 points=562 lidar_h=0.51 v=(0.75, -1.00)
+[INFO] [1796186435.655750833] [neupan_bridge]: >>> arrived (distance 0.29 m)
+[INFO] [1796186435.876086388] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186436.049098931] [neupan_bridge]: pose=(-11.68, -1.40, -0.01) min_dist=2.325 points=546 lidar_h=0.51 v=(0.24, 0.24)
+[INFO] [1796186437.896017835] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186438.150316065] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186438.243760756] [neupan_bridge]: pose=(-10.11, 0.08, -0.01) min_dist=3.436 points=483 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186439.953598579] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186440.159278106] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186440.305527370] [neupan_bridge]: pose=(-8.69, -1.02, -0.01) min_dist=2.513 points=512 lidar_h=0.51 v=(0.03, 0.14)
+[INFO] [1796186442.319181519] [neupan_bridge]: pose=(-8.40, 1.31, -0.00) min_dist=1.524 points=461 lidar_h=0.51 v=(0.28, 1.43)
+[INFO] [1796186442.963063143] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186443.218383831] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186444.333696228] [neupan_bridge]: pose=(-7.61, 1.70, -0.01) min_dist=0.672 points=837 lidar_h=0.51 v=(1.14, -1.04)
+[INFO] [1796186445.594074649] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186446.386005719] [neupan_bridge]: pose=(-5.80, -0.44, -0.00) min_dist=1.764 points=549 lidar_h=0.51 v=(-0.81, -1.51)
+[INFO] [1796186448.091772015] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186448.453027886] [neupan_bridge]: external reference path (4 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186448.534189527] [neupan_bridge]: pose=(-6.56, -3.05, -0.00) min_dist=0.661 points=816 lidar_h=0.51 v=(-0.02, 0.04)
+[INFO] [1796186450.575762687] [neupan_bridge]: pose=(-5.67, -1.42, -0.01) min_dist=0.786 points=632 lidar_h=0.51 v=(1.77, 0.16)
+[INFO] [1796186451.492266544] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186451.956530889] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186452.586186453] [neupan_bridge]: pose=(-3.79, -1.40, 0.00) min_dist=1.024 points=841 lidar_h=0.51 v=(0.88, 1.03)
+[INFO] [1796186454.000687332] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186454.464118709] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186454.608565908] [neupan_bridge]: pose=(-2.39, 0.24, -0.00) min_dist=3.179 points=893 lidar_h=0.51 v=(0.15, -0.15)
+[INFO] [1796186456.386933531] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186456.736860084] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186456.791469867] [neupan_bridge]: pose=(-0.69, -0.77, -0.00) min_dist=2.504 points=507 lidar_h=0.51 v=(0.04, 0.04)
+[INFO] [1796186458.704010867] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186458.995449713] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186459.054936690] [neupan_bridge]: pose=(0.63, 0.85, 0.00) min_dist=2.421 points=517 lidar_h=0.51 v=(0.03, -0.04)
+[INFO] [1796186461.143304705] [neupan_bridge]: pose=(1.10, -1.19, 0.01) min_dist=2.172 points=520 lidar_h=0.51 v=(0.30, -1.16)
+[INFO] [1796186461.539511277] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186462.007046877] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186463.215436174] [neupan_bridge]: pose=(2.06, -1.58, 0.02) min_dist=2.287 points=476 lidar_h=0.51 v=(1.37, 0.33)
+[INFO] [1796186463.870653480] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186465.249645048] [neupan_bridge]: pose=(3.24, -2.29, 0.03) min_dist=1.484 points=878 lidar_h=0.51 v=(-0.09, -1.45)
+[INFO] [1796186465.972548835] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186466.254608709] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186467.259481293] [neupan_bridge]: pose=(3.76, -2.79, 0.03) min_dist=0.946 points=578 lidar_h=0.51 v=(1.02, 1.38)
+[INFO] [1796186469.280113454] [neupan_bridge]: pose=(5.85, -1.32, 0.03) min_dist=0.934 points=538 lidar_h=0.51 v=(0.69, -0.63)
+[INFO] [1796186469.392071775] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186471.566504199] [neupan_bridge]: pose=(5.81, 0.00, 0.04) min_dist=2.199 points=462 lidar_h=0.51 v=(0.27, 1.22)
+[INFO] [1796186471.793081860] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186472.075749175] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186473.408206075] [neupan_bridge]: pose=(6.95, 0.03, 0.03) min_dist=2.594 points=858 lidar_h=0.51 v=(1.53, -0.85)
+[INFO] [1796186474.203047659] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186475.474071217] [neupan_bridge]: pose=(8.32, -1.93, 0.04) min_dist=1.451 points=520 lidar_h=0.51 v=(0.04, -1.18)
+[INFO] [1796186475.819633868] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186476.116121520] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186477.467811242] [neupan_bridge]: pose=(9.33, -2.39, 0.05) min_dist=1.021 points=684 lidar_h=0.51 v=(1.70, 0.19)
+[INFO] [1796186478.204425292] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186479.494468855] [neupan_bridge]: pose=(10.78, -0.97, 0.04) min_dist=2.408 points=467 lidar_h=0.51 v=(0.18, 1.33)
+[INFO] [1796186479.996526661] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186480.380629338] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186481.553686661] [neupan_bridge]: pose=(11.50, -0.78, 0.03) min_dist=2.791 points=900 lidar_h=0.51 v=(1.02, -1.38)
+[INFO] [1796186482.854314301] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186483.190892812] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186483.584038842] [neupan_bridge]: pose=(13.06, -2.37, 0.03) min_dist=2.699 points=847 lidar_h=0.51 v=(0.50, 0.62)
+[INFO] [1796186485.272734035] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186485.692376446] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186485.778526047] [neupan_bridge]: pose=(13.99, -0.28, 0.03) min_dist=4.665 points=457 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186487.567983820] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186487.786238645] [neupan_bridge]: pose=(15.90, -1.31, 0.02) min_dist=3.591 points=554 lidar_h=0.51 v=(0.45, -0.72)
+[INFO] [1796186489.819402570] [neupan_bridge]: pose=(14.39, -2.89, 0.03) min_dist=3.791 points=471 lidar_h=0.51 v=(-0.84, -1.51)
+[INFO] [1796186491.342154104] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186491.862127474] [neupan_bridge]: pose=(13.34, -5.45, 0.02) min_dist=2.808 points=635 lidar_h=0.51 v=(0.63, 0.23)
+[INFO] [1796186493.653919542] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186494.010509150] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186494.056297224] [neupan_bridge]: pose=(15.94, -5.52, 0.04) min_dist=3.555 points=690 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186495.901125560] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186496.243628878] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186496.316475797] [neupan_bridge]: pose=(14.64, -7.15, 0.04) min_dist=3.295 points=636 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186498.045419101] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186498.517336289] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186498.569171727] [neupan_bridge]: pose=(15.94, -8.51, 0.04) min_dist=3.546 points=759 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186500.666579478] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186500.698522967] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186500.738651968] [neupan_bridge]: pose=(14.49, -10.19, 0.04) min_dist=3.538 points=748 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186502.373200009] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186502.796656354] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186502.841090470] [neupan_bridge]: pose=(12.75, -10.06, 0.03) min_dist=1.928 points=732 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186504.366437205] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186504.837067818] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186504.900051718] [neupan_bridge]: pose=(11.54, -11.06, 0.04) min_dist=2.164 points=844 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186506.206315416] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186506.606744481] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186506.911136357] [neupan_bridge]: pose=(10.39, -10.72, 0.04) min_dist=1.784 points=862 lidar_h=0.51 v=(-0.50, -0.50)
+[INFO] [1796186507.770938139] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186508.942941785] [neupan_bridge]: pose=(8.63, -11.26, 0.04) min_dist=2.651 points=847 lidar_h=0.51 v=(-0.92, 0.30)
+[INFO] [1796186509.122633143] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186509.706555050] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186510.877903555] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186511.010348516] [neupan_bridge]: pose=(7.33, -11.25, 0.04) min_dist=3.004 points=787 lidar_h=0.51 v=(-0.78, 0.17)
+[INFO] [1796186512.522601347] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186512.539699570] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186513.024662497] [neupan_bridge]: pose=(6.36, -10.10, 0.05) min_dist=2.289 points=746 lidar_h=0.51 v=(-0.79, -0.74)
+[INFO] [1796186514.209333653] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186514.957351163] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186515.023732945] [neupan_bridge]: pose=(4.76, -10.70, 0.05) min_dist=2.068 points=789 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186516.662196652] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186517.457521092] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186517.535524785] [neupan_bridge]: pose=(3.84, -12.10, 0.05) min_dist=2.434 points=634 lidar_h=0.51 v=(-0.04, 0.02)
+[INFO] [1796186519.232774160] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186519.254524478] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186519.592544324] [neupan_bridge]: pose=(1.99, -12.10, 0.05) min_dist=2.432 points=641 lidar_h=0.51 v=(-0.11, 0.55)
+[INFO] [1796186520.981732772] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186520.983965367] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186521.643105094] [neupan_bridge]: pose=(1.57, -10.72, 0.06) min_dist=1.462 points=621 lidar_h=0.51 v=(-0.90, 0.54)
+[INFO] [1796186523.028552198] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186523.727386405] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186523.801017775] [neupan_bridge]: pose=(-0.45, -10.04, 0.05) min_dist=1.408 points=769 lidar_h=0.51 v=(-0.04, -0.02)
+[INFO] [1796186525.412927606] [neupan_bridge]: >>> arrived (distance 0.29 m)
+[INFO] [1796186526.341935384] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186526.426982370] [neupan_bridge]: pose=(-2.15, -10.24, 0.06) min_dist=3.066 points=733 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186527.955099055] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186528.448262007] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186528.508984205] [neupan_bridge]: pose=(-3.53, -9.35, 0.06) min_dist=1.762 points=811 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186529.916279014] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186530.516553431] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186530.568036069] [neupan_bridge]: pose=(-4.69, -10.05, 0.06) min_dist=2.271 points=843 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186531.985777731] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186532.564051202] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186532.643233927] [neupan_bridge]: pose=(-5.70, -10.93, 0.06) min_dist=3.237 points=871 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186534.437913876] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186534.997791424] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186535.073311097] [neupan_bridge]: pose=(-7.33, -9.63, 0.06) min_dist=2.191 points=616 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186536.763884464] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186537.604516232] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186537.698377143] [neupan_bridge]: pose=(-8.61, -11.05, 0.06) min_dist=3.482 points=601 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186539.122679838] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186539.768959816] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186539.825758918] [neupan_bridge]: pose=(-9.12, -12.13, 0.06) min_dist=2.405 points=718 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186541.880908412] [neupan_bridge]: pose=(-10.90, -10.75, 0.05) min_dist=1.166 points=737 lidar_h=0.51 v=(-0.60, 0.64)
+[INFO] [1796186541.950493343] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186542.505997208] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186543.900036483] [neupan_bridge]: pose=(-11.94, -11.33, 0.06) min_dist=0.624 points=777 lidar_h=0.51 v=(-0.72, -0.59)
+[INFO] [1796186544.049988395] [neupan_bridge]: >>> arrived (distance 0.29 m)
+[INFO] [1796186544.529584600] [neupan_bridge]: external reference path (12 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186545.970523429] [neupan_bridge]: pose=(-13.30, -11.63, 0.06) min_dist=0.664 points=850 lidar_h=0.51 v=(-1.07, 0.18)
+[INFO] [1796186547.579611682] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186548.069168382] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186548.124998982] [neupan_bridge]: pose=(-14.07, -11.25, 0.07) min_dist=0.558 points=793 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186550.158585145] [neupan_bridge]: pose=(-15.41, -9.81, 0.07) min_dist=1.397 points=803 lidar_h=0.51 v=(-0.41, 0.67)
+[INFO] [1796186550.184152961] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186550.828970131] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186552.245378905] [neupan_bridge]: pose=(-16.08, -8.87, 0.07) min_dist=2.211 points=681 lidar_h=0.51 v=(-0.32, 0.85)
+[INFO] [1796186552.389321700] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186552.442976921] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186552.539917813] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186552.726066542] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186554.315272653] [neupan_bridge]: pose=(-16.10, -7.29, 0.07) min_dist=3.030 points=862 lidar_h=0.51 v=(0.18, 1.77)
+[INFO] [1796186555.399264027] [neupan_bridge]: external reference path (7 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186556.297816436] [neupan_bridge]: pose=(-16.26, -4.45, 0.08) min_dist=3.220 points=788 lidar_h=0.51 v=(0.42, 1.69)
+[INFO] [1796186558.368229010] [neupan_bridge]: pose=(-16.17, -0.80, 0.07) min_dist=3.306 points=693 lidar_h=0.51 v=(0.09, 1.73)
+[INFO] [1796186560.389874132] [neupan_bridge]: pose=(-16.76, 2.66, 0.08) min_dist=2.720 points=751 lidar_h=0.51 v=(-0.17, 1.71)
+[INFO] [1796186562.259740634] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186562.848929160] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186562.901946017] [neupan_bridge]: pose=(-15.94, 4.62, 0.09) min_dist=2.123 points=776 lidar_h=0.51 v=(-0.02, 0.04)
+[INFO] [1796186564.345808261] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186564.861985348] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186564.975803200] [neupan_bridge]: pose=(-16.17, 5.70, 0.08) min_dist=2.354 points=793 lidar_h=0.51 v=(0.13, 0.13)
+[INFO] [1796186566.453528738] [neupan_bridge]: external reference path (12 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186567.018361026] [neupan_bridge]: pose=(-14.90, 7.10, 0.08) min_dist=1.767 points=832 lidar_h=0.51 v=(-0.46, 1.43)
+[INFO] [1796186568.186414564] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186568.625603943] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186569.140410612] [neupan_bridge]: pose=(-15.79, 8.72, 0.08) min_dist=3.619 points=819 lidar_h=0.51 v=(0.67, -0.10)
+[INFO] [1796186570.962932300] [neupan_bridge]: >>> arrived (distance 0.27 m)
+[INFO] [1796186571.639513601] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186571.707250813] [neupan_bridge]: pose=(-13.02, 8.92, 0.08) min_dist=3.149 points=793 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186573.832942420] [neupan_bridge]: pose=(-14.69, 10.39, 0.07) min_dist=4.138 points=824 lidar_h=0.51 v=(-0.73, 0.92)
+[INFO] [1796186574.191792136] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186574.661581333] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186575.879702261] [neupan_bridge]: pose=(-14.43, 11.00, 0.08) min_dist=3.530 points=876 lidar_h=0.51 v=(1.48, 0.42)
+[INFO] [1796186577.204823027] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186577.277766295] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186577.941087129] [neupan_bridge]: pose=(-12.16, 11.65, 0.08) min_dist=2.879 points=887 lidar_h=0.51 v=(0.38, -1.06)
+[INFO] [1796186579.951803995] [neupan_bridge]: pose=(-10.36, 9.32, 0.07) min_dist=1.338 points=821 lidar_h=0.51 v=(0.77, -0.78)
+[INFO] [1796186580.197464748] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186580.296203397] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186581.940789223] [neupan_bridge]: pose=(-9.52, 10.51, 0.07) min_dist=1.514 points=834 lidar_h=0.51 v=(0.75, 0.98)
+[INFO] [1796186582.436972528] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186583.140232767] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186584.019188459] [neupan_bridge]: pose=(-8.70, 10.79, 0.06) min_dist=1.567 points=831 lidar_h=0.51 v=(0.97, -0.92)
+[INFO] [1796186584.705208273] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186585.299863735] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186586.068159310] [neupan_bridge]: pose=(-7.58, 10.38, 0.07) min_dist=1.024 points=847 lidar_h=0.51 v=(1.25, 0.47)
+[INFO] [1796186587.222169255] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186587.821134187] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186588.153526544] [neupan_bridge]: pose=(-5.80, 10.94, 0.07) min_dist=1.557 points=808 lidar_h=0.51 v=(0.50, 0.35)
+[INFO] [1796186589.398907065] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186590.181497445] [neupan_bridge]: external reference path (16 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186590.239650693] [neupan_bridge]: pose=(-4.37, 11.35, 0.08) min_dist=0.724 points=818 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186592.298244854] [neupan_bridge]: pose=(-5.14, 9.45, 0.07) min_dist=0.834 points=636 lidar_h=0.51 v=(0.43, -1.46)
+[INFO] [1796186593.015713359] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186593.800956780] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186594.407159429] [neupan_bridge]: pose=(-4.61, 8.47, 0.07) min_dist=1.101 points=602 lidar_h=0.51 v=(0.88, 0.21)
+[INFO] [1796186595.846204475] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186596.695209966] [neupan_bridge]: external reference path (6 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186596.764354771] [neupan_bridge]: pose=(-2.45, 8.74, 0.08) min_dist=0.596 points=757 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186598.797362514] [neupan_bridge]: pose=(-4.71, 8.92, 0.08) min_dist=0.727 points=739 lidar_h=0.51 v=(-1.16, 1.12)
+[INFO] [1796186600.878762788] [neupan_bridge]: pose=(-4.51, 11.24, 0.10) min_dist=0.662 points=751 lidar_h=0.51 v=(1.69, 0.32)
+[INFO] [1796186601.835368316] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186601.881266385] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186602.006288963] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186602.028341798] [neupan_bridge]: external reference path (4 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186602.319456440] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186602.468256800] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186602.874920078] [neupan_bridge]: pose=(-2.64, 11.67, 0.09) min_dist=1.090 points=755 lidar_h=0.51 v=(0.69, -0.68)
+[INFO] [1796186604.862615696] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186605.130769767] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186605.201927870] [neupan_bridge]: pose=(0.04, 10.50, 0.09) min_dist=1.739 points=853 lidar_h=0.51 v=(-0.00, 0.04)
+[INFO] [1796186607.143530456] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186607.949888896] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186608.007351154] [neupan_bridge]: pose=(0.46, 12.36, 0.09) min_dist=2.162 points=715 lidar_h=0.51 v=(0.04, -0.01)
+[INFO] [1796186609.845883904] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186610.867606429] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186610.939533864] [neupan_bridge]: pose=(2.52, 12.46, 0.09) min_dist=2.070 points=723 lidar_h=0.51 v=(0.04, 0.04)
+[INFO] [1796186612.426047638] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186613.144726099] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186613.191189093] [neupan_bridge]: pose=(3.93, 12.80, 0.10) min_dist=1.725 points=847 lidar_h=0.51 v=(0.04, -0.02)
+[INFO] [1796186614.668925367] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186614.717113443] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186615.218616882] [neupan_bridge]: pose=(5.28, 12.88, 0.10) min_dist=1.459 points=703 lidar_h=0.51 v=(-0.77, -0.77)
+[INFO] [1796186616.965221394] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186617.672286528] [neupan_bridge]: external reference path (5 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186617.732051921] [neupan_bridge]: pose=(4.83, 10.61, 0.10) min_dist=1.036 points=887 lidar_h=0.51 v=(0.04, 0.04)
+[INFO] [1796186617.876410713] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186617.916827565] [neupan_bridge]: external reference path (5 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186619.803062710] [neupan_bridge]: pose=(5.48, 12.42, 0.10) min_dist=0.955 points=686 lidar_h=0.51 v=(1.46, 0.53)
+[INFO] [1796186621.798983390] [neupan_bridge]: pose=(7.89, 12.32, 0.10) min_dist=0.742 points=767 lidar_h=0.51 v=(-0.22, -0.28)
+[INFO] [1796186621.944855413] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186623.199522600] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186623.860644758] [neupan_bridge]: pose=(8.00, 12.26, 0.10) min_dist=0.807 points=770 lidar_h=0.51 v=(1.11, -0.19)
+[INFO] [1796186625.120342185] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186626.314203498] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186626.396042770] [neupan_bridge]: pose=(10.01, 12.31, 0.10) min_dist=2.181 points=877 lidar_h=0.51 v=(-0.00, -0.04)
+[INFO] [1796186628.096966864] [neupan_bridge]: >>> arrived (distance 0.29 m)
+[INFO] [1796186628.954942638] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186629.028773642] [neupan_bridge]: pose=(10.15, 10.85, 0.10) min_dist=1.857 points=807 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186630.498731459] [neupan_bridge]: >>> arrived (distance 0.28 m)
+[INFO] [1796186630.573713319] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186631.082987418] [neupan_bridge]: pose=(11.35, 10.36, 0.10) min_dist=0.718 points=738 lidar_h=0.51 v=(-0.13, 0.78)
+[INFO] [1796186633.038074400] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186633.939807883] [neupan_bridge]: external reference path (5 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186634.004081616] [neupan_bridge]: pose=(12.30, 12.73, 0.10) min_dist=0.854 points=736 lidar_h=0.51 v=(-0.04, -0.04)
+[INFO] [1796186636.056602176] [neupan_bridge]: pose=(11.01, 10.74, 0.10) min_dist=1.014 points=700 lidar_h=0.51 v=(0.49, -1.67)
+[INFO] [1796186637.943040372] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796186638.050780745] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186638.112378393] [neupan_bridge]: pose=(13.50, 9.34, 0.09) min_dist=0.746 points=694 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186640.181141336] [neupan_bridge]: pose=(15.24, 9.83, 0.07) min_dist=1.444 points=736 lidar_h=0.51 v=(-0.13, 1.64)
+[INFO] [1796186641.928961905] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796186642.880884082] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186642.972935463] [neupan_bridge]: pose=(14.73, 12.11, 0.07) min_dist=0.976 points=782 lidar_h=0.51 v=(0.04, -0.04)
+[INFO] [1796186645.035408755] [neupan_bridge]: pose=(16.74, 11.17, 0.07) min_dist=2.747 points=803 lidar_h=0.51 v=(0.94, -0.65)
+[INFO] [1796186645.327836294] [neupan_bridge]: >>> arrived (distance 0.34 m)
+[INFO] [1796186646.621952080] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186647.069665552] [neupan_bridge]: pose=(17.35, 10.94, 0.07) min_dist=2.132 points=859 lidar_h=0.51 v=(0.69, -0.69)
+[INFO] [1796186648.013605250] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186648.978810972] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186649.082742711] [neupan_bridge]: pose=(18.30, 10.33, 0.07) min_dist=1.184 points=813 lidar_h=0.51 v=(-0.13, -0.13)
+[INFO] [1796186651.131004365] [neupan_bridge]: pose=(15.95, 9.52, 0.08) min_dist=2.217 points=697 lidar_h=0.51 v=(-1.63, -0.57)
+[INFO] [1796186653.157285014] [neupan_bridge]: pose=(12.58, 8.20, 0.08) min_dist=1.439 points=748 lidar_h=0.51 v=(-1.68, -0.51)
+[INFO] [1796186655.196052951] [neupan_bridge]: pose=(9.32, 6.99, 0.07) min_dist=1.466 points=796 lidar_h=0.51 v=(-1.50, -0.51)
+[INFO] [1796186655.973938315] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186656.727293178] [neupan_bridge]: external reference path (5 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186657.251459626] [neupan_bridge]: pose=(8.21, 6.40, 0.07) min_dist=1.979 points=602 lidar_h=0.51 v=(0.84, -0.76)
+[INFO] [1796186659.303874349] [neupan_bridge]: pose=(10.75, 4.57, 0.06) min_dist=0.832 points=810 lidar_h=0.51 v=(1.51, -0.46)
+[INFO] [1796186661.314022306] [neupan_bridge]: pose=(14.03, 4.34, 0.06) min_dist=1.116 points=743 lidar_h=0.51 v=(1.75, -0.21)
+[INFO] [1796186662.365231750] [neupan_bridge]: >>> arrived (distance 0.30 m)
+[INFO] [1796186662.507684614] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186663.387039260] [neupan_bridge]: pose=(15.60, 3.99, 0.07) min_dist=2.647 points=641 lidar_h=0.51 v=(-0.58, -1.48)
+[INFO] [1796186665.385071827] [neupan_bridge]: pose=(15.80, 0.65, 0.08) min_dist=3.687 points=591 lidar_h=0.51 v=(0.09, -1.74)
+[INFO] [1796186667.437981297] [neupan_bridge]: pose=(16.30, -2.88, 0.08) min_dist=3.186 points=624 lidar_h=0.51 v=(0.14, -1.77)
+[INFO] [1796186669.452421814] [neupan_bridge]: pose=(16.82, -6.32, 0.08) min_dist=2.659 points=814 lidar_h=0.51 v=(0.13, -1.75)
+[INFO] [1796186671.500293077] [neupan_bridge]: pose=(17.36, -9.79, 0.08) min_dist=2.128 points=709 lidar_h=0.51 v=(0.12, -1.66)
+[INFO] [1796186672.299968615] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186672.415064231] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186673.564888159] [neupan_bridge]: pose=(17.01, -11.56, 0.08) min_dist=2.963 points=774 lidar_h=0.51 v=(-0.97, -1.22)
+[INFO] [1796186674.483495787] [neupan_bridge]: >>> arrived (distance 0.32 m)
+[INFO] [1796186675.415178312] [neupan_bridge]: external reference path (8 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186675.556325073] [neupan_bridge]: pose=(16.22, -12.77, 0.08) min_dist=1.789 points=899 lidar_h=0.51 v=(0.13, -0.13)
+[INFO] [1796186677.389391805] [neupan_bridge]: >>> arrived (distance 0.26 m)
+[INFO] [1796186678.194312389] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186678.301276610] [neupan_bridge]: pose=(18.23, -13.10, 0.08) min_dist=1.260 points=806 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186680.365249296] [neupan_bridge]: pose=(16.30, -11.46, 0.07) min_dist=3.069 points=700 lidar_h=0.51 v=(-1.14, 1.38)
+[INFO] [1796186682.389736092] [neupan_bridge]: pose=(13.74, -8.98, 0.07) min_dist=2.509 points=680 lidar_h=0.51 v=(-1.17, 1.28)
+[INFO] [1796186683.962422106] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186684.323523996] [neupan_bridge]: external reference path (3 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186684.415141476] [neupan_bridge]: pose=(11.57, -6.85, 0.07) min_dist=0.625 points=647 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186686.437355198] [neupan_bridge]: pose=(9.63, -5.33, 0.06) min_dist=0.669 points=752 lidar_h=0.51 v=(-1.53, 0.67)
+[INFO] [1796186687.490433126] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796186687.716400109] [neupan_bridge]: external reference path (12 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186688.471907942] [neupan_bridge]: pose=(8.00, -3.91, 0.06) min_dist=0.811 points=619 lidar_h=0.51 v=(-0.11, 1.25)
+[INFO] [1796186690.485834241] [neupan_bridge]: pose=(6.79, -1.53, 0.06) min_dist=1.100 points=541 lidar_h=0.51 v=(-1.33, 1.19)
+[INFO] [1796186692.527952223] [neupan_bridge]: pose=(4.36, 1.18, 0.06) min_dist=0.991 points=698 lidar_h=0.51 v=(-1.07, 1.36)
+[INFO] [1796186694.303292196] [neupan_bridge]: >>> arrived (distance 0.33 m)
+[INFO] [1796186695.178871451] [neupan_bridge]: external reference path (5 waypoints); automatic replanning is suspended until the next goal
+[INFO] [1796186695.250816978] [neupan_bridge]: pose=(2.39, 3.30, 0.06) min_dist=1.632 points=840 lidar_h=0.51 v=(-0.04, 0.04)
+[INFO] [1796186697.274604892] [neupan_bridge]: pose=(1.02, 5.17, 0.06) min_dist=0.558 points=744 lidar_h=0.51 v=(-0.56, 1.12)

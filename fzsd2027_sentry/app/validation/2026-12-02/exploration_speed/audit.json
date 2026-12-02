@@ -1,0 +1,29 @@
+{
+  "all": {
+    "sim_seconds": 599.967,
+    "fraction_speed_below_012": 0.6043549061865072,
+    "mean_speed": 0.2826967305365745,
+    "median_moving_speed": 0.8105138407625351
+  },
+  "first195sim": {
+    "sim_seconds": 194.985,
+    "fraction_speed_below_012": 0.40499012744570173,
+    "mean_speed": 0.39852626694929977,
+    "median_moving_speed": 0.7690719952289562
+  },
+  "last150sim": {
+    "sim_seconds": 150.03499999999997,
+    "fraction_speed_below_012": 0.9394208018129103,
+    "mean_speed": 0.04089531353704476,
+    "median_moving_speed": 0.7147714840282375
+  },
+  "stopped_spans_over_02": 84,
+  "median_stopped_span": 1.7264999999999944,
+  "source": "validation/2026-12-02/exploration_complete_v3.csv",
+  "controller_tests": {
+    "passed": 70,
+    "new_handoff_cases": 18,
+    "log": "controller_tests.log"
+  },
+  "physical_validation_of_new_controller": false
+}

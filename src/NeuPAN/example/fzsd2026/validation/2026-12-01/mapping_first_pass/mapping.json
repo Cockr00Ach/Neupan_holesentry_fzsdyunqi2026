@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "phases": {
+    "exploration": {
+      "mode": "exploring",
+      "known_area": 370.428,
+      "known_fraction": 0.30869,
+      "goals_sent": 10,
+      "goal": [
+        3.625000352039933,
+        2.2750002574175596
+      ],
+      "reason": "following_frontier_route",
+      "metres": 20.0,
+      "known_area_growth": 306.76
+    },
+    "pause": {
+      "passed": true,
+      "speed": 0.08
+    },
+    "manual": {
+      "passed": true,
+      "goal": [
+        1.744186854108467,
+        1.40181927512151
+      ]
+    },
+    "resume": {
+      "passed": true,
+      "metres": 3.03
+    },
+    "save": {
+      "passed": true,
+      "yaml": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/generated/mapping_validation_36a57d13.yaml"
+    }
+  },
+  "metrics": {
+    "goal": [
+      4.553558450607984,
+      1.510176041183044
+    ],
+    "sim_seconds": 95.89,
+    "metres": 24.23,
+    "min_static_clearance": 0.548,
+    "min_peer_clearance": 100.0,
+    "cruise_speed": 0.77,
+    "command_reversals": 0,
+    "solve_ms_p95": 48.9,
+    "max_tilt_degrees": 0.0,
+    "map_guard_interventions": 0
+  },
+  "exploration": {
+    "mode": "idle",
+    "known_area": 392.72,
+    "known_fraction": 0.32727,
+    "goals_sent": 13,
+    "goal": null,
+    "reason": "stopped_by_user"
+  }
+}

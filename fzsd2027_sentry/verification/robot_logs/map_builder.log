@@ -1,0 +1,3 @@
+[INFO] [1796206017.003807884] [neupan_map_builder]: map builder ready: 800x600 cells @ 0.05 m, origin [-20. -15.]; waiting for classified /neupan_mapping_observations endpoints
+[WARN] [1796206017.487042890] [neupan_map_builder]: waiting for /neupan_mapping_observations; unknown space is retained (no 3D projected-ray fallback)
+[map] saved on exit: /home/baymaxwish/fzsd2027_sentry/verification/mock_mapping/robot_mapping_latest.pgm / /home/baymaxwish/fzsd2027_sentry/verification/mock_mapping/robot_mapping_latest.yaml

@@ -1,0 +1,10 @@
+command_topic: /red_standard_robot1/cmd_vel
+command_timeout: 0.25
+mapping_size:
+- 40.0
+- 30.0
+mapping_center:
+- 0.0
+- 0.0
+web_port: 8088
+mapping_output: app/map/generated/robot_mapping_latest

@@ -50,7 +50,9 @@ class LocalGrid:
         self.min_height = float(min_height)
         self.max_height = float(max_height)
 
-        self.last_seen = np.full(self.height * self.width, -1e9, dtype=np.float32)
+        # Wall-clock stamps are near 1.8e9 seconds. float32 quantises those
+        # values by roughly 128 seconds and cannot implement a 6-second decay.
+        self.last_seen = np.full(self.height * self.width, -1e9, dtype=np.float64)
         self._stamp = 0.0
         self._version = 0
         self._infl_cache = {}
@@ -90,7 +92,7 @@ class LocalGrid:
         if not np.any(valid):
             return
         idx = gy[valid] * self.width + gx[valid]
-        np.maximum.at(self.last_seen, idx, np.float32(self._stamp))
+        np.maximum.at(self.last_seen, idx, self._stamp)
         self._version += 1
 
     # ------------------------------------------------------------------ #

@@ -1,0 +1,3 @@
+[INFO] [1796149945.067059388] [nav_subscriber]: subscriber for /red_standard_robot1/cmd_vel initialized.
+[INFO] [1796149955.075779993] [nav_subscriber]: subscriber for /red_standard_robot1/cmd_vel shutting down.
+{"readonly":true,"serial_opened":false,"topic":"/neupan_comm_test/cmd_vel","seconds":10.0008655,"observed_frames":539,"successful_original_reads":1894,"last_original":{"vx":0,"vy":0,"wz":0},"original_values_seen":[{"vx":0,"vy":0,"wz":0},{"vx":0.8,"vy":-0.3,"wz":0.2},{"vx":-0.2,"vy":0.6,"wz":-0.4},{"vx":2.5,"vy":0,"wz":0},{"vx":0,"vy":0,"wz":0},{"vx":0.5,"vy":-0.4,"wz":0.3},{"vx":0,"vy":0,"wz":0}],"original_values_truncated":false}

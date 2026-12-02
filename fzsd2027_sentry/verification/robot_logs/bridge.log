@@ -1,0 +1,28 @@
+[INFO] [1796206019.102555817] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2027_sentry/app/../config/planner_robot.yaml
+[INFO] [1796206019.186405956] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796206019.186714449] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.50x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796206019.236954788] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796206019.270703993] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (0.0, 0.0)
+[INFO] [1796206019.589161956] [neupan_bridge]: new goal (1.00, 0.00, 0.00)
+[INFO] [1796206019.596619424] [neupan_bridge]: reference path rebuilt (new goal, local A*): 4 waypoints
+[INFO] [1796206020.020418519] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.198328290] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.246576786] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.279468878] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.320088724] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.360688177] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.400750893] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.446367457] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.482114486] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.522319331] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.563066360] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.603525989] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.647037650] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.684646252] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.725186898] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.765810027] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.806203236] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.846504463] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.887868338] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.927784036] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796206021.967972467] [neupan_bridge]: cancelled: goal cleared, robot stopped

@@ -1,0 +1,112 @@
+{
+  "benchmark": "offline crossing moving box; current point cloud only, no actor velocity supplied to controller",
+  "robot_start": [
+    -5.0,
+    0.0,
+    0.0
+  ],
+  "goal": [
+    5.0,
+    0.0,
+    0.0
+  ],
+  "robot_and_box_size": [
+    0.6,
+    0.5,
+    0.5
+  ],
+  "actor_x": 0.0,
+  "actor_start_ys": [
+    -2.4,
+    -2.0,
+    -2.8
+  ],
+  "actor_speed_y": 0.8,
+  "actor_stop_y": 2.4,
+  "sim_dt": 0.05,
+  "maximum_steps": 600,
+  "maximum_sim_seconds": 30.0,
+  "arrival_radius": 0.35,
+  "velocity_limit": 2.0,
+  "velocity_filter_tau": 0.1,
+  "acceleration_limit_per_axis": 2.0,
+  "final_approach": {
+    "distance_threshold": 1.5,
+    "cap_expression": "min(.55,max(.15,.9*distance))"
+  },
+  "adaptive_reference_speed": {
+    "base": 2.0,
+    "minimum": 0.6,
+    "slowdown_distance": 0.8
+  },
+  "pgm": {
+    "inflation_radius": 0.75,
+    "waypoint_interval": 0.35,
+    "known_surface_radius": 5.0,
+    "known_surface_height": 0.25
+  },
+  "static_guard": {
+    "footprint_radius": 0.4705124837953327,
+    "reaction_time": 0.15,
+    "braking_acceleration": 1.5
+  },
+  "visible_faces": {
+    "x_face_y_samples": 11,
+    "y_face_x_samples": 13,
+    "height_samples": [
+      0.12,
+      0.28,
+      0.44
+    ]
+  },
+  "unknown_expansion": {
+    "padding_values": [
+      0.0,
+      0.25,
+      0.35,
+      0.45
+    ],
+    "distance_above": 0.2,
+    "height_range": [
+      0.1,
+      0.7
+    ],
+    "voxel_xy": 0.12,
+    "directions": 8,
+    "virtual_height": 0.25
+  },
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "random_seed_per_run": 0,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "torch": "2.13.0",
+    "cvxpy": "1.7.5",
+    "cvxpylayers": "0.1.9",
+    "diffcp": "1.1.9",
+    "ecos": "2.0.14",
+    "gctl": "1.2",
+    "PyYAML": "5.4.1",
+    "Pillow": "9.0.1",
+    "rich": "15.0.0",
+    "dill": "0.4.1",
+    "colorama": "0.4.4",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.5.1"
+  },
+  "python": "3.10.12",
+  "source_sha256": {
+    "example/fzsd2026/global_planner.py": "2eb7a0cc155cb33a5ecc44f60ce6807df885444b1a9dd30c348ec8deeebfd4a1",
+    "example/fzsd2026/planner.yaml": "dceb861615b5473897e6b2089130e7eb465ad682feb25acef7c190bf733b27f2",
+    "neupan/neupan.py": "b61e0d1c877b2a16dc3d2e65c69cc72b6b5dd5bc0b5162800bb3704b7bacaeab",
+    "neupan/robot/robot.py": "9e322894db9e00c97f4dddeeaf081f4a24054ca3969b6ca9e5c258f57bfb557a",
+    "neupan/blocks/pan.py": "68fee3f5cf5624455ee438b0078107a8d6dc2885785d7ccefbafacd1834e18b7",
+    "neupan/blocks/initial_path.py": "733653c9e379ec1d6b05903f8924f7c96483e38b7f3b1828a2d75095e527ef82",
+    "neupan/blocks/nrmp.py": "d2343a569f85446e3fde9e76bb067ae99d1d533c29407844a1641621872564d1",
+    "neupan/blocks/dune.py": "29d2145547d9f1fbe4e69bb60c61003cc87309b41381e6b5630855e14b71b8a0"
+  },
+  "git_head": "64131137053c9cd534e69b5c1242f881c255c0f8",
+  "saved_map_semantics": "Only occupancy probability < free_thresh is traversable; unknown gray is blocked. The arena snapshot is black/white, so this correction does not change these recorded runs.",
+  "runtime_snapshot": "runtime_snapshot contains the exact Python NeuPAN package and GlobalPlanner used by the standalone replay; no repository import or ROS dependency is needed."
+}

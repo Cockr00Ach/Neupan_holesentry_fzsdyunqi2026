@@ -1,0 +1,1 @@
+Initial lifecycle test passed. Browser navigation introduced an additional pause during resume; a stale bridge progress timer triggered unsolicited lateral recovery after long pause. External-route ownership and timers fixed, next run validates final implementation without UI interference.

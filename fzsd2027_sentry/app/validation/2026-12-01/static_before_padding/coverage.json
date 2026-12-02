@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "legs": [
+    {
+      "goal": [
+        15,
+        0
+      ],
+      "sim_seconds": 18.56,
+      "metres": 29.92,
+      "min_static_clearance": 2.15,
+      "min_peer_clearance": 4.5,
+      "cruise_speed": 1.78,
+      "command_reversals": 0,
+      "solve_ms_p95": 47.2,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        11
+      ],
+      "sim_seconds": 9.8,
+      "metres": 11.79,
+      "min_static_clearance": 0.502,
+      "min_peer_clearance": 0.392,
+      "cruise_speed": 1.43,
+      "command_reversals": 0,
+      "solve_ms_p95": 58.0,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 1,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        11
+      ],
+      "sim_seconds": 20.0,
+      "metres": 31.4,
+      "min_static_clearance": 0.575,
+      "min_peer_clearance": 5.195,
+      "cruise_speed": 1.92,
+      "command_reversals": 0,
+      "solve_ms_p95": 44.5,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        -11
+      ],
+      "sim_seconds": 14.37,
+      "metres": 21.94,
+      "min_static_clearance": 0.99,
+      "min_peer_clearance": 29.367,
+      "cruise_speed": 1.73,
+      "command_reversals": 0,
+      "solve_ms_p95": 44.2,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        -11
+      ],
+      "sim_seconds": 18.9,
+      "metres": 30.2,
+      "min_static_clearance": 0.618,
+      "min_peer_clearance": 5.65,
+      "cruise_speed": 1.93,
+      "command_reversals": 0,
+      "solve_ms_p95": 42.9,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        0
+      ],
+      "sim_seconds": 9.77,
+      "metres": 12.37,
+      "min_static_clearance": 2.629,
+      "min_peer_clearance": 0.62,
+      "cruise_speed": 1.62,
+      "command_reversals": 0,
+      "solve_ms_p95": 43.0,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        0
+      ],
+      "sim_seconds": 17.54,
+      "metres": 30.04,
+      "min_static_clearance": 2.095,
+      "min_peer_clearance": 4.211,
+      "cruise_speed": 1.94,
+      "command_reversals": 0,
+      "solve_ms_p95": 43.9,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        10
+      ],
+      "sim_seconds": 7.15,
+      "metres": 9.55,
+      "min_static_clearance": 1.167,
+      "min_peer_clearance": 29.367,
+      "cruise_speed": 1.74,
+      "command_reversals": 0,
+      "solve_ms_p95": 43.0,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        -10
+      ],
+      "sim_seconds": 24.61,
+      "metres": 36.84,
+      "min_static_clearance": 0.576,
+      "min_peer_clearance": 2.841,
+      "cruise_speed": 1.85,
+      "command_reversals": 0,
+      "solve_ms_p95": 44.5,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 2,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        -10
+      ],
+      "sim_seconds": 19.72,
+      "metres": 31.16,
+      "min_static_clearance": 0.547,
+      "min_peer_clearance": 4.183,
+      "cruise_speed": 1.91,
+      "command_reversals": 0,
+      "solve_ms_p95": 42.8,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        10
+      ],
+      "sim_seconds": 25.84,
+      "metres": 37.26,
+      "min_static_clearance": 0.613,
+      "min_peer_clearance": 3.638,
+      "cruise_speed": 1.78,
+      "command_reversals": 0,
+      "solve_ms_p95": 43.9,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        0
+      ],
+      "sim_seconds": 20.28,
+      "metres": 31.86,
+      "min_static_clearance": 0.569,
+      "min_peer_clearance": 3.655,
+      "cruise_speed": 1.85,
+      "command_reversals": 0,
+      "solve_ms_p95": 43.0,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    }
+  ],
+  "blue_robots": {
+    "blue_standard_robot1": {
+      "metres": 0.0,
+      "min_static_clearance": 4.36,
+      "max_tilt_degrees": 0.0
+    },
+    "blue_standard_robot2": {
+      "metres": 0.0,
+      "min_static_clearance": 1.795,
+      "max_tilt_degrees": 0.0
+    }
+  },
+  "blue_pair_clearance": 9.5
+}

@@ -1,0 +1,119 @@
+[INFO] [launch]: All log files can be found below /home/baymaxwish/.ros/log/2026-12-02-18-08-59-092944-baymaxwish-Lenovo-Legion-R7000P2021-17746
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [create-1]: process started with pid [17768]
+[INFO] [rmua19_robot_base-2]: process started with pid [17770]
+[INFO] [robot_state_publisher-3]: process started with pid [17772]
+[INFO] [parameter_bridge-4]: process started with pid [17774]
+[INFO] [create-5]: process started with pid [17776]
+[INFO] [rmua19_robot_base-6]: process started with pid [17778]
+[INFO] [robot_state_publisher-7]: process started with pid [17780]
+[INFO] [parameter_bridge-8]: process started with pid [17782]
+[INFO] [create-9]: process started with pid [17784]
+[INFO] [rmua19_robot_base-10]: process started with pid [17786]
+[INFO] [robot_state_publisher-11]: process started with pid [17788]
+[INFO] [parameter_bridge-12]: process started with pid [17790]
+[robot_state_publisher-7] [INFO] [1796206139.432644294] [blue_standard_robot1.robot_state_publisher]: got segment armor_0
+[robot_state_publisher-7] [INFO] [1796206139.432767913] [blue_standard_robot1.robot_state_publisher]: got segment armor_1
+[robot_state_publisher-7] [INFO] [1796206139.432788028] [blue_standard_robot1.robot_state_publisher]: got segment armor_2
+[robot_state_publisher-7] [INFO] [1796206139.432803183] [blue_standard_robot1.robot_state_publisher]: got segment armor_3
+[robot_state_publisher-7] [INFO] [1796206139.432816662] [blue_standard_robot1.robot_state_publisher]: got segment armor_support_frame_0
+[robot_state_publisher-7] [INFO] [1796206139.432830351] [blue_standard_robot1.robot_state_publisher]: got segment armor_support_frame_1
+[robot_state_publisher-3] [INFO] [1796206139.433506414] [red_standard_robot1.robot_state_publisher]: got segment armor_0
+[robot_state_publisher-3] [INFO] [1796206139.433638763] [red_standard_robot1.robot_state_publisher]: got segment armor_1
+[robot_state_publisher-3] [INFO] [1796206139.433663137] [red_standard_robot1.robot_state_publisher]: got segment armor_2
+[robot_state_publisher-3] [INFO] [1796206139.433679410] [red_standard_robot1.robot_state_publisher]: got segment armor_3
+[robot_state_publisher-3] [INFO] [1796206139.433715658] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_0
+[robot_state_publisher-3] [INFO] [1796206139.433731302] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_1
+[robot_state_publisher-3] [INFO] [1796206139.433744293] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_2
+[robot_state_publisher-3] [INFO] [1796206139.433758401] [red_standard_robot1.robot_state_publisher]: got segment armor_support_frame_3
+[robot_state_publisher-3] [INFO] [1796206139.433770762] [red_standard_robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-3] [INFO] [1796206139.433783962] [red_standard_robot1.robot_state_publisher]: got segment chassis
+[robot_state_publisher-3] [INFO] [1796206139.433796673] [red_standard_robot1.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-3] [INFO] [1796206139.433809734] [red_standard_robot1.robot_state_publisher]: got segment front_mid360
+[robot_state_publisher-3] [INFO] [1796206139.433822934] [red_standard_robot1.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-3] [INFO] [1796206139.433836413] [red_standard_robot1.robot_state_publisher]: got segment gimbal_pitch
+[robot_state_publisher-3] [INFO] [1796206139.433849753] [red_standard_robot1.robot_state_publisher]: got segment gimbal_yaw
+[robot_state_publisher-3] [INFO] [1796206139.433862534] [red_standard_robot1.robot_state_publisher]: got segment light_indicator
+[robot_state_publisher-3] [INFO] [1796206139.433875943] [red_standard_robot1.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-3] [INFO] [1796206139.433889213] [red_standard_robot1.robot_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-3] [INFO] [1796206139.433902203] [red_standard_robot1.robot_state_publisher]: got segment speed_monitor
+[create-1] [INFO] [1796206139.434009829] [ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-7] [INFO] [1796206139.436139216] [blue_standard_robot1.robot_state_publisher]: got segment armor_support_frame_2
+[robot_state_publisher-7] [INFO] [1796206139.436176231] [blue_standard_robot1.robot_state_publisher]: got segment armor_support_frame_3
+[robot_state_publisher-7] [INFO] [1796206139.436190898] [blue_standard_robot1.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-7] [INFO] [1796206139.436204307] [blue_standard_robot1.robot_state_publisher]: got segment chassis
+[robot_state_publisher-7] [INFO] [1796206139.436218625] [blue_standard_robot1.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-7] [INFO] [1796206139.436230987] [blue_standard_robot1.robot_state_publisher]: got segment front_mid360
+[robot_state_publisher-7] [INFO] [1796206139.436244396] [blue_standard_robot1.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-7] [INFO] [1796206139.436270657] [blue_standard_robot1.robot_state_publisher]: got segment gimbal_pitch
+[robot_state_publisher-7] [INFO] [1796206139.436283926] [blue_standard_robot1.robot_state_publisher]: got segment gimbal_yaw
+[robot_state_publisher-7] [INFO] [1796206139.436294891] [blue_standard_robot1.robot_state_publisher]: got segment light_indicator
+[robot_state_publisher-7] [INFO] [1796206139.436306904] [blue_standard_robot1.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-7] [INFO] [1796206139.436319685] [blue_standard_robot1.robot_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-7] [INFO] [1796206139.436330720] [blue_standard_robot1.robot_state_publisher]: got segment speed_monitor
+[create-5] [INFO] [1796206139.438117536] [ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-11] [INFO] [1796206139.441551625] [blue_standard_robot2.robot_state_publisher]: got segment armor_0
+[robot_state_publisher-11] [INFO] [1796206139.441729441] [blue_standard_robot2.robot_state_publisher]: got segment armor_1
+[robot_state_publisher-11] [INFO] [1796206139.441755771] [blue_standard_robot2.robot_state_publisher]: got segment armor_2
+[robot_state_publisher-11] [INFO] [1796206139.441768133] [blue_standard_robot2.robot_state_publisher]: got segment armor_3
+[robot_state_publisher-11] [INFO] [1796206139.441781542] [blue_standard_robot2.robot_state_publisher]: got segment armor_support_frame_0
+[robot_state_publisher-11] [INFO] [1796206139.441794323] [blue_standard_robot2.robot_state_publisher]: got segment armor_support_frame_1
+[robot_state_publisher-11] [INFO] [1796206139.441807803] [blue_standard_robot2.robot_state_publisher]: got segment armor_support_frame_2
+[robot_state_publisher-11] [INFO] [1796206139.441819606] [blue_standard_robot2.robot_state_publisher]: got segment armor_support_frame_3
+[robot_state_publisher-11] [INFO] [1796206139.441830082] [blue_standard_robot2.robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-11] [INFO] [1796206139.441872685] [blue_standard_robot2.robot_state_publisher]: got segment chassis
+[robot_state_publisher-11] [INFO] [1796206139.441886374] [blue_standard_robot2.robot_state_publisher]: got segment front_left_wheel
+[robot_state_publisher-11] [INFO] [1796206139.441898387] [blue_standard_robot2.robot_state_publisher]: got segment front_mid360
+[robot_state_publisher-11] [INFO] [1796206139.441909771] [blue_standard_robot2.robot_state_publisher]: got segment front_right_wheel
+[robot_state_publisher-11] [INFO] [1796206139.441932749] [blue_standard_robot2.robot_state_publisher]: got segment gimbal_pitch
+[robot_state_publisher-11] [INFO] [1796206139.441944971] [blue_standard_robot2.robot_state_publisher]: got segment gimbal_yaw
+[robot_state_publisher-11] [INFO] [1796206139.441957263] [blue_standard_robot2.robot_state_publisher]: got segment light_indicator
+[robot_state_publisher-11] [INFO] [1796206139.441968787] [blue_standard_robot2.robot_state_publisher]: got segment rear_left_wheel
+[robot_state_publisher-11] [INFO] [1796206139.441979053] [blue_standard_robot2.robot_state_publisher]: got segment rear_right_wheel
+[robot_state_publisher-11] [INFO] [1796206139.442001053] [blue_standard_robot2.robot_state_publisher]: got segment speed_monitor
+[create-9] [INFO] [1796206139.456677054] [ros_gz_sim]: Requesting list of world names.
+[create-1] [INFO] [1796206139.735077503] [ros_gz_sim]: Requested creation of entity.
+[create-1] [INFO] [1796206139.735129535] [ros_gz_sim]: OK creation of entity.
+[create-9] [INFO] [1796206139.835301651] [ros_gz_sim]: Requested creation of entity.
+[create-9] [INFO] [1796206139.835351657] [ros_gz_sim]: OK creation of entity.
+[create-5] [INFO] [1796206139.835787187] [ros_gz_sim]: Requested creation of entity.
+[create-5] [INFO] [1796206139.835822456] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-1]: process has finished cleanly [pid 17768]
+[INFO] [create-9]: process has finished cleanly [pid 17784]
+[INFO] [create-5]: process has finished cleanly [pid 17776]
+[parameter_bridge-8] [INFO] [1796206140.477503286] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/blue_standard_robot1/odometry (ignition.msgs.Odometry) -> /blue_standard_robot1/chassis_odometry_gt (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.484055014] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/red_standard_robot1/odometry (ignition.msgs.Odometry) -> /red_standard_robot1/chassis_odometry_gt (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.485760675] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/blue_standard_robot2/odometry (ignition.msgs.Odometry) -> /blue_standard_robot2/chassis_odometry_gt (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.488095255] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/joint_state (ignition.msgs.Model) -> /red_standard_robot1/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.489914128] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/image (ignition.msgs.Image) -> /red_standard_robot1/front_industrial_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.492396212] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_mid360/sensor/front_mid360_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /red_standard_robot1/livox/lidar (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.492578288] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot2/joint_state (ignition.msgs.Model) -> /blue_standard_robot2/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.494793719] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot2/link/front_industrial_camera/sensor/front_industrial_camera/image (ignition.msgs.Image) -> /blue_standard_robot2/front_industrial_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.495232251] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /red_standard_robot1/livox/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.496950344] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot2/link/front_mid360/sensor/front_mid360_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /blue_standard_robot2/livox/lidar (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796206140.497524438] [red_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/red_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/camera_info (ignition.msgs.CameraInfo) -> /red_standard_robot1/front_industrial_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.499229120] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot2/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /blue_standard_robot2/livox/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206140.501427650] [blue_standard_robot2.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot2/link/front_industrial_camera/sensor/front_industrial_camera/camera_info (ignition.msgs.CameraInfo) -> /blue_standard_robot2/front_industrial_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796206140.787018218] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot1/joint_state (ignition.msgs.Model) -> /blue_standard_robot1/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796206140.791218744] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/image (ignition.msgs.Image) -> /blue_standard_robot1/front_industrial_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796206140.794059323] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot1/link/front_mid360/sensor/front_mid360_lidar/scan/points (ignition.msgs.PointCloudPacked) -> /blue_standard_robot1/livox/lidar (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796206140.796492589] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot1/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /blue_standard_robot1/livox/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1796206140.800288315] [blue_standard_robot1.ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/blue_standard_robot1/link/front_industrial_camera/sensor/front_industrial_camera/camera_info (ignition.msgs.CameraInfo) -> /blue_standard_robot1/front_industrial_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-12] [INFO] [1796206156.003367109] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-11] [INFO] [1796206156.003425007] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rmua19_robot_base-10] [INFO] [1796206156.003491636] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rmua19_robot_base-6] [INFO] [1796206156.003791393] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1796206156.004119506] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-8] [INFO] [1796206156.004242776] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rmua19_robot_base-2] [INFO] [1796206156.004280839] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-7] [INFO] [1796206156.004322395] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1796206156.004613003] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-8]: process has finished cleanly [pid 17782]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 17774]
+[INFO] [parameter_bridge-12]: process has finished cleanly [pid 17790]
+[INFO] [robot_state_publisher-11]: process has finished cleanly [pid 17788]
+[INFO] [robot_state_publisher-7]: process has finished cleanly [pid 17780]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 17772]
+[INFO] [rmua19_robot_base-10]: process has finished cleanly [pid 17786]
+[INFO] [rmua19_robot_base-6]: process has finished cleanly [pid 17778]
+[INFO] [rmua19_robot_base-2]: process has finished cleanly [pid 17770]

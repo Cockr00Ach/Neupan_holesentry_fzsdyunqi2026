@@ -1,0 +1,70 @@
+# fzsd2027_sentry
+
+NeuPAN 哨兵导航与自主建图的独立交付目录。核心算法、权重、网页、地图、ROS 消息和修改过的仿真源码均在本目录，运行不依赖原工作区。
+
+## 先在本机运行
+
+环境：Ubuntu 22.04、ROS 2 Humble、Python 3.10。仿真另外需要 Ignition Gazebo Fortress 6。
+
+```bash
+cd fzsd2027_sentry
+python3 -m pip install --user -r requirements.txt  # 新电脑缺 Python 依赖时执行
+./setup.sh --simulation
+./run_nav.sh --rviz --headless
+```
+
+打开 `http://127.0.0.1:8088/nav`，点击目标。默认等待目标，不自动跑旧路线。
+
+```bash
+./stop_sim.sh
+./run_mapping.sh --auto --rviz       # 空图自主探索；不带 --auto 时在网页开始
+./stop_sim.sh
+./run_mapping.sh --world rmuc_2025 --rviz --gui  # RMUC 场景，等待操作
+```
+
+建图页是 `http://127.0.0.1:8088/mapping`。仿真默认 `ROS_DOMAIN_ID=42`，与默认 domain 0 的实车输入分开；日志为 `run/sim/logs/`。另开终端操作仿真 ROS 话题时先 `export ROS_DOMAIN_ID=42; source env.sh`。单独启动网页也要使用相同 domain。
+
+## 搬到实车
+
+在目标电脑重新构建，不能直接复用另一架构的 `build/` 和 `install/`：
+
+```bash
+cd fzsd2027_sentry
+python3 -m pip install --user -r requirements.txt
+./setup.sh --robot                 # 只编译实车核心所需消息；不启动仿真
+# 编辑 config/robot.yaml 和 config/robot_io.yaml
+./run_robot.sh --dry-run --check
+./run_robot.sh --dry-run           # 接真实输入，速度仅发到隔离预览话题
+```
+
+正式导航使用自己的、已经对齐的地图：
+
+```bash
+./run_robot.sh --map /绝对路径/自己的地图.yaml
+# 或在线建图：./run_robot.sh --mapping
+# 立即自主建图：./run_robot.sh --mapping --auto
+./stop_robot.sh
+```
+
+默认实车输入为 `/robot/odometry`（`nav_msgs/Odometry`）和 `/robot/lidar/points`（`sensor_msgs/PointCloud2`），输出为 `/red_standard_robot1/cmd_vel`（`geometry_msgs/Twist`）。**必须按现有定位、雷达和通信节点修改这些话题及坐标约定**，详见 [实车接入说明](docs/REAL_ROBOT.md)。实车入口不启动 Gazebo、串口、旧 Nav2 或传感器驱动。
+
+实车配置固定使用底盘速度模式，关闭仿真时钟、启动路线和重复 TF；初始速度上限 0.6 m/s，内部 MPC 限速与其匹配。仿真保留原有导航/探索速度配置。
+
+`./export.sh` 在上一级生成可直接带走的 `fzsd2027_sentry.tar.gz` 和 SHA-256 校验文件。压缩包保留源码、权重和运行地图，排除本机编译产物、PID、缓存与日志；目标电脑解压后再执行 `./setup.sh --robot`。直接复制整个目录后，setup 也会检查位置/CPU 架构变化并重建本目录的生成产物。
+
+## 内容与验证
+
+| 路径 | 内容 |
+| --- | --- |
+| `neupan/` | 修改后的算法核心 |
+| `app/` | 桥接、建图、探索、网页、权重、地图与回归测试 |
+| `src/` | 独立构建用 ROS 消息、Gazebo 插件和机器人/场景资源 |
+| `config/` | 单独的实车 MPC、桥接和输入输出配置 |
+| `runtime/` | 环境检查、实车启动、归零停止与本项目 PID 管理 |
+| `optional/` | 上游雷达/定位源码、地图、SDK 和旧协议驱动参考；默认不构建/启动 |
+| `verification/` | 本次迁移的实际构建、启动与测试记录 |
+
+`./verify.sh` 检查新目录导入路径并运行核心回归；测试附加依赖在 `requirements-dev.txt`。停止脚本只处理本目录登记的进程，不按全局进程名清理其他项目。
+
+这是现有工作的迁移快照，**没有将未完成的坡面原型或实车串口当作已验收功能**。已知边界见 [交付状态](docs/DELIVERY_STATUS.md)；历史调参记录仍保留在 `app/TUNING_NOTES.md`。原有 ROS 包名、机器人名及训练模型名保留，以兼容现有接口。
+

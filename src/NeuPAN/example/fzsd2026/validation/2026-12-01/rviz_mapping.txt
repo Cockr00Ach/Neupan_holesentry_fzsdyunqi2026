@@ -1,0 +1,159 @@
+Read-only mapping RViz audit
+Latest simulation clock: 211.852
+Processes:
+  12027    3970     219 ign gazebo -v 2 -r -s /home/baymaxwish/fzsd2026/install/rmu_gazebo_simulator/share/rmu_gazebo_simulator/resource/worlds/big_arena_world.sdf
+  12046    3970     217 ign gazebo -g
+  13656    6896      42 rviz2 -d /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/mapping.rviz --ros-args -p use_sim_time:=true
+Topics:
+/neupan_obstacles: 60 messages, 9.97 Hz wall / 10.0 Hz simulation, frames=['map'], last={'width': 611, 'height': 1, 'points': 611}
+/tf_static: 2 messages, 477.25 Hz wall / 0 Hz simulation, frames=[], last={'transforms': 12}
+/tf: 240 messages, 39.92 Hz wall / 39.91 Hz simulation, frames=[], last={'transforms': 1}
+/red_standard_robot1/robot_description: 1 messages, 0 Hz wall / 0 Hz simulation, frames=[], last={'characters': 20210}
+/neupan_plan: 60 messages, 9.97 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_ref_state: 60 messages, 9.97 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_initial_path: 59 messages, 9.97 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 46}
+/red_standard_robot1/livox/lidar: 59 messages, 9.97 Hz wall / 10.0 Hz simulation, frames=['front_mid360'], last={'width': 400, 'height': 32, 'points': 12800}
+/neupan_map: 4 messages, 0.9 Hz wall / 0.67 Hz simulation, frames=['map'], last={'width': 800, 'height': 600, 'resolution': 0.05000000074505806, 'origin': [-20.0, -15.0], 'occupied': 5040, 'free': 304071, 'unknown': 170889}
+TF edges:
+{
+  "map -> odom": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_left_wheel": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "chassis -> front_right_wheel": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "gimbal_yaw -> gimbal_pitch": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "chassis -> gimbal_yaw": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_left_wheel": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "chassis -> rear_right_wheel": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.811,
+    "stamp_hz": 20.0
+  },
+  "armor_support_frame_0 -> armor_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_1 -> armor_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_2 -> armor_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_3 -> armor_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "base_footprint -> chassis": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_mid360": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> light_indicator": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "gimbal_pitch -> speed_monitor": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "odom -> base_footprint": {
+    "topic": "/tf",
+    "count": 120,
+    "latest_stamp": 211.85,
+    "stamp_hz": 20.0
+  }
+}
+Native visual confirmation: not_verified: native CUA unavailable; topics and logs do not prove pixels rendered
+Shader sampler warning present: True
+RViz log:
+[INFO] [1796090920.951876595] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090920.952016071] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796090920.981271573] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090921.233669870] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090922.176827582] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[ERROR] [1796090922.201562109] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+
+
+GL environment A/B:
+Default hardware OpenGL3.3: {}; sampler log=True; source log=validation/2026-12-01/rviz_mapping.before_shader_restart.log
+Hardware compatibility OpenGL2.1: {"QT_QPA_PLATFORM": "xcb", "MESA_GL_VERSION_OVERRIDE": "2.1", "MESA_GLSL_VERSION_OVERRIDE": "120"}; sampler log=True; source log=validation/2026-12-01/rviz_mapping.mesa21.log
+Software OpenGL3.3: {"QT_QPA_PLATFORM": "xcb", "LIBGL_ALWAYS_SOFTWARE": "1", "MESA_GL_VERSION_OVERRIDE": "3.3", "MESA_GLSL_VERSION_OVERRIDE": "330"}; sampler log=True; source log=validation/2026-12-01/rviz_mapping.llvmpipe33.log
+All tested settings still log the initial indexed_8bit_image sampler warning. No environment workaround demonstrated; default hardware rendering restored. Topic receipt and texture allocation do not prove native pixels rendered.
+Primary upstream issue records:
+https://github.com/ros2/rviz/issues/463
+https://github.com/OGRECave/ogre/issues/1252

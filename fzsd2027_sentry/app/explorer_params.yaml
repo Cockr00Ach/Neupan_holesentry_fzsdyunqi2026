@@ -1,0 +1,53 @@
+# Parameters for auto_explorer.py (one instance per blue robot).
+# Start from run_sim.sh --explore or manually:
+#   python3 auto_explorer.py --ros-args -r __ns:=/blue_standard_robot1 \
+#       --params-file explorer_params.yaml -p robot_ns:=blue_standard_robot1
+/**:
+  ros__parameters:
+    use_sim_time: true
+    robot_ns: 'blue_standard_robot1'
+    odom_topic: ''
+    points_topic: ''
+
+    # arena / map: 40 x 30 m, 0.15 m cells
+    map_min_x: -20.0
+    map_max_x: 20.0
+    map_min_y: -15.0
+    map_max_y: 15.0
+    map_resolution: 0.15
+    # optional region (run_sim.sh --scene big_dynamic splits the two blue cars)
+    region_min_x: -20.0
+    region_max_x: 20.0
+    region_min_y: -15.0
+    region_max_y: 15.0
+
+    # rolling obstacle grid used for A* and clearance
+    local_grid_size: 50.0
+    local_grid_resolution: 0.1
+    inflation_radius: 0.65
+
+    # point cloud / ground frame
+    lidar_height: 0.45
+    ground_clearance: 0.06
+    max_range: 15.0
+    max_points: 350
+
+    # motion (smoothed: raw pursuit targets tip the mecanum chassis)
+    max_linear: 0.9
+    cmd_filter_tau: 0.15
+    max_accel: 1.2
+    car_like: false
+    max_angular: 0.5
+    yaw_gain: 1.0
+    goal_tolerance: 0.6
+    lookahead: 0.8
+    goal_timeout: 25.0
+    peer_clearance: 2.5
+
+    peer_odom_topics:
+      - /red_standard_robot1/chassis_odometry_gt
+      - /blue_standard_robot1/chassis_odometry_gt
+      - /blue_standard_robot2/chassis_odometry_gt
+
+    # fallback patrol when no frontier is reachable (flat x,y pairs)
+    patrol: [15.0, 0.0, 5.0, 0.0, -5.0, 5.0, -15.0, 0.0, 0.0, -8.0, 15.0, 8.0]

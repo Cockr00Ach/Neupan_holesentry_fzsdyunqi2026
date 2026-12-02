@@ -1,0 +1,15 @@
+{
+  "mode": "idle",
+  "pose": [
+    -12.99,
+    -0.215,
+    -0.01
+  ],
+  "goal": null,
+  "global_map": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/map/big_arena.yaml",
+  "measured_speed": 0.0,
+  "cmd": [
+    0.0,
+    0.0
+  ]
+}

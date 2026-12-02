@@ -70,6 +70,9 @@ class neupan(torch.nn.Module):
         configuration.device = torch.device(device)
         configuration.time_print = kwargs.get("time_print", False)
         self.collision_threshold = kwargs.get("collision_threshold", 0.1)
+        # keep the threshold for diagnostics/tuning, but allow disabling the hard
+        # zero-velocity stop (useful when the outer loop wants to keep avoiding)
+        self.collision_stop = bool(kwargs.get("collision_stop", True))
 
         # initialization
         self.cur_vel_array = np.zeros((2, self.T))
@@ -177,7 +180,7 @@ class neupan(torch.nn.Module):
 
         action = opt_vel_np[:, 0:1]
 
-        if self.robot.kinematics == 'omni':
+        if self.robot.kinematics == 'omni' and not self.robot.omni_cartesian:
             vel = opt_vel_np[:, 0:1]
             vx = vel[0, 0] * cos(vel[1, 0])
             vy = vel[0, 0] * sin(vel[1, 0])
@@ -189,7 +192,7 @@ class neupan(torch.nn.Module):
         return action, self.info
 
     def check_stop(self):
-        return self.min_distance < self.collision_threshold
+        return bool(self.collision_stop) and self.min_distance < self.collision_threshold
     
 
     def scan_to_point(

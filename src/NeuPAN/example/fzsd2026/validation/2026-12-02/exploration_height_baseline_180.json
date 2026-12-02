@@ -1,0 +1,157 @@
+{
+  "passed": false,
+  "prior_map_loaded": false,
+  "error": "exploration did not complete within simulation deadline",
+  "exploration": {
+    "mode": "exploring",
+    "known_area": 491.098,
+    "known_fraction": 0.40925,
+    "goals_sent": 45,
+    "goal": [
+      5.075000373646617,
+      7.775000339373946
+    ],
+    "reason": "following_frontier_route",
+    "last_information_gain": 2.078,
+    "cooled_frontiers": 0,
+    "nearfield_probe": null,
+    "probe_used": true
+  },
+  "metrics": {
+    "goal": [
+      4.948609299950553,
+      9.956603930163645
+    ],
+    "sim_seconds": 179.99,
+    "metres": 70.14,
+    "min_static_clearance": 0.644,
+    "min_peer_clearance": 100.0,
+    "cruise_speed": 0.82,
+    "command_reversals": 0,
+    "solve_ms_p95": 38.5,
+    "max_tilt_degrees": 0.01,
+    "map_guard_interventions": 0
+  },
+  "history": [
+    {
+      "sim": 15.0,
+      "mode": "exploring",
+      "reason": "frontier_reached",
+      "goals": 3,
+      "known_area": 53.12,
+      "accessible_coverage": 0.04867,
+      "accessible_free_coverage": 0.04867,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 30.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 7,
+      "known_area": 90.555,
+      "accessible_coverage": 0.08173,
+      "accessible_free_coverage": 0.08173,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 45.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 10,
+      "known_area": 127.993,
+      "accessible_coverage": 0.11479,
+      "accessible_free_coverage": 0.11479,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 60.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 14,
+      "known_area": 171.14,
+      "accessible_coverage": 0.15302,
+      "accessible_free_coverage": 0.15302,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 75.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 18,
+      "known_area": 212.235,
+      "accessible_coverage": 0.18892,
+      "accessible_free_coverage": 0.18892,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 90.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 21,
+      "known_area": 252.213,
+      "accessible_coverage": 0.22429,
+      "accessible_free_coverage": 0.22429,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 105.0,
+      "mode": "exploring",
+      "reason": "frontier_reached",
+      "goals": 25,
+      "known_area": 287.035,
+      "accessible_coverage": 0.25186,
+      "accessible_free_coverage": 0.25186,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 120.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 29,
+      "known_area": 326.995,
+      "accessible_coverage": 0.28683,
+      "accessible_free_coverage": 0.28683,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 135.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 33,
+      "known_area": 377.805,
+      "accessible_coverage": 0.3348,
+      "accessible_free_coverage": 0.3348,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 150.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 37,
+      "known_area": 421.188,
+      "accessible_coverage": 0.37314,
+      "accessible_free_coverage": 0.37314,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 165.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 41,
+      "known_area": 456.653,
+      "accessible_coverage": 0.40356,
+      "accessible_free_coverage": 0.40356,
+      "false_free_solid_area": 0.0
+    },
+    {
+      "sim": 180.0,
+      "mode": "exploring",
+      "reason": "following_frontier_route",
+      "goals": 45,
+      "known_area": 491.098,
+      "accessible_coverage": 0.43262,
+      "accessible_free_coverage": 0.43262,
+      "false_free_solid_area": 0.0
+    }
+  ]
+}

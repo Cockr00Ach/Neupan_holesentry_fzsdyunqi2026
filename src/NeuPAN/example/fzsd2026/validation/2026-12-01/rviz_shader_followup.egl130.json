@@ -1,0 +1,15 @@
+{
+  "renderer": "RENOIR (renoir, LLVM 15.0.7, DRM 3.57, 6.8.0-149-generic)",
+  "gl_version": "3.3 (Compatibility Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4",
+  "glsl_version": "1.30",
+  "old_first_validation": false,
+  "old_initial_samplers": [0,0],
+  "old_validation_log": "active samplers with a different type refer to the same texture image unit",
+  "old_after_upload_validation": true,
+  "fixed_first_validation": true,
+  "fixed_initial_samplers": [0,1],
+  "fixed_validation_log": "",
+  "old_fixed_rgba_differences": 0,
+  "expected_palette_rgba_differences": 0,
+  "gl_error": 0
+}

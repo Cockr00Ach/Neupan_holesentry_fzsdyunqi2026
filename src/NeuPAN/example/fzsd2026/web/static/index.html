@@ -6,17 +6,18 @@
 <title>NeuPAN · fzsd2026 哨兵</title>
 <style>
   :root {
-    --bg: #0e1117;
-    --panel: #151b24;
-    --panel-2: #1b2330;
-    --line: #243041;
-    --text: #dbe3ee;
-    --muted: #8b97a8;
-    --accent: #22c55e;
-    --warn: #f59e0b;
-    --bad: #ef4444;
-    --blue: #3b82f6;
-    --cloud: #ffb04a;
+    /* RViz / Gazebo-like neutral dark palette */
+    --bg: #0b0d10;
+    --panel: #15171a;
+    --panel-2: #1c1f23;
+    --line: #2b2f35;
+    --text: #d7dbe0;
+    --muted: #8a929c;
+    --accent: #35d46a;
+    --warn: #ffb02e;
+    --bad: #ff5c6c;
+    --blue: #4aa3ff;
+    --cloud: #ff9d2e;
     --dune: #b06cff;
     --nrmp: #ff7a45;
   }
@@ -28,16 +29,27 @@
     display: flex; flex-direction: column; overflow: hidden;
   }
   header {
-    display: flex; align-items: center; gap: 14px; padding: 8px 14px;
-    background: linear-gradient(180deg, #18202b, #121821);
+    display: flex; align-items: center; gap: 14px; padding: 7px 14px;
+    background: #141619;
     border-bottom: 1px solid var(--line); flex-wrap: wrap;
   }
   .brand { font-weight: 700; letter-spacing: .4px; }
   .brand small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .workspace-nav { display: flex; padding: 3px; gap: 3px; background: #0b0d10;
+                   border: 1px solid var(--line); border-radius: 6px; }
+  .workspace-link { color: var(--muted); text-decoration: none; border-radius: 3px;
+                    padding: 4px 10px; white-space: nowrap; }
+  .workspace-link[aria-current="page"] { color: #b7f7cf; background: #12352a; }
+  .workspace-link:hover { color: var(--text); }
+  .mapping-only { display: none; }
+  body.mapping-mode .mapping-only { display: block; }
+  body.mapping-mode .navigation-only { display: none; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
   .chip {
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
-    padding: 3px 10px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    background: #101214; border: 1px solid var(--line); border-radius: 4px;
+    padding: 3px 9px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", monospace;
+    font-size: 12px;
   }
   .chip b { color: #fff; font-weight: 600; }
   .chip.mode-driving b { color: var(--accent); }
@@ -45,13 +57,24 @@
   .chip.mode-idle b, .chip.mode-arrived b { color: var(--warn); }
   .btns { display: flex; gap: 8px; }
   button {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px;
+    background: #1b1e22; color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 12.5px;
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", monospace;
   }
   button:hover { border-color: #3a4a63; }
   button.active { background: #12352a; border-color: var(--accent); color: #b7f7cf; }
   button.danger { border-color: #5b2530; color: #ffb3bf; }
   button.danger:hover { background: #3a1620; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .map-field { display: block; margin: 8px 0 10px; color: var(--muted); font-size: 11px; }
+  .map-field input, .map-field select {
+    display: block; width: 100%; margin-top: 4px; padding: 6px 8px;
+    background: #101214; color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; font: inherit; font-size: 12px;
+  }
+  .map-field input:focus, .map-field select:focus { outline: 1px solid var(--accent); }
+  .map-picker { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .map-picker .map-field { margin-top: 0; margin-bottom: 7px; }
   main { flex: 1; display: flex; min-height: 0; }
   .map-wrap { position: relative; flex: 1; min-width: 0; }
   #map { width: 100%; height: 100%; display: block; cursor: crosshair; }
@@ -63,12 +86,13 @@
   aside {
     width: 330px; flex: 0 0 330px; border-left: 1px solid var(--line);
     background: var(--panel); display: flex; flex-direction: column; min-height: 0;
+    overflow-y: auto;
   }
-  .card { border-bottom: 1px solid var(--line); padding: 10px 12px; }
+  .card { border-bottom: 1px solid var(--line); padding: 10px 12px; flex-shrink: 0; }
   .card h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); font-weight: 600;
              text-transform: uppercase; letter-spacing: .6px; }
-  #iso { width: 100%; height: 190px; display: block; background: #0b0f14;
-         border: 1px solid var(--line); border-radius: 8px; }
+  #iso { width: 100%; height: 210px; display: block; background: #0b0d10;
+         border: 1px solid var(--line); border-radius: 4px; }
   .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
   .layers label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .layers input { accent-color: var(--accent); }
@@ -100,13 +124,36 @@
     pointer-events: none;
   }
   .toast.show { opacity: 1; }
+  .explore-heading { display: flex; align-items: center; justify-content: space-between;
+                     margin-bottom: 8px; }
+  .explore-heading h3 { margin: 0; }
+  #explore-mode { color: var(--muted); font-size: 12px; }
+  #explore-mode.running { color: var(--accent); }
+  #explore-mode.failed { color: var(--bad); }
+  .explore-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+                     margin-bottom: 10px; }
+  .explore-metric { padding: 7px 9px; background: #101214; border: 1px solid var(--line);
+                    border-radius: 5px; color: var(--muted); font-size: 11px; }
+  .explore-metric b { display: block; color: var(--text); font-size: 16px;
+                      font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .explore-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  #explore-reason { min-height: 2.8em; }
+  body.mapping-mode #iso { height: 150px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">NeuPAN · 哨兵 <small>3D box planner / Gazebo</small></div>
+  <div class="brand"><span id="workspace-title">NeuPAN · 地图导航</span>
+    <small id="workspace-description">PGM 引导 · 实时避障</small></div>
+  <nav class="workspace-nav" aria-label="工作模式">
+    <a class="workspace-link" href="/nav" data-workspace="nav" aria-current="page">地图导航</a>
+    <a class="workspace-link" href="/mapping" data-workspace="mapping">自主建图</a>
+  </nav>
   <div class="btns">
     <button id="btn-goal" title="点击地图设置目标 (G)">目标模式</button>
+    <button id="btn-route" title="手绘参考路线 (R)">绘制路线</button>
+    <button id="btn-send-route" title="发送手绘路线 (Enter)">发送路线</button>
+    <button id="btn-clear-route" title="清除手绘路线 (Backspace)">清除</button>
     <button id="btn-follow" class="active" title="视角跟随机器人 (F)">跟随</button>
     <button id="btn-fit" title="缩放到全场">全览</button>
     <button id="btn-stop" class="danger" title="急停并清空目标 (S)">急停</button>
@@ -124,17 +171,42 @@
   <section class="map-wrap">
     <canvas id="map"></canvas>
     <div class="toast" id="toast"></div>
-    <div class="hint">滚轮缩放 · 拖拽平移 · 目标模式左键设点 · 双击回中</div>
+    <div class="hint">滚轮缩放 · 拖拽平移 · 目标模式左键设点 · 绘制路线：左键加点/右键撤销/Enter 发送 · 双击回中</div>
   </section>
   <aside>
+    <div class="card mapping-only" id="explore-card">
+      <div class="explore-heading"><h3>自主探索</h3><span id="explore-mode">节点未连接</span></div>
+      <div class="explore-metrics">
+        <div class="explore-metric">已知面积 <span id="explore-fraction">--</span><b id="explore-area">-- m²</b></div>
+        <div class="explore-metric">探索目标数<b id="explore-goals">--</b></div>
+      </div>
+      <label class="map-field">新地图名称
+        <input id="map-save-name" type="text" maxlength="80" autocomplete="off" spellcheck="false"
+               aria-label="新地图名称">
+      </label>
+      <div class="explore-actions">
+        <button id="btn-explore-start" class="active" disabled>开始探索</button>
+        <button id="btn-explore-pause" disabled>暂停</button>
+        <button id="btn-explore-stop" class="danger" disabled>停止</button>
+        <button id="btn-explore-save-map" title="保存当前建图结果为 PGM/YAML">保存地图</button>
+      </div>
+      <div class="params-note" id="explore-goal">探索目标：--</div>
+      <div class="params-note" id="explore-reason">请先启动建图环境，再开始自主探索。手动设点或急停会暂停自动探索。</div>
+    </div>
     <div class="card">
       <h3>3D 视图（高度方向）</h3>
       <canvas id="iso"></canvas>
     </div>
     <div class="card">
+      <div class="map-picker navigation-only">
+        <label class="map-field">选择地图<select id="map-select" aria-label="选择已保存地图" disabled>
+          <option>正在读取地图…</option>
+        </select></label>
+        <button class="btn-mini" id="btn-load-map" disabled>加载地图</button>
+        <div class="params-note" id="active-map">当前地图：等待状态</div>
+      </div>
       <div class="params-head">
         <h3 style="margin:0">图层</h3>
-        <button class="btn-mini" id="btn-load-map" title="把刚才保存的地图交给全局 A* 使用（不用重启）">加载为全局图</button>
         <button class="btn-mini" id="btn-save-map" title="把当前 SLAM 栅格地图存成 map_server 的 pgm/yaml">保存地图</button>
       </div>
       <div class="layers" id="layers">
@@ -148,8 +220,9 @@
         <label><input type="checkbox" data-layer="grid" checked><span class="swatch" style="background:#243041"></span>网格</label>
         <label><input type="checkbox" data-layer="map" checked><span class="swatch" style="background:#6b7a91"></span>栅格地图</label>
         <label><input type="checkbox" data-layer="guide" checked><span class="swatch" style="background:#38bdf8"></span>引导方向</label>
+        <label><input type="checkbox" data-layer="blue" checked><span class="swatch" style="background:#4aa3ff"></span>蓝车/探索目标</label>
       </div>
-      <div class="params-note" id="map-info">地图：未加载（启动 web/map_builder.py 后会实时累积）</div>
+      <div class="params-note" id="map-info">地图：等待已加载的 PGM 或实时建图数据</div>
     </div>
     <div class="card">
       <div class="params-head">
@@ -180,10 +253,24 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
+  const mappingPage = window.location.pathname === '/mapping';
+  document.body.classList.toggle('mapping-mode', mappingPage);
+  $('workspace-title').textContent = mappingPage ? 'NeuPAN · 自主建图' : 'NeuPAN · 地图导航';
+  $('workspace-description').textContent = mappingPage ? '自主探索 · 边走边建图' : 'PGM 引导 · 实时避障';
+  document.title = mappingPage ? 'NeuPAN · 自主建图' : 'NeuPAN · 地图导航';
+  document.querySelectorAll('.workspace-link').forEach(link => {
+    if (link.dataset.workspace === (mappingPage ? 'mapping' : 'nav')) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+    link.addEventListener('click', event => handleWorkspaceSwitch(event, link));
+  });
   const COLORS = {
-    bg: '#0e1117', gridMinor: '#18212c', gridMajor: '#243247', axis: '#2b3a4f',
-    cloud: '#ffb04a', dune: '#b06cff', nrmp: '#ff7a45', initial: '#8a93a6',
-    ref: '#3b82f6', plan: '#ef4444', astar: '#22c55e', robot: '#22c55e', goal: '#00e5a0'
+    bg: '#0b0d10', gridMinor: '#15181c', gridMajor: '#23272d', axis: '#3a4048',
+    cloud: '#ff9d2e', dune: '#b06cff', nrmp: '#ff7a45', initial: '#8a93a6',
+    ref: '#4aa3ff', plan: '#ff4d4f', astar: '#35d46a', robot: '#35d46a',
+    goal: '#ffd166', route: '#22d3ee'
   };
 
   const state = {
@@ -191,14 +278,25 @@
     view: { scale: 55, cx: 0, cy: 0 },   // scale = px per metre
     follow: true,
     goalMode: false,
+    routeMode: false,
+    routePoints: [],
     layers: { cloud: true, dune: true, nrmp: true, initial: true, ref: true,
-              plan: true, astar: true, grid: true, map: true, guide: true },
+              plan: true, astar: true, grid: true, map: true, guide: true,
+              blue: true },
     dragging: false,
     moved: false,
     last: null,
     frames: 0,
     fpsT: performance.now(),
   };
+  const MAP_SELECTION_KEY = 'neupan.selectedMap';
+  let savedMapSelection = '';
+  try { savedMapSelection = localStorage.getItem(MAP_SELECTION_KEY) || ''; } catch (e) { /* storage may be disabled */ }
+  let mapList = [];
+  let mapListRequest = 0;
+  let requestedMapPath = null;
+  let saveMapBusy = false;
+  $('map-save-name').value = defaultMapName();
 
   // ------------------------------------------------------------------ canvas
   const map = $('map');
@@ -232,6 +330,20 @@
   }
 
   // ------------------------------------------------------------------ drawing
+  function drawAxes() {
+    const x0 = 54, y0 = mapSize.h - 54, len = 30;
+    mctx.save();
+    mctx.lineWidth = 2;
+    mctx.font = '11px ui-monospace, monospace';
+    mctx.strokeStyle = '#ff5c6c'; mctx.fillStyle = '#ff5c6c';
+    mctx.beginPath(); mctx.moveTo(x0, y0); mctx.lineTo(x0 + len, y0); mctx.stroke();
+    mctx.fillText('X', x0 + len + 4, y0 + 4);
+    mctx.strokeStyle = '#35d46a'; mctx.fillStyle = '#35d46a';
+    mctx.beginPath(); mctx.moveTo(x0, y0); mctx.lineTo(x0, y0 - len); mctx.stroke();
+    mctx.fillText('Y', x0 - 4, y0 - len - 5);
+    mctx.restore();
+  }
+
   function drawGrid() {
     const { w, h } = mapSize;
     const s = state.view.scale;
@@ -270,7 +382,7 @@
 
   // ---------------------------------------------------------------- SLAM map
   const mapLayer = { canvas: null, res: 0.05, w: 0, h: 0, origin: [0, 0], version: -1,
-                     loading: false };
+                     loading: false, autoFitDone: false };
 
   function buildMapCanvas(j) {
     const w = j.width, h = j.height;
@@ -316,6 +428,10 @@
       const j = await r.json();
       if (j.version === mapLayer.version) return;
       buildMapCanvas(j);
+      if (!mapLayer.autoFitDone) {
+        mapLayer.autoFitDone = true;
+        fitOverview();
+      }
       const info = $('map-info');
       if (info) {
         info.textContent = `地图：${j.width}×${j.height} 格 @ ${j.resolution.toFixed(2)} m`
@@ -376,6 +492,63 @@
       const t = i / 4;
       mctx.fillStyle = `hsl(${32 - 20 * t}, 85%, ${58 + 12 * t}%)`;
       bucketPath(buckets[i], radius);
+    }
+  }
+
+  function drawRoute() {
+    if (!state.routePoints.length) return;
+    mctx.save();
+    mctx.strokeStyle = COLORS.route;
+    mctx.lineWidth = 2.5;
+    mctx.setLineDash([8, 5]);
+    mctx.beginPath();
+    state.routePoints.forEach(([x, y], i) => {
+      const [sx, sy] = w2s(x, y);
+      i ? mctx.lineTo(sx, sy) : mctx.moveTo(sx, sy);
+    });
+    mctx.stroke();
+    mctx.setLineDash([]);
+    mctx.fillStyle = COLORS.route;
+    for (const [x, y] of state.routePoints) {
+      const [sx, sy] = w2s(x, y);
+      mctx.beginPath(); mctx.arc(sx, sy, 3.2, 0, 6.2832); mctx.fill();
+    }
+    mctx.restore();
+  }
+
+  function drawBlueRobots() {
+    const blue = (state.data && state.data.blue) || {};
+    const goals = (state.data && state.data.blue_goals) || {};
+    const s = state.view.scale;
+    for (const ns of Object.keys(blue)) {
+      const [x, y, yaw] = blue[ns];
+      const [sx, sy] = w2s(x, y);
+      mctx.save();
+      mctx.translate(sx, sy);
+      mctx.rotate(-yaw);
+      mctx.fillStyle = '#3b82f6';
+      mctx.strokeStyle = '#dbeafe';
+      mctx.lineWidth = 1.5;
+      const w = 0.6 * s, h = 0.5 * s;
+      mctx.beginPath();
+      mctx.rect(-w / 2, -h / 2, w, h);
+      mctx.fill();
+      mctx.stroke();
+      mctx.restore();
+      mctx.fillStyle = '#9ecbff';
+      mctx.font = '11px ui-monospace, monospace';
+      mctx.fillText(ns.replace('blue_standard_', ''), sx + 8, sy - 8);
+      const g = goals[ns];
+      if (g) {
+        const [gx, gy] = w2s(g[0], g[1]);
+        mctx.strokeStyle = '#4aa3ff';
+        mctx.lineWidth = 1.5;
+        mctx.setLineDash([3, 3]);
+        mctx.beginPath();
+        mctx.arc(gx, gy, 5, 0, 6.2832);
+        mctx.stroke();
+        mctx.setLineDash([]);
+      }
     }
   }
 
@@ -457,17 +630,20 @@
   function draw() {
     if (!state.data) { mctx.fillStyle = COLORS.bg; mctx.fillRect(0, 0, mapSize.w, mapSize.h); }
     drawGrid();
+    drawAxes();
     drawMapLayer();
     const d = state.data || {};
     if (state.layers.initial) drawPath(d.initial, COLORS.initial, 1.5, [6, 5]);
     if (state.layers.astar) drawPath(d.astar, COLORS.astar, 2.5, []);
     if (state.layers.ref) drawPath(d.ref, COLORS.ref, 2, []);
     if (state.layers.plan) drawPath(d.plan, COLORS.plan, 2.5, []);
-    if (state.layers.cloud) drawPoints(d.cloud, COLORS.cloud, 1.8, true);
+    if (state.layers.cloud) drawPoints(d.cloud, COLORS.cloud, 2.2, true);
+    drawRoute();
     if (state.layers.dune) drawPoints(d.dune, COLORS.dune, 3.2, false);
     if (state.layers.nrmp) drawPoints(d.nrmp, COLORS.nrmp, 2.4, false);
     drawGuide();
     drawGoal();
+    if (state.layers.blue) drawBlueRobots();
     drawRobot();
     drawIso();
   }
@@ -591,6 +767,98 @@
     while (ul.children.length > 12) ul.removeChild(ul.lastChild);
   }
 
+  // -------------------------------------------------------------- exploration
+  let explorationBusy = false;
+  let leavingMapping = false;
+  function syncExploration(exploration) {
+    const e = exploration || {};
+    const connected = Number.isFinite(e.received_at) && Date.now() / 1000 - e.received_at < 6;
+    const labels = { idle: '待开始', exploring: '探索中', paused: '已暂停',
+                     complete: '探索完成', failed: '探索异常' };
+    const mode = connected ? e.mode : 'offline';
+    $('explore-mode').textContent = connected
+      ? (e.automatic_sensor_wait ? '等待传感器' : (labels[mode] || mode)) : '节点未连接';
+    $('explore-mode').className = mode === 'exploring' ? 'running' : (mode === 'failed' ? 'failed' : '');
+    $('explore-area').textContent = Number.isFinite(e.known_area) ? `${e.known_area.toFixed(1)} m²` : '-- m²';
+    $('explore-fraction').textContent = Number.isFinite(e.known_fraction)
+      ? `${Math.max(0, Math.min(100, e.known_fraction * 100)).toFixed(0)}%` : '--';
+    $('explore-goals').textContent = Number.isFinite(e.goals_sent) ? String(e.goals_sent) : '--';
+    $('explore-goal').textContent = Array.isArray(e.goal) && e.goal.length >= 2
+      ? `探索目标：(${Number(e.goal[0]).toFixed(2)}, ${Number(e.goal[1]).toFixed(2)})`
+        + (Number.isFinite(e.active_expected_gain) ? ` · 预计可观测未知 ${e.active_expected_gain.toFixed(1)} m²` : '')
+        + (Number.isFinite(e.handoffs) ? ` · 连续接续 ${e.handoffs} 次` : '') : '探索目标：--';
+    const reasons = {
+      following_frontier_route: '正在驶向未知区域边缘，沿途继续观测。',
+      frontier_reached: '已取得新观测，正在选择下一片未知区域。',
+      frontier_handoff: '已取得新观测，连续驶向下一片未知区域。',
+      continuous_frontier_handoff: '已取得新观测，连续驶向下一片未知区域。',
+      waiting_for_map_and_odometry: '等待在线地图和本车定位。',
+      occupancy_map_stale: '地图数据暂时过期，已停车；数据恢复后会自动重新选点。',
+      odometry_stale: '定位数据暂时过期，已停车；数据恢复后会自动重新选点。',
+      sensor_streams_recovered: '地图和定位已恢复，正在重新选择探索目标。',
+      waiting_for_safe_free_space: '当前位置附近的观测净空不足，已停车等待新观测。',
+      waiting_for_frontier_observation: '等待目标附近的新观测，确认后继续探索。',
+      waiting_for_nearfield_observations: '正在确认雷达近场盲区的通路。',
+      waiting_for_probe_speed_limit: '正在确认近场探测限速。',
+      following_nearfield_probe: '正在低速确认近场通路。',
+      route_blocked_replanning: '观测到路线变化，正在选择安全通路。',
+      reachable_frontiers_exhausted: '当前已知通路可达的探索边界已全部检查。',
+      paused_by_user: '探索已暂停。',
+      stopped_by_user: '探索已停止。',
+      manual_override: '已切换为手动目标，探索暂停。',
+    };
+    $('explore-reason').textContent = connected
+      ? (reasons[e.reason] || e.reason || '自动选择探索目标；手动设点或急停会暂停自动探索。')
+      : '自主探索节点未连接，请先启动建图环境。';
+    $('btn-explore-start').textContent = mode === 'paused' ? '继续探索'
+      : (mode === 'complete' || mode === 'failed' ? '重新探索' : '开始探索');
+    $('btn-explore-start').disabled = explorationBusy || !connected || mode === 'exploring';
+    $('btn-explore-pause').disabled = explorationBusy || !connected || mode !== 'exploring';
+    $('btn-explore-stop').disabled = explorationBusy || !connected || mode === 'idle' || mode === 'complete';
+  }
+  async function requestExploration(action) {
+    const r = await fetch('/api/exploration', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action }),
+    });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || '探索指令发送失败');
+    return j;
+  }
+  async function commandExploration(action) {
+    explorationBusy = true;
+    syncExploration(state.data && state.data.exploration);
+    try {
+      await requestExploration(action);
+      toast({ start: '已发送开始探索指令', pause: '已发送暂停指令', stop: '已发送停止指令' }[action]);
+    } catch (e) { toast(e.message || '探索指令发送失败', true); }
+    finally {
+      explorationBusy = false;
+      syncExploration(state.data && state.data.exploration);
+    }
+  }
+  async function handleWorkspaceSwitch(event, link) {
+    if (!mappingPage || link.dataset.workspace !== 'nav'
+        || !state.data || !state.data.exploration || state.data.exploration.mode !== 'exploring') return;
+    event.preventDefault();
+    if (leavingMapping) return;
+    leavingMapping = true;
+    link.setAttribute('aria-disabled', 'true');
+    try {
+      await requestExploration('pause');
+      window.location.assign('/nav');
+    } catch (e) {
+      toast(e.message || '暂停探索失败，请稍后重试。', true);
+    } finally {
+      leavingMapping = false;
+      link.removeAttribute('aria-disabled');
+    }
+  }
+  $('btn-explore-start').onclick = () => commandExploration('start');
+  $('btn-explore-pause').onclick = () => commandExploration('pause');
+  $('btn-explore-stop').onclick = () => commandExploration('stop');
+  $('btn-explore-save-map').onclick = () => $('btn-save-map').click();
+
   // ------------------------------------------------------------------ SSE
   // Browsers can silently drop a long-lived SSE stream (server restart, tab in the
   // background). A watchdog reconnects when no frame arrived for a few seconds.
@@ -619,8 +887,11 @@
   }
   connect();
   loadParams();
+  refreshMapList();
   setInterval(loadParams, 15000);   // pick up defaults/spec changes
+  setInterval(() => refreshMapList(), 15000);
   setInterval(() => {
+    syncExploration(state.data && state.data.exploration);
     if (!lastMsg) return;
     const age = (Date.now() - lastMsg) / 1000;
     const el = $('age');
@@ -650,6 +921,8 @@
     setChips(st);
     logEvent(st.event);
     syncParams(st);
+    syncExploration(d.exploration);
+    updateMapStatus(st);
     if (d.map_version !== undefined && d.map_version !== mapLayer.version) loadMap();
     scheduleDraw();
     state.frames++;
@@ -684,9 +957,20 @@
     const wasDrag = state.moved;
     state.dragging = false;
     if (wasDrag) return;
+    if (state.routeMode && e.button === 0) {
+      const [x, y] = s2w(e.offsetX, e.offsetY);
+      state.routePoints.push([+x.toFixed(2), +y.toFixed(2)]);
+      draw();
+      return;
+    }
     if (!state.goalMode || e.button !== 0) return;
     const [x, y] = s2w(e.offsetX, e.offsetY);
     sendGoal(x, y);
+  });
+  map.addEventListener('contextmenu', (e) => {
+    if (!state.routeMode) return;
+    e.preventDefault();
+    if (state.routePoints.length) { state.routePoints.pop(); draw(); }
   });
   map.addEventListener('mouseleave', () => { state.dragging = false; });
   map.addEventListener('wheel', (e) => {
@@ -727,32 +1011,80 @@
     } catch (err) { toast('网络错误', true); }
   }
 
+  async function sendRoute() {
+    if (state.routePoints.length < 2) {
+      toast('至少需要两个点', true);
+      return;
+    }
+    try {
+      const r = await fetch('/api/path', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ points: state.routePoints })
+      });
+      const j = await r.json();
+      if (j.ok) toast(`已发送手绘路线（${j.points} 点）`);
+      else toast(j.error || '发送失败', true);
+    } catch (err) { toast('网络错误', true); }
+  }
+
   $('btn-goal').onclick = () => {
     state.goalMode = !state.goalMode;
     $('btn-goal').classList.toggle('active', state.goalMode);
-    map.style.cursor = state.goalMode ? 'crosshair' : 'grab';
+    if (state.goalMode) {
+      state.routeMode = false;
+      $('btn-route').classList.remove('active');
+    }
+    map.style.cursor = (state.goalMode || state.routeMode) ? 'crosshair' : 'grab';
     toast(state.goalMode ? '目标模式：点击地图设点' : '目标模式已关闭');
+  };
+  $('btn-route').onclick = () => {
+    state.routeMode = !state.routeMode;
+    $('btn-route').classList.toggle('active', state.routeMode);
+    if (state.routeMode) {
+      state.goalMode = false;
+      $('btn-goal').classList.remove('active');
+    }
+    map.style.cursor = state.routeMode ? 'crosshair' : 'grab';
+    toast(state.routeMode
+      ? '绘制路线：左键加点 · 右键撤销 · Enter 发送'
+      : '绘制路线已关闭');
+  };
+  $('btn-send-route').onclick = sendRoute;
+  $('btn-clear-route').onclick = () => {
+    state.routePoints = [];
+    draw();
   };
   $('btn-follow').onclick = () => {
     state.follow = !state.follow;
     $('btn-follow').classList.toggle('active', state.follow);
   };
-  $('btn-fit').onclick = () => {
-    state.follow = false; $('btn-follow').classList.remove('active');
+  function fitOverview() {
     const d = state.data || {};
-    const pts = [...(d.cloud || []), ...(d.plan || []), ...(d.initial || [])];
+    const pts = [...(d.cloud || []), ...(d.plan || []), ...(d.initial || []),
+                 ...(d.astar || []), ...state.routePoints];
     if (d.status && d.status.pose) pts.push(d.status.pose);
     if (d.status && d.status.goal) pts.push(d.status.goal);
-    if (!pts.length) return;
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    if (mapLayer.canvas && mapLayer.w > 0 && mapLayer.h > 0) {
+      const [x, y] = mapLayer.origin;
+      pts.push([x, y], [x + mapLayer.w * mapLayer.res,
+                         y + mapLayer.h * mapLayer.res]);
+    }
+    const finite = pts.filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+    if (!finite.length) return;
+    state.follow = false; $('btn-follow').classList.remove('active');
+    const xs = finite.map(p => p[0]), ys = finite.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     const y0 = Math.min(...ys), y1 = Math.max(...ys);
     state.view.cx = (x0 + x1) / 2; state.view.cy = (y0 + y1) / 2;
-    const sx = mapSize.w / Math.max(2, (x1 - x0) * 1.15);
-    const sy = mapSize.h / Math.max(2, (y1 - y0) * 1.15);
-    state.view.scale = Math.max(6, Math.min(sx, sy));
+    // mapSize and w2s use CSS pixels; the canvas DPR transform is already set.
+    // A minimum zoom here would crop large maps on smaller browser windows.
+    const padding = Math.min(40, mapSize.w * 0.08, mapSize.h * 0.08);
+    const sx = Math.max(1, mapSize.w - padding * 2) / Math.max(2, x1 - x0);
+    const sy = Math.max(1, mapSize.h - padding * 2) / Math.max(2, y1 - y0);
+    state.view.scale = Math.min(300, sx, sy);
     draw();
-  };
+  }
+  $('btn-fit').onclick = fitOverview;
   $('btn-stop').onclick = async () => {
     try {
       await fetch('/api/stop', { method: 'POST' });
@@ -766,6 +1098,15 @@
     if (e.target.tagName === 'INPUT') return;
     const k = e.key.toLowerCase();
     if (k === 'g') $('btn-goal').click();
+    else if (k === 'r') $('btn-route').click();
+    else if (k === 'enter') sendRoute();
+    else if (k === 'backspace') {
+      if (state.routePoints.length) {
+        e.preventDefault();
+        state.routePoints.pop();
+        draw();
+      }
+    }
     else if (k === 'f') $('btn-follow').click();
     else if (k === 's') $('btn-stop').click();
   });
@@ -884,28 +1225,119 @@
     }
   }
 
+  function defaultMapName() {
+    const d = new Date();
+    const pad = (value, width = 2) => String(value).padStart(width, '0');
+    return `mapping_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`
+      + `_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}_${pad(d.getMilliseconds(), 3)}`;
+  }
+  function rememberMap(path) {
+    savedMapSelection = path;
+    try { localStorage.setItem(MAP_SELECTION_KEY, path); } catch (e) { /* optional persistence */ }
+  }
+  function mapName(path) {
+    return path ? path.split(/[\\/]/).pop().replace(/\.ya?ml$/i, '') : '';
+  }
+  function updateMapStatus(status) {
+    const active = status.global_map;
+    if (requestedMapPath && active === requestedMapPath) requestedMapPath = null;
+    $('active-map').textContent = requestedMapPath
+      ? `正在请求加载：${mapName(requestedMapPath)}`
+      : (active ? `当前地图：${mapName(active)}` : '当前未加载 PGM 地图');
+  }
+  async function refreshMapList(preferredPath) {
+    const request = ++mapListRequest;
+    try {
+      const r = await fetch('/api/maps');
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || '无法读取地图列表');
+      if (request !== mapListRequest) return;
+      mapList = j.maps || [];
+      const select = $('map-select');
+      const candidates = [preferredPath, select.value, savedMapSelection,
+                          (state.data && state.data.status && state.data.status.global_map), j.current];
+      const selected = candidates.find(path => mapList.some(item => item.path === path));
+      select.textContent = '';
+      for (const item of mapList) {
+        const option = document.createElement('option');
+        option.value = item.path;
+        const width = (item.width * item.resolution).toFixed(1);
+        const height = (item.height * item.resolution).toFixed(1);
+        option.textContent = `${item.name} · ${width} × ${height} m`;
+        select.appendChild(option);
+      }
+      if (mapList.length) {
+        select.value = selected || mapList[0].path;
+      } else {
+        const option = document.createElement('option');
+        option.value = ''; option.textContent = '尚无已保存地图'; select.appendChild(option);
+      }
+      select.disabled = !mapList.length;
+      $('btn-load-map').disabled = !mapList.length;
+      updateMapStatus((state.data && state.data.status) || { global_map: j.current });
+    } catch (e) {
+      if (!mapList.length) {
+        $('map-select').textContent = '';
+        const option = document.createElement('option');
+        option.textContent = '无法读取地图列表'; $('map-select').appendChild(option);
+      }
+    }
+  }
+  $('map-select').onchange = () => rememberMap($('map-select').value);
+  window.addEventListener('storage', event => {
+    if (event.key === MAP_SELECTION_KEY && event.newValue) {
+      savedMapSelection = event.newValue;
+      refreshMapList(event.newValue);
+    }
+  });
+
   const saveMapBtn = $('btn-save-map');
   if (saveMapBtn) saveMapBtn.onclick = async () => {
+    if (saveMapBusy) return;
+    const name = $('map-save-name').value.trim() || defaultMapName();
+    $('map-save-name').value = name;
+    saveMapBusy = true;
+    saveMapBtn.disabled = true;
+    $('btn-explore-save-map').disabled = true;
+    $('btn-explore-save-map').textContent = '正在保存…';
     try {
       const r = await fetch('/api/map/save', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'rmul_2025_slam' }),
+        body: JSON.stringify({ name }),
       });
       const j = await r.json();
-      toast(j.ok ? `已保存：${j.prefix}` : (j.error || '保存失败'), !j.ok);
-    } catch (e) { toast('保存失败', true); }
+      if (!r.ok || !j.ok || !j.saved) throw new Error(j.error || '尚未确认地图保存。');
+      rememberMap(j.path);
+      await refreshMapList(j.path);
+      $('map-save-name').value = defaultMapName();
+      toast(`地图已保存：${name}`);
+    } catch (e) { toast(e.message || '保存失败', true); }
+    finally {
+      saveMapBusy = false;
+      saveMapBtn.disabled = false;
+      $('btn-explore-save-map').disabled = false;
+      $('btn-explore-save-map').textContent = '保存地图';
+    }
   };
 
   const loadMapBtn = $('btn-load-map');
   if (loadMapBtn) loadMapBtn.onclick = async () => {
+    const path = $('map-select').value;
+    if (!path) return;
+    loadMapBtn.disabled = true;
     try {
       const r = await fetch('/api/map/load', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path: 'rmul_2025_slam.yaml' }),
+        body: JSON.stringify({ path }),
       });
       const j = await r.json();
-      toast(j.ok ? `已加载全局地图：${j.path}` : (j.error || '加载失败'), !j.ok);
-    } catch (e) { toast('加载失败', true); }
+      if (!r.ok || !j.ok || !j.queued) throw new Error(j.error || '地图加载请求失败');
+      requestedMapPath = j.path;
+      rememberMap(j.path);
+      updateMapStatus((state.data && state.data.status) || {});
+      toast('地图加载请求已发送');
+    } catch (e) { toast(e.message || '加载失败', true); }
+    finally { loadMapBtn.disabled = !mapList.length; }
   };
 
   const resetBtn = $('btn-reset-params');

@@ -1,0 +1,4 @@
+{
+  "aborted_for_fix": "Probe .30m/s cap produced ~.19m/s command but robot stalled after ~.07m in open space. Mapping stayed unknown rather than false completion.",
+  "root_cause": "P-only drive meets wheel Coulomb friction threshold, confirmed total mass19.105kg mu.2 and yP200 \u2192 .19cmd\u224838N vs static friction37.5N. Bounded PI correction pending."
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "180 simulated seconds bounded comparison baseline; deadline is not full-exploration acceptance",
+  "runtime": {
+    "mode": "idle",
+    "ref_speed": 1.0,
+    "ref_speed_default": 1.0,
+    "live_params": null,
+    "lidar_height": 0.506,
+    "chassis_mode": "velocity",
+    "global_map": null
+  },
+  "stopped_fraction": 0.43159859769208075,
+  "time_mean_speed": 0.38975984826346555,
+  "simulation_seconds": 179.98900000000003
+}

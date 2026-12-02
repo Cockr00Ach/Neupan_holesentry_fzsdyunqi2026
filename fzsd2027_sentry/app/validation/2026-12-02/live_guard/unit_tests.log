@@ -1,0 +1,200 @@
+..................FFFF..FFF............................................. [ 53%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+_____ test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[0.0] _____
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737e5f0>, yaw = 0.0
+
+    @pytest.mark.parametrize('yaw',[0.,math.pi/2,math.pi])
+    def test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading(bridge,yaw):
+        bridge.robot_state[2,0] = yaw
+>       bridge._publish_action(np.array([[1.8],[.6]]))
+
+test_bridge_local_guard.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737e5f0>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+_ test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[1.5707963267948966] _
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda7147910>
+yaw = 1.5707963267948966
+
+    @pytest.mark.parametrize('yaw',[0.,math.pi/2,math.pi])
+    def test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading(bridge,yaw):
+        bridge.robot_state[2,0] = yaw
+>       bridge._publish_action(np.array([[1.8],[.6]]))
+
+test_bridge_local_guard.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda7147910>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+_ test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[3.141592653589793] _
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda71cc190>
+yaw = 3.141592653589793
+
+    @pytest.mark.parametrize('yaw',[0.,math.pi/2,math.pi])
+    def test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading(bridge,yaw):
+        bridge.robot_state[2,0] = yaw
+>       bridge._publish_action(np.array([[1.8],[.6]]))
+
+test_bridge_local_guard.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda71cc190>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+___ test_external_route_handoff_cannot_reintroduce_unsafe_filtered_velocity ____
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda7145e40>
+
+    def test_external_route_handoff_cannot_reintroduce_unsafe_filtered_velocity(bridge):
+        bridge.cmd_filter_tau = 1.
+        bridge._filtered_cmd = np.array([1.8,.6,0.])
+        bridge._filtered_cmd_yaw = 0.
+        bridge._last_cmd_time = bridge.wall_time-.05
+        warm = bridge.planner.cur_vel_array.copy()
+        bridge.initial_path_callback(external_path())
+        np.testing.assert_array_equal(bridge.planner.cur_vel_array,warm)
+>       bridge._publish_action(np.zeros((2,1)))
+
+test_bridge_local_guard.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda7145e40>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+____ test_pgm_branch_never_applies_local_guard_as_a_second_constraint[True] ____
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737f400>
+enabled = True
+
+    @pytest.mark.parametrize('enabled',[True,False])
+    def test_pgm_branch_never_applies_local_guard_as_a_second_constraint(bridge,enabled):
+        bridge.global_planner = SimpleNamespace(constrain_velocity=Mock(return_value=np.array([.2,.4])))
+        bridge._live_velocity_guard = Mock(side_effect=AssertionError('PGM double-guarded'))
+        bridge.parameters['map_guard_enabled'] = enabled
+>       bridge._publish_action(np.array([[1.],[.6]]))
+
+test_bridge_local_guard.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737f400>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+___ test_pgm_branch_never_applies_local_guard_as_a_second_constraint[False] ____
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda71cf4f0>
+enabled = False
+
+    @pytest.mark.parametrize('enabled',[True,False])
+    def test_pgm_branch_never_applies_local_guard_as_a_second_constraint(bridge,enabled):
+        bridge.global_planner = SimpleNamespace(constrain_velocity=Mock(return_value=np.array([.2,.4])))
+        bridge._live_velocity_guard = Mock(side_effect=AssertionError('PGM double-guarded'))
+        bridge.parameters['map_guard_enabled'] = enabled
+>       bridge._publish_action(np.array([[1.],[.6]]))
+
+test_bridge_local_guard.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda71cf4f0>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+_______ test_disabled_live_guard_does_not_change_command_or_route_owner ________
+
+bridge = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737fd00>
+
+    def test_disabled_live_guard_does_not_change_command_or_route_owner(bridge):
+        bridge.parameters['local_guard_enabled'] = False
+        bridge._live_velocity_guard = Mock(side_effect=AssertionError('disabled guard built'))
+>       bridge._publish_action(np.array([[1.],[.6]]))
+
+test_bridge_local_guard.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+neupan_ros2_bridge.py:2385: in _publish_action
+    vx, vy, wz = self._smooth_command(
+neupan_ros2_bridge.py:2301: in _smooth_command
+    now = self.get_clock().now().nanoseconds * 1e-9
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neupan_ros2_bridge.NeuPANBridge object at 0x79cda737fd00>
+
+    def get_clock(self) -> Clock:
+        """Get the clock used by the node."""
+>       return self._clock
+E       AttributeError: 'NeuPANBridge' object has no attribute '_clock'
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py:333: AttributeError
+=========================== short test summary info ============================
+FAILED test_bridge_local_guard.py::test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[0.0]
+FAILED test_bridge_local_guard.py::test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[1.5707963267948966]
+FAILED test_bridge_local_guard.py::test_live_guard_brakes_in_world_frame_at_arbitrary_body_heading[3.141592653589793]
+FAILED test_bridge_local_guard.py::test_external_route_handoff_cannot_reintroduce_unsafe_filtered_velocity
+FAILED test_bridge_local_guard.py::test_pgm_branch_never_applies_local_guard_as_a_second_constraint[True]
+FAILED test_bridge_local_guard.py::test_pgm_branch_never_applies_local_guard_as_a_second_constraint[False]
+FAILED test_bridge_local_guard.py::test_disabled_live_guard_does_not_change_command_or_route_owner
+7 failed, 127 passed in 36.55s

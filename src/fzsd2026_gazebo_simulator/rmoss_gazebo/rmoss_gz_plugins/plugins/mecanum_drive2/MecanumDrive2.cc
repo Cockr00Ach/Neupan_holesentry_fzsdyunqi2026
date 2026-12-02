@@ -33,6 +33,7 @@
 #include <ignition/math/PID.hh>
 
 #include "MecanumDrive2.hh"
+#include "PlanarIntegral.hh"
 
 #define WHEEL_NUM 4
 using namespace ignition;
@@ -73,6 +74,7 @@ public:
     ignition::math::PID xPid;
     ignition::math::PID yPid;
     ignition::math::PID wPid;
+    rmoss_gazebo::PlanarIntegral linearIntegral;
     //for Odometry
     bool initFlag = false;
     std::string odomFrameId;
@@ -132,13 +134,32 @@ void MecanumDrive2::Configure(const Entity &_entity,
     this->dataPtr->odomChildFrameId = this->dataPtr->model.Name(_ecm) + "/" + ignition::common::replaceAll(this->dataPtr->chassisLinkName, "::", "/");
     //init PID
     this->dataPtr->xPid.Init(100, 0, 0, 0, 0, 100, -100, 0);
-    this->dataPtr->yPid.Init(500, 0, 0, 0, 0, 200, -200, 0);
-    this->dataPtr->wPid.Init(200, 0, 0, 0, 0, 100, -100, 0);
+    this->dataPtr->yPid.Init(200, 0, 0, 0, 0, 200, -200, 0);
+    this->dataPtr->wPid.Init(50, 0, 0, 0, 0, 80, -80, 0);
+    rmoss_gazebo::PlanarIntegral::Config integralConfig;
+    integralConfig.gain[0] = _sdf->Get<double>("linear_i_gain_x", 0.).first;
+    integralConfig.gain[1] = _sdf->Get<double>("linear_i_gain_y", 0.).first;
+    integralConfig.integralLimit[0] = _sdf->Get<double>("linear_i_max_x", 45.).first;
+    integralConfig.integralLimit[1] = _sdf->Get<double>("linear_i_max_y", 55.).first;
+    try {
+      this->dataPtr->linearIntegral = rmoss_gazebo::PlanarIntegral(integralConfig);
+    } catch (const std::invalid_argument &error) {
+      ignwarn << "MecanumDrive2 integral disabled: " << error.what() << std::endl;
+      this->dataPtr->linearIntegral = rmoss_gazebo::PlanarIntegral();
+    }
 }
 
 void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
                              ignition::gazebo::EntityComponentManager &_ecm)
 {
+    if (_info.paused || _info.dt <= std::chrono::steady_clock::duration::zero())
+    {
+        this->dataPtr->linearIntegral.Reset();
+        this->dataPtr->xPid.Reset();
+        this->dataPtr->yPid.Reset();
+        this->dataPtr->wPid.Reset();
+        return;
+    }
     //control for chassis
     Link chassisLink(this->dataPtr->chassisLink);
     if (!_ecm.Component<components::WorldPose>(this->dataPtr->chassisLink))
@@ -168,17 +189,22 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
         this->dataPtr->initPose = chassisPose;
         this->dataPtr->initFlag = true;
     }
-    // The velocity component is expressed in the world frame while the target is a
-    // chassis-frame velocity (as ChassisCmd documents), so the measured velocity is
-    // rotated into the chassis frame before the error is computed.  The PID gains and
-    // the force are chassis-frame (x: 100, y: 500), which is why the comparison must be
-    // done there - the original world-frame comparison only worked at yaw ~ 0.
-    const auto bodyVel = chassisPose.Rot().RotateVectorReverse(linearVel);
+    // Gazebo's LinearVelocity is BODY-fixed (WorldLinearVelocity is a separate
+    // component).  ChassisCmd is body-fixed too.  Rotating this measurement again
+    // reverses the feedback at yaw=pi and accelerates even an idle blue robot.
+    const auto &bodyVel = linearVel;
     //for linear velocity control
     double xErr = bodyVel.X() - targetVel.linear().x();
     double xCmd = this->dataPtr->xPid.Update(xErr, _info.dt);
     double yErr = bodyVel.Y() - targetVel.linear().y();
     double yCmd = this->dataPtr->yPid.Update(yErr, _info.dt);
+    const auto linearForce = this->dataPtr->linearIntegral.Step(
+        {{targetVel.linear().x(), targetVel.linear().y()}},
+        {{bodyVel.X(), bodyVel.Y()}}, {{xCmd, yCmd}}, chassisPose.Rot().Yaw(),
+        std::chrono::duration<double>(_info.dt).count(),
+        std::chrono::duration<double>(_info.simTime).count());
+    xCmd = linearForce[0];
+    yCmd = linearForce[1];
     //for angular velocity control
     double wErr = angularVel.Z() - targetVel.angular().z();
     double wCmd = this->dataPtr->wPid.Update(wErr, _info.dt);
@@ -223,8 +249,9 @@ void MecanumDrive2Private::UpdateOdometry(const ignition::gazebo::UpdateInfo &_i
     msgs::Odometry msg;
     msg.mutable_pose()->mutable_position()->set_x(chassisPose.X());
     msg.mutable_pose()->mutable_position()->set_y(chassisPose.Y());
-    math::Quaterniond orientation(0, 0, chassisPose.Yaw());
-    msgs::Set(msg.mutable_pose()->mutable_orientation(), orientation);
+    msg.mutable_pose()->mutable_position()->set_z(chassisPose.Z());
+    // Keep the actual 3D pose so consumers can detect chassis tilt or rollover.
+    msgs::Set(msg.mutable_pose()->mutable_orientation(), chassisPose.Rot());
 
     msg.mutable_twist()->mutable_linear()->set_x(linearVel.X());
     msg.mutable_twist()->mutable_linear()->set_y(linearVel.Y());

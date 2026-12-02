@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "legs": [
+    {
+      "goal": [
+        15.0,
+        0.0
+      ],
+      "sim_seconds": 12.52,
+      "metres": 17.88,
+      "min_static_clearance": 0.652,
+      "min_peer_clearance": 4.424,
+      "cruise_speed": 1.72,
+      "command_reversals": 0,
+      "solve_ms_p95": 54.2,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15.0,
+        0.0
+      ],
+      "sim_seconds": 19.78,
+      "metres": 31.38,
+      "min_static_clearance": 0.625,
+      "min_peer_clearance": 4.424,
+      "cruise_speed": 1.8,
+      "command_reversals": 0,
+      "solve_ms_p95": 53.6,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    }
+  ],
+  "blue_robots": {
+    "blue_standard_robot1": {
+      "metres": 0.0,
+      "min_static_clearance": 4.36,
+      "max_tilt_degrees": 0.0
+    },
+    "blue_standard_robot2": {
+      "metres": 0.0,
+      "min_static_clearance": 1.795,
+      "max_tilt_degrees": 0.0
+    }
+  },
+  "blue_pair_clearance": 9.5
+}

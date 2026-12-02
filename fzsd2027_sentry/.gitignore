@@ -1,0 +1,14 @@
+build/
+install/
+log/
+run/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+app/.cache/
+
+# Local generated metadata and filesystem caches
+/.native_build.json
+._*
+*.egg-info/

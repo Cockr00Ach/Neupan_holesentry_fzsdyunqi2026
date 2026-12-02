@@ -1,0 +1,6 @@
+{
+  "status": "failed_unmapped_blocker",
+  "lidar_mount_relative_chassis": 0.3,
+  "discovery": "ray origin inside gimbal housing; raw front sector had no returns",
+  "superseded_by_mount": 0.4
+}

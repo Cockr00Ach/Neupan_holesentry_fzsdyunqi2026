@@ -1,0 +1,381 @@
+{
+  "scope": "Read-only audit of recorded v1 exploration; no ROS or controller inputs.\n\nThe reference PGM is used only to grade observations and group remaining\nunknown regions. A saved-equivalent PGM/YAML is written under this validation\ndirectory solely to reproduce GlobalPlanner's real save/load interpretation.\n",
+  "configured_resolution": 0.05,
+  "archived_message_resolution": 0.05000000074505806,
+  "map_version": 1801,
+  "classes": {
+    "free_cells": 388007,
+    "occupied_cells": 12326,
+    "unknown_cells": 79667
+  },
+  "coverage": {
+    "gt_accessible_free_area_m2": 984.9225000000002,
+    "confirmed_free_fraction": 0.8954435501270405,
+    "remaining_unknown_area_m2": 102.98000000000002,
+    "remaining_unknown_components": 6053,
+    "component_size_buckets": {
+      "1": {
+        "max_component_cells": 1,
+        "area_m2": 9.022500000000003,
+        "components": 3609
+      },
+      "4": {
+        "max_component_cells": 4,
+        "area_m2": 19.475000000000005,
+        "components": 5265
+      },
+      "9": {
+        "max_component_cells": 9,
+        "area_m2": 26.397500000000004,
+        "components": 5700
+      },
+      "25": {
+        "max_component_cells": 25,
+        "area_m2": 34.1525,
+        "components": 5907
+      },
+      "80": {
+        "max_component_cells": 80,
+        "area_m2": 44.99250000000001,
+        "components": 6007
+      },
+      "400": {
+        "max_component_cells": 400,
+        "area_m2": 59.01250000000001,
+        "components": 6043
+      }
+    },
+    "largest_remaining_regions": [
+      {
+        "cells": 3521,
+        "area_m2": 8.802500000000002,
+        "centroid": [
+          -0.05854160749786885,
+          -12.787666856006815
+        ],
+        "bounds_min": [
+          -5.199999999999999,
+          -14.3
+        ],
+        "bounds_max": [
+          4.950000000000003,
+          -7.05
+        ],
+        "distance_from_current_m": 31.51292689997401
+      },
+      {
+        "cells": 3078,
+        "area_m2": 7.695000000000001,
+        "centroid": [
+          -3.561663417803768,
+          5.697059779077325
+        ],
+        "bounds_min": [
+          -7.85,
+          4.700000000000003
+        ],
+        "bounds_max": [
+          1.2000000000000028,
+          7.050000000000001
+        ],
+        "distance_from_current_m": 22.515212138214384
+      },
+      {
+        "cells": 2815,
+        "area_m2": 7.037500000000001,
+        "centroid": [
+          -18.447380106571934,
+          -2.8982326820603888
+        ],
+        "bounds_min": [
+          -19.3,
+          -6.15
+        ],
+        "bounds_max": [
+          -16.55,
+          0.40000000000000036
+        ],
+        "distance_from_current_m": 39.54698907087414
+      },
+      {
+        "cells": 1862,
+        "area_m2": 4.655000000000001,
+        "centroid": [
+          -17.918662728249195,
+          -13.273388829215897
+        ],
+        "bounds_min": [
+          -19.3,
+          -14.3
+        ],
+        "bounds_max": [
+          -15.1,
+          -11.1
+        ],
+        "distance_from_current_m": 44.38050713484452
+      },
+      {
+        "cells": 1861,
+        "area_m2": 4.652500000000001,
+        "centroid": [
+          -18.395580333154218,
+          12.479513702310584
+        ],
+        "bounds_min": [
+          -19.3,
+          7.450000000000003
+        ],
+        "bounds_max": [
+          -16.0,
+          14.3
+        ],
+        "distance_from_current_m": 36.03954189714889
+      },
+      {
+        "cells": 1840,
+        "area_m2": 4.6000000000000005,
+        "centroid": [
+          -8.740869565217391,
+          3.7463858695652164
+        ],
+        "bounds_min": [
+          -12.1,
+          2.5500000000000007
+        ],
+        "bounds_max": [
+          -5.35,
+          4.75
+        ],
+        "distance_from_current_m": 28.048999900985184
+      },
+      {
+        "cells": 872,
+        "area_m2": 2.1800000000000006,
+        "centroid": [
+          -18.904587155963302,
+          2.5928325688073386
+        ],
+        "bounds_min": [
+          -19.3,
+          0.40000000000000036
+        ],
+        "bounds_max": [
+          -18.25,
+          5.200000000000003
+        ],
+        "distance_from_current_m": 38.07290030182816
+      },
+      {
+        "cells": 755,
+        "area_m2": 1.8875000000000004,
+        "centroid": [
+          -9.486059602649007,
+          -7.400960264900662
+        ],
+        "bounds_min": [
+          -11.6,
+          -8.25
+        ],
+        "bounds_max": [
+          -7.699999999999999,
+          -6.35
+        ],
+        "distance_from_current_m": 34.11203811893706
+      },
+      {
+        "cells": 544,
+        "area_m2": 1.3600000000000003,
+        "centroid": [
+          -5.673161764705881,
+          -13.707720588235293
+        ],
+        "bounds_min": [
+          -8.299999999999999,
+          -14.3
+        ],
+        "bounds_max": [
+          -3.349999999999998,
+          -13.1
+        ],
+        "distance_from_current_m": 35.66655190285604
+      },
+      {
+        "cells": 439,
+        "area_m2": 1.0975000000000001,
+        "centroid": [
+          11.20335990888383,
+          -14.049373576309796
+        ],
+        "bounds_min": [
+          9.350000000000001,
+          -14.3
+        ],
+        "bounds_max": [
+          13.149999999999999,
+          -13.55
+        ],
+        "distance_from_current_m": 28.084997678474057
+      },
+      {
+        "cells": 334,
+        "area_m2": 0.8350000000000002,
+        "centroid": [
+          -18.71302395209581,
+          -6.779940119760479
+        ],
+        "bounds_min": [
+          -19.3,
+          -9.0
+        ],
+        "bounds_max": [
+          -17.95,
+          -5.699999999999999
+        ],
+        "distance_from_current_m": 41.52039399980075
+      },
+      {
+        "cells": 328,
+        "area_m2": 0.8200000000000002,
+        "centroid": [
+          -1.1501524390243887,
+          7.410365853658536
+        ],
+        "bounds_min": [
+          -2.1499999999999986,
+          7.050000000000001
+        ],
+        "bounds_max": [
+          -0.04999999999999716,
+          8.0
+        ],
+        "distance_from_current_m": 19.68346055947836
+      }
+    ],
+    "occupied_on_accessible_free_cells": 0,
+    "false_free_in_10cm_solid_core_cells": 0
+  },
+  "current_pose": {
+    "xy": [
+      17.634862801264436,
+      13.28929620012946
+    ],
+    "cell": [
+      752,
+      565
+    ],
+    "cell_label": 0,
+    "distance_to_any_blocked_m": 0.20615528128088303,
+    "distance_to_observed_solid_m": 1.5,
+    "distance_to_unknown_m": 0.20615528128088303,
+    "global_planner_is_free_at_075": false,
+    "last_moving_sim": 419.43,
+    "final_sim": 907.993,
+    "stationary_tail_sim_seconds": 488.56300000000005,
+    "nearby_unknown": [
+      {
+        "radius_m": 0.75,
+        "unknown_cells": 78,
+        "unknown_cells_in_components_at_most_9": 78
+      },
+      {
+        "radius_m": 1.0,
+        "unknown_cells": 150,
+        "unknown_cells_in_components_at_most_9": 150
+      },
+      {
+        "radius_m": 2.0,
+        "unknown_cells": 731,
+        "unknown_cells_in_components_at_most_9": 284
+      },
+      {
+        "radius_m": 3.0,
+        "unknown_cells": 1471,
+        "unknown_cells_in_components_at_most_9": 415
+      }
+    ],
+    "routes_to_nearby_visited_points": [
+      {
+        "goal": [
+          14.344899074452131,
+          13.120505028097902
+        ],
+        "distance_m": 3.2942907861171724,
+        "goal_is_strict_free": false,
+        "route_from_current": false
+      },
+      {
+        "goal": [
+          16.301931654124186,
+          8.637118420541295
+        ],
+        "distance_m": 4.839366026238405,
+        "goal_is_strict_free": false,
+        "route_from_current": false
+      },
+      {
+        "goal": [
+          16.362010546872007,
+          11.108815029386951
+        ],
+        "distance_m": 2.524807120845969,
+        "goal_is_strict_free": true,
+        "route_from_current": false
+      },
+      {
+        "goal": [
+          15.779222352692237,
+          8.975548792978804
+        ],
+        "distance_m": 4.695936346148256,
+        "goal_is_strict_free": true,
+        "route_from_current": false
+      },
+      {
+        "goal": [
+          14.397486163672458,
+          10.072278943560171
+        ],
+        "distance_m": 4.563968396329113,
+        "goal_is_strict_free": true,
+        "route_from_current": false
+      }
+    ]
+  },
+  "strict_navigation": {
+    "inflation_m": 0.75,
+    "unknown_gray_blocked": true,
+    "navigable_area_m2": 183.14750000000004,
+    "connected_components_8": 30,
+    "largest_component_areas_m2": [
+      93.86750000000002,
+      36.67750000000001,
+      14.175000000000002,
+      10.092500000000001,
+      4.7250000000000005,
+      4.502500000000001,
+      4.067500000000001,
+      3.170000000000001,
+      3.0650000000000004,
+      3.0150000000000006
+    ],
+    "recorded_pose_samples_strict_free_fraction": 0.14757340635934885
+  },
+  "first_paused_snapshot": {
+    "sim": 450.0,
+    "mode": "paused",
+    "reason": "occupancy_map_stale",
+    "goals": 89,
+    "handoffs": 19,
+    "expected_gain": null,
+    "known_area": 1000.83,
+    "accessible_coverage": 0.89544,
+    "accessible_free_coverage": 0.89544,
+    "false_free_solid_area": 0.0
+  },
+  "limitations": [
+    "The archive contains map classes, not all historic raw ground endpoints or source map stamps.",
+    "Reference geometry is used for this offline audit only; no reference is sent to any controller.",
+    "Saved-equivalent files reproduce recorded classes with the saver thresholds; they are not evidence that the actual save/load motion phase ran.",
+    "No controller changes or robot actions were made by this audit."
+  ]
+}

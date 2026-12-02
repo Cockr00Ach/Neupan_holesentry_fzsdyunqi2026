@@ -1,0 +1,8 @@
+[neupan_rviz_resources] {"status": "explicit_bindings", "reason": "OpenGL/GLSL and explicit sampler bindings are supported", "overlay": "/home/baymaxwish/fzsd2027_sentry/app/.cache/rviz_resources/8920276544d66510173d2167", "graphics": {"gl": [["3", "3"]], "glsl": [["4", "60"]], "renderers": ["RENOIR (renoir, LLVM 15.0.7, DRM 3.57, 6.8.0-149-generic)"], "binding_extension": true}, "source_share": "/opt/ros/humble/share/rviz_rendering"}
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-baymaxwish'
+[INFO] [1796206146.291177993] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796206146.291298609] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796206146.312230966] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796206146.472655357] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796206147.369680863] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[INFO] [1796206156.004258979] [rclcpp]: signal_handler(SIGINT/SIGTERM)

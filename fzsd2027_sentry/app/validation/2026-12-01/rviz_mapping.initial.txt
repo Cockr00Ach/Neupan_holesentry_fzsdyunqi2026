@@ -1,0 +1,145 @@
+Read-only mapping RViz audit
+Latest simulation clock: 176.162
+Processes:
+Topics:
+/neupan_map: 10 messages, 0.73 Hz wall / 0.67 Hz simulation, frames=['map'], last={'width': 800, 'height': 600, 'resolution': 0.05000000074505806, 'origin': [-20.0, -15.0], 'occupied': 2586, 'free': 158264, 'unknown': 319150}
+/neupan_plan: 128 messages, 9.96 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_ref_state: 128 messages, 9.96 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 11}
+/neupan_initial_path: 128 messages, 9.96 Hz wall / 10.0 Hz simulation, frames=['map'], last={'poses': 21}
+/tf: 506 messages, 39.63 Hz wall / 39.76 Hz simulation, frames=[], last={'transforms': 1}
+/tf_static: 2 messages, 707.84 Hz wall / 0 Hz simulation, frames=[], last={'transforms': 12}
+/red_standard_robot1/robot_description: 1 messages, 0 Hz wall / 0 Hz simulation, frames=[], last={'characters': 20210}
+/neupan_obstacles: 127 messages, 9.96 Hz wall / 10.0 Hz simulation, frames=['map'], last={'width': 686, 'height': 1, 'points': 686}
+/red_standard_robot1/livox/lidar: 117 messages, 9.71 Hz wall / 9.75 Hz simulation, frames=['front_mid360'], last={'width': 400, 'height': 32, 'points': 12800}
+TF edges:
+{
+  "odom -> base_footprint": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 176.001,
+    "stamp_hz": 19.84
+  },
+  "map -> odom": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_0 -> armor_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_1 -> armor_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_2 -> armor_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "armor_support_frame_3 -> armor_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_0": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_1": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_2": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> armor_support_frame_3": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "base_footprint -> chassis": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_mid360": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> light_indicator": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "gimbal_pitch -> speed_monitor": {
+    "topic": "/tf_static",
+    "count": 1,
+    "latest_stamp": 0.0,
+    "stamp_hz": 0
+  },
+  "chassis -> front_left_wheel": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  },
+  "chassis -> front_right_wheel": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  },
+  "gimbal_yaw -> gimbal_pitch": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  },
+  "chassis -> gimbal_yaw": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  },
+  "chassis -> rear_left_wheel": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  },
+  "chassis -> rear_right_wheel": {
+    "topic": "/tf",
+    "count": 253,
+    "latest_stamp": 175.983,
+    "stamp_hz": 19.92
+  }
+}
+RViz log:
+[INFO] [1796090562.878049546] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090562.878147813] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796090562.906763467] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090563.127597190] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796090564.053064399] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[ERROR] [1796090564.060363885] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+

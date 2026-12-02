@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "kind": "actual Gazebo, not real hardware",
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "metrics": {
+    "goal": [
+      -11.0,
+      0.0
+    ],
+    "sim_seconds": 3.91,
+    "metres": 3.91,
+    "min_static_clearance": 3.433,
+    "min_peer_clearance": 25.889,
+    "cruise_speed": 1.61,
+    "command_reversals": 0,
+    "solve_ms_p95": 55.1,
+    "max_tilt_degrees": 0.0,
+    "map_guard_interventions": 0
+  },
+  "start_pose": [
+    -15.000000000002153,
+    -1.1487902217886303e-10,
+    8.82356707980002e-19
+  ],
+  "end_pose": [
+    -11.094843057761421,
+    -2.6762946892995115e-06,
+    -2.3806106305323988e-07
+  ],
+  "inputs": {
+    "raw_clouds": 42,
+    "global_map_cells": 480000
+  },
+  "global_map": "/home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml",
+  "web_health": {
+    "mode": "arrived",
+    "ok": true,
+    "ros": true,
+    "seq": 10625
+  }
+}

@@ -1,0 +1,30 @@
+[INFO] [1796206143.479246361] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2027_sentry/app/planner.yaml
+[INFO] [1796206143.629343110] [neupan_bridge]: global planner ready: /home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml (800x600 cells, 0.05 m)
+[INFO] [1796206143.877938754] [neupan_bridge]: planner has 3 initial waypoints; the reference path will start at the robot pose
+[INFO] [1796206143.878326721] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.50x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796206143.881615330] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796206143.920128730] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (-15.000000000002153, -1.1487902217886303e-10)
+[INFO] [1796206148.550689815] [neupan_bridge]: new goal (-11.00, 0.00, 0.00)
+[INFO] [1796206148.560842615] [neupan_bridge]: reference path rebuilt (new goal, global A* (map)): 10 waypoints
+down sample the obs points from 598 to 180
+[INFO] [1796206148.668353479] [neupan_bridge]: pose=(-15.00, -0.00, 0.00) min_dist=4.419 points=569 lidar_h=0.51 v=(0.04, -0.00)
+[INFO] [1796206148.895696781] [neupan_bridge]: progress: commanded 0.34 m/s, moved 0.007 m in 1.0 s, oscillating=False
+[INFO] [1796206151.710504728] [neupan_bridge]: pose=(-12.24, -0.00, -0.00) min_dist=3.824 points=509 lidar_h=0.51 v=(1.51, 0.00)
+[INFO] [1796206152.614749830] [neupan_bridge]: >>> arrived (distance 0.31 m)
+[INFO] [1796206154.169487009] [neupan_bridge]: cancelled: goal cleared, robot stopped
+Traceback (most recent call last):
+  File "/home/baymaxwish/fzsd2027_sentry/app/neupan_ros2_bridge.py", line 2639, in <module>
+    main()
+  File "/home/baymaxwish/fzsd2027_sentry/app/neupan_ros2_bridge.py", line 2629, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

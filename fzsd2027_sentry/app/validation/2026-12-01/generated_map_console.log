@@ -1,0 +1,6 @@
+leg 1/3 goal=(7.0, -1.0) pose=[ 1.46 -0.67] distance=5.55 mode=driving
+{"goal": [7.0, -1.0], "sim_seconds": 14.23, "metres": 21.95, "min_static_clearance": 1.358, "min_peer_clearance": 8.322, "cruise_speed": 1.8, "command_reversals": 0, "solve_ms_p95": 64.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/3 goal=(0.0, -9.0) pose=[-0.06 -8.7 ] distance=0.30 mode=arrived
+{"goal": [0.0, -9.0], "sim_seconds": 10.23, "metres": 12.57, "min_static_clearance": 0.693, "min_peer_clearance": 8.321, "cruise_speed": 1.57, "command_reversals": 0, "solve_ms_p95": 63.2, "max_tilt_degrees": 0.0, "map_guard_interventions": 14, "passed": true}
+leg 3/3 goal=(-13.0, 0.0) pose=[-12.96  -0.22] distance=0.22 mode=arrived
+{"goal": [-13.0, 0.0], "sim_seconds": 10.68, "metres": 15.58, "min_static_clearance": 0.755, "min_peer_clearance": 14.805, "cruise_speed": 1.82, "command_reversals": 0, "solve_ms_p95": 65.2, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}

@@ -1,0 +1,48 @@
+{
+  "variants": [
+    {
+      "variant": "Default hardware OpenGL3.3",
+      "environment": {},
+      "log": "validation/2026-12-01/rviz_mapping.before_shader_restart.log",
+      "sampler_error_present": true,
+      "map_800x600_received": true
+    },
+    {
+      "variant": "Hardware compatibility OpenGL2.1",
+      "environment": {
+        "QT_QPA_PLATFORM": "xcb",
+        "MESA_GL_VERSION_OVERRIDE": "2.1",
+        "MESA_GLSL_VERSION_OVERRIDE": "120"
+      },
+      "log": "validation/2026-12-01/rviz_mapping.mesa21.log",
+      "sampler_error_present": true,
+      "map_800x600_received": true
+    },
+    {
+      "variant": "Software OpenGL3.3",
+      "environment": {
+        "QT_QPA_PLATFORM": "xcb",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+        "MESA_GL_VERSION_OVERRIDE": "3.3",
+        "MESA_GLSL_VERSION_OVERRIDE": "330"
+      },
+      "log": "validation/2026-12-01/rviz_mapping.llvmpipe33.log",
+      "sampler_error_present": true,
+      "map_800x600_received": true
+    }
+  ],
+  "restored_default_rviz_pids": [
+    "13656"
+  ],
+  "restored_process_graphics_environment": {
+    "13656": {
+      "MESA_GL_VERSION_OVERRIDE": "3.3"
+    }
+  },
+  "native_map_rendering": "UNVERIFIED: native CUA disabled; no X11/UI capture performed",
+  "sources": [
+    "https://github.com/ros2/rviz/issues/463",
+    "https://github.com/OGRECave/ogre/issues/1252"
+  ],
+  "conclusion": "All tested settings still log the initial indexed_8bit_image sampler warning. No environment workaround demonstrated; default hardware rendering restored. Topic receipt and texture allocation do not prove native pixels rendered."
+}

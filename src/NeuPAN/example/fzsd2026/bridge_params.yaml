@@ -2,7 +2,7 @@
 #
 #   python3 example/fzsd2026/neupan_ros2_bridge.py --ros-args \
 #       --params-file example/fzsd2026/bridge_params.yaml
-neupan_bridge:
+/**:
   ros__parameters:
     robot_ns: 'red_standard_robot1'
     map_frame: 'map'
@@ -12,7 +12,8 @@ neupan_bridge:
     # NeuPAN planner config (relative paths are resolved against this file's directory)
     planner_config: 'planner.yaml'
 
-    control_rate: 40.0
+    control_rate: 20.0       # two PAN solves take ~45 ms; leave time for lidar/odom callbacks
+    torch_threads: 1
     publish_visualization: true
     # 发布频率：状态给网页/脚本，轨迹和标记给 RViz/网页，点云给 NeuPAN
     status_rate: 20.0
@@ -27,9 +28,14 @@ neupan_bridge:
     initial_path_topic: '/initial_path'
 
     # point cloud preprocessing
-    lidar_height: 0.44        # lidar height above the floor [m]; 0 = auto-detect
-    ground_clearance: 0.06    # drop points lower than this above the floor
-    max_points: 450
+    # Gazebo sentry nominal floor clearance: chassis .076 m + mount .400 m +
+    # sensor-local pose .030 m.  The cloud header uses the mount's link frame;
+    # its coordinates still originate at the sensor.  Bottom-tail auto-height
+    # gave .557 m and raised real floor returns by about .051 m in the arena.
+    # Set 0.0 explicitly to opt into the generic bridge's existing auto mode.
+    lidar_height: 0.506
+    ground_clearance: 0.10    # keep the existing low-obstacle threshold
+    max_points: 900
     self_filter_margin: 0.10
     max_range: 12.0
 
@@ -46,6 +52,14 @@ neupan_bridge:
     guidance_mode: false
     guide_lookahead: 3.0
     guide_window: 7.0
+    # EXPERIMENTAL (default off): freeze the first accepted A* route for the whole
+    # goal; only the first freeze_window metres are re-planned from live observations.
+    # Measured: it stabilises the single-goal scenario (7.8-9.9 s vs 5-19 s), but the
+    # dynamic-obstacle scenario got slower (up to 70 s) because the frozen far part
+    # had to be thawed late.  Enable it for evaluation, then compare both scenarios.
+    freeze_route: false
+    freeze_window: 4.0
+    freeze_min_clouds: 3
     guide_update_interval: 0.5
     guide_min_turn: 0.35
     # VFH 式“贪心缝隙”引导（guidance_mode:=true 时使用）。实测：短段引导会让
@@ -82,12 +96,25 @@ neupan_bridge:
     # map frame (the shipped simulation maps do not cover the Gazebo world)
     use_global_planner: false
     global_map: ''
-    inflation_radius: 0.45
+    inflation_radius: 0.75
+    map_guard_enabled: true  # constrain inward braking distance; keep tangential motion free
+    map_guard_margin: 0.30   # clearance beyond circumscribed robot footprint [m]
+    local_guard_enabled: true  # same final braking guard on recent lidar hits without a PGM
+    local_guard_margin: 0.30
+    local_guard_update_interval: 0.20  # rolling-hit mask cache [s], bounded to .05..25
+    unknown_obstacle_padding: 0.45  # live obstacles absent from PGM: sensor/motion uncertainty [m]
     map_waypoint_interval: 0.35
 
     # speed limits (0 -> take them from planner.yaml)
-    max_linear_speed: 1.5
+    max_linear_speed: 2.0
     max_angular_speed: 0.0
+    lateral_deadband: 0.0    # preserve all NeuPAN lateral avoidance commands
+
+    # command smoothing (silky motion): first-order filter + acceleration limit
+    # tau is the filter time constant [s]; 0 disables it.  Accel limits are per axis.
+    cmd_filter_tau: 0.10
+    max_linear_accel: 2.0
+    max_angular_accel: 8.0
 
     # sentinel -> use the waypoints from planner.yaml
     startup_goal: [-99.0, -99.0, 0.0]

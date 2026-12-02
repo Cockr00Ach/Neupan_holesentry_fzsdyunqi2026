@@ -1,0 +1,1 @@
+Same .45 envelope was used for planning but trigger still tested raw points and cached joins checked PGM only; goal2 stalled 100sim at (13.4,4.7), min static .378m. Fixed next: padded trigger, shared fused EDT for every join, reject missing joins and reset stale MPC warm start on side change.

@@ -1,0 +1,17 @@
+Offline complete nominal SDF collision projection; no ROS, Gazebo process or control input.
+
+The observer box conservatively encloses nominal robot collisions. PGM mismatch is consistent with 0.05 m raster quantisation; no large registration error explains the bottleneck. The old circumscribed-radius plus 0.08 m guard margin does not promise 0.25 m comfort clearance.
+
+Robot collisions: 25
+Nominal bounds [xmin,ymin,xmax,ymax]: [-0.28756137150507544, -0.21660730146619084, 0.2874539821535071, 0.21660730146619084]
+Area outside 0.6 x 0.5 observer: 0.0
+Critical record: {"source": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/validation/2026-12-01/static_padding_regression/coverage.csv", "sim": 33.789, "pose": [13.428184742428092, 5.03914123801476, -0.00045187868386475916], "recorded_observer_clearance": 0.24700581477237366, "recomputed_observer_clearance": 0.24700581477237366, "nominal_collision_projection_clearance": 0.27049077495742446, "observer_clearance_to_pgm_pixel_areas": 0.22854944074323064, "nearest_static_model": "box_12"}
+PGM/SDF alignment: {"resolution": 0.05, "sdf_centroid": [12.0, 6.0], "pgm_centroid": [11.999999999999996, 6.0000000000000036], "centroid_error": 5.0242958677880805e-15, "hausdorff_distance": 0.02920288489180894, "intersection_over_union": 0.9626296568205225}
+Arena structure: {"local_link_or_collision_pose_elements": [], "nested_models": 0, "include_elements": 0}
+
+Reproduce: python3 /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/validation/2026-12-01/physics_audit.py
+
+Limitations:
+Robot geometry uses nominal joint positions, not arbitrary articulated poses.
+Cylinders are sampled at 4096 angles per end; this is geometry, not a dynamic braking proof.
+The observer ignores link/collision local poses; this arena has none, but future worlds need a general transform parser.

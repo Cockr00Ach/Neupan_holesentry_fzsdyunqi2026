@@ -11,6 +11,7 @@
 #   ./run_sim.sh --gmap map/rmul_2025_slam.yaml   # plan globally on a saved map
 #   ./run_sim.sh --nav-only           # spawn the robots without the 1080p camera
 #                                     (real-time factor ~1.0 instead of ~0.7)
+#   ./run_sim.sh --scene big_dynamic  # PGM guidance + two physical blue patrol robots
 #
 # Notes
 #  * Gazebo runs in server-only mode (-s): with the GUI attached the Sensors system
@@ -32,10 +33,50 @@ START_REFEREE=0
 WAIT_FOR_GOAL=0
 START_WEB=0
 START_SLAM=0
+FAST_NAV=0
+MAPPING_MODE=0
+AUTO_MAP=0
 WEB_PORT=8088
 NAV_ONLY=0
 GLOBAL_MAP=""
 PLANNER_CONFIG=""
+START_EXPLORE=0
+EXPLORE_ROBOTS="blue_standard_robot1 blue_standard_robot2"
+EXPLORE_SPLIT=0          # 1: blue1 south half, blue2 north half
+EXPLORE_MODE=bridge      # bridge: blue NeuPAN bridge + goal feeder; patrol: kinematic
+
+# One-command test profiles.  Everything else can still be overridden after the
+# scene arguments, e.g. ./run_sim.sh --scene big_dynamic --no-bridge.
+if [ "${1:-}" = "--scene" ] && [ -n "${2:-}" ]; then
+    case "$2" in
+        big_dynamic)
+            WORLD=big_arena
+            GOAL="10 0 0"
+            GLOBAL_MAP="$HERE/map/big_arena.yaml"
+            START_EXPLORE=1
+            EXPLORE_ROBOTS="blue_standard_robot1 blue_standard_robot2"
+            EXPLORE_SPLIT=1
+            EXPLORE_MODE=bridge
+            START_WEB=1
+            START_GUI=1
+            NAV_ONLY=1
+            ;;
+        rmul_dynamic)
+            WORLD=rmul_2025
+            GOAL="5 0 0"
+            START_EXPLORE=1
+            EXPLORE_ROBOTS="blue_standard_robot1"
+            START_WEB=1
+            START_GUI=1
+            NAV_ONLY=1
+            ;;
+        *)
+            echo "unknown scene: $2 (use big_dynamic or rmul_dynamic)" >&2
+            exit 2
+            ;;
+    esac
+    shift 2
+fi
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -44,19 +85,35 @@ while [ $# -gt 0 ]; do
         --goal) GOAL="$2 $3 $4"; shift 4 ;;
         --rviz) START_RVIZ=1; shift ;;
         --gui) START_GUI=1; shift ;;
+        --headless) START_GUI=0; shift ;;
+        --fast) FAST_NAV=1; shift ;;
         --referee) START_REFEREE=1; shift ;;
-        --wait) WAIT_FOR_GOAL=1; shift ;;
+        --wait) WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --web) START_WEB=1; shift ;;
         --slam) START_SLAM=1; shift ;;
+        --mapping) MAPPING_MODE=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
+        --auto-map) MAPPING_MODE=1; AUTO_MAP=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --gmap) GLOBAL_MAP=$2; shift 2 ;;
         --nav-only) NAV_ONLY=1; shift ;;
         --planner-config) PLANNER_CONFIG=$2; shift 2 ;;
         --web-port) WEB_PORT=$2; shift 2 ;;
+        --explore) START_EXPLORE=1; shift ;;
+        --explore-robots) EXPLORE_ROBOTS="$2"; shift 2 ;;
+        --explore-mode) EXPLORE_MODE="$2"; shift 2 ;;
         --no-bridge) START_BRIDGE=0; shift ;;
         -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
         *) echo "unknown option: $1"; exit 2 ;;
     esac
 done
+
+if [ "$MAPPING_MODE" = 1 ] && [ -n "$GLOBAL_MAP" ]; then
+    echo "mapping builds an online map; use run_nav.sh to navigate with an existing PGM" >&2
+    exit 2
+fi
+if [ "$MAPPING_MODE" = 1 ]; then
+    START_EXPLORE=0
+    PLANNER_CONFIG="$HERE/mapping_planner.yaml"
+fi
 
 source /opt/ros/humble/setup.bash
 if [ -f "$WS/install/setup.bash" ]; then
@@ -64,6 +121,19 @@ if [ -f "$WS/install/setup.bash" ]; then
 else
     echo "error: $WS/install/setup.bash not found - build the workspace first" >&2
     exit 1
+fi
+
+# Select the robot list from gz_world.yaml for this world (spawn_robots.launch.py
+# reads this environment variable at generation time).
+export GZ_WORLD_NAME="$WORLD"
+if [ "$MAPPING_MODE" = 1 ]; then
+    export NEUPAN_SPAWN_ROBOTS="$ROBOT"
+fi
+
+# The planner.yaml start-up waypoints belong to the RMUL field; in another world
+# wait for a /goal_pose (web click) unless the caller passed --goal.
+if [ "$WORLD" != "rmul_2025" ] && [ -z "$GOAL" ]; then
+    WAIT_FOR_GOAL=1
 fi
 
 SIM_RES=$(ros2 pkg prefix rmu_gazebo_simulator)/share/rmu_gazebo_simulator/resource
@@ -86,8 +156,11 @@ echo "logs: $LOG_DIR"
 # parent shell, or any process whose command line mentions it (e.g. an editor).
 KILL_PATTERNS=('ign gazebo' 'rmua19_robot_base' 'ros_gz_bridge/parameter_bridge'
                'rmu_gazebo_simulator/spawn_robots' 'robot_state_publisher'
-               'neupan_ros2_bridge.py --ros-args' 'web/web_server.py --port' 'pose_bridge' 'rfid_bridge'
-               'simple_competition')
+               'neupan_ros2_bridge.py --ros-args' 'auto_explorer.py --ros-args'
+               'python3 ([^ ]*/)?autonomous_mapper\.py([[:space:]]|$)' 'web/map_builder.py'
+               'blue_goal_feeder.py --ros-args' 'blue_patrol.py --ros-args'
+               'rviz2 -d [^ ]*/(neupan|mapping)\.rviz'
+               'web/web_server.py --port' 'pose_bridge' 'rfid_bridge' 'simple_competition')
 kill_leftovers() {
     local self_pid=$1
     local pid cmd pat
@@ -135,6 +208,61 @@ done
 nohup ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock \
     > "$LOG_DIR/clock_bridge.log" 2>&1 &
 
+# ---------------------------------------------------------------- explorers
+if [ "$START_EXPLORE" = 1 ]; then
+    if [ "$EXPLORE_MODE" = "patrol" ]; then
+        echo "[2.5/4] starting kinematic blue patrol"
+        nohup python3 "$HERE/blue_patrol.py" --ros-args -p use_sim_time:=true \
+            > "$LOG_DIR/blue_patrol.log" 2>&1 &
+    else
+    echo "[2.5/4] starting blue NeuPAN bridges + goal feeders: $EXPLORE_ROBOTS"
+    for ns in $EXPLORE_ROBOTS; do
+        GOALS=""
+        case "$ns" in
+            *robot1) GOALS="[-8.0,4.0,-8.0,-10.0]" ;;
+            *robot2) GOALS="[9.0,8.0,8.0,-10.0]" ;;
+        esac
+        MAP_ARGS=""
+        if [ -n "$GLOBAL_MAP" ]; then
+            MAP_ARGS="-p use_global_planner:=true -p global_map:=$GLOBAL_MAP"
+        fi
+        nohup python3 "$HERE/neupan_ros2_bridge.py" --ros-args \
+            -r __node:="neupan_bridge_$ns" \
+            -r /neupan_status:=/$ns/neupan_status \
+            -r /neupan_obstacles:=/$ns/neupan_obstacles \
+            -r /neupan_plan:=/$ns/neupan_plan \
+            -r /neupan_ref_state:=/$ns/neupan_ref_state \
+            -r /neupan_initial_path:=/$ns/neupan_initial_path \
+            -r /neupan_global_path:=/$ns/neupan_global_path \
+            -r /neupan_goal:=/$ns/neupan_goal \
+            -r /neupan_guide:=/$ns/neupan_guide \
+            -r /neupan_map:=/$ns/neupan_map \
+            -r /neupan_cancel:=/$ns/neupan_cancel \
+            -r /neupan_set_params:=/$ns/neupan_set_params \
+            -r /neupan_set_map:=/$ns/neupan_set_map \
+            -r /neupan_save_map:=/$ns/neupan_save_map \
+            -r /dune_point_markers:=/$ns/dune_point_markers \
+            -r /nrmp_point_markers:=/$ns/nrmp_point_markers \
+            --params-file "$HERE/bridge_params.yaml" \
+            -p robot_ns:="$ns" -p use_sim_time:=true \
+            -p publish_visualization:=false -p publish_tf:=false -p relay_robot_tf:=false \
+            -p use_startup_waypoints:=false \
+            -p goal_topic:="/$ns/goal_pose" \
+            -p initial_path_topic:="/$ns/initial_path" \
+            -p odom_topic:="/$ns/chassis_odometry_gt" \
+            -p points_topic:="/$ns/livox/lidar" \
+            -p max_linear_speed:=1.0 -p max_linear_accel:=1.0 -p cmd_filter_tau:=0.15 \
+            -p lidar_height:=0.506 -p lateral_deadband:=0.0 $MAP_ARGS \
+            > "$LOG_DIR/blue_bridge_$ns.log" 2>&1 &
+        # give the bridge time to load NeuPAN before the first goal is published
+        sleep 6
+        nohup python3 "$HERE/blue_goal_feeder.py" --ros-args -r __ns:="/$ns" \
+            -p robot_ns:="$ns" -p use_sim_time:=true -p period:=60.0 -p goals:="$GOALS" \
+            > "$LOG_DIR/feeder_$ns.log" 2>&1 &
+    done
+    fi
+fi
+
 if [ "$START_REFEREE" = 1 ]; then
     nohup ros2 launch rmu_gazebo_simulator referee_system.launch.py \
         > "$LOG_DIR/referee.log" 2>&1 &
@@ -144,8 +272,18 @@ fi
 if [ "$START_BRIDGE" = 1 ]; then
     echo "[3/4] starting the NeuPAN bridge"
     EXTRA_ARGS=""
+    if [ "$WORLD" != "rmul_2025" ]; then
+        # Gazebo sentry: chassis is .076 m above the floor, sensor origin is
+        # chassis + .400 m mount + .030 m sensor pose.  A world's floor z does
+        # not change this clearance.  The raw-cloud bottom tail gave .557 m.
+        EXTRA_ARGS="$EXTRA_ARGS -p lidar_height:=0.506"
+    fi
     if [ -n "$GOAL" ]; then
-        EXTRA_ARGS="-p startup_goal:=[$GOAL]"
+        # rcl rejects the space-separated form; emit a proper double array
+        GOAL_LIST=$(python3 -c "import sys; print(','.join(str(float(v)) for v in sys.argv[1:]))" $GOAL)
+        # the planner.yaml waypoints belong to the RMUL field and would overwrite
+        # startup_goal by adopting their last point; a --goal run must not use them
+        EXTRA_ARGS="$EXTRA_ARGS -p startup_goal:=[$GOAL_LIST] -p use_startup_waypoints:=false"
     fi
     if [ "$WAIT_FOR_GOAL" = 1 ]; then
         EXTRA_ARGS="$EXTRA_ARGS -p use_startup_waypoints:=false"
@@ -157,13 +295,22 @@ if [ "$START_BRIDGE" = 1 ]; then
     if [ -n "$GLOBAL_MAP" ]; then
         EXTRA_ARGS="$EXTRA_ARGS -p use_global_planner:=true -p global_map:=$GLOBAL_MAP"
     fi
+    if [ "$FAST_NAV" = 1 ] && [ "$MAPPING_MODE" = 0 ]; then
+        EXTRA_ARGS="$EXTRA_ARGS -p planner_config:=$HERE/planner_fast.yaml -p max_linear_speed:=2.5 -p max_linear_accel:=2.5 -p unknown_obstacle_padding:=0.55"
+    fi
     if [ -n "${NEUPAN_BRIDGE_ARGS:-}" ]; then
         EXTRA_ARGS="$EXTRA_ARGS $NEUPAN_BRIDGE_ARGS"
+    fi
+    if [ "$MAPPING_MODE" = 1 ]; then
+        EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=1.8 -p max_linear_accel:=1.8 -p cmd_filter_tau:=0.12 -p local_inflation:=0.6"
+    fi
+    if [ "$START_SLAM" = 1 ]; then
+        EXTRA_ARGS="$EXTRA_ARGS -p publish_mapping_observations:=true"
     fi
     # use_sim_time so that the TF / path / marker stamps match the Gazebo sensor stamps
     # (RViz drops clouds whose stamps are older than the TF cache otherwise)
     nohup python3 "$HERE/neupan_ros2_bridge.py" --ros-args \
-        --params-file "$HERE/bridge_params.yaml" -p use_sim_time:=true $EXTRA_ARGS \
+        --params-file "$HERE/bridge_params.yaml" -p robot_ns:="$ROBOT" -p use_sim_time:=true $EXTRA_ARGS \
         > "$LOG_DIR/neupan_bridge.log" 2>&1 &
     sleep 3
 fi
@@ -171,8 +318,26 @@ fi
 # ---------------------------------------------------------------- slam
 if [ "$START_SLAM" = 1 ]; then
     echo "      starting the SLAM map builder (/neupan_map)"
-    nohup python3 "$HERE/web/map_builder.py" > "$LOG_DIR/map_builder.log" 2>&1 &
+    MAP_ARGS=()
+    if [ "$WORLD" = big_arena ]; then
+        MAP_ARGS+=(--size 40 30 --center 0 0)
+    elif [ "$WORLD" = rmuc_2025 ]; then
+        # The mesh spans world x=0..29, y=0..16; include the whole arena.
+        MAP_ARGS+=(--size 32 20 --center 14.5 8)
+    fi
+    if [ "$MAPPING_MODE" = 1 ]; then
+        MAP_ARGS+=(--autosave "$HERE/map/generated/${WORLD}_mapping_latest")
+    fi
+    nohup python3 "$HERE/web/map_builder.py" "${MAP_ARGS[@]}" --ros-args -p use_sim_time:=true \
+        > "$LOG_DIR/map_builder.log" 2>&1 &
     sleep 1
+fi
+
+if [ "$MAPPING_MODE" = 1 ]; then
+    EXPLORATION_ARGS=()
+    if [ "$AUTO_MAP" = 1 ]; then EXPLORATION_ARGS+=(--auto); fi
+    nohup python3 "$HERE/autonomous_mapper.py" "${EXPLORATION_ARGS[@]}" \
+        --ros-args -p use_sim_time:=true > "$LOG_DIR/autonomous_mapper.log" 2>&1 &
 fi
 
 # ---------------------------------------------------------------- web
@@ -185,7 +350,10 @@ fi
 # ---------------------------------------------------------------- rviz
 if [ "$START_RVIZ" = 1 ]; then
     echo "[4/4] starting RViz"
-    nohup rviz2 -d "$HERE/neupan.rviz" > "$LOG_DIR/rviz.log" 2>&1 &
+    RVIZ_CONFIG="$HERE/neupan.rviz"
+    if [ "$MAPPING_MODE" = 1 ]; then RVIZ_CONFIG="$HERE/mapping.rviz"; fi
+    nohup bash "$HERE/run_rviz.sh" -d "$RVIZ_CONFIG" --ros-args -p use_sim_time:=true \
+        > "$LOG_DIR/rviz.log" 2>&1 &
 else
     echo "[5/5] RViz not requested (use --rviz)"
 fi
@@ -197,6 +365,11 @@ echo "  gazebo  pid $GAZEBO_PID   ($LOG_DIR/gazebo.log)"
 echo "  topics : /$ROBOT/chassis_odometry_gt /$ROBOT/livox/lidar"
 echo "  command: /$ROBOT/robot_base/chassis_cmd"
 echo "  web    : http://127.0.0.1:$WEB_PORT/   (with --web)"
+if [ "$MAPPING_MODE" = 1 ]; then
+    echo "  mapping: http://127.0.0.1:$WEB_PORT/mapping"
+else
+    echo "  nav    : http://127.0.0.1:$WEB_PORT/nav"
+fi
 echo "  map    : /neupan_map   (with --slam;  save: ros2 topic pub --once /neupan_save_map ...)"
 echo "  goal   : ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \\"
 echo "             \"{header: {frame_id: map}, pose: {position: {x: 5.0, y: 0.0}}}\""

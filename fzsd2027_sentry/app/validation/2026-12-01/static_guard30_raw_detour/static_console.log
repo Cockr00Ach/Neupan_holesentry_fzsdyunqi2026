@@ -1,0 +1,12 @@
+leg 1/12 goal=(15, 0) pose=[1.62 0.  ] distance=13.38 mode=driving
+{"goal": [15, 0], "sim_seconds": 18.52, "metres": 29.92, "min_static_clearance": 2.15, "min_peer_clearance": 4.5, "cruise_speed": 1.79, "command_reversals": 0, "solve_ms_p95": 50.4, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/12 goal=(15, 11) pose=[13.47  4.76] distance=6.42 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.54  4.95] distance=6.22 mode=reversing
+leg 2/12 goal=(15, 11) pose=[13.56  4.95] distance=6.21 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.61  4.95] distance=6.20 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.6   4.95] distance=6.21 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.54  4.95] distance=6.22 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.62  4.95] distance=6.20 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.57  4.95] distance=6.21 mode=driving
+leg 2/12 goal=(15, 11) pose=[13.58  4.95] distance=6.21 mode=driving
+{"goal": [15, 11], "sim_seconds": 99.97, "metres": 15.08, "min_static_clearance": 0.348, "min_peer_clearance": 0.75, "cruise_speed": 1.22, "command_reversals": 0, "solve_ms_p95": 50.1, "max_tilt_degrees": 0.0, "map_guard_interventions": 509, "passed": false}

@@ -1,0 +1,121 @@
+logs: /tmp/neupan_run
+[1/4] starting Gazebo (big_arena, headless server)
+[2/4] spawning robots
+      nav-only: robots spawned without the 1080p camera
+[3/4] starting the NeuPAN bridge
+[4/5] starting the web view on http://127.0.0.1:8088/
+[5/5] RViz not requested (use --rviz)
+
+running:
+  gazebo  pid 16905   (/tmp/neupan_run/gazebo.log)
+  topics : /red_standard_robot1/chassis_odometry_gt /red_standard_robot1/livox/lidar
+  command: /red_standard_robot1/robot_base/chassis_cmd
+  web    : http://127.0.0.1:8088/   (with --web)
+  nav    : http://127.0.0.1:8088/nav
+  map    : /neupan_map   (with --slam;  save: ros2 topic pub --once /neupan_save_map ...)
+  goal   : ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \
+             "{header: {frame_id: map}, pose: {position: {x: 5.0, y: 0.0}}}"
+
+stop everything: ./stop_sim.sh
+leg 1/12 goal=(15, 0) pose=[1.69 0.  ] distance=13.31 mode=driving
+{"goal": [15, 0], "sim_seconds": 18.56, "metres": 29.92, "min_static_clearance": 2.15, "min_peer_clearance": 4.5, "cruise_speed": 1.78, "command_reversals": 0, "solve_ms_p95": 47.2, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+{"goal": [15, 11], "sim_seconds": 9.8, "metres": 11.79, "min_static_clearance": 0.502, "min_peer_clearance": 0.392, "cruise_speed": 1.43, "command_reversals": 0, "solve_ms_p95": 58.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 1, "passed": true}
+leg 3/12 goal=(-15, 11) pose=[ 1.87 12.5 ] distance=16.93 mode=driving
+leg 3/12 goal=(-15, 11) pose=[-14.97  11.22] distance=0.22 mode=arrived
+{"goal": [-15, 11], "sim_seconds": 20.0, "metres": 31.4, "min_static_clearance": 0.575, "min_peer_clearance": 5.195, "cruise_speed": 1.92, "command_reversals": 0, "solve_ms_p95": 44.5, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 4/12 goal=(-15, -11) pose=[-14.99  -4.87] distance=6.13 mode=driving
+{"goal": [-15, -11], "sim_seconds": 14.37, "metres": 21.94, "min_static_clearance": 0.99, "min_peer_clearance": 29.367, "cruise_speed": 1.73, "command_reversals": 0, "solve_ms_p95": 44.2, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 5/12 goal=(15, -11) pose=[ -0.12 -11.35] distance=15.12 mode=driving
+{"goal": [15, -11], "sim_seconds": 18.9, "metres": 30.2, "min_static_clearance": 0.618, "min_peer_clearance": 5.65, "cruise_speed": 1.93, "command_reversals": 0, "solve_ms_p95": 42.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+{"goal": [15, 0], "sim_seconds": 9.77, "metres": 12.37, "min_static_clearance": 2.629, "min_peer_clearance": 0.62, "cruise_speed": 1.62, "command_reversals": 0, "solve_ms_p95": 43.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 7/12 goal=(-15, 0) pose=[-2.59 -0.01] distance=12.41 mode=driving
+{"goal": [-15, 0], "sim_seconds": 17.54, "metres": 30.04, "min_static_clearance": 2.095, "min_peer_clearance": 4.211, "cruise_speed": 1.94, "command_reversals": 0, "solve_ms_p95": 43.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+{"goal": [-15, 10], "sim_seconds": 7.15, "metres": 9.55, "min_static_clearance": 1.167, "min_peer_clearance": 29.367, "cruise_speed": 1.74, "command_reversals": 0, "solve_ms_p95": 43.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 9/12 goal=(15, -10) pose=[-3.18  3.63] distance=22.73 mode=driving
+leg 9/12 goal=(15, -10) pose=[10.34 -5.86] distance=6.23 mode=driving
+{"goal": [15, -10], "sim_seconds": 24.61, "metres": 36.84, "min_static_clearance": 0.576, "min_peer_clearance": 2.841, "cruise_speed": 1.85, "command_reversals": 0, "solve_ms_p95": 44.5, "max_tilt_degrees": 0.0, "map_guard_interventions": 2, "passed": true}
+leg 10/12 goal=(-15, -10) pose=[-0.2  -9.82] distance=14.80 mode=driving
+{"goal": [-15, -10], "sim_seconds": 19.72, "metres": 31.16, "min_static_clearance": 0.547, "min_peer_clearance": 4.183, "cruise_speed": 1.91, "command_reversals": 0, "solve_ms_p95": 42.8, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 11/12 goal=(15, 10) pose=[-8.38 -1.75] distance=26.16 mode=driving
+leg 11/12 goal=(15, 10) pose=[7.28 5.98] distance=8.71 mode=driving
+{"goal": [15, 10], "sim_seconds": 25.84, "metres": 37.26, "min_static_clearance": 0.613, "min_peer_clearance": 3.638, "cruise_speed": 1.78, "command_reversals": 0, "solve_ms_p95": 43.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 12/12 goal=(-15, 0) pose=[1.43 3.23] distance=16.75 mode=driving
+leg 12/12 goal=(-15, 0) pose=[-14.97   0.2 ] distance=0.21 mode=arrived
+{"goal": [-15, 0], "sim_seconds": 20.28, "metres": 31.86, "min_static_clearance": 0.569, "min_peer_clearance": 3.655, "cruise_speed": 1.85, "command_reversals": 0, "solve_ms_p95": 43.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 1/6 goal=(19, 14) pose=[-3.53  6.64] distance=23.70 mode=driving
+leg 1/6 goal=(19, 14) pose=[12.86 13.11] distance=6.21 mode=driving
+{"goal": [19, 14], "sim_seconds": 24.39, "metres": 37.39, "min_static_clearance": 0.504, "min_peer_clearance": 7.731, "cruise_speed": 1.84, "command_reversals": 0, "solve_ms_p95": 45.3, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/6 goal=(-19, 14) pose=[ 3.74 13.91] distance=22.74 mode=driving
+leg 2/6 goal=(-19, 14) pose=[-11.91  13.91] distance=7.09 mode=driving
+{"goal": [-19, 14], "sim_seconds": 25.59, "metres": 37.92, "min_static_clearance": 0.504, "min_peer_clearance": 8.345, "cruise_speed": 1.57, "command_reversals": 0, "solve_ms_p95": 45.4, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 3/6 goal=(-19, -14) pose=[-18.84   0.57] distance=14.57 mode=driving
+leg 3/6 goal=(-19, -14) pose=[-18.86 -13.21] distance=0.80 mode=driving
+{"goal": [-19, -14], "sim_seconds": 21.25, "metres": 27.75, "min_static_clearance": 0.568, "min_peer_clearance": 33.219, "cruise_speed": 1.4, "command_reversals": 0, "solve_ms_p95": 47.0, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 4/6 goal=(19, -14) pose=[ -3.76 -13.9 ] distance=22.76 mode=driving
+leg 4/6 goal=(19, -14) pose=[ 12.02 -13.9 ] distance=6.98 mode=driving
+{"goal": [19, -14], "sim_seconds": 25.49, "metres": 37.75, "min_static_clearance": 0.574, "min_peer_clearance": 8.388, "cruise_speed": 1.58, "command_reversals": 0, "solve_ms_p95": 43.8, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 5/6 goal=(19, 14) pose=[18.83 -0.52] distance=14.52 mode=driving
+leg 5/6 goal=(19, 14) pose=[18.86 13.5 ] distance=0.52 mode=driving
+{"goal": [19, 14], "sim_seconds": 21.0, "metres": 27.76, "min_static_clearance": 0.573, "min_peer_clearance": 3.203, "cruise_speed": 1.43, "command_reversals": 0, "solve_ms_p95": 45.3, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 6/6 goal=(-15, 0) pose=[8.41 6.87] distance=24.40 mode=driving
+leg 6/6 goal=(-15, 0) pose=[-8.13  1.28] distance=6.99 mode=driving
+{"goal": [-15, 0], "sim_seconds": 24.79, "metres": 37.36, "min_static_clearance": 0.568, "min_peer_clearance": 3.8, "cruise_speed": 1.82, "command_reversals": 0, "solve_ms_p95": 43.8, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+spawned 1/1 wall boxes at (0.0, 0.0) yaw 1.57, length 1.2 m
+leg 1/2 goal=(15.0, 0.0) pose=[-0.37  1.73] distance=15.47 mode=driving
+{"goal": [15.0, 0.0], "sim_seconds": 19.32, "metres": 31.47, "min_static_clearance": 0.625, "min_peer_clearance": 4.381, "cruise_speed": 1.93, "command_reversals": 0, "solve_ms_p95": 44.6, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/2 goal=(-15.0, 0.0) pose=[ 0.48 -1.73] distance=15.58 mode=driving
+leg 2/2 goal=(-15.0, 0.0) pose=[-14.92  -0.1 ] distance=0.13 mode=arrived
+{"goal": [-15.0, 0.0], "sim_seconds": 20.04, "metres": 31.62, "min_static_clearance": 0.67, "min_peer_clearance": 4.381, "cruise_speed": 1.79, "command_reversals": 0, "solve_ms_p95": 43.9, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+removed 1 wall models
+logs: /tmp/neupan_run
+[1/4] starting Gazebo (big_arena, headless server)
+[2/4] spawning robots
+      nav-only: robots spawned without the 1080p camera
+[2.5/4] starting blue NeuPAN bridges + goal feeders: blue_standard_robot1 blue_standard_robot2
+[3/4] starting the NeuPAN bridge
+[4/5] starting the web view on http://127.0.0.1:8088/
+[5/5] RViz not requested (use --rviz)
+
+running:
+  gazebo  pid 18536   (/tmp/neupan_run/gazebo.log)
+  topics : /red_standard_robot1/chassis_odometry_gt /red_standard_robot1/livox/lidar
+  command: /red_standard_robot1/robot_base/chassis_cmd
+  web    : http://127.0.0.1:8088/   (with --web)
+  nav    : http://127.0.0.1:8088/nav
+  map    : /neupan_map   (with --slam;  save: ros2 topic pub --once /neupan_save_map ...)
+  goal   : ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \
+             "{header: {frame_id: map}, pose: {position: {x: 5.0, y: 0.0}}}"
+
+stop everything: ./stop_sim.sh
+leg 1/6 goal=(15.0, 0.0) pose=[1.71 0.  ] distance=13.29 mode=driving
+{"goal": [15.0, 0.0], "sim_seconds": 18.48, "metres": 29.88, "min_static_clearance": 2.15, "min_peer_clearance": 4.5, "cruise_speed": 1.78, "command_reversals": 0, "solve_ms_p95": 50.6, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 2/6 goal=(-15.0, 0.0) pose=[-1.75  0.  ] distance=13.25 mode=driving
+{"goal": [-15.0, 0.0], "sim_seconds": 18.53, "metres": 29.81, "min_static_clearance": 2.15, "min_peer_clearance": 4.5, "cruise_speed": 1.78, "command_reversals": 0, "solve_ms_p95": 50.8, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+leg 3/6 goal=(15.0, 10.0) pose=[-1.52  2.24] distance=18.25 mode=driving
+leg 3/6 goal=(15.0, 10.0) pose=[14.22  9.51] distance=0.92 mode=driving
+{"goal": [15.0, 10.0], "sim_seconds": 21.63, "metres": 31.82, "min_static_clearance": 0.672, "min_peer_clearance": 3.975, "cruise_speed": 1.74, "command_reversals": 0, "solve_ms_p95": 49.3, "max_tilt_degrees": 0.0, "map_guard_interventions": 0, "passed": true}
+Traceback (most recent call last):
+  File "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_sim_arena.py", line 198, in main
+    rclpy.spin_once(node, timeout_sec=.02)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 677, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_sim_arena.py", line 257, in <module>
+    raise SystemExit(main())
+  File "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/test_sim_arena.py", line 237, in main
+    node.cancel.publish(Empty())
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389

@@ -1,0 +1,6 @@
+{"sim": 15.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}
+{"sim": 30.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}
+{"sim": 45.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}
+{"sim": 60.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}
+{"sim": 75.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}
+{"sim": 90.0, "mode": "exploring", "reason": "waiting_for_nearfield_observations", "goals": 0, "known_area": 7.375, "accessible_coverage": 0.00667, "accessible_free_coverage": 0.00665, "false_free_solid_area": 0.0}

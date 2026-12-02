@@ -1,0 +1,23 @@
+{
+  "scope": "ROS-adapter source-time freshness and recoverable sensor waits; no simulation started",
+  "tests": {
+    "freshness": 17,
+    "freshness_and_existing_controller": 87,
+    "failures": 0
+  },
+  "prior_run": {
+    "first_paused_history_sim": 450.0,
+    "last_exploring_history_sim": 435.0,
+    "observer_map_versions": 1801,
+    "source_map_publish_seconds": 0.5,
+    "passed": false
+  },
+  "files": {
+    "exploration_freshness.py": "c6db30a3c13f0fd24f437b9ea7297ce78349a7b1e102b2180460d5c031281b01",
+    "test_exploration_freshness.py": "1448194ec2c0ef8ceb4c608a87c6fb871739fd89fa0640ab1bb10898d1fae498"
+  },
+  "remaining_validation": [
+    "full blank-map physical rerun after root planner optimization",
+    "MapBuilder header remains publication time rather than last lidar observation time"
+  ]
+}

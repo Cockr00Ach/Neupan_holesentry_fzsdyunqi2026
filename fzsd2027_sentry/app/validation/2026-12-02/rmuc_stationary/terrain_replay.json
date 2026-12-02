@@ -1,0 +1,114 @@
+{
+  "readonly_scope": "Captured stationary RMUC; no control publishers or source integration",
+  "rows": [
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.02794050700003936
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.030276508000042668
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03325248700002703
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.0344657460000235
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03102872599993134
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03870143099993584
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03481545499971617
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.030996738000339974
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03351377400031197
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.06470949699996709
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.06310378500029401
+    },
+    {
+      "ground": 1950,
+      "obstacle": 8371,
+      "unsupported": 465,
+      "negative": 0,
+      "input_kept": 10786,
+      "old_above_height": 8274,
+      "seconds": 0.03179568299992752
+    }
+  ],
+  "median_seconds": 0.0333831305001695
+}

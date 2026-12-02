@@ -1,0 +1,7 @@
+[INFO] [1796109096.905144825] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796109096.905307072] [rviz2]: OpenGl version: 3.3 (GLSL 3.3)
+[INFO] [1796109096.936974717] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796109098.754841504] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796109098.806542974] [rviz2]: Trying to create a map of size 800 x 600 using 1 swatches
+[ERROR] [1796109098.839258272] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+active samplers with a different type refer to the same texture image unit

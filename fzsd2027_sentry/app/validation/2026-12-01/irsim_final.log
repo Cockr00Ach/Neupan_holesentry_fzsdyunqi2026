@@ -1,0 +1,6 @@
+2026-12-01 15:10 | WARNING  | pynput is not available. Using matplotlib backend.
+2026-12-01 15:10 | INFO     | Simulation environment 'env' started. Step time 0.100 s.
+start [0 5 0] -> goal [15.  5.  0.]
+step 0: state=[0 5 0] min_dist=inf npts=0
+step 76: goal reached (irsim), state [14.866  4.979  0.   ]
+final state [14.866  4.979  0.   ], arrived=True, stopped_steps=0, closest_obstacle=0.599 m

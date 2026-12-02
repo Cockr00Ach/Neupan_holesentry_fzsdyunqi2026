@@ -1,0 +1,16 @@
+{
+  "scope": "Blank-map v2: batched paths + scalar supercover + recoverable source freshness",
+  "files": {
+    "autonomous_mapper.py": "14384fcba21d3e07f4c225a28b770cc10c77da32b6f1f030679ea6e9a0d9e794",
+    "exploration_freshness.py": "c6db30a3c13f0fd24f437b9ea7297ce78349a7b1e102b2180460d5c031281b01",
+    "mapping_evidence.py": "7faab33289e9c642b67365aecf3c1ec2bf15b8f08c0dff56f898ec347269b37d",
+    "mapping_planner.yaml": "4d41196a76cebce6726abc2a58c82c446673381442f7bbd8aa67442b58eadd85",
+    "run_mapping.sh": "7de7dcd8bef3cbdde0ba1da3405d6802828a7e27af8d213cb919f9a01cc45adc",
+    "run_sim.sh": "f47c9da51f0171c61abde207e205d9d1f6f97b5efd52c4750aef1f83699ad2a5",
+    "neupan_ros2_bridge.py": "517a92cb1a4936562de0907a41681571b130846438223e990bc0be4ed41d6594",
+    "web/map_builder.py": "8cb3ddd7d97b95c91fedccf1713b9ecee01cbcde9c00bb488d843fc6a2708e25",
+    "web/static/index.html": "218f50356f2777cf34840ba8c59277424fef2cde1d4c1c02d4228c6a5b263bd7",
+    "scan_pose.py": "4f0cc93c1683b76097015a6f2896ff61754b696bb797991b699f27e38c96099f",
+    "test_sim_exploration.py": "90e810efb9acb19100b4f51d128c5066d3732ac3c0d4352559cd455ccdf2242d"
+  }
+}

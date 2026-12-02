@@ -1,0 +1,62 @@
+logs: /home/baymaxwish/fzsd2027_sentry/run/sim/logs
+Stopped 0 owned sim processes
+[1/4] starting Gazebo (big_arena, headless server)
+[2/4] spawning robots
+      nav-only: robots spawned without the 1080p camera
+[3/4] starting the NeuPAN bridge
+[4/5] starting the web view on http://127.0.0.1:8088/
+[4/4] starting RViz
+
+running:
+  gazebo  pid 17723   (/home/baymaxwish/fzsd2027_sentry/run/sim/logs/gazebo.log)
+  topics : /red_standard_robot1/chassis_odometry_gt /red_standard_robot1/livox/lidar
+  command: /red_standard_robot1/robot_base/chassis_cmd
+  web    : http://127.0.0.1:8088/   (with --web)
+  nav    : http://127.0.0.1:8088/nav
+  map    : /neupan_map   (with --slam;  save: ros2 topic pub --once /neupan_save_map ...)
+  goal   : ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \
+             "{header: {frame_id: map}, pose: {position: {x: 5.0, y: 0.0}}}"
+
+stop everything: /home/baymaxwish/fzsd2027_sentry/app/stop_sim.sh
+{
+  "passed": true,
+  "kind": "actual Gazebo, not real hardware",
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "metrics": {
+    "goal": [
+      -11.0,
+      0.0
+    ],
+    "sim_seconds": 3.91,
+    "metres": 3.91,
+    "min_static_clearance": 3.433,
+    "min_peer_clearance": 25.889,
+    "cruise_speed": 1.61,
+    "command_reversals": 0,
+    "solve_ms_p95": 55.1,
+    "max_tilt_degrees": 0.0,
+    "map_guard_interventions": 0
+  },
+  "start_pose": [
+    -15.000000000002153,
+    -1.1487902217886303e-10,
+    8.82356707980002e-19
+  ],
+  "end_pose": [
+    -11.094843057761421,
+    -2.6762946892995115e-06,
+    -2.3806106305323988e-07
+  ],
+  "inputs": {
+    "raw_clouds": 42,
+    "global_map_cells": 480000
+  },
+  "global_map": "/home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml",
+  "web_health": {
+    "mode": "arrived",
+    "ok": true,
+    "ros": true,
+    "seq": 10625
+  }
+}
+Stopped 16 owned sim processes

@@ -1,0 +1,12 @@
+{
+  "pid": 21905,
+  "cmdline": "/opt/ros/humble/bin/rviz2 -d /home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/neupan.rviz --ros-args -p use_sim_time:=true ",
+  "environment": {
+    "AMENT_PREFIX_PATH": "/home/baymaxwish/fzsd2026/src/NeuPAN/example/fzsd2026/.cache/rviz_resources/8920276544d66510173d2167:/home/baymaxwish/fzsd2026/install/pb2025_nav_bringup:/home/baymaxwish/fzsd2026/install/terrain_analysis:/home/baymaxwish/fzsd2026/install/small_gicp_relocalization:/home/baymaxwish/fzsd2026/install/setcmdtree:/home/baymaxwish/fzsd2026/install/pb2025_sentry_nav:/home/baymaxwish/fzsd2026/install/sensor_scan_generation:/home/baymaxwish/fzsd2026/install/rmu_gazebo_simulator:/home/baymaxwish/fzsd2026/install/fzsd_vision_serial_driver:/home/baymaxwish/fzsd2026/install/fzsd2026_robot_description:/home/baymaxwish/fzsd2026/install/sdformat_tools:/home/baymaxwish/fzsd2026/install/rmoss_core:/home/baymaxwish/fzsd2026/install/rmoss_cam:/home/baymaxwish/fzsd2026/install/rmoss_util:/home/baymaxwish/fzsd2026/install/rmoss_projectile_motion:/home/baymaxwish/fzsd2026/install/rmoss_gz_cam:/home/baymaxwish/fzsd2026/install/rmoss_gz_bridge:/home/baymaxwish/fzsd2026/install/rmoss_gz_base:/home/baymaxwish/fzsd2026/install/rmoss_base:/home/baymaxwish/fzsd2026/install/rmoss_interfaces:/home/baymaxwish/fzsd2026/install/rmoss_gz_resources:/home/baymaxwish/fzsd2026/install/rmoss_gz_plugins:/home/baymaxwish/fzsd2026/install/pointcloud_to_laserscan:/home/baymaxwish/fzsd2026/install/point_lio:/home/baymaxwish/fzsd2026/install/pb_teleop_twist_joy:/home/baymaxwish/fzsd2026/install/pb_omni_pid_pursuit_controller:/home/baymaxwish/fzsd2026/install/pb_nav2_plugins:/home/baymaxwish/fzsd2026/install/odin_ros_driver:/home/baymaxwish/fzsd2026/install/nav2_command_handler:/home/baymaxwish/fzsd2026/install/loam_interface:/home/baymaxwish/fzsd2026/install/livox_ros_driver2:/home/baymaxwish/fzsd2026/install/ign_sim_pointcloud_tool:/home/baymaxwish/fzsd2026/install/fzsd_rm_interfaces:/home/baymaxwish/fzsd2026/install/fake_vel_transform:/home/baymaxwish/fzsd2026/install/cmdtreeautoaim:/opt/ros/humble",
+    "MESA_GL_VERSION_OVERRIDE": "3.3",
+    "MESA_GLSL_VERSION_OVERRIDE": null,
+    "DISPLAY": ":1",
+    "NEUPAN_RVIZ_RESOURCE_FIX": null
+  },
+  "system_fragment_unchanged": true
+}

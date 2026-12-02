@@ -2,7 +2,10 @@
 # Stop everything started by run_sim.sh (Gazebo, robots, bridges, RViz).
 set +u
 
-KILL_PATTERNS=('neupan_ros2_bridge.py --ros-args' 'web/web_server.py --port' 'web/map_builder.py' 'rviz2' 'ign gazebo' 'rmua19_robot_base'
+KILL_PATTERNS=('neupan_ros2_bridge.py --ros-args' 'auto_explorer.py --ros-args'
+               'python3 ([^ ]*/)?autonomous_mapper\.py([[:space:]]|$)'
+               'blue_goal_feeder.py --ros-args' 'blue_patrol.py --ros-args'
+               'web/web_server.py --port' 'web/map_builder.py' 'rviz2' 'ign gazebo' 'rmua19_robot_base'
                'ros_gz_bridge/parameter_bridge' 'rmu_gazebo_simulator/spawn_robots'
                'robot_state_publisher' 'pose_bridge' 'rfid_bridge' 'simple_competition')
 
