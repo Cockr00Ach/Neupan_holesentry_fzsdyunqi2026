@@ -69,11 +69,17 @@ def generate_launch_description():
     # without it. Set GAZEBO_DISABLE_CAMERA=1 to spawn the robots without a camera.
     disable_camera = os.environ.get("GAZEBO_DISABLE_CAMERA", "0") in ("1", "true", "True")
 
+    lidar_overrides = {}
+    if os.environ.get('SENTRY_SIM_LIDAR_CONFIG'):
+        from runtime.sim_lidar import load_sim_lidar
+        _, lidar_overrides = load_sim_lidar(os.environ['SENTRY_SIM_LIDAR_CONFIG'])
+
     for robot in robots:
         # Generate SDF from xmacro
         xmacro.generate({
             "global_initial_color": robot["color"],
             "global_camera": "False" if disable_camera else "True",
+            **lidar_overrides,
         })
         robot_xml = xmacro.to_string()
 

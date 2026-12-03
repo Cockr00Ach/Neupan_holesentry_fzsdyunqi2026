@@ -88,6 +88,8 @@ sys.path.insert(0, CUR_DIR)
 
 from neupan import neupan  # noqa: E402
 from mapping_evidence import endpoint_evidence, self_hit_mask
+from real_cloud import ground_relative
+from lidar_geometry import mounting_transform, process_scan
 from scan_pose import pose_at_time
 from scan_pose3d import pose3d_at_time, rotation_matrix, unit_quaternion
 
@@ -195,6 +197,15 @@ class NeuPANBridge(Node):
         self.declare_parameter('ground_clearance', 0.10)  # reject GPU floor-return band
         self.declare_parameter('max_points', 600)
         self.declare_parameter('self_filter_margin', 0.10)
+        self.declare_parameter('points_body_filtered', False)
+        self.declare_parameter('fit_local_ground', False)
+        self.declare_parameter('ground_fit_max_slope', .08)
+        self.declare_parameter('expected_points_frame', '')
+        self.declare_parameter('raw_mounted_points', False)
+        self.declare_parameter('sensor_mount_xyz', [0.,0.,0.])
+        self.declare_parameter('sensor_mount_rpy', [0.,0.,0.])
+        self.declare_parameter('sensor_self_boxes', [-.30,-.25,-.03,.30,.25,.60])
+        self.declare_parameter('sensor_self_margin', .02)
         self.declare_parameter('max_range', 12.0)
 
         # local occupancy grid used to plan the reference path (A* on live lidar)
@@ -1819,6 +1830,11 @@ class NeuPANBridge(Node):
     def pointcloud_callback(self, msg: PointCloud2):
         if self.robot_state is None:
             return
+        expected = str(self.get_parameter('expected_points_frame').value)
+        if expected and msg.header.frame_id != expected:
+            self.get_logger().warn(f'point cloud frame {msg.header.frame_id!r} != {expected!r}; '
+                                   'refusing uncorrected sensor points', throttle_duration_sec=5.)
+            return
         points = self._read_points(msg)
         if points is None:
             self.obstacle_points = None
@@ -1827,6 +1843,19 @@ class NeuPANBridge(Node):
         scan_pose=pose_at_time(self._scan_pose_history,stamp)
         if scan_pose is None or self.get_clock().now().nanoseconds*1e-9-stamp>.8:
             return
+        if bool(self.get_parameter('raw_mounted_points').value):
+            pose3 = pose3d_at_time(self._scan_pose3d_history, stamp)
+            if pose3 is None: return
+            mount = mounting_transform(self.get_parameter('sensor_mount_xyz').value,
+                                       self.get_parameter('sensor_mount_rpy').value)
+            corrected, removed = process_scan(points.T,mount,rotation_matrix(pose3[1]),
+                self.get_parameter('sensor_self_boxes').value,
+                float(self.get_parameter('sensor_self_margin').value), self.lidar_height)
+            self._self_returns_removed = getattr(self,'_self_returns_removed',0)+removed
+            points = corrected.T
+            if not points.shape[1]:
+                self.obstacle_points = None
+                return
         self._cloud_count += 1
         self._cloud_stamp = stamp
 
@@ -1849,6 +1878,13 @@ class NeuPANBridge(Node):
         # 2. ground-referenced sensor frame -> ground-referenced map frame
         ranges = np.linalg.norm(points[0:2, :], axis=0)
         height = self.lidar_height + points[2, :]
+        body_filtered = bool(self.get_parameter('points_body_filtered').value) or bool(self.get_parameter('raw_mounted_points').value)
+        if bool(self.get_parameter('fit_local_ground').value):
+            corrected, plane = ground_relative(np.column_stack([points[0], points[1], height]),
+                max_slope=float(self.get_parameter('ground_fit_max_slope').value))
+            # decode_xyz has already removed nonfinite entries.
+            height = corrected[:, 2]
+            self._ground_plane = plane.tolist()
 
         x, y, yaw = (float(v) for v in scan_pose)
         c, s = math.cos(yaw), math.sin(yaw)
@@ -1859,8 +1895,9 @@ class NeuPANBridge(Node):
             evidence = endpoint_evidence(
                 np.column_stack([points[0],points[1],height]),
                 ground_clearance=self.ground_clearance, max_height=self.box_height+.20,
-                max_range=self.max_range, half_length=self.box_length/2.+self.self_margin,
-                half_width=self.box_width/2.+self.self_margin)
+                max_range=self.max_range,
+                half_length=0. if body_filtered else self.box_length/2.+self.self_margin,
+                half_width=0. if body_filtered else self.box_width/2.+self.self_margin)
             ex,ey = evidence[:,0].copy(),evidence[:,1].copy()
             evidence[:,0],evidence[:,1] = c*ex-s*ey+x,s*ex+c*ey+y
             observation = PointCloud2()
@@ -1882,7 +1919,8 @@ class NeuPANBridge(Node):
         half_w = self.box_width / 2.0 + self.self_margin
         in_box = self_hit_mask(np.column_stack([points[0],points[1],height]),
                                half_l,half_w,self.box_height+.15)
-        keep &= ~in_box
+        if not body_filtered:
+            keep &= ~in_box
 
         if keep.sum() < 5:
             self.obstacle_points = None
@@ -1983,6 +2021,9 @@ class NeuPANBridge(Node):
             'dune_points': 0 if dune is None else int(np.asarray(dune).shape[1]),
             'nrmp_points': 0 if nrmp is None else int(np.asarray(nrmp).shape[1]),
             'lidar_height': round(self.lidar_height, 3),
+            'self_returns_removed': getattr(self, '_self_returns_removed', 0),
+            'ground_plane': getattr(self, '_ground_plane', None),
+            'raw_mounted_points': bool(self.get_parameter('raw_mounted_points').value),
             'box': [self.box_length, self.box_width, self.box_height],
             'z_robot': self.z_robot,
             'max_linear': self.max_linear,

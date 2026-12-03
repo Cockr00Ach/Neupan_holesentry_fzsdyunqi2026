@@ -31,22 +31,22 @@ python3 -m pip install --user -r requirements.txt  # 新电脑缺 Python 依赖�
 ```bash
 cd fzsd2027_sentry
 python3 -m pip install --user -r requirements.txt
-./setup.sh --robot                 # 只编译实车核心所需消息；不启动仿真
-# 编辑 config/robot.yaml 和 config/robot_io.yaml
+./setup.sh --robot                 # 编译 MID360、Point-LIO、适配器和通信消息；不启动设备
+# 编辑 config/robot_mid360.urdf、config/robot.yaml 和 config/robot_io.yaml
 ./run_robot.sh --dry-run --check
-./run_robot.sh --dry-run           # 接真实输入，速度仅发到隔离预览话题
+./run_robot.sh --with-mid360 --mapping --dry-run  # 启动雷达/LIO，速度仅发隔离预览话题
 ```
 
 正式导航使用自己的、已经对齐的地图：
 
 ```bash
-./run_robot.sh --map /绝对路径/自己的地图.yaml
+./run_robot.sh --with-mid360 --map /绝对路径/自己的地图.yaml
 # 或在线建图：./run_robot.sh --mapping
 # 立即自主建图：./run_robot.sh --mapping --auto
 ./stop_robot.sh
 ```
 
-默认实车输入为 `/robot/odometry`（`nav_msgs/Odometry`）和 `/robot/lidar/points`（`sensor_msgs/PointCloud2`），输出为 `/red_standard_robot1/cmd_vel`（`geometry_msgs/Twist`）。**必须按现有定位、雷达和通信节点修改这些话题及坐标约定**，详见 [实车接入说明](docs/REAL_ROBOT.md)。实车入口不启动 Gazebo、串口、旧 Nav2 或传感器驱动。
+默认实车输入为 `/robot/odometry`（`nav_msgs/Odometry`）和 `/robot/lidar/points`（`sensor_msgs/PointCloud2`），输出为 `/red_standard_robot1/cmd_vel`（`geometry_msgs/Twist`）。**必须按现有定位、雷达和通信节点修改这些话题及坐标约定**，详见 [实车接入说明](docs/REAL_ROBOT.md)。实车入口不启动 Gazebo、串口或旧 Nav2；加 `--with-mid360` 启动随包雷达和里程计。MID360 为 192.168.1.148、主机 .50，roll −45°；详见 [传感器接入](docs/MID360.md) 和 [tj_vision 通信](docs/TJ_VISION_COMMUNICATION.md)。已有地图需 initialpose 对齐，实测安装平移仍待确认。
 
 实车配置固定使用底盘速度模式，关闭仿真时钟、启动路线和重复 TF；初始速度上限 0.6 m/s，内部 MPC 限速与其匹配。仿真保留原有导航/探索速度配置。
 
@@ -58,13 +58,16 @@ python3 -m pip install --user -r requirements.txt
 | --- | --- |
 | `neupan/` | 修改后的算法核心 |
 | `app/` | 桥接、建图、探索、网页、权重、地图与回归测试 |
-| `src/` | 独立构建用 ROS 消息、Gazebo 插件和机器人/场景资源 |
+| `src/` | MID360、Point-LIO、硬件适配器、两套 ROS 消息、Gazebo 插件和机器人资源 |
 | `config/` | 单独的实车 MPC、桥接和输入输出配置 |
 | `runtime/` | 环境检查、实车启动、归零停止与本项目 PID 管理 |
 | `optional/` | 上游雷达/定位源码、地图、SDK 和旧协议驱动参考；默认不构建/启动 |
 | `verification/` | 本次迁移的实际构建、启动与测试记录 |
 
-`./verify.sh` 检查新目录导入路径并运行核心回归；测试附加依赖在 `requirements-dev.txt`。停止脚本只处理本目录登记的进程，不按全局进程名清理其他项目。
+`./verify_hardware.sh` 检查传感器/消息链路，使用合成数据且不打开设备。`./verify.sh` 检查新目录导入路径并运行核心回归；测试附加依赖在 `requirements-dev.txt`。停止脚本只处理本目录登记的进程，不按全局进程名清理其他项目。
 
 这是现有工作的迁移快照，**没有将未完成的坡面原型或实车串口当作已验收功能**。已知边界见 [交付状态](docs/DELIVERY_STATUS.md)；历史调参记录仍保留在 `app/TUNING_NOTES.md`。原有 ROS 包名、机器人名及训练模型名保留，以兼容现有接口。
 
+实车点云反馈的后续修正：见 [2026-12-04 安装、自过滤和仿真处理](docs/FIELD_FIXES_20261204.md)。仿真默认读取相同实车安装参数；可用 `--lidar-config /path/profile.yaml` 覆盖 xyz/rpy，或 `--lidar-config legacy` 做旧模式对照。
+
+对外通信只发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`（默认50Hz），接收方无需安装内部自定义消息包。配置在 `config/robot_io.yaml`，正式入口 `app/communication/twist_output.py`；本项目不接管串口。

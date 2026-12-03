@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <sdf version="1.7">
   <!--xmacro_define_block: livox-->
-  <xmacro_define_block name="livox" params="prefix parent pose update_rate samples">
+  <xmacro_define_block name="livox" params="prefix parent pose update_rate samples sensor_z vertical_min vertical_max">
     <joint name="${prefix}livox_joint" type="fixed">
       <pose relative_to="${parent}">${pose}</pose>
       <parent>${parent}</parent>
@@ -31,7 +31,7 @@
 
       <sensor name="${prefix}mid360_lidar" type="gpu_lidar">
         <ignition_frame_id>${prefix}mid360</ignition_frame_id>
-        <pose>0 0 0.03 0 0 0</pose>
+        <pose>0 0 ${sensor_z} 0 0 0</pose>
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>${update_rate}</update_rate>
@@ -47,8 +47,8 @@
               <samples>32</samples>
               <!-- sim-only: widen the vertical FOV downward so low barriers (0.2-0.3 m)
                    are seen at close range; the real Mid360 is -7 deg .. +52 deg -->
-              <min_angle>-0.45</min_angle>
-              <max_angle>0.90757121104</max_angle>
+              <min_angle>${vertical_min}</min_angle>
+              <max_angle>${vertical_max}</max_angle>
             </vertical>
           </scan>
           <range>
@@ -65,6 +65,9 @@
     </link>
   </xmacro_define_block>
 
+  <xmacro_define_value name="global_lidar_sensor_z" value="0.03" />
+  <xmacro_define_value name="global_lidar_min_angle" value="-0.45" />
+  <xmacro_define_value name="global_lidar_max_angle" value="0.90757121104" />
   <!--Livox mid360-->
   <model name='simple_livox'>
     <pose>0 0 0.2 0 0 0</pose>
@@ -80,6 +83,6 @@
       </collision>
     </link>
     <!--update_rate(10-15),samples(400)-->
-    <xmacro_block name="livox" prefix="simple_" parent="base_link" pose="0 0 0.2 0 0 0" update_rate="10" samples="1500"/>
+    <xmacro_block name="livox" prefix="simple_" parent="base_link" pose="0 0 0.2 0 0 0" update_rate="10" samples="1500" sensor_z="0.03" vertical_min="-0.45" vertical_max="0.90757121104"/>
   </model>
 </sdf>

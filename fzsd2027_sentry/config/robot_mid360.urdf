@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Real mounting roll confirmed by user: -45deg. Translation uses the original description: chassis z=.076 plus
+     mount (x=.16,y=0,z=.18). Nonzero actual y is not present in that source.
+     Real and simulated mounting read this same description by default. -->
+<robot name="fzsd2027_sentry_mid360">
+  <link name="base_footprint"/>
+  <link name="front_mid360"/>
+  <joint name="mid360_mount" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="front_mid360"/>
+    <origin xyz="0.16 0 0.256" rpy="-0.7853981633974483 0 1.5707963267948966"/>
+  </joint>
+</robot>

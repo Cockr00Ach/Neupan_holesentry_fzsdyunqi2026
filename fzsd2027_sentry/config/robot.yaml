@@ -1,4 +1,3 @@
-# Real robot input contract: docs/REAL_ROBOT.md
 /**:
   ros__parameters:
     robot_ns: red_standard_robot1
@@ -84,3 +83,6 @@
     relay_robot_tf: false
     chassis_mode: velocity
     publish_mapping_observations: false
+    points_body_filtered: true
+    fit_local_ground: true
+    expected_points_frame: neupan_sensor

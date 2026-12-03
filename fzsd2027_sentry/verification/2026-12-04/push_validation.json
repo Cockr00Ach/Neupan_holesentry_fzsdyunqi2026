@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "base_commit": "d68c636029f350af52d2d6d16a607c70f3004efd",
+  "checks": {
+    "twist": {
+      "passed": true,
+      "report": "verification/2026-12-04/twist_output.json"
+    },
+    "native_lio": {
+      "passed": true,
+      "report": "verification/mid360_pipeline.json"
+    },
+    "adapter": {
+      "passed": true,
+      "report": "verification/sensor_adapter.json"
+    },
+    "subscriber": {
+      "passed": true,
+      "report": "verification/tj_communication.json"
+    },
+    "gazebo": {
+      "passed": true,
+      "report": "verification/2026-12-04/tilted_simulation.json"
+    }
+  },
+  "command_topic": "/red_standard_robot1/cmd_vel",
+  "command_type": "geometry_msgs/msg/Twist",
+  "command_rate_hz": 50.0,
+  "serial_started_by_project": false,
+  "physical_hardware_retested": false,
+  "actual_nonzero_lidar_y_confirmed": false,
+  "real_lio_drift_root_cause_resolved": false
+}

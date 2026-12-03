@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "physical_hardware_retested": false,
+  "unique_core_and_geometry_tests": 348,
+  "core_regression_tests": 325,
+  "hardware_tests_including_overlap": 61,
+  "new_product_ros_nodes": 0,
+  "simulated_mount_xyz": [
+    0.16,
+    -0.12,
+    0.256
+  ],
+  "simulated_mount_roll_deg": -45,
+  "simulated_y_is_a_test_value": true,
+  "actual_mount_y_confirmed": false,
+  "gazebo_yaw_total_travel_rad": 14.87121412913461,
+  "gazebo_chassis_center_max_deviation_m": 0.006990226940419976,
+  "gazebo_occupied_cells_under_center": 0,
+  "gazebo_self_returns_removed": 290263,
+  "native_lio_synthetic_pipeline_passed": true,
+  "real_lio_drift_root_cause_resolved": false,
+  "deferred": [
+    "real LIO tracking failure investigation",
+    "global relocalization"
+  ],
+  "source_notes": "Old description Git HEAD specifies x=.16,y=0,z=.18 above chassis +.076m, yaw90deg; roll overridden by user -45deg."
+}

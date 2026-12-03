@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the consolidated planner against real ROS inputs, without Gazebo or serial I/O."""
+"""Run navigation with external inputs or the bundled MID360/Point-LIO pipeline."""
 import argparse
 import json
 import os
@@ -11,6 +11,8 @@ import time
 
 import yaml
 from processes import living,record,stop
+from sensor_config import load_profile, require_host_address
+from run_mid360 import launch_arguments
 
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'app'
@@ -38,6 +40,9 @@ def main():
     parser.add_argument('--mapping-output',help='online map save prefix, without .pgm/.yaml')
     parser.add_argument('--dry-run',action='store_true',help='publish only to an isolated preview topic')
     parser.add_argument('--rviz',action='store_true')
+    parser.add_argument('--with-mid360',action='store_true',help='start the bundled MID360, Point-LIO and input adapter')
+    parser.add_argument('--sensors-config',default=str(ROOT/'config/mid360.yaml'))
+    parser.add_argument('--no-lidar-driver',action='store_true',help='with --with-mid360, consume external current-timestamp CustomMsg/IMU')
     parser.add_argument('--no-web',action='store_true')
     parser.add_argument('--port',type=int)
     parser.add_argument('--check',action='store_true',help='inspect configuration and imports, then exit')
@@ -51,10 +56,16 @@ def main():
     if args.mapping and args.map:parser.error('--map is for navigation; mapping starts online')
     if args.auto and not args.mapping:parser.error('--auto requires --mapping')
     if args.seconds<0:parser.error('--seconds must be nonnegative')
+    if args.no_lidar_driver and not args.with_mid360:parser.error('--no-lidar-driver requires --with-mid360')
     config=Path(args.config).expanduser().resolve()
     io_path=Path(args.io_config).expanduser().resolve()
     params=yaml.safe_load(config.read_text())['/**']['ros__parameters']
     io=yaml.safe_load(io_path.read_text())
+    if io.get('command_type','geometry_msgs/msg/Twist')!='geometry_msgs/msg/Twist':
+        parser.error('the external velocity interface requires geometry_msgs/msg/Twist')
+    command_rate=float(io.get('command_rate_hz',50.))
+    if not 1. <= command_rate <= 200.:
+        parser.error('command_rate_hz must be finite and between 1 and 200')
     if params.get('chassis_mode','velocity')!='velocity':
         parser.error('this Twist adapter supports chassis_mode=velocity only')
     if params.get('use_sim_time'):
@@ -65,17 +76,41 @@ def main():
     port=args.port or int(io.get('web_port',8088))
     map_path=Path(args.map).expanduser().resolve() if args.map else None
     if map_path and not map_path.is_file():parser.error('map YAML does not exist')
-    subprocess.run([sys.executable,str(ROOT/'runtime/doctor.py')],check=True)
+    sensor_profile=None
+    if args.with_mid360:
+        try:sensor_profile=load_profile(args.sensors_config)
+        except (OSError,ValueError,KeyError) as error:parser.error(str(error))
+        if abs(float(params.get('lidar_height',0.))-float(sensor_profile.get('cloud_height',.506)))>1e-6:
+            parser.error('robot lidar_height must match the sensor profile cloud_height')
+    subprocess.run([sys.executable,str(ROOT/'runtime/doctor.py'),
+                    *(['--hardware'] if args.with_mid360 else [])],check=True)
     state={'profile':'real_ros_inputs','dry_run':args.dry_run,
            'command_topic':command,'internal_command_topic':INTERNAL,'cancel_topic':CANCEL,
+           'command_type':'geometry_msgs/msg/Twist','command_rate_hz':command_rate,
+           'command_qos':'reliable/volatile/keep_last:1',
            'ros_domain_id':int(os.environ.get('ROS_DOMAIN_ID','0')),
            'odometry':params['odom_topic'],'points':params['points_topic'],
            'config':str(config),'mapping':args.mapping,'serial_started':False,
+           'mid360_started':bool(args.with_mid360 and not args.no_lidar_driver and not args.check),
+           'point_lio_started':bool(args.with_mid360 and not args.check),
+           'sensor_profile':sensor_profile,
+           'map_alignment_required':bool(args.with_mid360 and map_path),
            'gazebo_started':False,'physical_hardware_verified':False}
     print(json.dumps(state,indent=2),flush=True)
     if args.check:return 0
     if living('robot') or living('sim'):
         parser.error('this folder already has active services; use ./stop_robot.sh or ./stop_sim.sh first')
+    if args.with_mid360 and living('sensors'):
+        parser.error('standalone sensors already running; omit --with-mid360 or use ./stop_mid360.sh')
+    if map_path and living('sensors'):
+        sensor_state=ROOT/'run/sensors.json'
+        started=json.loads(sensor_state.read_text()) if sensor_state.exists() else {}
+        if not started.get('alignment_required'):
+            parser.error('existing-map navigation needs standalone sensors started with --alignment-required; '
+                         'stop_mid360.sh, then run_mid360.sh --alignment-required')
+    if args.with_mid360 and not args.no_lidar_driver:
+        try:require_host_address(sensor_profile)
+        except ValueError as error:parser.error(str(error))
     logs=ROOT/'run/robot/logs';logs.mkdir(parents=True,exist_ok=True)
     STATE.write_text(json.dumps(state,indent=2)+'\n')
     record('robot',os.getpid())
@@ -91,6 +126,11 @@ def main():
            '-r',f'/{ns}/chassis_odometry_gt:='+str(params['odom_topic']),
            '-p','use_sim_time:=false']
     try:
+        if args.with_mid360:
+            launch('sensors',launch_arguments(sensor_profile,driver=not args.no_lidar_driver,
+                   alignment=bool(map_path),odom=str(params['odom_topic']),points=str(params['points_topic']),
+                   map_frame=str(params['map_frame']),odom_frame=str(params['odom_frame']),
+                   base_frame=str(params['base_frame'])))
         launch('bridge',[sys.executable,str(APP/'neupan_ros2_bridge.py'),
             '--ros-args','--params-file',str(config),
             '-p','use_sim_time:=false','-p','use_startup_waypoints:=false',
@@ -100,18 +140,22 @@ def main():
             *(['-p','global_map:='+str(map_path)] if map_path else []),
             '-r',f'/{ns}/robot_base/chassis_cmd:={INTERNAL}',
             '-r','/neupan_cancel:='+CANCEL])
-        launch('command_adapter',[sys.executable,str(APP/'communication/velocity_preview.py'),
+        launch('command_adapter',[sys.executable,str(APP/'communication/twist_output.py'),
             '--input-topic',INTERNAL,'--output-topic',command,
+            '--publish-rate',str(command_rate),
             '--timeout',str(io.get('command_timeout',.25)),
             '--max-linear',str(float(params.get('max_linear_speed',.6))*1.01),
-            '--max-angular','2.0'])
+            '--max-angular','2.0', '--odom-topic',str(params['odom_topic']),
+            '--points-topic',str(params['points_topic']),
+            '--sensor-timeout',str(io.get('sensor_timeout',.35))])
         if args.mapping:
             size=io.get('mapping_size',[40.,30.]);center=io.get('mapping_center',[0.,0.])
             mapping_output=Path(args.mapping_output or io.get('mapping_output','app/map/generated/robot_mapping_latest')).expanduser()
             if not mapping_output.is_absolute():mapping_output=ROOT/mapping_output
             launch('map_builder',[sys.executable,str(APP/'web/map_builder.py'),
                 '--size',*map(str,size),'--center',*map(str,center),
-                '--autosave',str(mapping_output),*remap])
+                '--autosave',str(mapping_output),
+                '--obstacle-confirmations',str(io.get('map_obstacle_confirmations',3)),*remap])
             launch('autonomous_mapper',[sys.executable,str(APP/'autonomous_mapper.py'),
                 '--robot',ns,*(['--auto'] if args.auto else []),*remap])
         if not args.no_web:
@@ -120,7 +164,9 @@ def main():
             launch('rviz',['bash',str(APP/'run_rviz.sh'),'-d',
                 str(APP/('mapping.rviz' if args.mapping else 'neupan.rviz')),*remap])
         print(f'UI: http://127.0.0.1:{port}/'+('mapping' if args.mapping else 'nav'),flush=True)
-        print('Waiting for real Odometry and sensor-frame PointCloud2. Logs: '+str(logs),flush=True)
+        print('Waiting for Odometry and navigation sensor PointCloud2. Logs: '+str(logs),flush=True)
+        if args.with_mid360 and map_path:
+            print('Existing-map navigation requires map alignment: publish /initialpose or configure a verified initial_map_pose.',flush=True)
         began=time.monotonic()
         while not args.seconds or time.monotonic()-began<args.seconds:
             for name,child in children:

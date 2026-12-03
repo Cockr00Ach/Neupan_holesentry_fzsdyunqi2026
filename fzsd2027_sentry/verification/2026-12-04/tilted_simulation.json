@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "pose_source": "Gazebo chassis ground truth, not a real LiDAR estimator",
+  "mount_xyz": [
+    0.16,
+    -0.12,
+    0.256
+  ],
+  "mount_roll_deg": -45.0,
+  "raw_clouds": 368,
+  "yaw_sweep_rad": 7.45562928644931,
+  "chassis_center_max_deviation_m": 0.006990226940419976,
+  "sensor_xy_span_m": [
+    0.40488680464251914,
+    0.40818556568157205
+  ],
+  "known_map_cells": 12590,
+  "occupied_cells_under_center": 0,
+  "self_returns_removed": 290263,
+  "production_raw_mount_processing": true,
+  "last_status": {
+    "mode": "waiting for goal",
+    "chassis_mode": "velocity",
+    "follow_state": "velocity",
+    "gimbal_relative_yaw": null,
+    "chassis_command_type": "velocity",
+    "event": "",
+    "pose": [
+      -15.003,
+      0.001,
+      0.04
+    ],
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "raw_action": [
+      0.0,
+      0.0
+    ],
+    "measured_speed": 0.0,
+    "solve_ms": 0.0,
+    "map_guard_count": 0,
+    "local_guard_interventions": 0,
+    "global_map": null,
+    "goal": null,
+    "min_dist": Infinity,
+    "points": 352,
+    "dune_points": 0,
+    "nrmp_points": 0,
+    "lidar_height": 0.506,
+    "self_returns_removed": 292866,
+    "ground_plane": [
+      0.0018872427313934466,
+      0.0013070480237609792,
+      0.0011159908936909442
+    ],
+    "raw_mounted_points": true,
+    "box": [
+      0.6,
+      0.5,
+      0.5
+    ],
+    "z_robot": 0.25,
+    "max_linear": 2.0,
+    "kinematics": "omni",
+    "adjust": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "adjust_defaults": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "ref_speed": 2.0,
+    "ref_speed_default": 2.0,
+    "live": {
+      "max_linear": 2.0,
+      "max_angular": 2.2,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.45,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    },
+    "guide": null,
+    "live_defaults": {
+      "max_linear": 2.0,
+      "max_angular": 2.2,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.45,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    }
+  },
+  "yaw_total_travel_rad": 14.87121412913461
+}

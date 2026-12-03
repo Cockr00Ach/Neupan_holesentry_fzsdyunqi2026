@@ -1,0 +1,31 @@
+{"event": "configured_topic", "monotonic": 2695.824398982, "passed": true, "configured": "/red_standard_robot1/cmd_vel", "expected": "/red_standard_robot1/cmd_vel"}
+{"event": "configured_type", "monotonic": 2695.824438933, "passed": true, "configured": "geometry_msgs/msg/Twist", "expected": "geometry_msgs/msg/Twist"}
+{"event": "configured_watchdogs", "monotonic": 2695.824451226, "passed": true, "command_timeout": 0.25, "sensor_timeout": 0.35}
+{"event": "adapter_started", "monotonic": 2695.913548977, "pid": 21033, "command": ["/usr/bin/python3", "-u", "/home/baymaxwish/fzsd2027_sentry/app/communication/twist_output.py", "--input-topic", "/verify_twist_output/chassis_cmd", "--output-topic", "/red_standard_robot1/cmd_vel", "--odom-topic", "/verify_twist_output/odometry", "--points-topic", "/verify_twist_output/points", "--timeout", "0.25", "--sensor-timeout", "0.35", "--publish-rate", "50.0"]}
+{"event": "ros_graph_output_contract", "monotonic": 2696.224108314, "passed": true, "topic": "/red_standard_robot1/cmd_vel", "topic_type": "geometry_msgs/msg/Twist", "node": "neupan_twist_output", "publishers": 1}
+{"event": "publisher_qos", "monotonic": 2696.224155879, "passed": true, "observed": {"reliability": "RELIABLE", "durability": "VOLATILE", "history": "UNKNOWN", "depth": 0}}
+[WARN] [1796323975.135484190] [neupan_twist_output]: Rejected command; published zero: sensor_missing_odometry
+{"event": "missing_sensors_zero", "monotonic": 2696.474533555, "passed": true, "samples": 10}
+{"event": "positive_x", "monotonic": 2697.103785097, "passed": true, "commanded_xyz_yaw": [0.7, 0.0, 0.0], "sample_count": 12, "matching_samples": 12, "first_observed": [0.7, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "negative_x", "monotonic": 2697.424240816, "passed": true, "commanded_xyz_yaw": [-0.6, 0.0, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [-0.6, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "positive_y", "monotonic": 2697.74936851, "passed": true, "commanded_xyz_yaw": [0.0, 0.5, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [0.0, 0.5, 0.0, 0.0, 0.0, 0.0]}
+{"event": "negative_y", "monotonic": 2698.074349601, "passed": true, "commanded_xyz_yaw": [0.0, -0.4, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [0.0, -0.4, 0.0, 0.0, 0.0, 0.0]}
+{"event": "positive_yaw", "monotonic": 2698.394681572, "passed": true, "commanded_xyz_yaw": [0.0, 0.0, 0.8], "sample_count": 11, "matching_samples": 11, "first_observed": [0.0, 0.0, 0.0, 0.0, 0.0, 0.8]}
+{"event": "negative_yaw", "monotonic": 2698.719135844, "passed": true, "commanded_xyz_yaw": [0.0, 0.0, -0.9], "sample_count": 12, "matching_samples": 12, "first_observed": [0.0, 0.0, 0.0, 0.0, 0.0, -0.9]}
+{"event": "combined_planar", "monotonic": 2699.044112204, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "odometry_before_stop", "monotonic": 2699.294766365, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 7, "matching_samples": 7, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+[WARN] [1796323978.524546594] [neupan_twist_output]: Rejected command; published zero: sensor_stale_odometry
+{"event": "odometry_stopped_commands_continue_zero", "monotonic": 2699.929354426, "passed": true, "samples": 10, "command_stream_continued": true, "sensor_timeout": 0.35, "examined_after_seconds": 0.43}
+{"event": "odometry_recovery_requires_new_command", "monotonic": 2700.154683075, "passed": true, "samples": 7, "new_command_published": false, "sensor_recovery_seconds": 0.18}
+{"event": "odometry_fresh_command_resumes", "monotonic": 2700.47893721, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 12, "matching_samples": 12, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "points_before_stop", "monotonic": 2700.729963382, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 7, "matching_samples": 7, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "points_stopped_commands_continue_zero", "monotonic": 2701.364103371, "passed": true, "samples": 10, "command_stream_continued": true, "sensor_timeout": 0.35, "examined_after_seconds": 0.43}
+{"event": "points_recovery_requires_new_command", "monotonic": 2701.584357134, "passed": true, "samples": 8, "new_command_published": false, "sensor_recovery_seconds": 0.18}
+{"event": "points_fresh_command_resumes", "monotonic": 2701.904696915, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "command_stream_stopped_zero", "monotonic": 2702.459156942, "passed": true, "samples": 12, "sensors_continued": true, "command_timeout": 0.25, "examined_after_seconds": 0.33}
+{"event": "motion_before_sigint", "monotonic": 2702.784103833, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "configured_publication_rate", "monotonic": 2702.784212023, "passed": true, "configured_hz": 50.0, "measured_hz": 49.998620863359186, "observed_seconds": 6.240172121000342, "samples": 313}
+{"serial_opened": false, "input_topic": "/verify_twist_output/chassis_cmd", "output_topic": "/red_standard_robot1/cmd_vel", "message_type": "geometry_msgs/msg/Twist", "publish_rate_hz": 50.0, "qos": "reliable/volatile/keep_last:1", "accepted": 104, "rejected": 20, "last_reason": "shutdown", "sensor_topics": {"odometry": "/verify_twist_output/odometry", "points": "/verify_twist_output/points"}, "sensor_reason": "ready", "seconds": 6.717114213000059}
+{"event": "sigint_final_zero", "monotonic": 2703.286393647, "passed": true, "received_after_sigint": 18, "exit_code": 0, "final_twist": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "unused_twist_components_zero", "monotonic": 2703.286437999, "passed": true, "total_samples": 347, "nonzero_z_roll_pitch": 0}
+{"event": "verification_finished", "monotonic": 2703.289073586, "passed": true, "received_samples": 347}

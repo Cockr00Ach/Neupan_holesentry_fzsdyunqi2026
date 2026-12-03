@@ -70,7 +70,7 @@ def stop(kind):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['record','list','stop'])
-    parser.add_argument('--kind',choices=['sim','robot','web'],required=True)
+    parser.add_argument('--kind',choices=['sim','robot','web','sensors'],required=True)
     parser.add_argument('--pid',type=int)
     args=parser.parse_args()
     if args.action=='record':record(args.kind,args.pid)

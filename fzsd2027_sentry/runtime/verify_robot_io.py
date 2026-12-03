@@ -53,7 +53,7 @@ def main():
             message.child_frame_id='base_footprint';message.pose.pose.position.z=.076
             message.pose.pose.orientation.w=1.;odom.publish(message)
             if time.monotonic()-last_cloud>.10:
-                message=PointCloud2();message.header.stamp=now;message.header.frame_id='lidar'
+                message=PointCloud2();message.header.stamp=now;message.header.frame_id='neupan_sensor'
                 message.height=1;message.width=len(points);message.point_step=12;message.row_step=len(points)*12
                 message.fields=[PointField(name=k,offset=i*4,datatype=PointField.FLOAT32,count=1)
                                 for i,k in enumerate(('x','y','z'))]

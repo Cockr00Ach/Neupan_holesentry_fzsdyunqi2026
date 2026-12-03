@@ -1,0 +1,10 @@
+# Uses the SAME real mounting URDF by default; no fake horizontal LiDAR.
+mount_urdf: robot_mid360.urdf
+# Optional xyz/rpy overrides are applied to BOTH physical sensor and processing.
+# xyz: [0.16, -0.12, 0.256]  # metres from base_footprint
+# rpy: [-0.7853981633974483, 0.0, 1.5707963267948966] # radians
+cloud_height: 0.506
+vertical_min_deg: -7
+vertical_max_deg: 52
+self_filter_boxes: [-0.30, -0.25, -0.03, 0.30, 0.25, 0.60]
+self_filter_margin: 0.02

@@ -1,0 +1,397 @@
+{
+  "passed": true,
+  "ros_domain_id": 48,
+  "started_utc": "2026-12-03T18:52:54.717351+00:00",
+  "synthetic_inputs": true,
+  "physical_hardware_tested": false,
+  "lidar_driver_started": false,
+  "serial_started": false,
+  "controller_started": false,
+  "planner_started": false,
+  "adapter": "/home/baymaxwish/fzsd2027_sentry/app/communication/twist_output.py",
+  "input_topics": {
+    "command": "/verify_twist_output/chassis_cmd",
+    "odometry": "/verify_twist_output/odometry",
+    "points": "/verify_twist_output/points"
+  },
+  "output_topic": "/red_standard_robot1/cmd_vel",
+  "output_type": "geometry_msgs/msg/Twist",
+  "subscriber_qos": "SensorDataQoS: BEST_EFFORT / VOLATILE / KEEP_LAST / depth=5",
+  "checks": {
+    "configured_topic": {
+      "passed": true,
+      "configured": "/red_standard_robot1/cmd_vel",
+      "expected": "/red_standard_robot1/cmd_vel"
+    },
+    "configured_type": {
+      "passed": true,
+      "configured": "geometry_msgs/msg/Twist",
+      "expected": "geometry_msgs/msg/Twist"
+    },
+    "configured_watchdogs": {
+      "passed": true,
+      "command_timeout": 0.25,
+      "sensor_timeout": 0.35
+    },
+    "ros_graph_output_contract": {
+      "passed": true,
+      "topic": "/red_standard_robot1/cmd_vel",
+      "topic_type": "geometry_msgs/msg/Twist",
+      "node": "neupan_twist_output",
+      "publishers": 1
+    },
+    "publisher_qos": {
+      "passed": true,
+      "observed": {
+        "reliability": "RELIABLE",
+        "durability": "VOLATILE",
+        "history": "UNKNOWN",
+        "depth": 0
+      },
+      "history_depth_discovery_available": false
+    },
+    "missing_sensors_zero": {
+      "passed": true,
+      "samples": 10
+    },
+    "positive_x": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.7,
+        0.0,
+        0.0
+      ],
+      "sample_count": 12,
+      "matching_samples": 12,
+      "first_observed": [
+        0.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "negative_x": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        -0.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "positive_y": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "negative_y": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.0,
+        -0.4,
+        0.0
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.0,
+        -0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "positive_yaw": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8
+      ]
+    },
+    "negative_yaw": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.0,
+        0.0,
+        -0.9
+      ],
+      "sample_count": 12,
+      "matching_samples": 12,
+      "first_observed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.9
+      ]
+    },
+    "combined_planar": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "odometry_before_stop": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 7,
+      "matching_samples": 7,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "odometry_stopped_commands_continue_zero": {
+      "passed": true,
+      "samples": 10,
+      "command_stream_continued": true,
+      "sensor_timeout": 0.35,
+      "examined_after_seconds": 0.43
+    },
+    "odometry_recovery_requires_new_command": {
+      "passed": true,
+      "samples": 7,
+      "new_command_published": false,
+      "sensor_recovery_seconds": 0.18
+    },
+    "odometry_fresh_command_resumes": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 12,
+      "matching_samples": 12,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "points_before_stop": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 7,
+      "matching_samples": 7,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "points_stopped_commands_continue_zero": {
+      "passed": true,
+      "samples": 10,
+      "command_stream_continued": true,
+      "sensor_timeout": 0.35,
+      "examined_after_seconds": 0.43
+    },
+    "points_recovery_requires_new_command": {
+      "passed": true,
+      "samples": 8,
+      "new_command_published": false,
+      "sensor_recovery_seconds": 0.18
+    },
+    "points_fresh_command_resumes": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "command_stream_stopped_zero": {
+      "passed": true,
+      "samples": 12,
+      "sensors_continued": true,
+      "command_timeout": 0.25,
+      "examined_after_seconds": 0.33
+    },
+    "motion_before_sigint": {
+      "passed": true,
+      "commanded_xyz_yaw": [
+        0.3,
+        -0.2,
+        0.4
+      ],
+      "sample_count": 11,
+      "matching_samples": 11,
+      "first_observed": [
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.4
+      ]
+    },
+    "configured_publication_rate": {
+      "passed": true,
+      "configured_hz": 50.0,
+      "measured_hz": 49.998620863359186,
+      "observed_seconds": 6.240172121000342,
+      "samples": 313
+    },
+    "sigint_final_zero": {
+      "passed": true,
+      "received_after_sigint": 18,
+      "exit_code": 0,
+      "final_twist": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "unused_twist_components_zero": {
+      "passed": true,
+      "total_samples": 347,
+      "nonzero_z_roll_pitch": 0
+    },
+    "adapter_declared_qos": {
+      "passed": true,
+      "declared": "reliable/volatile/keep_last:1",
+      "note": "RMW may omit history/depth from graph; real adapter runtime declaration is recorded"
+    }
+  },
+  "configuration": {
+    "path": "/home/baymaxwish/fzsd2027_sentry/config/robot_io.yaml",
+    "command_topic": "/red_standard_robot1/cmd_vel",
+    "command_type": "geometry_msgs/msg/Twist",
+    "command_timeout": 0.25,
+    "sensor_timeout": 0.35,
+    "publish_rate": 50.0
+  },
+  "subscriber_qos_actual": {
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "history": "KEEP_LAST",
+    "depth": 5
+  },
+  "adapter_command": [
+    "/usr/bin/python3",
+    "-u",
+    "/home/baymaxwish/fzsd2027_sentry/app/communication/twist_output.py",
+    "--input-topic",
+    "/verify_twist_output/chassis_cmd",
+    "--output-topic",
+    "/red_standard_robot1/cmd_vel",
+    "--odom-topic",
+    "/verify_twist_output/odometry",
+    "--points-topic",
+    "/verify_twist_output/points",
+    "--timeout",
+    "0.25",
+    "--sensor-timeout",
+    "0.35",
+    "--publish-rate",
+    "50.0"
+  ],
+  "publisher_qos": {
+    "reliability": "RELIABLE",
+    "durability": "VOLATILE",
+    "history": "UNKNOWN",
+    "depth": 0
+  },
+  "adapter_exit_code": 0,
+  "received_samples": 347,
+  "all_observed_unused_twist_components_zero": true,
+  "finished_utc": "2026-12-03T18:53:02.180562+00:00",
+  "adapter_summary": {
+    "serial_opened": false,
+    "input_topic": "/verify_twist_output/chassis_cmd",
+    "output_topic": "/red_standard_robot1/cmd_vel",
+    "message_type": "geometry_msgs/msg/Twist",
+    "publish_rate_hz": 50.0,
+    "qos": "reliable/volatile/keep_last:1",
+    "accepted": 104,
+    "rejected": 20,
+    "last_reason": "shutdown",
+    "sensor_topics": {
+      "odometry": "/verify_twist_output/odometry",
+      "points": "/verify_twist_output/points"
+    },
+    "sensor_reason": "ready",
+    "seconds": 6.717114213000059
+  }
+}

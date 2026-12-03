@@ -1,5 +1,9 @@
+# tj_vision io/ros2/subscribe2nav.cpp: geometry_msgs/Twist, SensorDataQoS.
 command_topic: /red_standard_robot1/cmd_vel
+command_type: geometry_msgs/msg/Twist
+command_rate_hz: 50.0
 command_timeout: 0.25
+sensor_timeout: 0.35
 mapping_size:
 - 40.0
 - 30.0
@@ -8,3 +12,6 @@ mapping_center:
 - 0.0
 web_port: 8088
 mapping_output: app/map/generated/robot_mapping_latest
+
+# Occupancy needs repeated frames; sparse false hits stay unknown, not free.
+map_obstacle_confirmations: 3

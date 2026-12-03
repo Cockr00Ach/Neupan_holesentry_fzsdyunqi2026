@@ -1,0 +1,104 @@
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {},
+  "errors": []
+}
+Starting >>> livox_ros_driver2
+Starting >>> fzsd_rm_interfaces
+Finished <<< livox_ros_driver2 [0.41s]
+Starting >>> rmoss_interfaces
+Finished <<< fzsd_rm_interfaces [0.43s]
+Starting >>> vision_interfaces
+Finished <<< rmoss_interfaces [0.42s]
+Starting >>> point_lio
+Finished <<< point_lio [0.09s]
+--- stderr: vision_interfaces
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Warning (dev) at /opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:20 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:5 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/ros/humble/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:52 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  /opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:5 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /opt/ros/humble/share/python_cmake_module/cmake/Modules/FindPythonExtra.cmake:140 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  /opt/ros/humble/share/rosidl_generator_py/cmake/rosidl_generator_py_generate_interfaces.cmake:23 (find_package)
+  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+  /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)
+  CMakeLists.txt:5 (rosidl_generate_interfaces)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+---
+Finished <<< vision_interfaces [3.99s]
+Starting >>> fzsd_sentry_hardware
+Finished <<< fzsd_sentry_hardware [1.14s]
+
+Summary: 6 packages finished [5.71s]
+  1 package had stderr output: vision_interfaces
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {
+    "rmoss_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/rmoss_interfaces",
+    "fzsd_rm_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_rm_interfaces",
+    "vision_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/vision_interfaces",
+    "livox_ros_driver2": "/home/baymaxwish/fzsd2027_sentry/install/livox_ros_driver2",
+    "point_lio": "/home/baymaxwish/fzsd2027_sentry/install/point_lio",
+    "fzsd_sentry_hardware": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware"
+  },
+  "errors": []
+}

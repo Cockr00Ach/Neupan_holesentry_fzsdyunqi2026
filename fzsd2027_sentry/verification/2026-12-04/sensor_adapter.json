@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "synthetic_inputs": true,
+  "physical_hardware_tested": false,
+  "lidar_driver_started": false,
+  "serial_started": false,
+  "controller_started": false,
+  "self_returns_filtered": true,
+  "alignment_gate_passed": true,
+  "initialpose_passed": true,
+  "mount_roll_degrees": -44.99999999999999,
+  "map_odometry_samples": 393,
+  "navigation_cloud_samples": 4,
+  "source_timestamps_preserved": true,
+  "turning_twist_and_origin_passed": true,
+  "invalid_inputs_rejected": true,
+  "raw_lidar_unchanged": true,
+  "final_status": {
+    "raw_clouds": 23,
+    "lio_odometry": 1627,
+    "odometry": 393,
+    "clouds": 4,
+    "rejected_clouds": 17,
+    "rejected_odometry": 8,
+    "clock_resets": 0,
+    "self_returns_removed": 4,
+    "aligned": true,
+    "alignment_required": true,
+    "motion_fault": null,
+    "alignment_source": "initialpose",
+    "input_age_seconds": {
+      "odometry": 1.804,
+      "points": 1.838
+    },
+    "input_stamps": {
+      "odometry": 1796323322.4266303,
+      "points": 1796323322.357288
+    },
+    "covariance_available": false,
+    "cloud_waiting": 0,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "base_footprint",
+    "lidar_frame": "front_mid360",
+    "sensor_frame": "neupan_sensor",
+    "mount_xyz": [
+      0.16,
+      0.0,
+      0.256
+    ],
+    "mount_rpy_degrees": [
+      -44.99999999999999,
+      0.0,
+      89.99999999999997
+    ],
+    "ready": false
+  }
+}

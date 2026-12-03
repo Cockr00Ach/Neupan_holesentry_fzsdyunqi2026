@@ -11,6 +11,7 @@
 #   ./run_sim.sh --gmap map/rmul_2025_slam.yaml   # plan globally on a saved map
 #   ./run_sim.sh --nav-only           # spawn the robots without the 1080p camera
 #                                     (real-time factor ~1.0 instead of ~0.7)
+#   ./run_sim.sh --lidar-config ../config/sim_lidar.yaml  # coupled real mounting/FOV
 #   ./run_sim.sh --scene big_dynamic  # PGM guidance + two physical blue patrol robots
 #
 # Notes
@@ -26,6 +27,7 @@ export GZ_PARTITION=${GZ_PARTITION:-$IGN_PARTITION}
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 WS=$(cd "$HERE/.." && pwd)
 
+LIDAR_CONFIG=${SENTRY_SIM_LIDAR_CONFIG:-$WS/config/sim_lidar.yaml}
 WORLD=rmul_2025
 ROBOT=red_standard_robot1
 GOAL=""
@@ -83,6 +85,7 @@ fi
 
 while [ $# -gt 0 ]; do
     case "$1" in
+        --lidar-config) LIDAR_CONFIG="$2"; shift 2 ;;
         --world) WORLD="$2"; shift 2 ;;
         --robot) ROBOT="$2"; shift 2 ;;
         --goal) GOAL="$2 $3 $4"; shift 4 ;;
@@ -161,6 +164,17 @@ record_pid() {
     python3 "$WS/runtime/processes.py" record --kind sim --pid "$1"
 }
 
+LIDAR_PARAMS=()
+LEGACY_LIDAR_HEIGHT_ARGS=()
+if [ "$LIDAR_CONFIG" != legacy ]; then
+    export SENTRY_SIM_LIDAR_CONFIG=$(realpath "$LIDAR_CONFIG")
+    python3 "$WS/runtime/sim_lidar.py" "$SENTRY_SIM_LIDAR_CONFIG" --output "$LOG_DIR/lidar_params.yaml" || exit 2
+    LIDAR_PARAMS=(--params-file "$LOG_DIR/lidar_params.yaml")
+else
+    unset SENTRY_SIM_LIDAR_CONFIG
+    LEGACY_LIDAR_HEIGHT_ARGS=(-p lidar_height:=0.506)
+fi
+
 # ---------------------------------------------------------------- gazebo
 echo "[1/4] starting Gazebo ($WORLD, headless server)"
 nohup ign gazebo -v 2 -r -s "$WORLD_SDF" > "$LOG_DIR/gazebo.log" 2>&1 &
@@ -231,7 +245,7 @@ if [ "$START_EXPLORE" = 1 ]; then
             -r /neupan_save_map:=/$ns/neupan_save_map \
             -r /dune_point_markers:=/$ns/dune_point_markers \
             -r /nrmp_point_markers:=/$ns/nrmp_point_markers \
-            --params-file "$HERE/bridge_params.yaml" \
+            --params-file "$HERE/bridge_params.yaml" "${LIDAR_PARAMS[@]}" \
             -p robot_ns:="$ns" -p use_sim_time:=true \
             -p publish_visualization:=false -p publish_tf:=false -p relay_robot_tf:=false \
             -p use_startup_waypoints:=false \
@@ -240,7 +254,7 @@ if [ "$START_EXPLORE" = 1 ]; then
             -p odom_topic:="/$ns/chassis_odometry_gt" \
             -p points_topic:="/$ns/livox/lidar" \
             -p max_linear_speed:=1.0 -p max_linear_accel:=1.0 -p cmd_filter_tau:=0.15 \
-            -p lidar_height:=0.506 -p lateral_deadband:=0.0 $MAP_ARGS \
+            "${LEGACY_LIDAR_HEIGHT_ARGS[@]}" -p lateral_deadband:=0.0 $MAP_ARGS \
             > "$LOG_DIR/blue_bridge_$ns.log" 2>&1 &
             record_pid "$!"
         # give the bridge time to load NeuPAN before the first goal is published
@@ -263,7 +277,7 @@ fi
 if [ "$START_BRIDGE" = 1 ]; then
     echo "[3/4] starting the NeuPAN bridge"
     EXTRA_ARGS=""
-    if [ "$WORLD" != "rmul_2025" ]; then
+    if [ "$WORLD" != "rmul_2025" ] && [ "$LIDAR_CONFIG" = legacy ]; then
         # Gazebo sentry: chassis is .076 m above the floor, sensor origin is
         # chassis + .400 m mount + .030 m sensor pose.  A world's floor z does
         # not change this clearance.  The raw-cloud bottom tail gave .557 m.
@@ -301,7 +315,7 @@ if [ "$START_BRIDGE" = 1 ]; then
     # use_sim_time so that the TF / path / marker stamps match the Gazebo sensor stamps
     # (RViz drops clouds whose stamps are older than the TF cache otherwise)
     nohup python3 "$HERE/neupan_ros2_bridge.py" --ros-args \
-        --params-file "$HERE/bridge_params.yaml" -p robot_ns:="$ROBOT" -p use_sim_time:=true $EXTRA_ARGS \
+        --params-file "$HERE/bridge_params.yaml" "${LIDAR_PARAMS[@]}" -p robot_ns:="$ROBOT" -p use_sim_time:=true $EXTRA_ARGS \
         > "$LOG_DIR/neupan_bridge.log" 2>&1 &
         record_pid "$!"
     sleep 3
@@ -320,6 +334,7 @@ if [ "$START_SLAM" = 1 ]; then
     if [ "$MAPPING_MODE" = 1 ]; then
         MAP_ARGS+=(--autosave "$HERE/map/generated/${WORLD}_mapping_latest")
     fi
+    if [ "$LIDAR_CONFIG" != legacy ]; then MAP_ARGS+=(--obstacle-confirmations 3); fi
     nohup python3 "$HERE/web/map_builder.py" "${MAP_ARGS[@]}" --ros-args -p use_sim_time:=true \
         > "$LOG_DIR/map_builder.log" 2>&1 &
         record_pid "$!"

@@ -304,3 +304,13 @@ RViz 已运行，ROS 地图/点云/轨迹/TF 链路正常；导航地图的晚�
 - `src/fzsd2026_gazebo_simulator/rmu_gazebo_simulator/launch/spawn_robots.launch.py`（可选生成列表，建图只生成红车）
 
 在 `~/fzsd2026` 执行 `colcon build --packages-select rmoss_gz_plugins rmoss_gz_base --symlink-install`，重新 source `install/setup.bash` 并重启仿真/底盘进程；机器人描述与 launch 也必须解析到修改后的资源。完整复现命令见 TUNING_NOTES。
+
+
+## 实车反馈：2026-12-04
+
+统一偏置/倾斜安装的纯几何处理，恢复旧 description 的车体平移参考，Point-LIO 输入与建图/避障分别剔除自体点；现有 bridge 内增加局部地面拟合和地图多帧确认。Gazebo 安装及真实FOV由同一可配置文件驱动，默认与实车URDF一致。未新增产品ROS节点。实车漂移根因与重定位暂缓，增加异常输入停车保护；详情和限制见 ../../docs/FIELD_FIXES_20261204.md。
+
+
+## 正式 Twist 输出：2026-12-04
+
+按用户最终通信约定，run_robot 通过 twist_output.py 向 /red_standard_robot1/cmd_vel 发布标准 geometry_msgs/msg/Twist，默认50Hz；对方只需标准 geometry_msgs 即可订阅。模式自定义消息保留内部，不启动串口。显式可靠/volatile/depth1 QoS、固定频率、传感器和命令看门狗、正常退出零速已在ROS domain48验证。velocity_preview.py保留为预览兼容入口。

@@ -1,0 +1,2 @@
+[WARN] [1796323965.505794644] [neupan_twist_output]: Rejected command; published zero: unsupported_type
+{"serial_opened": false, "input_topic": "/neupan_comm_test/chassis_cmd", "output_topic": "/neupan_comm_test/cmd_vel", "message_type": "geometry_msgs/msg/Twist", "publish_rate_hz": 50.0, "qos": "reliable/volatile/keep_last:1", "accepted": 40, "rejected": 12, "last_reason": "shutdown", "sensor_topics": {"odometry": null, "points": null}, "sensor_reason": "disabled", "seconds": 10.040765440000087}

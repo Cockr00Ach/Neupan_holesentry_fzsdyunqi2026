@@ -12,3 +12,6 @@ app/.cache/
 /.native_build.json
 ._*
 *.egg-info/
+
+# Truncated handover input; recovered runtime interfaces are versioned as source.
+/src/tj_vision.tar.xz

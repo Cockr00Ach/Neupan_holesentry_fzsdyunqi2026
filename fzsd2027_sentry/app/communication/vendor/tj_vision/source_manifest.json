@@ -1,0 +1,33 @@
+{
+  "archive": "tj_vision.tar.xz",
+  "archive_sha256": "72527cb4bd7ef31345d02c7980ea677510ba161ec48fd7452eff12fc1a7ae9dc",
+  "archive_complete": false,
+  "recovery": "Git objects matched against the archived Git index; uncommitted worktree content could not be recovered",
+  "archive_main_commit": "38acbcd5ddad3ca996abc1543c3c9946a25f01a3",
+  "files": [
+    {
+      "path": "io/ros2/subscribe2nav.cpp",
+      "sha256": "81d909a1136a2009118f1e32c31f317cffbbec606cc4efacf71046602915697b"
+    },
+    {
+      "path": "io/ros2/subscribe2nav.hpp",
+      "sha256": "ff9f0988262f7d44a8da24aa7cafe4764f247c0599db76a852dc2af3ee4c59e4"
+    },
+    {
+      "path": "io/ros2/publish2nav.cpp",
+      "sha256": "8524820a128afa2a51a9c3d578af3a1f9e3be920b9019f0530a30017d3c0082f"
+    },
+    {
+      "path": "io/ros2/publish2nav.hpp",
+      "sha256": "750d8bdb14c9f8fa6b49715296def0b77d50ece1a3c15bc19b7343a167f682f2"
+    },
+    {
+      "path": "io/ros2/ros2.cpp",
+      "sha256": "cd87bc1d64b29b361423327df143786f97db38ad3dcede35043ae6c4a3fd2548"
+    },
+    {
+      "path": "io/ros2/ros2.hpp",
+      "sha256": "f66d1b40d3a3e4cc1bb452813ffaaca13ab193a95aad3785665a83d8bcfe6171"
+    }
+  ]
+}

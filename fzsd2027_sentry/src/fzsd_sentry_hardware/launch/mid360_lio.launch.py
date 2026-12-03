@@ -1,0 +1,76 @@
+"""MID360 + Point-LIO + the navigation input adapter, without any controller."""
+import os
+from pathlib import Path
+
+import yaml
+from ament_index_python.packages import get_package_prefix
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, EmitEvent, OpaqueFunction, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from fzsd_sentry_hardware.geometry import fixed_mount
+
+
+def setup(context):
+    path = Path(LaunchConfiguration('config_file').perform(context)).expanduser().resolve()
+    profile = yaml.safe_load(path.read_text())
+    def asset(key):
+        value = Path(profile[key]).expanduser()
+        return str((value if value.is_absolute() else path.parent / value).resolve(strict=True))
+    namespace = '/' + str(profile.get('namespace', 'sensors/mid360')).strip('/')
+    sensor = Node(
+        package='fzsd_sentry_hardware', executable='sensor_adapter', name='sensor_adapter',
+        output='screen', parameters=[{
+            'use_sim_time': False, 'mount_urdf': asset('mount_urdf'),
+            'point_lio_config': asset('point_lio_config'),
+            'raw_points_topic': namespace + '/livox/lidar/pointcloud',
+            'lio_odom_topic': namespace + '/aft_mapped_to_init',
+            'odom_topic': LaunchConfiguration('odom_topic').perform(context),
+            'points_topic': LaunchConfiguration('points_topic').perform(context),
+            'map_frame': LaunchConfiguration('map_frame').perform(context),
+            'odom_frame': LaunchConfiguration('odom_frame').perform(context),
+            'base_frame': LaunchConfiguration('base_frame').perform(context),
+            'cloud_height': float(profile.get('cloud_height', .506)),
+            'self_filter_boxes': [float(x) for x in profile.get('self_filter_boxes', [-.30,-.25,-.03,.30,.25,.60])],
+            'self_filter_margin': float(profile.get('self_filter_margin', .02)),
+            'alignment_required': LaunchConfiguration('alignment_required').perform(context).lower() == 'true',
+            'initial_map_pose': [float(x) for x in profile.get('initial_map_pose', [0., 0., 0.])],
+            'initial_pose_set': bool(profile.get('initial_pose_set', False)),
+        }])
+    mount = fixed_mount(asset('mount_urdf'), LaunchConfiguration('base_frame').perform(context), 'front_mid360')
+    lio = Node(package='point_lio', executable='pointlio_mapping', name='point_lio',
+               namespace=namespace, output='screen',
+               parameters=[asset('point_lio_config'), {'use_sim_time': False,
+                   'preprocess.self_filter': True,
+                   'preprocess.base_rotation': mount[:3,:3].reshape(-1).tolist(),
+                   'preprocess.base_translation': mount[:3,3].tolist(),
+                   'preprocess.self_boxes': [float(x) for x in profile.get('self_filter_boxes',[-.30,-.25,-.03,.30,.25,.60])],
+                   'preprocess.self_margin': float(profile.get('self_filter_margin',.02))}])
+    nodes = [sensor, lio]
+    if LaunchConfiguration('start_driver').perform(context).lower() == 'true':
+        nodes.append(Node(
+            package='livox_ros_driver2', executable='livox_ros_driver2_node',
+            name='livox_ros_driver2', namespace=namespace, output='screen',
+            parameters=[{'use_sim_time': False, 'xfer_format': 4, 'multi_topic': 0,
+                         'data_src': 0, 'output_data_type': 0,
+                         'publish_freq': float(profile.get('publish_freq', 50.)),
+                         'frame_id': 'front_mid360', 'imu_frame_id': 'mid360_imu',
+                         'user_config_path': asset('network_config'),
+                         'cmdline_input_bd_code': 'livox0000000001', 'lvx_file_path': ''}]))
+    # A failed device/estimator must not leave a partial pipeline looking alive.
+    handlers = [RegisterEventHandler(OnProcessExit(
+        target_action=node, on_exit=[EmitEvent(event=Shutdown(reason='sensor pipeline process exited'))]))
+        for node in nodes]
+    return handlers + nodes
+
+
+def generate_launch_description():
+    root = Path(os.environ.get('SENTRY_ROOT', str(Path(get_package_prefix('fzsd_sentry_hardware')).parents[1])))
+    defaults = {'config_file': str(root / 'config/mid360.yaml'), 'start_driver': 'true',
+                'alignment_required': 'false', 'odom_topic': '/robot/odometry',
+                'points_topic': '/robot/lidar/points', 'map_frame': 'map',
+                'odom_frame': 'odom', 'base_frame': 'base_footprint'}
+    return LaunchDescription([DeclareLaunchArgument(key, default_value=value)
+                              for key, value in defaults.items()] + [OpaqueFunction(function=setup)])

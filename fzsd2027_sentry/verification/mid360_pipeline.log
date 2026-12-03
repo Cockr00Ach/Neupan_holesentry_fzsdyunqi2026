@@ -1,0 +1,122 @@
+{"event": "started", "elapsed": 0.001, "child_pid": 20575, "points_per_cloud": 6500, "ground_points_per_cloud": 1537, "native_fov_degrees": [-7.0, 52.0], "raw_acceleration_g": [0.0, -0.7071067811865475, 0.7071067811865476], "mount_xyz": [0.16, 0.0, 0.256], "mount_rpy": "-0.7853981633974483 0 1.5707963267948966", "static_room_metres": [10.0, 10.0, 3.0], "random_seed": 20261202}
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {
+    "rmoss_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/rmoss_interfaces",
+    "fzsd_rm_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_rm_interfaces",
+    "vision_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/vision_interfaces",
+    "livox_ros_driver2": "/home/baymaxwish/fzsd2027_sentry/install/livox_ros_driver2",
+    "point_lio": "/home/baymaxwish/fzsd2027_sentry/install/point_lio",
+    "fzsd_sentry_hardware": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware"
+  },
+  "errors": []
+}
+{
+  "profile": "real_ros_inputs",
+  "dry_run": true,
+  "command_topic": "/fzsd2027_sentry/preview/cmd_vel",
+  "internal_command_topic": "/fzsd2027_sentry/chassis_cmd",
+  "cancel_topic": "/fzsd2027_sentry/cancel",
+  "command_type": "geometry_msgs/msg/Twist",
+  "command_rate_hz": 50.0,
+  "command_qos": "reliable/volatile/keep_last:1",
+  "ros_domain_id": 45,
+  "odometry": "/robot/odometry",
+  "points": "/robot/lidar/points",
+  "config": "/home/baymaxwish/fzsd2027_sentry/config/robot.yaml",
+  "mapping": true,
+  "serial_started": false,
+  "mid360_started": false,
+  "point_lio_started": true,
+  "sensor_profile": {
+    "network_config": "/home/baymaxwish/fzsd2027_sentry/config/mid360_user_config.json",
+    "point_lio_config": "/home/baymaxwish/fzsd2027_sentry/config/point_lio_mid360.yaml",
+    "mount_urdf": "/home/baymaxwish/fzsd2027_sentry/config/robot_mid360.urdf",
+    "namespace": "/sensors/mid360",
+    "publish_freq": 50.0,
+    "cloud_height": 0.506,
+    "initial_map_pose": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_pose_set": false,
+    "self_filter_boxes": [
+      -0.3,
+      -0.25,
+      -0.03,
+      0.3,
+      0.25,
+      0.6
+    ],
+    "self_filter_margin": 0.02,
+    "lidar_ip": "192.168.1.148",
+    "host_ip": "192.168.1.50",
+    "profile_path": "/home/baymaxwish/fzsd2027_sentry/config/mid360.yaml"
+  },
+  "map_alignment_required": false,
+  "gazebo_started": false,
+  "physical_hardware_verified": false
+}
+UI: http://127.0.0.1:8093/mapping
+Waiting for Odometry and navigation sensor PointCloud2. Logs: /home/baymaxwish/fzsd2027_sentry/run/robot/logs
+{"event": "native_pipeline_ready", "elapsed": 8.494, "native_odometry": 85, "adapted_odometry": 85, "adapted_clouds": 85, "known_cells": 1228, "goal": [-0.024999702349305153, 0.875000236555934], "max_speed": 0.3428645142089077}
+{"event": "outage_zero_verified", "elapsed": 9.645, "last_nonzero_delay_seconds": 0.2937404989997958, "sustained_zero_frames": 30, "internal_commands_during_outage": 24, "tested_outage_seconds": 1.15, "allowed_zero_deadline_seconds": 0.55}
+{"event": "passed", "elapsed": 11.263, "preview_frames": 391, "known_map_cells": 1228}
+
+--- sensors final 15 lines ---
+[sensor_adapter-1]   File "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter", line 33, in <module>
+[sensor_adapter-1]     sys.exit(load_entry_point('fzsd_sentry_hardware==0.1.0', 'console_scripts', 'sensor_adapter')())
+[sensor_adapter-1]   File "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/python3.10/site-packages/fzsd_sentry_hardware/sensor_adapter.py", line 288, in main
+[sensor_adapter-1]     node.destroy_node()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[sensor_adapter-1]     self.destroy_subscription(self._subscriptions[0])
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[sensor_adapter-1]     subscription.destroy()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[sensor_adapter-1]     self.handle.destroy_when_not_in_use()
+[sensor_adapter-1] KeyboardInterrupt
+[ERROR] [sensor_adapter-1]: process has died [pid 20801, exit code -2, cmd '/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter --ros-args -r __node:=sensor_adapter --params-file /tmp/launch_params_8uspmuat'].
+[pointlio_mapping-2] lidar_type: 1
+[pointlio_mapping-2] first imu time: 1796323952.203463
+[INFO] [pointlio_mapping-2]: process has finished cleanly [pid 20803]
+
+--- bridge final 15 lines ---
+[INFO] [1796323960.002560978] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.042896759] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.083385639] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.132517012] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.164527742] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.204955369] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.245241071] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.285873201] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.333137770] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.366878061] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.407330970] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.448084491] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.487964606] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.532871013] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796323960.568627855] [neupan_bridge]: cancelled: goal cleared, robot stopped
+
+--- command_adapter final 15 lines ---
+[WARN] [1796323957.084406175] [neupan_twist_output]: Rejected command; published zero: sensor_stale_source_odometry
+[WARN] [1796323959.799896303] [neupan_twist_output]: Rejected command; published zero: sensor_stale_source_odometry
+{"serial_opened": false, "input_topic": "/fzsd2027_sentry/chassis_cmd", "output_topic": "/fzsd2027_sentry/preview/cmd_vel", "message_type": "geometry_msgs/msg/Twist", "publish_rate_hz": 50.0, "qos": "reliable/volatile/keep_last:1", "accepted": 82, "rejected": 77, "last_reason": "shutdown", "sensor_topics": {"odometry": "/robot/odometry", "points": "/robot/lidar/points"}, "sensor_reason": "stale_odometry", "seconds": 9.260928414999853}
+
+--- map_builder final 15 lines ---
+[INFO] [1796323951.627325812] [neupan_map_builder]: map builder ready: 800x600 cells @ 0.05 m, origin [-20. -15.]; waiting for classified /neupan_mapping_observations endpoints
+[WARN] [1796323952.102337984] [neupan_map_builder]: waiting for /neupan_mapping_observations; unknown space is retained (no 3D projected-ray fallback)
+[map] saved on exit: /home/baymaxwish/fzsd2027_sentry/verification/mock_mid360/map.pgm / /home/baymaxwish/fzsd2027_sentry/verification/mock_mid360/map.yaml

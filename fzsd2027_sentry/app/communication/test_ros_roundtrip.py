@@ -18,6 +18,7 @@ from rmoss_interfaces.msg import ChassisCmd
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default='validation/2026-12-02/communication/isolated_roundtrip')
+    parser.add_argument('--subscriber', help='path to a compiled read-only supplied subscriber')
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
     output = Path(args.output)
@@ -60,7 +61,7 @@ def main():
                 '--input-topic', source, '--output-topic', target, '--seconds', '15'],
                 stdout=adapter_log, stderr=subprocess.STDOUT)
             processes.append(adapter)
-            subscriber = subprocess.Popen([str(directory/'build/subscribe_readonly'),
+            subscriber = subprocess.Popen([str(Path(args.subscriber).resolve() if args.subscriber else directory/'build/subscribe_readonly'),
                 '--seconds', '10', '--ros-args', '-r', '/red_standard_robot1/cmd_vel:='+target],
                 stdout=subscriber_log, stderr=subprocess.STDOUT)
             processes.append(subscriber)

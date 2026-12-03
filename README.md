@@ -10,6 +10,8 @@ cd fzsd2027_sentry
 ./run_nav.sh --rviz --headless
 ```
 
-实车部署请先阅读 [接入说明](fzsd2027_sentry/docs/REAL_ROBOT.md) 与 [交付状态](fzsd2027_sentry/docs/DELIVERY_STATUS.md)，使用 `./setup.sh --robot` 和 `./run_robot.sh --dry-run` 检查输入。当前通过独立构建、291 项回归、Gazebo 运动和实车入口合成输入验证；真实电控/坡面整机未验收。
+实车部署请先阅读 [接入说明](fzsd2027_sentry/docs/REAL_ROBOT.md) 与 [交付状态](fzsd2027_sentry/docs/DELIVERY_STATUS.md)，使用 `./setup.sh --robot` 和 `./run_robot.sh --dry-run` 检查输入。当前已接入 MID360、Point-LIO、倾斜偏置安装、自过滤与建图处理，通过导航回归、Gazebo 双向旋转和合成 ROS 链路验证；真实电控/坡面整机未验收。
 
 大型 PCD/BIN 地图已使用 Git LFS，克隆后需拉取 LFS 数据；[完整获取步骤](fzsd2027_sentry/docs/GIT_CHECKOUT.md)。历史说明见原 [README](README)。
+
+正式通信仅发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`，默认50Hz，由外部程序订阅；不启动串口。配置见 [robot_io.yaml](fzsd2027_sentry/config/robot_io.yaml)，接口说明见 [通信说明](fzsd2027_sentry/app/communication/README.md)。传感器和现场修正见 [MID360](fzsd2027_sentry/docs/MID360.md) 与 [2026-12-04 修正](fzsd2027_sentry/docs/FIELD_FIXES_20261204.md)。

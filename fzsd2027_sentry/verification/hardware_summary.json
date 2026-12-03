@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "physical_hardware_tested": false,
+  "serial_tested": false,
+  "robot_setup_packages": 6,
+  "core_regression_tests": 325,
+  "geometry_tests": 14,
+  "lidar_ip": "192.168.1.148",
+  "host_ip": "192.168.1.50",
+  "mount_roll_deg": -45,
+  "mount_translation_calibrated": false,
+  "communication_topic": "/red_standard_robot1/cmd_vel",
+  "communication_type": "geometry_msgs/msg/Twist",
+  "tj_archive_complete": false,
+  "reports": [
+    "sensor_adapter.json",
+    "mid360_pipeline.json",
+    "tj_communication.json"
+  ],
+  "notes": "MID360 inputs are synthetic, but the actual compiled Point-LIO estimator was executed. tj_vision subscriber was recovered by Git blob IDs; complete worktree still unavailable."
+}

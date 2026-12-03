@@ -110,13 +110,17 @@ def decode_observations(msg: PointCloud2):
 class GridMapper:
     """Log-odds grid with endpoint fusion and an explicit planar-scan helper."""
 
-    def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0)):
+    def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0), obstacle_confirmations=1):
         self.resolution = float(resolution)
         self.width = int(round(size[0] / self.resolution))
         self.height = int(round(size[1] / self.resolution))
         self.origin = np.array([center[0] - size[0] / 2.0,
                                 center[1] - size[1] / 2.0], dtype=float)
         self.logodds = np.zeros((self.height, self.width), dtype=np.float32)
+        self.obstacle_confirmations = int(obstacle_confirmations)
+        if not 1 <= self.obstacle_confirmations <= 100:
+            raise ValueError('obstacle_confirmations must be between 1 and 100')
+        self.hit_counts = np.zeros_like(self.logodds, dtype=np.uint16)
         self.updates = 0
 
     # geometry ---------------------------------------------------------- #
@@ -155,6 +159,9 @@ class GridMapper:
         flat = self.logodds.ravel()
         flat[free_ids] += L_FREE
         flat[occupied_ids] += L_OCC
+        hits = self.hit_counts.ravel()
+        hits[free_ids] = 0
+        hits[occupied_ids] = np.minimum(hits[occupied_ids].astype(np.uint32)+1, 65535)
         np.clip(self.logodds, L_MIN, L_MAX, out=self.logodds)
         self.updates += 1
 
@@ -229,12 +236,17 @@ class GridMapper:
         flat = self.logodds.ravel()
         flat[free_cells] += L_FREE
         flat[occupied_ids] += L_OCC
+        hits = self.hit_counts.ravel()
+        hits[free_cells] = 0
+        hits[occupied_ids] = np.minimum(hits[occupied_ids].astype(np.uint32)+1, 65535)
         np.clip(self.logodds, L_MIN, L_MAX, out=self.logodds)
         self.updates += 1
 
     # queries ----------------------------------------------------------- #
     def occupied(self):
-        return self.logodds > OCC_THRESHOLD
+        return ((self.logodds > OCC_THRESHOLD) &
+                (self.hit_counts >= self.obstacle_confirmations) if self.obstacle_confirmations > 1
+                else self.logodds > OCC_THRESHOLD)
 
     def free(self):
         return self.logodds < FREE_THRESHOLD
@@ -299,9 +311,9 @@ class GridMapper:
 
 class MapBuilderNode(Node):
     def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0),
-                 autosave=''):
+                 autosave='', obstacle_confirmations=1):
         super().__init__('neupan_map_builder')
-        self.mapper = GridMapper(resolution, size, center)
+        self.mapper = GridMapper(resolution, size, center, obstacle_confirmations)
         self.autosave = autosave
         self.pose = None
         self.last_cloud = None
@@ -389,7 +401,8 @@ class MapBuilderNode(Node):
                                  (self.mapper.width * self.mapper.resolution,
                                   self.mapper.height * self.mapper.resolution),
                                  (self.mapper.origin[0] + self.mapper.width * self.mapper.resolution / 2,
-                                  self.mapper.origin[1] + self.mapper.height * self.mapper.resolution / 2))
+                                  self.mapper.origin[1] + self.mapper.height * self.mapper.resolution / 2),
+                                 self.mapper.obstacle_confirmations)
         self.last_cloud = self.last_observation_stamp = None
         self.last_clock = None
         self.get_logger().info('map cleared')
@@ -402,13 +415,14 @@ def main():
     parser.add_argument('--resolution', type=float, default=0.05)
     parser.add_argument('--size', type=float, nargs=2, default=[24.0, 24.0])
     parser.add_argument('--center', type=float, nargs=2, default=[0.0, -1.0])
+    parser.add_argument('--obstacle-confirmations', type=int, default=1)
     parser.add_argument('--autosave', default='',
                         help='write the map here when the node is stopped (Ctrl-C)')
     args = parser.parse_args(remove_ros_args()[1:])
 
     rclpy.init()
     node = MapBuilderNode(args.resolution, tuple(args.size), tuple(args.center),
-                          args.autosave)
+                          args.autosave, args.obstacle_confirmations)
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

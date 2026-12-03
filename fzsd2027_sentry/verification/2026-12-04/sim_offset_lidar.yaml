@@ -1,0 +1,16 @@
+cloud_height: 0.506
+mount_urdf: /home/baymaxwish/fzsd2027_sentry/config/robot_mid360.urdf
+self_filter_boxes:
+- -0.3
+- -0.25
+- -0.03
+- 0.3
+- 0.25
+- 0.6
+self_filter_margin: 0.02
+vertical_max_deg: 52
+vertical_min_deg: -7
+xyz:
+- 0.16
+- -0.12
+- 0.256

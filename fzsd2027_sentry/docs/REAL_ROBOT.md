@@ -1,33 +1,30 @@
 # 实车接入
 
-## 输入与坐标
+## 使用随包 MID360 与里程计
 
-修改 `config/robot.yaml`：
+先读 [MID360 配置与启动](MID360.md)。`./setup.sh --robot` 现在会构建 Livox、Point-LIO、坐标适配器、rmoss_interfaces 和 fzsd_rm_interfaces；`./run_robot.sh --with-mid360 --mapping --dry-run` 可联启本目录传感器和导航。单雷达 IP 为 192.168.1.148，主机为 192.168.1.50；实车安装 roll=-45°，从独立 URDF 读取，平移仍须实测。
 
-- `odom_topic` 必须提供本车底盘姿态的 `nav_msgs/Odometry`。位置应已经处于所用 PGM 的地图坐标系；当前 bridge 直接使用该 pose，不会执行定位系到 map 的额外 TF 变换。不能直接把不同坐标系的 `/Odometry` 改名后认为完成对齐。
-- `points_topic` 接收带原始采集时间的 `sensor_msgs/PointCloud2`，XYZ 单位为米、坐标轴对应刚性安装在底盘上的雷达。当前处理期望传感器坐标点；已经转到 world/map 的 `cloud_registered` 会被再次变换，不应直接接入。
-- 雷达发布若是 Livox `CustomMsg`，需要现有驱动/转换节点提供 PointCloud2。这份入口不会把 CustomMsg 当作 PointCloud2，也不会自动启动第二个驱动抢设备。
-- 里程计可靠性应与桥接订阅匹配（目前 reliable），点云采用 best effort；两者时间应来自同一系统时钟。`use_sim_time` 必须为 false。
-- `.506 m` 雷达离地、`.076 m` 底盘偏移、`.6 × .5 × .5 m` 模型来自当前仿真车型。换传感器安装或车体时按实际标定更新；这些数值不是从实车测得。
+已有地图通过 `--map` 载入，并用 `/initialpose` 或已确认 map←odom 配置完成对齐；不是把原生 `/aft_mapped_to_init` 简单改名。联启不启动 Gazebo、旧 Nav2 或串口。
 
-定位栈负责 map/odom/base TF；实车配置关闭 bridge 的 TF 发布与转发。地图 YAML 的 resolution/origin 和实际 pose 必须一致。
+## 使用外部 ROS 输入
 
-## 控制接口
+省略 `--with-mid360` 时保持现有外部输入方式，编辑 `config/robot.yaml`：
 
-`config/robot_io.yaml` 的 `command_topic` 是现有通信节点接收的 Twist 话题。桥接内部先发布到 `/fzsd2027_sentry/chassis_cmd`，独立适配器只接收 VELOCITY，将底盘坐标 vx/vy/wz 转为 Twist；不把云台跟随模式当作普通速度。ROS 单位为 m/s、rad/s，正方向需与下位机约定一致。
+- `odom_topic` 为本车底盘的 `nav_msgs/Odometry`；pose 已在所用 PGM 的 map 坐标。bridge 直接使用 pose，不另查 TF，因此外部定位栈必须先完成 map 对齐。
+- `points_topic` 为 `sensor_msgs/PointCloud2`，XYZ 单位米，保留采集时间；其坐标应与桥接期望的底盘对齐传感器一致。倾斜原始 MID360 点云须先经过本项目适配器或等价变换；不能直接使用 world/map 中的 cloud_registered。
+- Odometry reliable，点云 best effort；相同系统时钟，use_sim_time=false。旧时间戳或设备断流会被输出门禁拒绝。
+- 名义 .506m 虚拟点云高度和 .6×.5×.5m 车体模型仍需按实际车型确认；虚拟高度与真实安装 xyz 的区别见 MID360 文档。
 
-适配器输入超过 .25 墙钟秒未更新就输出零，拒绝非有限值、非平面分量和超限值。退出时先取消规划并发送零，再停止本目录登记的节点。下位机/串口接收端仍应具有自己的断流归零机制，因为进程被强制终止时软件适配器无法继续发零。
+外部定位栈负责 TF；bridge 的 TF 发布/转发保持关闭。不要同时让不同节点为同一个 TF 子坐标系发布冲突变换。
 
-用户给的 `subscribe_test` 四个原文件、诊断代码和 SHA 保存在 `app/communication/`。它缺少匹配的 `io::Serial` 实现与 `afzsd.yaml`；原示例还会无限复发缓存速度。因此交付不自动运行该发送例程，也未验证真实电控协议。
+## 通信输出与消息包
 
-`optional/legacy_serial_driver/` 是旧工作区另一种 CRC 协议的源码，不能当作上述 38 字节协议的实现。本机没有连接到通信板，不能据 ROS 启动成功声称串口已通。
+默认 `/red_standard_robot1/cmd_vel` 为 geometry_msgs/msg/Twist，由对方通信程序订阅；以50Hz固定发布，QoS为reliable/volatile/keep_last:1，可兼容SensorDataQoS订阅。底盘坐标 vx/vy/wz，单位 m/s、rad/s。内部 `/fzsd2027_sentry/chassis_cmd` 为 rmoss_interfaces/ChassisCmd，适配器仅接受 VELOCITY，不将云台跟随模式当成速度。
 
-## 启动顺序
+当前通信对象 tj_vision 的 Twist 订阅话题已匹配，vision_interfaces 已纳入构建，详见 [tj_vision 接口](TJ_VISION_COMMUNICATION.md)。旧通信接口包的8类原始消息也保留在 src/fzsd_rm_interfaces，说明及查看命令见 [通信消息说明](COMMUNICATION_MSGS.md)。旧串口发布的 serial/robot_motion 只有速度，不是位姿里程计。
 
-1. 在机器人上启动已配置好的雷达、定位和通信节点，确认上述输入类型、坐标和时间正确。
-2. `./run_robot.sh --dry-run`，检查网页状态和 `/fzsd2027_sentry/preview/cmd_vel`；这不会向配置的实际 Twist 话题发速度。
-3. `./stop_robot.sh` 后，用 `./run_robot.sh --map /path/map.yaml` 或 `./run_robot.sh --mapping` 启动正式入口。两者都等待网页目标/开始按钮；只有显式 `--mapping --auto` 会请求自主探索。
-4. 停止用 `./stop_robot.sh` 或前台 Ctrl-C。不要同时运行另一个向相同底盘发布速度的 Nav2/旧控制器。
+适配器在命令超过 .25s、Odometry/点云超过 .35s、源时间异常或非有限数据时输出零并清缓存；恢复后等待新命令。停止脚本先取消规划并发送零，只停止本目录登记的进程。独立传感器用 `./stop_mid360.sh`，联启用 `./stop_robot.sh`。
 
-`optional/hardware_stack/` 保留现有上游 Livox、Point-LIO、定位与地图资源，但 IP、设备、外参和原上游 launch 仍需按实际机器人配置。该目录不在默认 colcon 扫描中，其包含不等于已完成整机联合验证。
+`--dry-run` 将速度发至 `/fzsd2027_sentry/preview/cmd_vel`；只有显式 `--with-mid360` 才启动随包传感器。正式入口等待网页目标/开始按钮，只有 `--mapping --auto` 请求自主探索。
 
+用户给的 subscribe_test 原文件和 SHA 保留在 app/communication；它仍缺匹配的 Serial 实现与配置。optional/legacy_serial_driver 是另一套 CRC 协议，不作其替代，也不自动启动。当前未连接真实电控，不因 ROS 消息发布成功宣称串口已通。
