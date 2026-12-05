@@ -1,0 +1,23 @@
+{
+  "core_pytest": {
+    "passed": 354,
+    "warnings": 120
+  },
+  "hardware_pytest": {
+    "passed": 62,
+    "overlaps_core": true
+  },
+  "synthetic_sensor_adapter_passed": true,
+  "synthetic_twist_output_passed": true,
+  "synthetic_communication_roundtrip_passed": true,
+  "native_point_lio_pipeline": {
+    "rerun": false,
+    "reason": "verify_hardware.sh refused because this project has active simulation services; live demo left running"
+  },
+  "fixture_map_generator": {
+    "tested_map_sha256": "046cb30bd09b703369be26d115fab59d28bc650a8a4e5b26a121a88f243f5fe8",
+    "generated_map_matched_tested_map": true,
+    "both_recorded_goals_have_routes": true
+  },
+  "physical_hardware_tested": false
+}

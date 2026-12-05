@@ -1,16 +1,12 @@
-# Paths are relative to this file. One sensor only: .148; host .50.
 network_config: mid360_user_config.json
 point_lio_config: point_lio_mid360.yaml
 mount_urdf: robot_mid360.urdf
 namespace: /sensors/mid360
 publish_freq: 50.0
 cloud_height: 0.506
-# Existing-map navigation waits for /initialpose unless a known alignment is set.
-# This is map <- LIO odom [x_m, y_m, yaw_rad], not merely a topic rename.
-initial_map_pose: [0.0, 0.0, 0.0]
+initial_map_pose:
+- 0.0
+- 0.0
+- 0.0
 initial_pose_set: false
-
-# Body-frame envelope from existing planner body, covers old chassis/wheels/gimbal.
-# Filter BEFORE roll/pitch levelling; bounds are not centred on LiDAR.
-self_filter_boxes: [-0.30, -0.25, -0.03, 0.30, 0.25, 0.60]
-self_filter_margin: 0.02
+body_filter: robot_body.yaml

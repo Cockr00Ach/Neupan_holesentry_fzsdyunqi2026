@@ -122,3 +122,9 @@ def test_sim_profile_overrides_drive_model_and_processing_together(tmp_path):
     np.testing.assert_allclose(physical[:3]+[0.,0.,.076],params['sensor_mount_xyz'])
     np.testing.assert_allclose(physical[3:],params['sensor_mount_rpy'])
     assert sdf['global_lidar_sensor_z']=='0'
+
+
+def test_sensor_housing_nearfield_is_rejected_without_erasing_far_returns():
+    from lidar_geometry import valid_sensor_returns
+    points=np.array([[.03,0.,0.],[.099,0.,0.],[.11,0.,0.],[2.,0.,.1],[np.nan,0.,0.]])
+    np.testing.assert_allclose(valid_sensor_returns(points),points[[2,3]])

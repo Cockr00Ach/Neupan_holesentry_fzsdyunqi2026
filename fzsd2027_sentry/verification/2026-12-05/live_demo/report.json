@@ -1,0 +1,199 @@
+{
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "ros_domain_id": 49,
+  "controller": "simulation ChassisCmd only; no Twist or serial publisher",
+  "raw_cloud_frames": 278,
+  "classified_frames": 278,
+  "status": {
+    "mode": "waiting for goal",
+    "chassis_mode": "velocity",
+    "follow_state": "velocity",
+    "gimbal_relative_yaw": null,
+    "chassis_command_type": "velocity",
+    "event": "",
+    "pose": [
+      -0.001,
+      -0.012,
+      -0.827
+    ],
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "raw_action": [
+      0.0,
+      0.0
+    ],
+    "measured_speed": 0.0,
+    "solve_ms": 0.0,
+    "map_guard_count": 0,
+    "local_guard_interventions": 0,
+    "global_map": null,
+    "goal": null,
+    "min_dist": Infinity,
+    "points": 79,
+    "dune_points": 0,
+    "nrmp_points": 0,
+    "lidar_height": 0.506,
+    "self_returns_removed": 346342,
+    "ground_plane": [
+      0.0030062273156148196,
+      0.0015874706436610824,
+      0.000703376161656653
+    ],
+    "raw_mounted_points": true,
+    "box": [
+      0.6,
+      0.5,
+      0.5
+    ],
+    "z_robot": 0.25,
+    "max_linear": 1.8,
+    "kinematics": "omni",
+    "adjust": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "adjust_defaults": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "ref_speed": 1.8,
+    "ref_speed_default": 1.8,
+    "live": {
+      "max_linear": 1.8,
+      "max_angular": 2.0,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.6,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    },
+    "guide": null,
+    "live_defaults": {
+      "max_linear": 1.8,
+      "max_angular": 2.0,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.6,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    }
+  },
+  "objects": {
+    "low_pad": {
+      "classification": "floor_noise",
+      "occupied_observations": 152,
+      "free_observations": 137,
+      "min_occupied_height": 0.04003985598683357,
+      "max_occupied_height": 0.05574481189250946,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "curb_12cm": {
+      "classification": "obstacle",
+      "occupied_observations": 1435,
+      "free_observations": 14,
+      "min_occupied_height": 0.040107883512973785,
+      "max_occupied_height": 0.145585298538208,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "low_box_18cm": {
+      "classification": "obstacle",
+      "occupied_observations": 1344,
+      "free_observations": 14,
+      "min_occupied_height": 0.04009933024644852,
+      "max_occupied_height": 0.20374712347984314,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "thin_post": {
+      "classification": "obstacle",
+      "occupied_observations": 389,
+      "free_observations": 4,
+      "min_occupied_height": 0.040608376264572144,
+      "max_occupied_height": 0.4969017207622528,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "wall": {
+      "classification": "obstacle",
+      "occupied_observations": 7244,
+      "free_observations": 15,
+      "min_occupied_height": 0.04002123326063156,
+      "max_occupied_height": 0.6995824575424194,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "low_overhang": {
+      "classification": "obstacle",
+      "occupied_observations": 2343,
+      "free_observations": 717,
+      "min_occupied_height": 0.377639502286911,
+      "max_occupied_height": 0.5992870330810547,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    },
+    "high_ceiling": {
+      "classification": "ceiling",
+      "occupied_observations": 0,
+      "free_observations": 1606,
+      "min_occupied_height": null,
+      "max_occupied_height": null,
+      "observed_occupied": false,
+      "note": "No observation is not evidence of free space."
+    },
+    "upper_corner": {
+      "classification": "obstacle",
+      "occupied_observations": 354,
+      "free_observations": 1,
+      "min_occupied_height": 0.4949909448623657,
+      "max_occupied_height": 0.5882129073143005,
+      "observed_occupied": true,
+      "note": "Counts are geometric ROI observations, not semantic object labels."
+    }
+  },
+  "completed": true,
+  "full_yaw_sweep_rad": 6.307841425250107,
+  "chassis_center_max_deviation_m": 0.01170835696091042,
+  "known_map_cells": 8235,
+  "occupied_map_cells": 338,
+  "occupied_under_chassis_center": 0,
+  "elapsed_wall_seconds": 27.99535221000008
+}

@@ -17,11 +17,17 @@ def ground_relative(points, *, tolerance=.025, max_slope=.08):
     pts = pts[np.isfinite(pts).all(axis=1)]
     r = np.linalg.norm(pts[:, :2], axis=1)
     seeds = pts[(r >= .5) & (r <= 5.) & (np.abs(pts[:, 2]) <= .12)]
+    original_seeds = seeds.copy()
     plane = np.zeros(3)
     if len(seeds) >= 16:
-        # One seed per XY voxel avoids a single dense patch dominating support.
-        _, indices = np.unique(np.floor(seeds[:, :2]/.10), axis=0, return_index=True)
-        seeds = seeds[indices]
+        # Use the lower envelope, never the first return in packet order.
+        # A wall foot/low curb can share an XY voxel with measured floor;
+        # taking an arbitrary high return raises the fitted floor and erases
+        # genuine low obstacles. Deterministic tie breaks also stabilize RANSAC.
+        keys = np.floor(seeds[:, :2]/.10).astype(np.int64)
+        order = np.lexsort((seeds[:,1], seeds[:,0], seeds[:,2], keys[:,1], keys[:,0]))
+        _, indices = np.unique(keys[order], axis=0, return_index=True)
+        seeds = seeds[order[indices]]
         design = np.column_stack([seeds[:, :2], np.ones(len(seeds))])
         best = np.zeros(len(seeds), dtype=bool)
         rng = np.random.default_rng(20261204)
@@ -39,6 +45,19 @@ def ground_relative(points, *, tolerance=.025, max_slope=.08):
                 fit = np.linalg.lstsq(design[best], seeds[best, 2], rcond=None)[0]
                 if np.linalg.norm(fit[:2]) <= max_slope and abs(fit[2]) <= .04:
                     plane = fit
+                    # Minima are a robust proposal against higher echoes, but
+                    # are biased down in a noisy dense floor. Refine only its
+                    # nearby measured inliers, with equal total XY-cell weight.
+                    original_design=np.column_stack([original_seeds[:,:2],np.ones(len(original_seeds))])
+                    close=np.abs(original_design@plane-original_seeds[:,2])<=tolerance
+                    if close.sum()>=16:
+                        _,inverse,counts=np.unique(np.floor(original_seeds[close,:2]/.10),
+                            axis=0,return_inverse=True,return_counts=True)
+                        weights=1./np.sqrt(counts[inverse])
+                        refined=np.linalg.lstsq(original_design[close]*weights[:,None],
+                            original_seeds[close,2]*weights,rcond=None)[0]
+                        if np.linalg.norm(refined[:2])<=max_slope and abs(refined[2])<=.04:
+                            plane=refined
     result = pts.copy()
     result[:, 2] -= np.column_stack([pts[:, :2], np.ones(len(pts))])@plane
     return result, plane

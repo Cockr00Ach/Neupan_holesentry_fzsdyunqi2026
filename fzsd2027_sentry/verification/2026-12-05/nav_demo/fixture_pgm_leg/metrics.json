@@ -1,0 +1,195 @@
+{
+  "read_only": true,
+  "physical_hardware_tested": false,
+  "ros_domain_id": 49,
+  "recording": false,
+  "elapsed_wall_seconds": 107.70167268,
+  "status_frames": 1958,
+  "odometry_frames": 5084,
+  "goals": [
+    {
+      "elapsed_wall": 1.724399999147863e-05,
+      "goal": [
+        -1.6,
+        2.2,
+        0.0
+      ]
+    },
+    {
+      "elapsed_wall": 58.03400234700007,
+      "goal": [
+        2.8,
+        2.5,
+        0.0
+      ]
+    }
+  ],
+  "mode_counts": {
+    "driving": 132,
+    "arrived": 1826
+  },
+  "path_length_m": 17.80847254329195,
+  "peak_gt_twist_speed_m_s": 1.8674866430027428,
+  "peak_pose_derivative_speed_m_s": 1.8689262738258723,
+  "peak_status_speed_m_s": 1.841,
+  "z_range_m": [
+    0.07579631685707072,
+    0.07580216696829997
+  ],
+  "peak_abs_roll_rad": 1.9809070376589274e-05,
+  "peak_abs_pitch_rad": 1.6826062481905684e-05,
+  "minimum_signed_footprint_axis_separation_m": {
+    "low_pad": 0.5483093833825745,
+    "curb_12cm": 0.6729801266685179,
+    "low_box_18cm": 0.5248454499989881,
+    "thin_post": 3.114015698274361,
+    "wall": 0.8358825342933777,
+    "low_overhang": 0.5187880560605101,
+    "upper_corner": 1.7111631386855648
+  },
+  "minimum_reported_clearance_m": 0.543,
+  "final_goal_distance_m": 0.18725449728504917,
+  "map_guard_delta": 7,
+  "local_guard_delta": 0,
+  "events": [
+    {
+      "elapsed_wall": 1.724399999147863e-05,
+      "event": "new goal (-1.60, 2.20)",
+      "mode": "driving"
+    },
+    {
+      "elapsed_wall": 9.560097608999968,
+      "event": "arrived (distance 0.33 m)",
+      "mode": "arrived"
+    },
+    {
+      "elapsed_wall": 58.03400234700007,
+      "event": "new goal (2.80, 2.50)",
+      "mode": "driving"
+    },
+    {
+      "elapsed_wall": 63.35002502799989,
+      "event": "arrived (distance 0.33 m)",
+      "mode": "arrived"
+    }
+  ],
+  "last_status": {
+    "mode": "arrived",
+    "chassis_mode": "velocity",
+    "follow_state": "velocity",
+    "gimbal_relative_yaw": null,
+    "chassis_command_type": "velocity",
+    "event": "arrived (distance 0.33 m)",
+    "pose": [
+      2.613,
+      2.509,
+      1.626
+    ],
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "raw_action": [
+      1.078,
+      -1.015
+    ],
+    "measured_speed": 0.0,
+    "solve_ms": 63.22,
+    "map_guard_count": 7,
+    "local_guard_interventions": 0,
+    "global_map": "/home/baymaxwish/fzsd2027_sentry/app/map/generated/perception_navigation_fixture.yaml",
+    "goal": [
+      2.8,
+      2.5,
+      0.0
+    ],
+    "min_dist": 1.577,
+    "points": 227,
+    "dune_points": 180,
+    "nrmp_points": 20,
+    "lidar_height": 0.506,
+    "self_returns_removed": 1798837,
+    "ground_plane": [
+      0.0007271970459868402,
+      0.0011874694054209629,
+      0.0008029052879090256
+    ],
+    "raw_mounted_points": true,
+    "box": [
+      0.6,
+      0.5,
+      0.5
+    ],
+    "z_robot": 0.25,
+    "max_linear": 1.8,
+    "kinematics": "omni",
+    "adjust": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "adjust_defaults": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "ref_speed": 1.8,
+    "ref_speed_default": 1.8,
+    "live": {
+      "max_linear": 1.8,
+      "max_angular": 2.0,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.6,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    },
+    "guide": null,
+    "live_defaults": {
+      "max_linear": 1.8,
+      "max_angular": 2.0,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.6,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.6,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    }
+  },
+  "notes": [
+    "Reported min_dist is the planner clearance, not Gazebo contact evidence.",
+    "Pose and speeds are actual subscribed Gazebo ground truth.",
+    "Negative footprint SAT margin means 0.6x0.5m envelope overlap; it is not exact mesh contact."
+  ]
+}

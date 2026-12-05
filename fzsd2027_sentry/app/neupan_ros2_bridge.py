@@ -195,6 +195,7 @@ class NeuPANBridge(Node):
         self.declare_parameter('lidar_height', 0.0)      # 0 -> auto-detect from the cloud
         self.declare_parameter('chassis_clearance', .076)  # chassis above URDF base_footprint
         self.declare_parameter('ground_clearance', 0.10)  # reject GPU floor-return band
+        self.declare_parameter('mapping_floor_tolerance', -1.)
         self.declare_parameter('max_points', 600)
         self.declare_parameter('self_filter_margin', 0.10)
         self.declare_parameter('points_body_filtered', False)
@@ -1892,9 +1893,11 @@ class NeuPANBridge(Node):
         py = s * points[0, :] + c * points[1, :] + y
 
         if self.mapping_observations_pub is not None:
+            floor_tolerance = float(self.get_parameter('mapping_floor_tolerance').value)
             evidence = endpoint_evidence(
                 np.column_stack([points[0],points[1],height]),
                 ground_clearance=self.ground_clearance, max_height=self.box_height+.20,
+                ground_tolerance=None if floor_tolerance < 0 else floor_tolerance,
                 max_range=self.max_range,
                 half_length=0. if body_filtered else self.box_length/2.+self.self_margin,
                 half_width=0. if body_filtered else self.box_width/2.+self.self_margin)
@@ -1911,7 +1914,8 @@ class NeuPANBridge(Node):
             observation.data = evidence.astype('<f4',copy=False).tobytes()
             self.mapping_observations_pub.publish(observation)
 
-        keep = (height >= self.ground_clearance) & (ranges <= self.max_range)
+        keep = ((height >= self.ground_clearance) &
+                (height <= self.box_height+.20) & (ranges <= self.max_range))
 
         # 3. drop the robot's own body: anything inside the footprint slightly inflated
         #    and below the box top can only be a self-hit
@@ -1922,11 +1926,14 @@ class NeuPANBridge(Node):
         if not body_filtered:
             keep &= ~in_box
 
-        if keep.sum() < 5:
+        if not np.any(keep):
             self.obstacle_points = None
             return
 
         cloud = np.vstack([px[keep], py[keep], height[keep]])
+        # The live occupancy/stop guard sees ALL valid collision returns.
+        # Bounded neural inputs must not erase a one-return pole by stride.
+        self._update_local_grid(cloud)
 
         # 4. decimate with a fixed stride so the DUNE input stays bounded
         if cloud.shape[1] > self.max_points:
@@ -1934,7 +1941,6 @@ class NeuPANBridge(Node):
             cloud = cloud[:, ::stride]
 
         self.obstacle_points = cloud
-        self._update_local_grid(cloud)
 
     def _update_local_grid(self, cloud):
         """Feed the rolling occupancy grid with the latest (ground-referenced) points."""
@@ -1948,6 +1954,7 @@ class NeuPANBridge(Node):
                 size=tuple(size),
                 center=center,
                 decay=float(self.get_parameter('local_grid_decay').value),
+                min_height=self.ground_clearance,
             )
             self.get_logger().info(
                 f'local occupancy grid: {self.local_grid.width}x{self.local_grid.height} '

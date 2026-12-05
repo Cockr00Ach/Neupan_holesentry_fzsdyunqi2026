@@ -249,7 +249,9 @@ class GridMapper:
                 else self.logodds > OCC_THRESHOLD)
 
     def free(self):
-        return self.logodds < FREE_THRESHOLD
+        # Fresh obstacle evidence immediately revokes old free space. While
+        # confirmation/log-odds are pending this cell is unknown, not drivable.
+        return (self.logodds < FREE_THRESHOLD) & (self.hit_counts == 0)
 
     def known(self):
         return self.free() | self.occupied()

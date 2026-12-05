@@ -11,6 +11,7 @@ from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from fzsd_sentry_hardware.geometry import fixed_mount
+from lidar_geometry import resolve_body_filter
 
 
 def setup(context):
@@ -20,6 +21,7 @@ def setup(context):
         value = Path(profile[key]).expanduser()
         return str((value if value.is_absolute() else path.parent / value).resolve(strict=True))
     namespace = '/' + str(profile.get('namespace', 'sensors/mid360')).strip('/')
+    body_boxes,body_margin=resolve_body_filter(profile,path.parent)
     sensor = Node(
         package='fzsd_sentry_hardware', executable='sensor_adapter', name='sensor_adapter',
         output='screen', parameters=[{
@@ -33,8 +35,8 @@ def setup(context):
             'odom_frame': LaunchConfiguration('odom_frame').perform(context),
             'base_frame': LaunchConfiguration('base_frame').perform(context),
             'cloud_height': float(profile.get('cloud_height', .506)),
-            'self_filter_boxes': [float(x) for x in profile.get('self_filter_boxes', [-.30,-.25,-.03,.30,.25,.60])],
-            'self_filter_margin': float(profile.get('self_filter_margin', .02)),
+            'self_filter_boxes': body_boxes,
+            'self_filter_margin': body_margin,
             'alignment_required': LaunchConfiguration('alignment_required').perform(context).lower() == 'true',
             'initial_map_pose': [float(x) for x in profile.get('initial_map_pose', [0., 0., 0.])],
             'initial_pose_set': bool(profile.get('initial_pose_set', False)),
@@ -46,8 +48,8 @@ def setup(context):
                    'preprocess.self_filter': True,
                    'preprocess.base_rotation': mount[:3,:3].reshape(-1).tolist(),
                    'preprocess.base_translation': mount[:3,3].tolist(),
-                   'preprocess.self_boxes': [float(x) for x in profile.get('self_filter_boxes',[-.30,-.25,-.03,.30,.25,.60])],
-                   'preprocess.self_margin': float(profile.get('self_filter_margin',.02))}])
+                   'preprocess.self_boxes': body_boxes,
+                   'preprocess.self_margin': body_margin}])
     nodes = [sensor, lio]
     if LaunchConfiguration('start_driver').perform(context).lower() == 'true':
         nodes.append(Node(

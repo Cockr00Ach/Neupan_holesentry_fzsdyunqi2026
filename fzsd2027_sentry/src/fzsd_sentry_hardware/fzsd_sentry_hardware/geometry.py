@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 import yaml
-from lidar_geometry import sensor_to_body, body_self_mask, level_body_points
+from lidar_geometry import sensor_to_body, body_self_mask, level_body_points, valid_sensor_returns
 
 
 def vector(value, size):
@@ -156,7 +156,7 @@ def remove_self_returns(points_lidar, base_lidar, boxes, margin=.02):
     This modifies neither the raw driver topic nor the LIO input.
     """
     points = np.asarray(points_lidar, dtype=float).reshape(-1, 3)
-    points = points[np.isfinite(points).all(axis=1)]
+    points = valid_sensor_returns(points)
     body = sensor_to_body(points,base_lidar)
     mask = body_self_mask(body,boxes,margin)
     return points[~mask], int(mask.sum())

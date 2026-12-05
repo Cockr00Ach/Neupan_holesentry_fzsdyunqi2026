@@ -1,0 +1,12 @@
+{
+  "source": "Actual live Gazebo ROS2 domain49 subscribed GT odometry and NeuPAN status/path messages",
+  "global_map": "/home/baymaxwish/fzsd2027_sentry/app/map/generated/perception_navigation_fixture.yaml",
+  "global_map_provenance": "Rasterized from the known perception fixture geometric object descriptions; not online SLAM output",
+  "replay": "Playback of actual recorded GT pose samples; ~46 seconds of stationary between-goal waiting omitted; no generated navigation samples",
+  "physical_hardware_tested": false,
+  "ground_truth_pose_count": 5084,
+  "movie_duration_s": 18.917,
+  "gif_width_px": 720,
+  "gif_fps": 8,
+  "gif_size_bytes": 383250
+}

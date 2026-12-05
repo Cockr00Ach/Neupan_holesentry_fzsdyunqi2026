@@ -15,6 +15,7 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import PointCloud2, PointField
 from std_msgs.msg import String
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
+from lidar_geometry import resolve_body_filter
 
 from .geometry import (
     PoseHistory, align_map_pose, decode_xyz, fixed_mount, imu_to_base_pose,
@@ -52,6 +53,7 @@ def tf_message(parent, child, matrix, stamp):
 class SensorAdapter(Node):
     def __init__(self):
         super().__init__('sensor_adapter')
+        default_boxes,default_margin=resolve_body_filter()
         defaults = {
             'mount_urdf': '', 'point_lio_config': '',
             'raw_points_topic': '/sensors/mid360/livox/lidar/pointcloud',
@@ -66,8 +68,8 @@ class SensorAdapter(Node):
             'alignment_required': False, 'initial_pose_set': False,
             'initial_map_pose': [0., 0., 0.], 'max_input_age': 1.,
             'cloud_wait': .2, 'max_extrapolation': .06,
-            'self_filter_boxes': [-.30, -.25, -.03, .30, .25, .60],
-            'self_filter_margin': .02,
+            'self_filter_boxes': default_boxes,
+            'self_filter_margin': default_margin,
         }
         for name, value in defaults.items():
             self.declare_parameter(name, value)

@@ -5,7 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
 import yaml
-from lidar_geometry import body_self_mask
+from lidar_geometry import resolve_body_filter
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -22,9 +22,7 @@ def load_sim_lidar(filename):
     rpy=np.asarray(config.get('rpy',[float(v) for v in origin.get('rpy').split()]),dtype=float)
     if xyz.shape!=(3,) or rpy.shape!=(3,) or not np.isfinite(np.r_[xyz,rpy]).all():
         raise ValueError('LiDAR xyz/rpy must be three finite metres/radians each')
-    boxes=config.get('self_filter_boxes',[-.30,-.25,-.03,.30,.25,.60])
-    margin=float(config.get('self_filter_margin',.02))
-    body_self_mask(np.empty((0,3)),boxes,margin)
+    boxes,margin=resolve_body_filter(config,path.parent)
     low=float(config.get('vertical_min_deg',-7));high=float(config.get('vertical_max_deg',52))
     if not np.isfinite([low,high]).all() or not -90 < low < high < 90:
         raise ValueError('vertical FOV must satisfy -90 < min < max < 90 degrees')
@@ -33,6 +31,8 @@ def load_sim_lidar(filename):
             'sensor_self_boxes':[float(x) for x in boxes],
             'sensor_self_margin':margin,
             'lidar_height':float(config.get('cloud_height',.506)),
+            'ground_clearance':float(config.get('min_obstacle_height',.04)),
+            'mapping_floor_tolerance':float(config.get('ground_tolerance',.025)),
             'points_body_filtered':True,'fit_local_ground':True,'expected_points_frame':''}
     sdf={'global_lidar_pose':' '.join(str(float(x)) for x in np.r_[xyz_chassis,rpy]),
          'global_lidar_sensor_z':'0',

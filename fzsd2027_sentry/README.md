@@ -70,4 +70,6 @@ python3 -m pip install --user -r requirements.txt
 
 实车点云反馈的后续修正：见 [2026-12-04 安装、自过滤和仿真处理](docs/FIELD_FIXES_20261204.md)。仿真默认读取相同实车安装参数；可用 `--lidar-config /path/profile.yaml` 覆盖 xyz/rpy，或 `--lidar-config legacy` 做旧模式对照。
 
+后续共享车身过滤、低障碍识别及实际 Gazebo 导航记录：见 [2026-12-05 复测与复现命令](docs/PERCEPTION_NAV_20261205.md)。4cm 台面的通行判定、实车 LIO 漂移和安装 y 实测值仍未验收。
+
 对外通信只发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`（默认50Hz），接收方无需安装内部自定义消息包。配置在 `config/robot_io.yaml`，正式入口 `app/communication/twist_output.py`；本项目不接管串口。

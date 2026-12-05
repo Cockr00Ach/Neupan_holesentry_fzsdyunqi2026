@@ -17,7 +17,7 @@
     goal_topic: /goal_pose
     initial_path_topic: /initial_path
     lidar_height: 0.506
-    ground_clearance: 0.1
+    ground_clearance: 0.04
     max_points: 900
     self_filter_margin: 0.1
     max_range: 12.0
@@ -86,3 +86,4 @@
     points_body_filtered: true
     fit_local_ground: true
     expected_points_frame: neupan_sensor
+    mapping_floor_tolerance: 0.025

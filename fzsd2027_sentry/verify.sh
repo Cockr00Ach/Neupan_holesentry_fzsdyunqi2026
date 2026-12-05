@@ -9,5 +9,6 @@ python3 -m pytest -q test_global_guidance.py test_omni_cartesian.py \
     test_bridge_local_guard.py test_live_obstacle_guard.py test_exploration_freshness.py \
     test_exploration_frontiers.py test_exploration_handoff.py test_exploration_routing.py \
     test_exploration_line_checks.py test_mapping_evidence.py test_scan_pose.py test_scan_pose3d.py \
+    test_real_vehicle_cloud.py test_self_filter_review.py test_obstacle_recognition_review.py \
     test_mecanum_integral.py test_rviz_resources.py communication/test_velocity_preview.py
 

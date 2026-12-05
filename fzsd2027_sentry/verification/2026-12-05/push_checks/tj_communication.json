@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "serial_opened": false,
+  "synthetic_vectors": true,
+  "input_topic": "/neupan_comm_test/chassis_cmd",
+  "output_topic": "/neupan_comm_test/cmd_vel",
+  "checks": {
+    "velocity_1": [
+      0.8,
+      -0.3,
+      0.2
+    ],
+    "velocity_2": [
+      -0.2,
+      0.6,
+      -0.4
+    ],
+    "velocity_3": [
+      2.5,
+      0.0,
+      0.0
+    ],
+    "follow_rejected": true,
+    "nan_rejected": true,
+    "unknown_mode_rejected": true,
+    "timeout_zero_after_wall_seconds": 0.2594
+  },
+  "original_subscriber": {
+    "readonly": true,
+    "serial_opened": false,
+    "topic": "/neupan_comm_test/cmd_vel",
+    "seconds": 10.0032833,
+    "observed_frames": 484,
+    "successful_original_reads": 1876,
+    "last_original": {
+      "vx": 0,
+      "vy": 0,
+      "wz": 0
+    },
+    "original_values_seen": [
+      {
+        "vx": 0.8,
+        "vy": -0.3,
+        "wz": 0.2
+      },
+      {
+        "vx": -0.2,
+        "vy": 0.6,
+        "wz": -0.4
+      },
+      {
+        "vx": 2.5,
+        "vy": 0,
+        "wz": 0
+      },
+      {
+        "vx": 0,
+        "vy": 0,
+        "wz": 0
+      },
+      {
+        "vx": 0.5,
+        "vy": -0.4,
+        "wz": 0.3
+      },
+      {
+        "vx": 0,
+        "vy": 0,
+        "wz": 0
+      }
+    ],
+    "original_values_truncated": false
+  },
+  "output_frames": 135
+}

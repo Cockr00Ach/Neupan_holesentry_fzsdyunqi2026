@@ -17,7 +17,8 @@ def self_hit_mask(points, half_length, half_width, ceiling):
 
 def endpoint_evidence(points, *, ground_clearance=.10, max_height=.70,
                       max_range=12., half_length=.35, half_width=.30,
-                      resolution=.05, obstacle_guard=.10, footprint_radius=.20):
+                      resolution=.05, obstacle_guard=.10, footprint_radius=.20,
+                      ground_tolerance=None):
     """Return body-frame [x,y,ground_z,evidence] rows, 0=free and 1=solid.
 
     ``points`` has ground-referenced z but body-frame xy. The small inscribed
@@ -31,11 +32,17 @@ def endpoint_evidence(points, *, ground_clearance=.10, max_height=.70,
     self_hit = self_hit_mask(pts,half_length,half_width,max_height)
     valid &= ~self_hit
     solid = pts[valid&(pts[:,2]>=ground_clearance)]
-    ground = pts[valid&(pts[:,2]>=-.03)&(pts[:,2]<ground_clearance)]
-    tree = cKDTree(solid[:,:2]) if len(solid) else None
+    floor_limit = ground_clearance if ground_tolerance is None else float(ground_tolerance)
+    if not np.isfinite(floor_limit) or not 0 < floor_limit <= ground_clearance:
+        raise ValueError('ground tolerance must be positive and no higher than obstacle clearance')
+    ground = pts[valid&(pts[:,2]>=-.03)&(pts[:,2]<floor_limit)]
+    obstacle = solid[solid[:,2]<=max_height]
+    # An actual floor endpoint below a high ceiling is still floor. Only
+    # returns within collision height may veto it; high beams alone still
+    # never create free floor or free projected rays.
+    tree = cKDTree(obstacle[:,:2]) if len(obstacle) else None
     if len(ground) and tree is not None:
         ground = ground[tree.query(ground[:,:2])[0]>=obstacle_guard]
-    obstacle = solid[solid[:,2]<=max_height]
     if footprint_radius>0:
         # This disk is rotated and translated into a world-aligned map later.
         # A body grid spaced exactly one map cell apart aliases against that

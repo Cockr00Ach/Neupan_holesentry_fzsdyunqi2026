@@ -20,7 +20,8 @@ def main():
     if any(living(k) for k in ('sim','robot','sensors')):raise RuntimeError('Project services already active')
     OUT.mkdir(parents=True,exist_ok=True)
     profile=yaml.safe_load((ROOT/'config/sim_lidar.yaml').read_text())
-    profile.update(mount_urdf=str(ROOT/'config/robot_mid360.urdf'),xyz=[.16,-.12,.256])
+    profile.update(mount_urdf=str(ROOT/'config/robot_mid360.urdf'),
+                   body_filter=str(ROOT/'config/robot_body.yaml'),xyz=[.16,-.12,.256])
     config=OUT/'sim_offset_lidar.yaml';config.write_text(yaml.safe_dump(profile))
     env=os.environ.copy();env.update(IGN_PARTITION='fzsd2027_tilt_test',GZ_PARTITION='fzsd2027_tilt_test',
         NEUPAN_SPAWN_ROBOTS='red_standard_robot1',

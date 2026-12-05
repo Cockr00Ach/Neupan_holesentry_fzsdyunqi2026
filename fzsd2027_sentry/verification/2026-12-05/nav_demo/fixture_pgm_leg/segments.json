@@ -1,0 +1,72 @@
+[
+  {
+    "leg": 1,
+    "goal": [
+      -1.6,
+      2.2,
+      0.0
+    ],
+    "map_source": "fixture geometry rasterized PGM; not the online SLAM map",
+    "mode": "arrived",
+    "arrival_wall_seconds": 9.560080364999976,
+    "record_start_wall": 1.724399999147863e-05,
+    "record_end_wall": 11.560097608999968,
+    "path_length_m": 11.303695602247348,
+    "peak_gt_speed_m_s": 1.7650363926238857,
+    "minimum_reported_clearance_m": 0.611,
+    "minimum_footprint_axis_separation_m": 0.5187880560605101,
+    "footprint_separation_by_object_m": {
+      "low_pad": 0.5483093833825745,
+      "curb_12cm": 0.6730128875246237,
+      "low_box_18cm": 0.5248454499989881,
+      "thin_post": 3.1140484591315425,
+      "wall": 0.8358825342933777,
+      "low_overhang": 0.5187880560605101,
+      "upper_corner": 1.7111631386855648
+    },
+    "final_distance_to_goal_m": 0.20716862875884304,
+    "peak_roll_rad": 1.9809070376589274e-05,
+    "peak_pitch_rad": 1.6826062481905684e-05,
+    "z_range_m": [
+      0.07579657317345646,
+      0.07580216696829997
+    ],
+    "map_guard_delta": 4,
+    "local_guard_delta": 0
+  },
+  {
+    "leg": 2,
+    "goal": [
+      2.8,
+      2.5,
+      0.0
+    ],
+    "map_source": "fixture geometry rasterized PGM; not the online SLAM map",
+    "mode": "arrived",
+    "arrival_wall_seconds": 5.316022680999822,
+    "record_start_wall": 58.03400234700007,
+    "record_end_wall": 65.35002502799989,
+    "path_length_m": 6.503229198857499,
+    "peak_gt_speed_m_s": 1.8674866430027428,
+    "minimum_reported_clearance_m": 0.543,
+    "minimum_footprint_axis_separation_m": 0.5637159717785195,
+    "footprint_separation_by_object_m": {
+      "low_pad": 1.0951219216841144,
+      "curb_12cm": 0.6737237423725306,
+      "low_box_18cm": 3.1244928796464944,
+      "thin_post": 3.1147593139066325,
+      "wall": 0.8691117307770737,
+      "low_overhang": 0.5637159717785195,
+      "upper_corner": 1.7981741165921308
+    },
+    "final_distance_to_goal_m": 0.18718142625363035,
+    "peak_roll_rad": 1.8051816859042424e-05,
+    "peak_pitch_rad": 1.6053902927589617e-05,
+    "z_range_m": [
+      0.07579631685707072,
+      0.07580205442556286
+    ],
+    "map_guard_delta": 3,
+    "local_guard_delta": 0
+  }
+]

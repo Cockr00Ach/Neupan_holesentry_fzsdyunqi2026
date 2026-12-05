@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Rasterize the known Gazebo fixture as a navigation PGM, not a SLAM result."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path,
+                        default=ROOT / 'app/map/generated/perception_navigation_fixture')
+    args = parser.parse_args()
+    objects = json.loads((ROOT / 'config/perception_test_objects.json').read_text())
+    ground = next(obj for obj in objects if obj['name'] == 'ground')
+    resolution, origin, count = .05, -6., 240
+    coordinates = origin + (np.arange(count) + .5) * resolution
+    xx, yy = np.meshgrid(coordinates, coordinates)
+    pixels = np.zeros((count, count), dtype=np.uint8)
+    gx, gy = ground['position'][:2]
+    sx, sy = ground['size'][:2]
+    pixels[(abs(xx - gx) < sx / 2) & (abs(yy - gy) < sy / 2)] = 254
+    for obj in objects:
+        if obj['name'] in ('ground', 'high_ceiling'):
+            continue
+        x, y = obj['position'][:2]
+        sx, sy = obj['size'][:2]
+        # Half-cell coverage keeps the thin post and nearby 4-cm-wide object.
+        occupied = ((abs(xx - x) <= sx / 2 + resolution / 2)
+                    & (abs(yy - y) <= sy / 2 + resolution / 2))
+        pixels[occupied] = 0
+    prefix = args.out.resolve()
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(np.flipud(pixels)).save(str(prefix) + '.pgm')
+    metadata = {'image': prefix.name + '.pgm', 'resolution': resolution,
+                'origin': [origin, origin, 0.], 'negate': 0,
+                'occupied_thresh': .65, 'free_thresh': .196}
+    Path(str(prefix) + '.yaml').write_text(yaml.safe_dump(metadata))
+    print(str(prefix) + '.yaml')
+
+
+if __name__ == '__main__':
+    main()

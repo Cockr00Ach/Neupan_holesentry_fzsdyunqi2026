@@ -1,0 +1,2 @@
+[INFO] [1796469234.749889529] [sensor_adapter]: MID360 adapter loaded mount from URDF; waiting for measured Point-LIO and sensor data
+[INFO] [1796469235.536056177] [sensor_adapter]: Applied map alignment from initialpose; measured local odometry remains unchanged

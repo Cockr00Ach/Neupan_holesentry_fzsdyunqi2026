@@ -1,0 +1,126 @@
+frame: base_footprint
+margin: 0.02
+source: Old rmua19_standard_robot collision geometry, chassis +.076m, wheel cylinders,
+  armor/supports and bounded yaw/pitch swept envelopes. Visual meshes/accessories
+  still need measured residual verification.
+parts:
+- name: chassis_base_collision
+  bounds:
+  - -0.18
+  - -0.12
+  - 0.055
+  - 0.18
+  - 0.12
+  - 0.186
+- name: chassis_projectile_container_collision
+  bounds:
+  - -0.172
+  - -0.09
+  - 0.18
+  - -0.072
+  - 0.09
+  - 0.326
+- name: chassis_fornt_wheel_holder_collision
+  bounds:
+  - 0.18
+  - -0.184
+  - 0.048
+  - 0.236
+  - 0.184
+  - 0.104
+- name: chassis_rear_wheel_holder_collision
+  bounds:
+  - -0.236
+  - -0.184
+  - 0.048
+  - -0.18
+  - 0.184
+  - 0.104
+- name: front_left_wheel
+  bounds:
+  - 0.131
+  - 0.171
+  - 0.0
+  - 0.283
+  - 0.217
+  - 0.152
+- name: front_right_wheel
+  bounds:
+  - 0.131
+  - -0.217
+  - 0.0
+  - 0.283
+  - -0.171
+  - 0.152
+- name: rear_left_wheel
+  bounds:
+  - -0.283
+  - 0.171
+  - 0.0
+  - -0.131
+  - 0.217
+  - 0.152
+- name: rear_right_wheel
+  bounds:
+  - -0.283
+  - -0.217
+  - 0.0
+  - -0.131
+  - -0.171
+  - 0.152
+- name: armor_0
+  bounds:
+  - 0.197
+  - -0.068
+  - 0.064
+  - 0.288
+  - 0.068
+  - 0.191
+- name: armor_1
+  bounds:
+  - -0.068
+  - 0.115
+  - 0.064
+  - 0.068
+  - 0.207
+  - 0.191
+- name: armor_2
+  bounds:
+  - -0.288
+  - -0.068
+  - 0.064
+  - -0.196
+  - 0.068
+  - 0.191
+- name: armor_3
+  bounds:
+  - -0.068
+  - -0.207
+  - 0.064
+  - 0.068
+  - -0.115
+  - 0.191
+- name: light_indicator
+  bounds:
+  - -0.232
+  - -0.14
+  - 0.215
+  - -0.182
+  - 0.14
+  - 0.256
+- name: gimbal_yaw
+  bounds:
+  - -0.067
+  - -0.067
+  - 0.213
+  - 0.067
+  - 0.067
+  - 0.391
+- name: pitch_camera_sweep
+  bounds:
+  - -0.183
+  - -0.183
+  - 0.259
+  - 0.183
+  - 0.183
+  - 0.534
