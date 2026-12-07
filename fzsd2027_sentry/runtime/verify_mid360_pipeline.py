@@ -19,9 +19,9 @@ import subprocess
 import sys
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist
 from livox_ros_driver2.msg import CustomMsg, CustomPoint
@@ -49,11 +49,9 @@ def rotation_rpy(roll, pitch, yaw):
 
 
 def synthetic_scene(profile, native_fov=True):
-    joint = next(j for j in ET.parse(profile['mount_urdf']).getroot().findall('joint')
-                 if j.find('child').get('link') == 'front_mid360')
-    origin = joint.find('origin')
-    mount_t = np.fromstring(origin.get('xyz', '0 0 0'), sep=' ')
-    mount_r = rotation_rpy(*np.fromstring(origin.get('rpy', '0 0 0'), sep=' '))
+    from fzsd_sentry_hardware.geometry import fixed_mount
+    mount = fixed_mount(profile['mount_urdf'], profile.get('base_frame','base_footprint'), 'front_mid360')
+    mount_t, mount_r = mount[:3,3], mount[:3,:3]
     params = yaml.safe_load(Path(profile['point_lio_config']).read_text())['/**']['ros__parameters']
     imu_r_lidar = np.asarray(params['mapping']['extrinsic_R']).reshape(3, 3)
     # R_BI = R_BL R_IL^T, because p_I = R_IL p_L + t_IL.
@@ -102,7 +100,7 @@ def synthetic_scene(profile, native_fov=True):
     return custom, cloud, imu, dict(points_per_cloud=count, ground_points_per_cloud=int(ground.sum()),
                                    native_fov_degrees=[-7., 52.] if native_fov else None,
                                    raw_acceleration_g=raw_acc_g.tolist(), mount_xyz=mount_t.tolist(),
-                                   mount_rpy=origin.get('rpy'), static_room_metres=[10., 10., 3.], random_seed=20261202), np.flatnonzero(ground)
+                                   mount_rpy=Rotation.from_matrix(mount_r).as_euler('xyz').tolist(), static_room_metres=[10., 10., 3.], random_seed=20261202), np.flatnonzero(ground)
 
 
 def main():

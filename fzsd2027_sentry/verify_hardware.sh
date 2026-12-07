@@ -6,6 +6,7 @@ cd "$SENTRY_ROOT"
 python3 runtime/doctor.py --hardware --output verification/hardware_environment.json
 python3 -m pytest -q src/fzsd_sentry_hardware/test app/communication/test_velocity_preview.py app/test_real_vehicle_cloud.py
 ROS_DOMAIN_ID=44 python3 runtime/verify_sensor_adapter.py
+ROS_DOMAIN_ID=68 python3 runtime/verify_gimbal_adapter.py
 ROS_DOMAIN_ID=45 python3 runtime/verify_mid360_pipeline.py
 cmake -S app/communication -B run/tj_communication_build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build run/tj_communication_build --target tj_subscribe_readonly -j2

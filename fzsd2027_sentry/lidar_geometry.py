@@ -1,4 +1,6 @@
 """Shared real/sim LiDAR geometry. Pure NumPy/SciPy; no ROS dependencies."""
+from collections import deque
+import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation
 from pathlib import Path
@@ -40,6 +42,32 @@ def mounting_transform(xyz, rpy):
     return matrix
 
 
+def fixed_mount(path, base_frame, lidar_frame):
+    """Compose a fixed URDF chain for real and simulated mounting alike."""
+    edges = {}
+    for joint in ET.parse(Path(path)).getroot().findall('joint'):
+        if joint.get('type') != 'fixed':
+            continue
+        parent, child = joint.find('parent'), joint.find('child')
+        if parent is None or child is None:
+            continue
+        origin = joint.find('origin')
+        xyz = [float(v) for v in (origin.get('xyz', '0 0 0') if origin is not None else '0 0 0').split()]
+        rpy = [float(v) for v in (origin.get('rpy', '0 0 0') if origin is not None else '0 0 0').split()]
+        edges.setdefault(parent.get('link'), []).append((child.get('link'), mounting_transform(xyz, rpy)))
+    queue = deque([(base_frame, np.eye(4))]);seen = set()
+    while queue:
+        frame, accumulated = queue.popleft()
+        if frame == lidar_frame:
+            return accumulated
+        if frame in seen:
+            continue
+        seen.add(frame)
+        for child, value in edges.get(frame, []):
+            queue.append((child, accumulated @ value))
+    raise ValueError(f'No fixed URDF chain from {base_frame} to {lidar_frame}')
+
+
 def sensor_to_body(points, mount):
     points = np.asarray(points,dtype=float).reshape(-1,3)
     return points@mount[:3,:3].T+mount[:3,3]
@@ -54,7 +82,7 @@ def valid_sensor_returns(points, min_range=.10):
     return points[keep]
 
 
-def body_self_mask(body, boxes, margin=.02):
+def body_self_mask(body, boxes, margin=.02, yaw_swept=False):
     bounds = np.asarray(boxes,dtype=float).reshape(-1,6)
     if not np.isfinite(bounds).all() or np.any(bounds[:,3:]<=bounds[:,:3]):
         raise ValueError('invalid body bounds')
@@ -62,7 +90,14 @@ def body_self_mask(body, boxes, margin=.02):
         raise ValueError('body margin must be within 0..0.20 m')
     mask=np.zeros(len(body),dtype=bool)
     for box in bounds:
-        mask |= np.all((body>=box[:3]-margin)&(body<=box[3:]+margin),axis=1)
+        if yaw_swept:
+            # Union of every chassis heading about the shared yaw axis. The
+            # gimbal reference does not falsely claim to know chassis yaw.
+            extent=np.maximum(np.abs(box[:2]),np.abs(box[3:5]))+margin
+            mask |= ((np.sum(body[:,:2]**2,axis=1)<=np.sum(extent**2))
+                     &(body[:,2]>=box[2]-margin)&(body[:,2]<=box[5]+margin))
+        else:
+            mask |= np.all((body>=box[:3]-margin)&(body<=box[3:]+margin),axis=1)
     return mask
 
 
@@ -72,10 +107,10 @@ def level_body_points(body, base_rotation, cloud_height):
     return body@(yaw_rotation.T@base_rotation).T-np.array([0.,0.,cloud_height])
 
 
-def process_scan(points, mount, base_rotation, boxes, margin=.02, cloud_height=.506):
+def process_scan(points, mount, base_rotation, boxes, margin=.02, cloud_height=.506, yaw_swept=False):
     """Apply mounting exactly once, remove chassis, then level roll/pitch."""
     points=np.asarray(points,dtype=float).reshape(-1,3)
     points=valid_sensor_returns(points)
     body=sensor_to_body(points,mount)
-    self_mask=body_self_mask(body,boxes,margin)
+    self_mask=body_self_mask(body,boxes,margin,yaw_swept=yaw_swept)
     return level_body_points(body[~self_mask],base_rotation,cloud_height),int(self_mask.sum())

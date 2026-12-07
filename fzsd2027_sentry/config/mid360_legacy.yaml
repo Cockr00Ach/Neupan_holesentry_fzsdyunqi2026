@@ -1,0 +1,12 @@
+network_config: mid360_user_config.json
+point_lio_config: point_lio_mid360.yaml
+mount_urdf: robot_mid360.urdf
+namespace: /sensors/mid360
+publish_freq: 50.0
+cloud_height: 0.506
+initial_map_pose:
+- 0.0
+- 0.0
+- 0.0
+initial_pose_set: false
+body_filter: robot_body_field_20261206.yaml

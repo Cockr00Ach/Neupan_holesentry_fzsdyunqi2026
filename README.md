@@ -19,3 +19,5 @@ cd fzsd2027_sentry
 最新共享车身过滤、低障碍处理、倾斜雷达专项场景及两段实际导航记录见 [2026-12-05 复测](fzsd2027_sentry/docs/PERCEPTION_NAV_20261205.md)。4cm 台面通行判定和实车定位漂移仍未验收。
 
 实车返回包（雷达 .3、200Hz 及平移取反等）已整合，见 [2026-12-07 整合说明](fzsd2027_sentry/docs/FIELD_INTEGRATION_20261207.md)。
+
+当前默认使用云台前向的地面中心导航参考，恢复侧置 MID360 的完整安装链、全转角自身过滤和陀螺/LIO 一致性门禁；tj_vision 保持不改。实现、实际 Gazebo 分离转动/绕障及合成原生 LIO 验证见 [云台导航修正](fzsd2027_sentry/docs/GIMBAL_NAVIGATION_20261207.md)。实车方向与长期漂移仍需现场验收。

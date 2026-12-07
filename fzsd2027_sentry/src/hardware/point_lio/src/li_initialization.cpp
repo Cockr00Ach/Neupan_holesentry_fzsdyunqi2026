@@ -105,6 +105,12 @@ void livox_pcl_cbk(const livox_ros_driver2::msg::CustomMsg::SharedPtr & incoming
         bool inside=true;
         for(size_t j=0;j<3;++j)
           inside &= body(j)>=lidar_self_boxes[k+j]-lidar_self_margin && body(j)<=lidar_self_boxes[k+j+3]+lidar_self_margin;
+        if(lidar_self_yaw_swept) {
+          const double ex=std::max(std::abs(lidar_self_boxes[k]),std::abs(lidar_self_boxes[k+3]))+lidar_self_margin;
+          const double ey=std::max(std::abs(lidar_self_boxes[k+1]),std::abs(lidar_self_boxes[k+4]))+lidar_self_margin;
+          inside=body.head<2>().squaredNorm()<=ex*ex+ey*ey &&
+            body.z()>=lidar_self_boxes[k+2]-lidar_self_margin && body.z()<=lidar_self_boxes[k+5]+lidar_self_margin;
+        }
         if(inside) {self=true;break;}
       }
     }

@@ -25,7 +25,9 @@ def test_field_margin_and_simulation_override_remain_distinct():
     real_boxes, real_margin = resolve_body_filter(real, directory)
     sim_boxes, sim_margin = resolve_body_filter(simulation, directory)
     assert real_boxes == sim_boxes
-    assert real_margin == .20
+    assert real_margin == .02
+    legacy = yaml.safe_load((directory / "mid360_legacy.yaml").read_text())
+    assert resolve_body_filter(legacy,directory)[1] == .20
     assert sim_margin == .02
 
 

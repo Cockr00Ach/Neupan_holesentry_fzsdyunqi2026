@@ -89,6 +89,7 @@ void reset_cov(Eigen::Matrix<double, 24, 24> & P_init);
 void reset_cov_output(Eigen::Matrix<double, 30, 30> & P_init_output);
 
 extern bool lidar_self_filter;
+extern bool lidar_self_yaw_swept;
 extern Eigen::Matrix3d lidar_base_rotation;
 extern Eigen::Vector3d lidar_base_translation;
 extern std::vector<double> lidar_self_boxes;

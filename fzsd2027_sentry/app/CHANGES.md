@@ -314,3 +314,7 @@ RViz 已运行，ROS 地图/点云/轨迹/TF 链路正常；导航地图的晚�
 ## 正式 Twist 输出：2026-12-04
 
 按用户最终通信约定，run_robot 通过 twist_output.py 向 /red_standard_robot1/cmd_vel 发布标准 geometry_msgs/msg/Twist，默认50Hz；对方只需标准 geometry_msgs 即可订阅。模式自定义消息保留内部，不启动串口。显式可靠/volatile/depth1 QoS、固定频率、传感器和命令看门狗、正常退出零速已在ROS domain48验证。velocity_preview.py保留为预览兼容入口。
+
+## 云台参考与自身过滤修正（2026-12-07）
+
+恢复 fzsd2025 的云台侧置 MID360 安装，生产使用地面中心的 gimbal_navigation_base；共享全 yaw 自身过滤、原始 gyro/LIO 一致性门禁、保护停车重规划和路径拐角检查。网页增加独立仿真底盘轴，修复速度箭头坐标。tj_vision 不修改，200Hz Twist 接口保持。完整实现、验证边界及复现见 [云台导航修正](../docs/GIMBAL_NAVIGATION_20261207.md)。

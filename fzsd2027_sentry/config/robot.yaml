@@ -3,7 +3,8 @@
     robot_ns: red_standard_robot1
     map_frame: map
     odom_frame: odom
-    base_frame: base_footprint
+    base_frame: gimbal_navigation_base
+    navigation_reference: gimbal
     planner_config: ../config/planner_robot.yaml
     control_rate: 20.0
     torch_threads: 1
@@ -28,7 +29,7 @@
     - 40.0
     local_grid_resolution: 0.1
     local_grid_decay: 6.0
-    local_inflation: 0.45
+    local_inflation: 0.78
     local_lookahead: 4.0
     guidance_mode: false
     guide_lookahead: 3.0
@@ -51,7 +52,7 @@
     speed_adapt: true
     align_yaw: false
     align_yaw_gain: 1.5
-    min_ref_speed: 0.6
+    min_ref_speed: 0.15
     slowdown_distance: 0.8
     goal_tolerance: 0.35
     use_startup_waypoints: false

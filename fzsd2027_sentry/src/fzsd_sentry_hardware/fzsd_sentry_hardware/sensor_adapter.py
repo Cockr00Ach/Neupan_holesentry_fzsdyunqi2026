@@ -9,13 +9,14 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, HistoryPolicy
 from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import PointCloud2, PointField
+from sensor_msgs.msg import PointCloud2, PointField, Imu
 from std_msgs.msg import String
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 from lidar_geometry import resolve_body_filter
+from .inertial_check import InertialRotationCheck
 
 from .geometry import (
     PoseHistory, align_map_pose, decode_xyz, fixed_mount, imu_to_base_pose,
@@ -70,6 +71,9 @@ class SensorAdapter(Node):
             'cloud_wait': .2, 'max_extrapolation': .06,
             'self_filter_boxes': default_boxes,
             'self_filter_margin': default_margin,
+            'self_filter_yaw_swept': False, 'reference_mode': 'chassis',
+            'raw_imu_topic': '/sensors/mid360/livox/imu',
+            'require_inertial_rotation_check': False,
         }
         for name, value in defaults.items():
             self.declare_parameter(name, value)
@@ -88,6 +92,8 @@ class SensorAdapter(Node):
                                  else 'local_mapping_origin' if self.aligned else 'waiting_for_initialpose')
         self.history = PoseHistory(extrapolation=float(self.p['max_extrapolation']))
         self.motion = MotionMonitor()
+        self.inertial = InertialRotationCheck()
+        self.inertial_state = 'waiting_for_raw_imu'
         self.pending_clouds = deque(maxlen=10)
         self.pending_initial_pose = None
         self.counts = dict(raw_clouds=0, lio_odometry=0, odometry=0, clouds=0,
@@ -107,6 +113,9 @@ class SensorAdapter(Node):
         self.points_pub = self.create_publisher(PointCloud2, self.p['points_topic'], qos_profile_sensor_data)
         self.status_pub = self.create_publisher(String, self.p['status_topic'], 10)
         self.create_subscription(Odometry, self.p['lio_odom_topic'], self.odometry, 20)
+        imu_qos = QoSProfile(depth=200, history=HistoryPolicy.KEEP_LAST,
+                             reliability=ReliabilityPolicy.BEST_EFFORT)
+        self.create_subscription(Imu, self.p['raw_imu_topic'], self.raw_imu, imu_qos)
         self.create_subscription(PointCloud2, self.p['raw_points_topic'], self.pointcloud, qos_profile_sensor_data)
         self.create_subscription(PoseWithCovarianceStamped, self.p['initial_pose_topic'], self.initial_pose, 10)
         self.create_timer(.02, self.drain_clouds)
@@ -117,6 +126,12 @@ class SensorAdapter(Node):
         now = self.get_clock().now().nanoseconds*1.e-9
         return math.isfinite(stamp) and stamp > 0. and -.1 <= now-stamp <= self.max_age
 
+    def raw_imu(self, message):
+        stamp=seconds(message.header.stamp)
+        if self.valid_stamp(stamp):
+            w=message.angular_velocity
+            self.inertial.add(stamp,(w.x,w.y,w.z))
+
     def odometry(self, message):
         self.counts['lio_odometry'] += 1
         stamp = seconds(message.header.stamp)
@@ -125,7 +140,18 @@ class SensorAdapter(Node):
             self.counts['rejected_odometry'] += 1
             return
         try:
-            local_base = imu_to_base_pose(pose_matrix(message.pose.pose), self.base_imu)
+            imu_pose=pose_matrix(message.pose.pose)
+            if self.p['require_inertial_rotation_check']:
+                self.inertial_state=self.inertial.observe(stamp,imu_pose[:3,:3])
+                if self.inertial_state:
+                    self.counts['rejected_odometry'] += 1
+                    if self.inertial.fault:
+                        self.motion.fault=self.inertial.fault
+                        self.aligned=False
+                        self.alignment_source=self.inertial.fault
+                        self.pending_clouds.clear()
+                    return
+            local_base = imu_to_base_pose(imu_pose, self.base_imu)
             twist = message.twist.twist
             linear, angular = imu_to_base_twist(
                 (twist.linear.x, twist.linear.y, twist.linear.z),
@@ -238,7 +264,8 @@ class SensorAdapter(Node):
             try:
                 raw = decode_xyz(message)
                 raw, removed = remove_self_returns(raw, self.base_lidar,
-                    self.p['self_filter_boxes'], float(self.p['self_filter_margin']))
+                    self.p['self_filter_boxes'], float(self.p['self_filter_margin']),
+                    yaw_swept=bool(self.p['self_filter_yaw_swept']))
                 self.counts['self_returns_removed'] += removed
                 points = navigation_points(raw, self.base_lidar, local, self.height)
                 out = PointCloud2()
@@ -270,9 +297,16 @@ class SensorAdapter(Node):
             cloud_waiting=len(self.pending_clouds), map_frame=self.p['map_frame'],
             odom_frame=self.p['odom_frame'], base_frame=self.p['base_frame'],
             lidar_frame=self.p['lidar_frame'], sensor_frame=self.p['sensor_frame'],
+            reference_mode=self.p['reference_mode'],
+            physical_chassis_yaw_available=self.p['reference_mode']=='chassis',
+            self_filter_yaw_swept=bool(self.p['self_filter_yaw_swept']),
+            inertial_rotation_check_required=bool(self.p['require_inertial_rotation_check']),
+            inertial_rotation_state=self.inertial_state,
             mount_xyz=self.base_lidar[:3, 3].tolist(),
             mount_rpy_degrees=Rotation.from_matrix(self.base_lidar[:3,:3]).as_euler('xyz', degrees=True).tolist(),
-            ready=self.aligned and all(value is not None and value <= self.max_age for value in ages.values()),
+            ready=self.aligned and not self.motion.fault
+                and (not self.p['require_inertial_rotation_check'] or self.inertial_state is None)
+                and all(value is not None and value <= self.max_age for value in ages.values()),
         ), allow_nan=False)
         self.status_pub.publish(out)
 

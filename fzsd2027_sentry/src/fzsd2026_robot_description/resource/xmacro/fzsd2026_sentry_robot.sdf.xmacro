@@ -13,6 +13,7 @@
     <xmacro_define_value name="global_camera" value="True" />
     <xmacro_define_value name="global_armor_sticker_type" value="num3" />
     <xmacro_define_value name="global_lidar_pose" value="0 0 0.4 0 0 0" />
+    <xmacro_define_value name="global_lidar_parent" value="chassis" />
     <xmacro_define_value name="global_lidar_sensor_z" value="0.03" />
     <xmacro_define_value name="global_lidar_min_angle" value="-0.45" />
     <xmacro_define_value name="global_lidar_max_angle" value="0.90757121104" />
@@ -24,7 +25,7 @@
         <!-- Keep the ray origin above the gimbal housing (top z=0.3731 in chassis).
              The old z=0.3 + sensor offset 0.03 placed it inside that housing and
              occluded the whole front sector.  Height is calibrated from the floor. -->
-        <xmacro_block name="livox" prefix="front_" parent="chassis" pose="${global_lidar_pose}" update_rate="10" samples="400" visualize="true" sensor_z="${global_lidar_sensor_z}" vertical_min="${global_lidar_min_angle}" vertical_max="${global_lidar_max_angle}"/>
+        <xmacro_block name="livox" prefix="front_" parent="${global_lidar_parent}" pose="${global_lidar_pose}" update_rate="10" samples="400" visualize="true" sensor_z="${global_lidar_sensor_z}" vertical_min="${global_lidar_min_angle}" vertical_max="${global_lidar_max_angle}"/>
         
         <!--industrial camera - 工业相机安装在gimbal_pitch上-->
         <xmacro_block name="industrial_camera" prefix="front_" parent="gimbal_pitch" pose="0.1 0 0.045 0 0 0" update_rate="30" horizontal_fov="1" width="1920" height="1080" condition="${global_camera}"/>
@@ -57,8 +58,8 @@
             <rear_right_joint>rear_right_wheel_joint</rear_right_joint>
             <!-- Bounded velocity integral overcomes the real wheel friction at
                  low probe speeds; other plugin models remain P-only by default. -->
-            <linear_i_gain_x>80</linear_i_gain_x>
-            <linear_i_gain_y>160</linear_i_gain_y>
+            <linear_i_gain_x>120</linear_i_gain_x>
+            <linear_i_gain_y>500</linear_i_gain_y>
             <linear_i_max_x>45</linear_i_max_x>
             <linear_i_max_y>55</linear_i_max_y>
         </plugin>

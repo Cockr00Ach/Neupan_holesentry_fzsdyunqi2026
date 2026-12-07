@@ -165,11 +165,17 @@ record_pid() {
 }
 
 LIDAR_PARAMS=()
+SIM_GIMBAL=0
 LEGACY_LIDAR_HEIGHT_ARGS=()
 if [ "$LIDAR_CONFIG" != legacy ]; then
     export SENTRY_SIM_LIDAR_CONFIG=$(realpath "$LIDAR_CONFIG")
     python3 "$WS/runtime/sim_lidar.py" "$SENTRY_SIM_LIDAR_CONFIG" --output "$LOG_DIR/lidar_params.yaml" || exit 2
     LIDAR_PARAMS=(--params-file "$LOG_DIR/lidar_params.yaml")
+    SIM_GIMBAL=$(python3 -c "import yaml,sys;print(int(yaml.safe_load(open(sys.argv[1])).get('reference_mode')=='gimbal'))" "$SENTRY_SIM_LIDAR_CONFIG")
+    if [ "$SIM_GIMBAL" = 1 ] && [ "$START_EXPLORE" = 1 ]; then
+        echo 'Gimbal reference currently supports one navigation robot; disable peer exploration.' >&2
+        exit 2
+    fi
 else
     unset SENTRY_SIM_LIDAR_CONFIG
     LEGACY_LIDAR_HEIGHT_ARGS=(-p lidar_height:=0.506)
@@ -274,9 +280,16 @@ if [ "$START_REFEREE" = 1 ]; then
 fi
 
 # ---------------------------------------------------------------- bridge
+if [ "$SIM_GIMBAL" = 1 ]; then
+    nohup python3 "$WS/runtime/sim_gimbal_reference.py" --robot "$ROBOT" > "$LOG_DIR/gimbal_reference.log" 2>&1 &
+    record_pid "$!"
+fi
 if [ "$START_BRIDGE" = 1 ]; then
     echo "[3/4] starting the NeuPAN bridge"
     EXTRA_ARGS=""
+    if [ "$SIM_GIMBAL" = 1 ]; then
+        EXTRA_ARGS="$EXTRA_ARGS -p odom_topic:=/simulation/gimbal_reference/$ROBOT/odometry -r /$ROBOT/robot_base/chassis_cmd:=/simulation/gimbal_reference/$ROBOT/chassis_cmd"
+    fi
     if [ "$WORLD" != "rmul_2025" ] && [ "$LIDAR_CONFIG" = legacy ]; then
         # Gazebo sentry: chassis is .076 m above the floor, sensor origin is
         # chassis + .400 m mount + .030 m sensor pose.  A world's floor z does

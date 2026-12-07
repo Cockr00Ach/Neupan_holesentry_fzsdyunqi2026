@@ -178,6 +178,8 @@ class NeuPANBridge(Node):
         self.declare_parameter('map_frame', 'map')
         self.declare_parameter('odom_frame', 'odom')
         self.declare_parameter('base_frame', 'base_footprint')
+        self.declare_parameter('navigation_reference', 'chassis')
+        self.declare_parameter('sensor_self_yaw_swept', False)
         self.declare_parameter('planner_config', '')
         self.declare_parameter('control_rate', 20.0)
         self.declare_parameter('publish_visualization', True)
@@ -907,9 +909,10 @@ class NeuPANBridge(Node):
         if self.local_grid is None:
             return True
         length = math.hypot(b[0] - a[0], b[1] - a[1])
-        steps = max(2, int(length / step))
+        step = min(step, self.local_grid.resolution * .25)
+        steps = max(2, int(math.ceil(length / step)))
         pts = [(a[0] + (b[0] - a[0]) * t / steps, a[1] + (b[1] - a[1]) * t / steps)
-               for t in range(1, steps + 1)]
+               for t in range(steps + 1)]
         return bool(self.local_grid.free_mask(pts, self.local_inflation).all())
 
     def _clearance(self):
@@ -1139,6 +1142,10 @@ class NeuPANBridge(Node):
                 kept.append(p)
         if np.linalg.norm(pts[-1] - kept[-1]) > 1e-3:
             kept.append(pts[-1])
+        # Rounding and decimation can cut across an inflated obstacle corner.
+        # Preserve the original feasible A* polyline when that happens.
+        if not all(self._segment_clear(a, b) for a, b in zip(kept[:-1], kept[1:])):
+            return path
         out = []
         for i, p in enumerate(kept):
             if i < len(kept) - 1:
@@ -1641,6 +1648,14 @@ class NeuPANBridge(Node):
         # lateral escape here would leave that verified route.
         if self._manual_path:
             return
+        if getattr(self, '_motion_block_reason', None) in ('local_obstacle_guard','map_obstacle_guard'):
+            # A deliberate stop is not a stale reference or permission to reverse
+            # open-loop. Replan with the same envelope, keeping the guard active.
+            self._stuck_since = self._stalled_since = None
+            if now-getattr(self,'_guard_replan_at',0.) > 1.:
+                self._guard_replan_at = now
+                self._update_reference_path(reason='safety guard blocked', force=True)
+            return
         if len(self._pose_history) < 2:
             return
         while self._pose_history and (now - self._pose_history[0][0]) > self.stuck_time:
@@ -1853,7 +1868,8 @@ class NeuPANBridge(Node):
                                        self.get_parameter('sensor_mount_rpy').value)
             corrected, removed = process_scan(points.T,mount,rotation_matrix(pose3[1]),
                 self.get_parameter('sensor_self_boxes').value,
-                float(self.get_parameter('sensor_self_margin').value), self.lidar_height)
+                float(self.get_parameter('sensor_self_margin').value), self.lidar_height,
+                yaw_swept=bool(self.get_parameter('sensor_self_yaw_swept').value))
             self._self_returns_removed = getattr(self,'_self_returns_removed',0)+removed
             points = corrected.T
             if not points.shape[1]:
@@ -2026,6 +2042,7 @@ class NeuPANBridge(Node):
         nrmp = self.planner.nrmp_points
         return {
             'mode': self._mode(),
+            'navigation_reference': str(self.get_parameter('navigation_reference').value),
             'motion_block_reason': getattr(self, '_motion_block_reason', None),
             'chassis_mode': getattr(self, 'chassis_mode', 'velocity'),
             'follow_state': self._follow_state(),
@@ -2055,6 +2072,9 @@ class NeuPANBridge(Node):
             'self_returns_removed': getattr(self, '_self_returns_removed', 0),
             'ground_plane': getattr(self, '_ground_plane', None),
             'raw_mounted_points': bool(self.get_parameter('raw_mounted_points').value),
+            'sensor_self_yaw_swept': bool(self.get_parameter('sensor_self_yaw_swept').value),
+            'sensor_mount_xyz': list(self.get_parameter('sensor_mount_xyz').value),
+            'sensor_mount_rpy_degrees': [math.degrees(v) for v in self.get_parameter('sensor_mount_rpy').value],
             'box': [self.box_length, self.box_width, self.box_height],
             'z_robot': self.z_robot,
             'max_linear': self.max_linear,
@@ -2477,7 +2497,8 @@ class NeuPANBridge(Node):
                 safe = guard.constrain_velocity(
                     self.robot_state[:2, 0], world_cmd, self.robot_velocity_world,
                     footprint_radius=math.hypot(self.box_length, self.box_width) / 2.0
-                    + margin,reaction_time=delay)
+                    + margin,reaction_time=delay,
+                    braking_acceleration=max(.1,min(1.5,self.max_linear_accel)))
                 if np.linalg.norm(world_cmd) > 1e-3 and np.linalg.norm(safe) < 1e-3:
                     self._motion_block_reason = source + '_obstacle_guard'
                 if np.linalg.norm(safe - world_cmd) > 1e-3:

@@ -1,6 +1,6 @@
 network_config: mid360_user_config.json
 point_lio_config: point_lio_mid360.yaml
-mount_urdf: robot_mid360.urdf
+mount_urdf: mid360_gimbal_navigation.urdf
 namespace: /sensors/mid360
 publish_freq: 50.0
 cloud_height: 0.506
@@ -10,3 +10,7 @@ initial_map_pose:
 - 0.0
 initial_pose_set: false
 body_filter: robot_body.yaml
+reference_mode: gimbal
+base_frame: gimbal_navigation_base
+self_filter_yaw_swept: true
+require_inertial_rotation_check: true

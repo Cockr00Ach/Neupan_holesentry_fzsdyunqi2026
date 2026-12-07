@@ -207,6 +207,7 @@ class WebBridge(Node):
         self.create_subscription(PointCloud2, '/neupan_obstacles', self.on_cloud, cloud_qos)
         self.create_subscription(PointCloud2, '/neupan_scene_cloud', self.on_scene, cloud_qos)
         self.create_subscription(String, '/robot/sensors/status', self.on_sensor_status, 10)
+        self.create_subscription(String, '/simulation/frame_diagnostics', self.on_frame_diagnostics, 10)
         for topic, key in (('/neupan_plan', 'plan'),
                            ('/neupan_ref_state', 'ref'),
                            ('/neupan_initial_path', 'initial'),
@@ -302,6 +303,14 @@ class WebBridge(Node):
         self.blue_goals[ns] = [round(msg.pose.position.x, 3),
                                round(msg.pose.position.y, 3)]
         STORE.update(blue_goals=dict(self.blue_goals))
+
+    def on_frame_diagnostics(self, msg: String):
+        try:
+            value=json.loads(msg.data)
+        except (ValueError,TypeError):
+            return
+        if isinstance(value,dict):
+            STORE.update(frame_diagnostics=value, frame_diagnostics_received_at=time.time())
 
     def on_sensor_status(self, msg: String):
         try:

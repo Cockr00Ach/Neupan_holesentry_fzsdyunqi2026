@@ -17,6 +17,7 @@ from lidar_geometry import resolve_body_filter
 def setup(context):
     path = Path(LaunchConfiguration('config_file').perform(context)).expanduser().resolve()
     profile = yaml.safe_load(path.read_text())
+    base_frame = LaunchConfiguration('base_frame').perform(context) or profile.get('base_frame','base_footprint')
     def asset(key):
         value = Path(profile[key]).expanduser()
         return str((value if value.is_absolute() else path.parent / value).resolve(strict=True))
@@ -33,15 +34,19 @@ def setup(context):
             'points_topic': LaunchConfiguration('points_topic').perform(context),
             'map_frame': LaunchConfiguration('map_frame').perform(context),
             'odom_frame': LaunchConfiguration('odom_frame').perform(context),
-            'base_frame': LaunchConfiguration('base_frame').perform(context),
+            'base_frame': base_frame,
             'cloud_height': float(profile.get('cloud_height', .506)),
             'self_filter_boxes': body_boxes,
             'self_filter_margin': body_margin,
+            'self_filter_yaw_swept': bool(profile.get('self_filter_yaw_swept',False)),
+            'reference_mode': str(profile.get('reference_mode','chassis')),
+            'raw_imu_topic': namespace+'/livox/imu',
+            'require_inertial_rotation_check': bool(profile.get('require_inertial_rotation_check',False)),
             'alignment_required': LaunchConfiguration('alignment_required').perform(context).lower() == 'true',
             'initial_map_pose': [float(x) for x in profile.get('initial_map_pose', [0., 0., 0.])],
             'initial_pose_set': bool(profile.get('initial_pose_set', False)),
         }])
-    mount = fixed_mount(asset('mount_urdf'), LaunchConfiguration('base_frame').perform(context), 'front_mid360')
+    mount = fixed_mount(asset('mount_urdf'), base_frame, 'front_mid360')
     lio = Node(package='point_lio', executable='pointlio_mapping', name='point_lio',
                namespace=namespace, output='screen',
                parameters=[asset('point_lio_config'), {'use_sim_time': False,
@@ -49,6 +54,7 @@ def setup(context):
                    'preprocess.base_rotation': mount[:3,:3].reshape(-1).tolist(),
                    'preprocess.base_translation': mount[:3,3].tolist(),
                    'preprocess.self_boxes': body_boxes,
+                   'preprocess.self_yaw_swept': bool(profile.get('self_filter_yaw_swept',False)),
                    'preprocess.self_margin': body_margin}])
     nodes = [sensor, lio]
     if LaunchConfiguration('start_driver').perform(context).lower() == 'true':
@@ -73,6 +79,6 @@ def generate_launch_description():
     defaults = {'config_file': str(root / 'config/mid360.yaml'), 'start_driver': 'true',
                 'alignment_required': 'false', 'odom_topic': '/robot/odometry',
                 'points_topic': '/robot/lidar/points', 'map_frame': 'map',
-                'odom_frame': 'odom', 'base_frame': 'base_footprint'}
+                'odom_frame': 'odom', 'base_frame': ''}
     return LaunchDescription([DeclareLaunchArgument(key, default_value=value)
                               for key, value in defaults.items()] + [OpaqueFunction(function=setup)])

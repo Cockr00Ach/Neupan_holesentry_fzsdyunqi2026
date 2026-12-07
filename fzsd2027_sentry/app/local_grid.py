@@ -201,11 +201,13 @@ class LocalGrid:
                     current = came_from[current]
                     cells.append(current)
                 cells.reverse()
-                return self._to_waypoints(cells)
+                return self._to_waypoints(cells, grid=grid)
             cx, cy = current
             for dx, dy, cost in _NEIGHBOURS:
                 nx, ny = cx + dx, cy + dy
                 if not self.in_bounds(nx, ny) or grid[ny, nx]:
+                    continue
+                if dx and dy and (grid[cy, nx] or grid[ny, cx]):
                     continue
                 tentative = g + cost
                 if tentative < g_score.get((nx, ny), float('inf')):
@@ -214,11 +216,22 @@ class LocalGrid:
                     heapq.heappush(open_heap, (tentative + h((nx, ny)), tentative, (nx, ny)))
         return None
 
-    def _to_waypoints(self, cells, step=4):
+    def _to_waypoints(self, cells, step=4, grid=None):
         """Convert grid cells to [x, y, yaw] waypoints, keeping about ``step`` cells."""
-        kept = cells[::step]
-        if kept[-1] != cells[-1]:
-            kept.append(cells[-1])
+        kept = [cells[0]]
+        index = 0
+        while index < len(cells)-1:
+            target = min(index+step, len(cells)-1)
+            if grid is not None:
+                while target > index+1:
+                    a, b = np.asarray(cells[index]), np.asarray(cells[target])
+                    samples = a + (b-a)*np.linspace(0., 1., int(np.linalg.norm(b-a)*8)+2)[:, None]
+                    samples = np.floor(samples+.5).astype(int)
+                    if not grid[samples[:, 1], samples[:, 0]].any():
+                        break
+                    target -= 1
+            kept.append(cells[target])
+            index = target
         pts = [self.grid_to_world(gx, gy) for gx, gy in kept]
         out = []
         for i, (x, y) in enumerate(pts):

@@ -14,7 +14,8 @@ from sensor_config import ROOT, host_addresses, load_profile, require_host_addre
 
 
 def launch_arguments(profile, *, driver=True, alignment=False, odom='/robot/odometry',
-                     points='/robot/lidar/points', map_frame='map', odom_frame='odom', base_frame='base_footprint'):
+                     points='/robot/lidar/points', map_frame='map', odom_frame='odom', base_frame=None):
+    base_frame = base_frame or profile.get('base_frame','base_footprint')
     return ['ros2', 'launch', 'fzsd_sentry_hardware', 'mid360_lio.launch.py',
             'config_file:=' + profile['profile_path'], 'start_driver:=' + str(driver).lower(),
             'alignment_required:=' + str(alignment).lower(), 'odom_topic:=' + odom,

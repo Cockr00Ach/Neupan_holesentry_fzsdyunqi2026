@@ -151,3 +151,29 @@ def test_stop_and_failure_do_not_retain_blocked_mode(bridge):
     assert bridge._mode() == 'failed'
     bridge._publish_stop(force_velocity=True)
     assert bridge._motion_block_reason is None
+
+
+@pytest.mark.parametrize('reason',['local_obstacle_guard','map_obstacle_guard'])
+def test_guard_stop_replans_without_open_loop_escape(bridge,reason):
+    bridge._manual_path = False
+    bridge._motion_block_reason = reason
+    bridge._stuck_since = bridge._stalled_since = 1.
+    bridge._update_reference_path = Mock()
+    bridge._recover = Mock(side_effect=AssertionError('guard must stay active'))
+    bridge._check_progress(10.)
+    bridge._check_progress(10.2)
+    bridge._update_reference_path.assert_called_once_with(reason='safety guard blocked',force=True)
+    assert bridge._stuck_since is None and bridge._stalled_since is None
+    bridge._recover.assert_not_called()
+
+
+def test_smoothed_path_does_not_cut_obstacle_corner(bridge):
+    bridge.local_inflation = 0.
+    bridge.local_grid = LocalGrid(.05,(6.,6.),(0.,0.))
+    obstacle = np.array([[.05],[.05],[.3]])
+    bridge.local_grid.update(obstacle,bridge.wall_time)
+    # Both original legs are free; rounding the inside corner crosses the cell.
+    path = [[-.5,.125,0.],[.125,.125,0.],[.125,-.5,0.]]
+    assert all(bridge._segment_clear(a,b) for a,b in zip(path,path[1:]))
+    rounded = bridge._smooth_path(path,spacing=.35)
+    assert all(bridge._segment_clear(a,b) for a,b in zip(rounded,rounded[1:]))

@@ -66,6 +66,9 @@ def main():
         parser.error('the external velocity interface requires geometry_msgs/msg/Twist')
     command_rate=float(io.get('command_rate_hz',50.))
     linear_sign=io.get('command_linear_sign',1)
+    reference=params.get('navigation_reference','chassis')
+    if io.get('command_reference','chassis')!=reference:
+        parser.error('command_reference must match navigation_reference; do not rotate velocities twice')
     if type(linear_sign) is not int or linear_sign not in (-1,1):
         parser.error('command_linear_sign must be -1 or 1')
     if not 1. <= command_rate <= 200.:
@@ -86,6 +89,8 @@ def main():
         except (OSError,ValueError,KeyError) as error:parser.error(str(error))
         if abs(float(params.get('lidar_height',0.))-float(sensor_profile.get('cloud_height',.506)))>1e-6:
             parser.error('robot lidar_height must match the sensor profile cloud_height')
+        if sensor_profile.get('reference_mode','chassis')!=reference or str(params['base_frame'])!=sensor_profile.get('base_frame','base_footprint'):
+            parser.error('navigation and sensor reference frames must match')
     diagnosis=subprocess.run([sys.executable,str(ROOT/'runtime/doctor.py'),
                     *(['--hardware'] if args.with_mid360 else [])])
     if diagnosis.returncode:
@@ -95,6 +100,7 @@ def main():
            'command_topic':command,'internal_command_topic':INTERNAL,'cancel_topic':CANCEL,
            'command_type':'geometry_msgs/msg/Twist','command_rate_hz':command_rate,
            'command_linear_sign':linear_sign,
+           'command_reference':reference,
            'command_qos':'reliable/volatile/keep_last:1',
            'ros_domain_id':int(os.environ.get('ROS_DOMAIN_ID','0')),
            'odometry':params['odom_topic'],'points':params['points_topic'],

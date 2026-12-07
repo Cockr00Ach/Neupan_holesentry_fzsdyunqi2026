@@ -5,7 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
 import yaml
-from lidar_geometry import resolve_body_filter
+from lidar_geometry import resolve_body_filter, fixed_mount
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -18,8 +18,15 @@ def load_sim_lidar(filename):
     root=ET.parse(urdf).getroot()
     joint=next(j for j in root.findall('joint') if j.find('child').get('link')=='front_mid360')
     origin=joint.find('origin')
+    gimbal=config.get('reference_mode')=='gimbal'
     xyz=np.asarray(config.get('xyz',[float(v) for v in origin.get('xyz').split()]),dtype=float)
     rpy=np.asarray(config.get('rpy',[float(v) for v in origin.get('rpy').split()]),dtype=float)
+    if gimbal:
+        if 'xyz' in config or 'rpy' in config:
+            raise ValueError('gimbal profile mounting edits belong in its URDF; xyz/rpy overrides would desynchronize the full reference chain')
+        from scipy.spatial.transform import Rotation
+        mount=fixed_mount(urdf,'gimbal_navigation_base','front_mid360')
+        xyz,rpy=mount[:3,3],Rotation.from_matrix(mount[:3,:3]).as_euler('xyz')
     if xyz.shape!=(3,) or rpy.shape!=(3,) or not np.isfinite(np.r_[xyz,rpy]).all():
         raise ValueError('LiDAR xyz/rpy must be three finite metres/radians each')
     boxes,margin=resolve_body_filter(config,path.parent)
@@ -34,10 +41,15 @@ def load_sim_lidar(filename):
             'ground_clearance':float(config.get('min_obstacle_height',.04)),
             'mapping_floor_tolerance':float(config.get('ground_tolerance',.025)),
             'points_body_filtered':True,'fit_local_ground':True,'expected_points_frame':''}
+    if gimbal:
+        params.update(sensor_self_yaw_swept=True,navigation_reference='gimbal',base_frame='gimbal_navigation_base')
     sdf={'global_lidar_pose':' '.join(str(float(x)) for x in np.r_[xyz_chassis,rpy]),
          'global_lidar_sensor_z':'0',
          'global_lidar_min_angle':str(np.deg2rad(float(config.get('vertical_min_deg',-7)))),
          'global_lidar_max_angle':str(np.deg2rad(float(config.get('vertical_max_deg',52))))}
+    if gimbal:
+        sdf['global_lidar_parent']='gimbal_yaw'
+        sdf['global_lidar_pose']=origin.get('xyz')+' '+origin.get('rpy')
     return params,sdf
 
 

@@ -1,5 +1,7 @@
 # 导航 Twist 输出
 
+当前生产配置使用 `command_reference: gimbal`：vx/vy 是云台前向参考中的速度，bridge 完成世界到该参考的旋转，输出端仅保留现场平移取反。没有独立底盘反馈时不再猜测一次底盘角转换。详见 [云台参考修正](../../docs/GIMBAL_NAVIGATION_20261207.md)。
+
 当前机器 `/home/rm/Desktop/tj/tj_vision` 可直接使用 `../../run_tj_nav.sh` 对接；`../../verify_tj_communication.sh` 在导航工作区内编译该实际源码的只读订阅器并验证收发，不修改 tj_vision。双端启动命令见 [当前机器接入说明](../../docs/TJ_VISION_COMMUNICATION.md)。
 
 正式入口 `./run_robot.sh` 通过 `twist_output.py` 向 **/red_standard_robot1/cmd_vel** 发布标准 **geometry_msgs/msg/Twist**，外部通信程序订阅该话题。

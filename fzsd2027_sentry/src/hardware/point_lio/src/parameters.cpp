@@ -1,6 +1,7 @@
 #include "parameters.h"
 
 bool lidar_self_filter = false;
+bool lidar_self_yaw_swept = false;
 Eigen::Matrix3d lidar_base_rotation = Eigen::Matrix3d::Identity();
 Eigen::Vector3d lidar_base_translation = Eigen::Vector3d::Zero();
 std::vector<double> lidar_self_boxes;
@@ -58,6 +59,7 @@ ofstream fout_out, fout_imu_pbp;
 void readParameters(std::shared_ptr<rclcpp::Node> & nh)
 {
   lidar_self_filter = nh->declare_parameter<bool>("preprocess.self_filter", false);
+  lidar_self_yaw_swept = nh->declare_parameter<bool>("preprocess.self_yaw_swept", false);
   auto base_r = nh->declare_parameter<std::vector<double>>("preprocess.base_rotation", {1.,0.,0.,0.,1.,0.,0.,0.,1.});
   auto base_t = nh->declare_parameter<std::vector<double>>("preprocess.base_translation", {0.,0.,0.});
   lidar_self_boxes = nh->declare_parameter<std::vector<double>>("preprocess.self_boxes", {-.30,-.25,-.03,.30,.25,.60});

@@ -3,12 +3,11 @@ from bisect import bisect_right
 from collections import deque
 import math
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 import yaml
-from lidar_geometry import sensor_to_body, body_self_mask, level_body_points, valid_sensor_returns
+from lidar_geometry import sensor_to_body, body_self_mask, level_body_points, valid_sensor_returns, fixed_mount
 
 
 def vector(value, size):
@@ -57,35 +56,6 @@ def align_map_pose(local_base, desired_xy_yaw):
     out = planar_transform((0., 0., desired[2] - yaw(local_base)))
     out[:2, 3] = desired[:2] - (out[:3, :3] @ local_base[:3, 3])[:2]
     return out
-
-
-def fixed_mount(path, base_frame, lidar_frame):
-    """Read the fixed URDF chain, so mounting TF and cloud conversion agree."""
-    root = ET.parse(Path(path)).getroot()
-    edges = {}
-    for joint in root.findall('joint'):
-        if joint.get('type') != 'fixed':
-            continue
-        parent, child = joint.find('parent'), joint.find('child')
-        if parent is None or child is None:
-            continue
-        origin = joint.find('origin')
-        xyz = [float(v) for v in (origin.get('xyz', '0 0 0') if origin is not None else '0 0 0').split()]
-        rpy = [float(v) for v in (origin.get('rpy', '0 0 0') if origin is not None else '0 0 0').split()]
-        value = transform(vector(xyz, 3), Rotation.from_euler('xyz', vector(rpy, 3)).as_quat())
-        edges.setdefault(parent.get('link'), []).append((child.get('link'), value))
-    queue = deque([(base_frame, np.eye(4))])
-    seen = set()
-    while queue:
-        frame, accumulated = queue.popleft()
-        if frame == lidar_frame:
-            return accumulated
-        if frame in seen:
-            continue
-        seen.add(frame)
-        for child, value in edges.get(frame, []):
-            queue.append((child, accumulated @ value))
-    raise ValueError(f'No fixed URDF chain from {base_frame} to {lidar_frame}')
 
 
 def lio_extrinsic(path):
@@ -149,7 +119,7 @@ def navigation_points(points_lidar, base_lidar, odom_base, cloud_height):
     return level_body_points(sensor_to_body(points,base_lidar), odom_base[:3,:3], cloud_height)
 
 
-def remove_self_returns(points_lidar, base_lidar, boxes, margin=.02):
+def remove_self_returns(points_lidar, base_lidar, boxes, margin=.02, yaw_swept=False):
     """Filter in physical chassis axes BEFORE gravity levelling, not around LiDAR.
 
     boxes is a flat sequence of [min_x,min_y,min_z,max_x,max_y,max_z].
@@ -158,7 +128,7 @@ def remove_self_returns(points_lidar, base_lidar, boxes, margin=.02):
     points = np.asarray(points_lidar, dtype=float).reshape(-1, 3)
     points = valid_sensor_returns(points)
     body = sensor_to_body(points,base_lidar)
-    mask = body_self_mask(body,boxes,margin)
+    mask = body_self_mask(body,boxes,margin,yaw_swept=yaw_swept)
     return points[~mask], int(mask.sum())
 
 

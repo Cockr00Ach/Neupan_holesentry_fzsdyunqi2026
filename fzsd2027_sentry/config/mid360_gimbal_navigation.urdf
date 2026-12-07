@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Navigation reference: ground-centred origin below the yaw pivot, axes follow
+     gimbal_yaw. This is NOT the independently rotating physical chassis frame.
+     Offsets are from fzsd2025 source, still require physical calibration. -->
+<robot name="sentry_gimbal_navigation">
+  <link name="gimbal_navigation_base"/>
+  <link name="gimbal_yaw"/>
+  <link name="front_mid360"/>
+  <joint name="navigation_to_yaw_pivot" type="fixed">
+    <parent link="gimbal_navigation_base"/><child link="gimbal_yaw"/>
+    <origin xyz="0 0 0.2136" rpy="0 0 0"/>
+  </joint>
+  <joint name="mid360_mount" type="fixed">
+    <parent link="gimbal_yaw"/><child link="front_mid360"/>
+    <origin xyz="0.04541 0.19059 0.28" rpy="-0.7853981633974483 0 0"/>
+  </joint>
+</robot>

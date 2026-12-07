@@ -44,6 +44,12 @@ def load_profile(filename):
     if not .05 < float(data.get('cloud_height', .506)) < 3.:
         raise ValueError('cloud_height must be between .05 and 3 metres')
     data['namespace'] = '/' + str(data.get('namespace', '/sensors/mid360')).strip('/')
+    mode = data.get('reference_mode','chassis')
+    if mode not in ('chassis','gimbal'):
+        raise ValueError('reference_mode must be chassis or gimbal')
+    if mode == 'gimbal' and (data.get('base_frame') != 'gimbal_navigation_base'
+                            or not data.get('self_filter_yaw_swept')):
+        raise ValueError('gimbal reference needs an explicit navigation frame and swept self filtering')
     data['profile_path'] = str(path)
     return data
 
