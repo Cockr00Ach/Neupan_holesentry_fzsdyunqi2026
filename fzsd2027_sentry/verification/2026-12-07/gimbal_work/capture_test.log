@@ -1,0 +1,33 @@
+Read-only subscriptions active; no control messages will be sent.
+{
+  "read_only": true,
+  "control_publishers": 0,
+  "duration_seconds": 3.010297507999894,
+  "requested_topics": [
+    "/sensors/mid360/livox/imu",
+    "/sensors/mid360/aft_mapped_to_init",
+    "/robot/odometry",
+    "/robot/sensors/status",
+    "/neupan_status",
+    "/robot/lidar/points",
+    "/red_standard_robot1/cmd_vel",
+    "/verification/joints",
+    "/verification/mcu",
+    "/serial_driver/robot"
+  ],
+  "received_counts": {
+    "/verification/mcu": 146,
+    "/verification/joints": 145
+  },
+  "missing_topics": [
+    "/sensors/mid360/livox/imu",
+    "/sensors/mid360/aft_mapped_to_init",
+    "/robot/odometry",
+    "/robot/sensors/status",
+    "/neupan_status",
+    "/robot/lidar/points",
+    "/red_standard_robot1/cmd_vel",
+    "/serial_driver/robot"
+  ],
+  "note": "Missing topics do not establish which MCU protocol is deployed; headerless feedback cannot be scan-time aligned from receipt time alone."
+}

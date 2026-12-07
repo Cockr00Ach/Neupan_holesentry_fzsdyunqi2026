@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- fzsd2025 source reference, not a new measured calibration or active profile.
+     A real gimbal_yaw_joint position MUST be supplied; zero is not assumed. -->
+<robot name="fzsd2025_gimbal_mount_reference">
+  <link name="base_footprint"/>
+  <link name="chassis"/>
+  <link name="gimbal_yaw"/>
+  <link name="front_mid360"/>
+  <joint name="base_to_chassis" type="fixed">
+    <parent link="base_footprint"/><child link="chassis"/>
+    <origin xyz="0 0 0.076" rpy="0 0 0"/>
+  </joint>
+  <joint name="gimbal_yaw_joint" type="continuous">
+    <parent link="chassis"/><child link="gimbal_yaw"/>
+    <origin xyz="0 0 0.1376" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="mid360_mount" type="fixed">
+    <parent link="gimbal_yaw"/><child link="front_mid360"/>
+    <origin xyz="0.04541 0.19059 0.28" rpy="-0.7853981633974483 0 0"/>
+  </joint>
+</robot>
