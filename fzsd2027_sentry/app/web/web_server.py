@@ -205,6 +205,8 @@ class WebBridge(Node):
                                history=HistoryPolicy.KEEP_LAST, depth=2)
         self.create_subscription(String, '/neupan_status', self.on_status, 10)
         self.create_subscription(PointCloud2, '/neupan_obstacles', self.on_cloud, cloud_qos)
+        self.create_subscription(PointCloud2, '/neupan_scene_cloud', self.on_scene, cloud_qos)
+        self.create_subscription(String, '/robot/sensors/status', self.on_sensor_status, 10)
         for topic, key in (('/neupan_plan', 'plan'),
                            ('/neupan_ref_state', 'ref'),
                            ('/neupan_initial_path', 'initial'),
@@ -300,6 +302,23 @@ class WebBridge(Node):
         self.blue_goals[ns] = [round(msg.pose.position.x, 3),
                                round(msg.pose.position.y, 3)]
         STORE.update(blue_goals=dict(self.blue_goals))
+
+    def on_sensor_status(self, msg: String):
+        try:
+            value = json.loads(msg.data)
+        except (ValueError, TypeError):
+            return
+        if isinstance(value, dict):
+            STORE.update(sensors=value, sensors_received_at=time.time())
+
+    def on_scene(self, msg: PointCloud2):
+        # The bridge has already used the scan timestamp to transform to map.
+        # Refuse any other frame instead of drawing sensor coordinates as world.
+        if msg.header.frame_id != STORE.snapshot().get('frame', 'map'):
+            return
+        arr = decode_xyz(msg)
+        pts = [] if arr is None else arr[::max(1, math.ceil(len(arr)/4000))].round(3).tolist()
+        STORE.update(scene=pts, scene_received_at=time.time(), scene_frame=msg.header.frame_id)
 
     def on_cloud(self, msg: PointCloud2):
         now = time.time()

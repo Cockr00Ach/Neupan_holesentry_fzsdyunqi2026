@@ -537,6 +537,8 @@ class NeuPANBridge(Node):
             self.create_subscription(Gimbal, f'/{self.robot_ns}/robot_base/gimbal_state',
                                      self.gimbal_state_callback, 10)
         self.mapping_observations_pub = None
+        self.scene_cloud_pub = self.create_publisher(PointCloud2, '/neupan_scene_cloud', 2)
+        self._scene_cloud_at = 0.
         if bool(self.get_parameter('publish_mapping_observations').value):
             self.mapping_observations_pub = self.create_publisher(
                 PointCloud2, '/neupan_mapping_observations', 10)
@@ -1891,6 +1893,25 @@ class NeuPANBridge(Node):
         c, s = math.cos(yaw), math.sin(yaw)
         px = c * points[0, :] - s * points[1, :] + x
         py = s * points[0, :] + c * points[1, :] + y
+
+        # Display the processed scene including floor/overhead returns, independently
+        # of the bounded collision input. Never feed this display cloud into control.
+        scene_pub = getattr(self, 'scene_cloud_pub', None)
+        now_scene = time.monotonic()
+        if scene_pub is not None and now_scene - getattr(self, '_scene_cloud_at', 0.) >= .2:
+            self._scene_cloud_at = now_scene
+            visible = ranges <= self.max_range
+            scene = np.column_stack([px[visible], py[visible], height[visible]])
+            scene = scene[::max(1, int(math.ceil(len(scene) / 4000)))]
+            display = PointCloud2()
+            display.header.frame_id, display.header.stamp = self.map_frame, msg.header.stamp
+            display.height, display.width = 1, len(scene)
+            display.fields = [PointField(name=name, offset=i*4, datatype=PointField.FLOAT32, count=1)
+                              for i, name in enumerate(('x', 'y', 'z'))]
+            display.point_step, display.row_step = 12, len(scene)*12
+            display.is_bigendian, display.is_dense = False, True
+            display.data = scene.astype('<f4', copy=False).tobytes()
+            scene_pub.publish(display)
 
         if self.mapping_observations_pub is not None:
             floor_tolerance = float(self.get_parameter('mapping_floor_tolerance').value)

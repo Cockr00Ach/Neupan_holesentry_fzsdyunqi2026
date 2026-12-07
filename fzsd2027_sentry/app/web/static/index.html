@@ -139,6 +139,17 @@
   .explore-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   #explore-reason { min-height: 2.8em; }
   body.mapping-mode #iso { height: 150px; }
+
+  .view-toolbar { display:flex; gap:6px; flex-wrap:wrap; padding:8px; border-bottom:1px solid var(--line); }
+  .viewports { position:absolute; inset:50px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:1px; }
+  .viewport { position:relative; min-width:0; min-height:0; overflow:hidden; }
+  .viewport-label { position:absolute; top:10px; left:12px; color:#b9c4d4; pointer-events:none; background:#101214bb; padding:5px 8px; border-radius:4px; }
+  .viewports[data-layout="2d"], .viewports[data-layout="3d"] { grid-template-columns:1fr; }
+  .viewports[data-layout="2d"] .viewport-3d, .viewports[data-layout="3d"] .viewport-2d { display:none; }
+  #iso, body.mapping-mode #iso { width:100%; height:100%; border:0; border-radius:0; touch-action:none; cursor:grab; }
+  body.panels-hidden aside { display:none; }
+  #view-diagnostics { white-space:pre-line; line-height:1.8; }
+  @media(max-width:900px) { aside { width:280px; flex-basis:280px; } .viewports[data-layout="split"] { grid-template-columns:1fr; grid-template-rows:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -169,8 +180,16 @@
 
 <main>
   <section class="map-wrap">
-    <canvas id="map"></canvas>
+    <div class="view-toolbar" aria-label="主画面视图">
+      <button id="view-2d">俯视地图</button><button id="view-3d">3D 点云</button><button id="view-split">双视图</button>
+      <button id="view-near">聚焦车周</button><button id="view-reset">重置3D</button><button id="view-panels">参数面板</button>
+    </div>
+    <div class="viewports" id="viewports" data-layout="split">
+      <div class="viewport viewport-2d"><canvas id="map" aria-label="俯视地图"></canvas><div class="viewport-label">俯视地图 · 点击设目标</div></div>
+      <div class="viewport viewport-3d"><canvas id="iso" aria-label="3D点云与路径"></canvas><div class="viewport-label" id="scene-label">3D 场景 · 拖动旋转 / 滚轮缩放 · XYZ 真实等比例</div></div>
+    </div>
     <div class="toast" id="toast"></div>
+    <div class="hint" id="motion-hud" style="bottom:auto;top:94px;max-width:90%;white-space:pre-line">等待导航状态</div>
     <div class="hint">滚轮缩放 · 拖拽平移 · 目标模式左键设点 · 绘制路线：左键加点/右键撤销/Enter 发送 · 双击回中</div>
   </section>
   <aside>
@@ -193,10 +212,7 @@
       <div class="params-note" id="explore-goal">探索目标：--</div>
       <div class="params-note" id="explore-reason">请先启动建图环境，再开始自主探索。手动设点或急停会暂停自动探索。</div>
     </div>
-    <div class="card">
-      <h3>3D 视图（高度方向）</h3>
-      <canvas id="iso"></canvas>
-    </div>
+    <div class="card"><h3>坐标与停车诊断</h3><div id="view-diagnostics">等待实时输入</div></div>
     <div class="card">
       <div class="map-picker navigation-only">
         <label class="map-field">选择地图<select id="map-select" aria-label="选择已保存地图" disabled>
@@ -312,6 +328,33 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { w: r.width, h: r.height };
   }
+  const camera3d = { azimuth: -.7, elevation: .7, scale: 55 };
+  function layoutView(mode) {
+    $('viewports').dataset.layout = mode;
+    document.querySelector('.map-wrap > .hint:last-child').textContent = mode==='3d' ? '拖动旋转 · 滚轮缩放 · 聚焦车周回中 · 设目标请切俯视地图' : '俯视图点击设目标 · 拖拽平移 · 3D视图拖动旋转 · 两个视图共享导航位置';
+    for (const name of ['2d','3d','split']) $('view-'+name).classList.toggle('active', name===mode);
+    requestAnimationFrame(() => { mapSize=resize(map,mctx); isoSize=resize(iso,ictx); draw(); });
+  }
+  for (const mode of ['2d','3d','split']) $('view-'+mode).onclick=()=>layoutView(mode);
+  $('view-panels').onclick=()=>{ document.body.classList.toggle('panels-hidden'); layoutView($('viewports').dataset.layout); };
+  $('view-near').onclick=()=>{
+    const pose=state.data?.status?.pose;
+    if(pose) { state.view.cx=pose[0]; state.view.cy=pose[1]; }
+    state.follow=true; $('btn-follow').classList.add('active');
+    state.view.scale=55; camera3d.scale=55; draw();
+  };
+  $('view-reset').onclick=()=>{ camera3d.azimuth=-.7; camera3d.elevation=.7; camera3d.scale=55; draw(); };
+  let orbit=null;
+  iso.addEventListener('pointerdown',e=>{ orbit=[e.clientX,e.clientY]; iso.setPointerCapture(e.pointerId); });
+  iso.addEventListener('pointermove',e=>{
+    if(!orbit)return;
+    camera3d.azimuth+=(e.clientX-orbit[0])*.008;
+    camera3d.elevation=Math.max(.05,Math.min(1.5,camera3d.elevation+(e.clientY-orbit[1])*.006));
+    orbit=[e.clientX,e.clientY]; draw();
+  });
+  iso.addEventListener('pointerup',()=>{orbit=null;});
+  iso.addEventListener('pointercancel',()=>{orbit=null;});
+  iso.addEventListener('wheel',e=>{e.preventDefault(); camera3d.scale=Math.max(5,Math.min(400,camera3d.scale*Math.exp(-e.deltaY*.0016)));draw();},{passive:false});
   let mapSize = resize(map, mctx);
   let isoSize = resize(iso, ictx);
   window.addEventListener('resize', () => {
@@ -319,6 +362,9 @@
     isoSize = resize(iso, ictx);
     draw();
   });
+
+  if(window.innerWidth<900)document.body.classList.add('panels-hidden');
+  layoutView(window.innerWidth<900?'3d':'split');
 
   function w2s(x, y) {
     return [mapSize.w / 2 + (x - state.view.cx) * state.view.scale,
@@ -655,13 +701,21 @@
     ictx.fillRect(0, 0, w, h);
     const d = state.data;
     if (!d) return;
-    const C30 = Math.cos(Math.PI / 6), S30 = Math.sin(Math.PI / 6);
+    const ca=Math.cos(camera3d.azimuth), sa=Math.sin(camera3d.azimuth);
+    const ce=Math.cos(camera3d.elevation), se=Math.sin(camera3d.elevation);
     // keep the 3D view roughly in sync with the 2D viewer: same centre, same span
     const span = Math.min(mapSize.w, mapSize.h) / state.view.scale;
-    const scale = Math.max(2.5, Math.min(w / (span * 1.9), h / (span * 1.25)));
+    const scale = camera3d.scale;
     const ox = w / 2, oy = h * 0.55;
-    const proj = (x, y, z) => [ox + (x - y) * C30 * scale,
-                               oy + ((x + y) * S30 - z * 1.35) * scale];
+    const proj = (x, y, z) => [ox+(ca*x-sa*y)*scale,
+                               oy+((sa*x+ca*y)*se-z*ce)*scale];
+    function line3(points,color,width=2) {
+      if(!points?.length)return;
+      ictx.strokeStyle=color;ictx.lineWidth=width;ictx.beginPath();
+      points.forEach((p,i)=>{const q=proj(p[0]-state.view.cx,p[1]-state.view.cy,p[2]||0);i?ictx.lineTo(...q):ictx.moveTo(...q);});ictx.stroke();
+    }
+    for(const [key,color] of [['initial',COLORS.initial],['astar',COLORS.astar],['ref',COLORS.ref],['plan',COLORS.plan]])
+      if(state.layers[key])line3(d[key],color);
 
     // ground grid
     ictx.strokeStyle = '#1b2430'; ictx.lineWidth = 1;
@@ -674,20 +728,23 @@
       ictx.beginPath(); ictx.moveTo(c[0], c[1]); ictx.lineTo(e[0], e[1]); ictx.stroke();
     }
 
-    // obstacle points coloured by height
-    if (state.layers.cloud && d.cloud) {
+    // Scene is processed map-frame data, before collision-height cropping.
+    const sceneFresh=d.scene_received_at && Date.now()/1000-d.scene_received_at<1.5;
+    const visibleCloud=sceneFresh ? d.scene : d.cloud;
+    $('scene-label').textContent=sceneFresh ? `3D 场景点云 ${d.scene.length} 点 · 高度着色 · 拖动旋转 / 滚轮缩放` : '3D 障碍点云 · 完整场景无新数据 · 拖动旋转 / 滚轮缩放';
+    if (state.layers.cloud && visibleCloud) {
       const buckets = [[], [], [], [], []];
-      for (const p of d.cloud) {
+      for (const p of visibleCloud) {
         const t = Math.max(0, Math.min(1, (p[2] || 0) / 1.2));
         buckets[Math.min(4, Math.floor(t * 5))].push(p);
       }
       for (let i = 0; i < buckets.length; i++) {
         if (!buckets[i].length) continue;
         const t = i / 4;
-        ictx.fillStyle = `hsla(${32 - 20 * t}, 85%, ${55 + 15 * t}%, .9)`;
+        ictx.fillStyle = `hsla(${220-220*t}, 85%, 65%, .9)`;
         for (const p of buckets[i]) {
           const q = proj(p[0] - state.view.cx, p[1] - state.view.cy, p[2] || 0);
-          ictx.fillRect(q[0], q[1], 1.6, 1.6);
+          ictx.fillRect(q[0], q[1], 2.5, 2.5);
         }
       }
     }
@@ -698,6 +755,11 @@
       const box = st.box || [0.6, 0.5, 0.5];
       const z0 = st.z_robot || box[2] / 2;
       const rx = x - state.view.cx, ry = y - state.view.cy;
+      const origin=[x,y,.02];
+      for(const [axis,color,end] of [['X','#ff5c6c',[x+.9*Math.cos(yaw),y+.9*Math.sin(yaw),.02]],['Y','#35d46a',[x-.9*Math.sin(yaw),y+.9*Math.cos(yaw),.02]],['Z','#4aa3ff',[x,y,.92]]]) {
+        line3([origin,end],color,3); const q=proj(end[0]-state.view.cx,end[1]-state.view.cy,end[2]);
+        ictx.fillStyle=color;ictx.font='12px monospace';ictx.fillText(axis,...q);
+      }
       const corners = [];
       for (const dz of [z0 - box[2] / 2, z0 + box[2] / 2]) {
         for (const [dx, dy] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
@@ -729,11 +791,16 @@
     }
     ictx.fillStyle = '#5b6b80';
     ictx.font = '10px ui-monospace, monospace';
-    ictx.fillText('高度 ×1.35 夸张显示', 8, h - 8);
+    ictx.fillText('XYZ 等比例 · 红X 绿Y 蓝Z = 当前导航参考轴（未独立测得云台/底盘）', 8, h - 8);
   }
 
   // ------------------------------------------------------------------ status
   function setChips(st) {
+    const sensor=state.data?.sensors || {};
+    const fresh=state.data?.sensors_received_at && Date.now()/1000-state.data.sensors_received_at<2;
+    const yawDeg=st.pose ? (st.pose[2]*180/Math.PI).toFixed(1)+'°' : '--';
+    $('view-diagnostics').textContent=`导航参考 yaw：${yawDeg}\n云台 / 底盘实测方向：未接入\n安装 RPY：${sensor.mount_rpy_degrees?.map(v=>v.toFixed(1)+'°').join(' / ')||'--'}\n传感器状态：${fresh?(sensor.ready?'就绪':'未就绪'):'无新状态'}\n输入年龄：odom ${sensor.input_age_seconds?.odometry??'--'}s / cloud ${sensor.input_age_seconds?.points??'--'}s\n停车原因：${st.motion_block_reason||sensor.motion_fault||st.event||st.mode||'--'}\n保护介入：局部 ${st.local_guard_interventions||0} / 全局 ${st.map_guard_count||0}\n规划耗时：${st.solve_ms??'--'}ms\n当前障碍点：${st.points??0}`;
+    $('motion-hud').textContent=`导航参考 yaw ${yawDeg} · ${st.mode||'--'}\n${st.motion_block_reason||st.event||'等待目标'}\n云台 / 底盘独立姿态：未接入`;
     const mode = st.mode || '--';
     const el = $('chip-mode');
     el.className = 'chip mode-' + mode.replace(/\s+/g, '-');
@@ -1027,7 +1094,7 @@
     } catch (err) { toast('网络错误', true); }
   }
 
-  $('btn-goal').onclick = () => {
+  $('btn-goal').onclick = () => { layoutView('2d');
     state.goalMode = !state.goalMode;
     $('btn-goal').classList.toggle('active', state.goalMode);
     if (state.goalMode) {
@@ -1037,7 +1104,7 @@
     map.style.cursor = (state.goalMode || state.routeMode) ? 'crosshair' : 'grab';
     toast(state.goalMode ? '目标模式：点击地图设点' : '目标模式已关闭');
   };
-  $('btn-route').onclick = () => {
+  $('btn-route').onclick = () => { layoutView('2d');
     state.routeMode = !state.routeMode;
     $('btn-route').classList.toggle('active', state.routeMode);
     if (state.routeMode) {

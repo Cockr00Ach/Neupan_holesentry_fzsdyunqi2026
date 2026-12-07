@@ -1,0 +1,25 @@
+{
+  "source": "verification/field_return_20261207/tj_external/velocity_drop/samples.json",
+  "physical_test_performed_here": false,
+  "status_samples": 85,
+  "modes": {
+    "driving": 55,
+    "blocked": 30
+  },
+  "guard_interventions_start": 215,
+  "guard_interventions_end": 335,
+  "solve_ms_range": [
+    28.07,
+    162.49
+  ],
+  "yaw_unwrapped_span_deg": 1398.5072383132244,
+  "over_0_35_seconds": {
+    "odom": 3,
+    "points": 3,
+    "lio": 2
+  },
+  "limits": [
+    "Recorded interval predates final 200Hz config; does not prove 200Hz causes stops.",
+    "No synchronized MCU/gimbal orientation samples are present to prove heading mismatch quantitatively."
+  ]
+}
