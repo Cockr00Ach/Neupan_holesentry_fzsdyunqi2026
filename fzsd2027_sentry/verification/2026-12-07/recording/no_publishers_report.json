@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "bag_closed": true,
+  "empty_capture_not_reported_complete": true,
+  "missing_essential_topics": [
+    "/robot/sensors/status",
+    "/neupan_status",
+    "/sensors/mid360/livox/lidar",
+    "/sensors/mid360/livox/imu",
+    "/sensors/mid360/aft_mapped_to_init",
+    "/robot/odometry",
+    "/robot/lidar/points",
+    "/red_standard_robot1/cmd_vel"
+  ]
+}

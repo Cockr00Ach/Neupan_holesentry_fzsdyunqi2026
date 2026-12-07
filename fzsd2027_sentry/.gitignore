@@ -7,6 +7,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 app/.cache/
+recordings/
 
 # Local generated metadata and filesystem caches
 /.native_build.json

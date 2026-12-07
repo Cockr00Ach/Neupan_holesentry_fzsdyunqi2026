@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "synthetic_inputs": true,
+  "physical_hardware_tested": false,
+  "ctrl_c_flush_passed": true,
+  "latched_tf_captured": true,
+  "late_topic_captured": true,
+  "raw_custommsg_and_cloud_deserialized": true,
+  "no_recorder_control_publishers": true,
+  "recorded_message_counts": {
+    "/recording_fixture/late": 822,
+    "/neupan_status": 1353,
+    "/red_standard_robot1/cmd_vel": 1353,
+    "/rosout": 8,
+    "/robot/lidar/points": 1353,
+    "/robot/odometry": 1353,
+    "/sensors/mid360/livox/imu": 1354,
+    "/robot/sensors/status": 1354,
+    "/sensors/mid360/aft_mapped_to_init": 1354,
+    "/sensors/mid360/livox/lidar": 1354,
+    "/tf_static": 1,
+    "/sensors/mid360/livox/lidar/pointcloud": 1354
+  },
+  "recording_directory": "/home/baymaxwish/fzsd2027_sentry/recordings/recorder_test_1796650126567828249",
+  "snapshot_present": true,
+  "overwrite_refused": true
+}

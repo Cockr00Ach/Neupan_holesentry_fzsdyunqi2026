@@ -21,3 +21,5 @@ cd fzsd2027_sentry
 实车返回包（雷达 .3、200Hz 及平移取反等）已整合，见 [2026-12-07 整合说明](fzsd2027_sentry/docs/FIELD_INTEGRATION_20261207.md)。
 
 当前默认使用云台前向的地面中心导航参考，恢复侧置 MID360 的完整安装链、全转角自身过滤和陀螺/LIO 一致性门禁；tj_vision 保持不改。实现、实际 Gazebo 分离转动/绕障及合成原生 LIO 验证见 [云台导航修正](fzsd2027_sentry/docs/GIMBAL_NAVIGATION_20261207.md)。实车方向与长期漂移仍需现场验收。
+
+实车表现记录：`cd fzsd2027_sentry; ./record_robot.sh`，完整录包、事件标记与反馈方法见 [录制说明](fzsd2027_sentry/docs/RECORD_ROBOT.md)。只读订阅，不启动或控制车辆。

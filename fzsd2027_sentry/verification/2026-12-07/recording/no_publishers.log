@@ -1,0 +1,12 @@
+只读录制已启动；不启动雷达/视觉/导航，不发布任何控制。
+保存到：/home/baymaxwish/fzsd2027_sentry/recordings/no_publishers_1796650160
+Ctrl+C 停止并整理；可输入“歪斜 / 卡住”等文字后回车，标记故障时刻。
+标记：recording started: synthetic no publishers
+录制 0s | 剩余 7.6 GiB | 雷达 0 | 导航 odom 0 | 速度 0
+标记：recording stopped
+
+录制已结束：/home/baymaxwish/fzsd2027_sentry/recordings/no_publishers_1796650160
+完整点云在 bag/，配置在 snapshot/，事件在 events.jsonl。
+本次未录到的关键话题：/robot/sensors/status, /neupan_status, /sensors/mid360/livox/lidar, /sensors/mid360/livox/imu, /sensors/mid360/aft_mapped_to_init, /robot/odometry, /robot/lidar/points, /red_standard_robot1/cmd_vel
+反馈时请发整个目录，可在实测结束后打包：
+tar -czf /home/baymaxwish/fzsd2027_sentry/recordings/no_publishers_1796650160.tar.gz -C /home/baymaxwish/fzsd2027_sentry/recordings no_publishers_1796650160

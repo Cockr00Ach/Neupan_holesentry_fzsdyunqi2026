@@ -1,0 +1,9 @@
+{
+  ".gitignore": "1ffa5b47b4f3ba12f4c3296f0f77b631af22c98dd0985f16960caae55b02ef82",
+  "README.md": "840a3a9fb24e43dd881b2903c1543f2d40fc4ba610bfc31714d28fffbb31e20d",
+  "export.sh": "916b02822f0635e337e8b66a31d777f27b09dd668e8e1ae42b5491ab5939f6af",
+  "record_robot.sh": "6b25a715c2f3a2f275ca07992691534e99a9f0e8d3476fad307d990353cad061",
+  "runtime/record_robot.py": "7d9054d0da68d82bdcdcf691dd9efde4d747cfffd4133ce4e2f7c38d8d10afb7",
+  "runtime/verify_record_robot.py": "e9547dc32feca4581946f7e4d4008c3985d468be87641de2a4653648696638dd",
+  "docs/RECORD_ROBOT.md": "f9ff949cee985dbe61114edb497bbd71799eeca35d3b1808960565b258d0e12c"
+}

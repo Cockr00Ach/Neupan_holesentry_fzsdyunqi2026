@@ -93,3 +93,7 @@ python3 -m pip install --user -r requirements.txt
 对外通信只发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`（默认200Hz），接收方无需安装内部自定义消息包。配置在 `config/robot_io.yaml`，正式入口 `app/communication/twist_output.py`；本项目不接管串口。
 
 对接本机 `/home/rm/Desktop/tj/tj_vision` 使用 `./run_tj_nav.sh`（参数同 `run_robot.sh`）；实际订阅源码验证用 `./verify_tj_communication.sh`。两者均不修改 tj_vision，双端启动步骤见 [tj_vision 通信](docs/TJ_VISION_COMMUNICATION.md)。
+
+## 实车表现录包
+
+另开终端 `export ROS_DOMAIN_ID=0; ./record_robot.sh`，先录再按原流程启动导航也可以。完整雷达/IMU、LIO、点云、路径、速度和配置快照保存到 `recordings/`；异常时输入文字回车打标，Ctrl+C 结束并整理，录包退出不会停车。把整个本次目录打包发回。固定时长示例 `./record_robot.sh --seconds 180`，详见 [录包说明](docs/RECORD_ROBOT.md)。

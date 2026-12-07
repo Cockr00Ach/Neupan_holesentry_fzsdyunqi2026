@@ -6,6 +6,7 @@ cd "$SENTRY_ROOT/.."
 tar -czf "$SENTRY_NAME.tar.gz" \
     --exclude="$SENTRY_NAME/build" --exclude="$SENTRY_NAME/install" \
     --exclude="$SENTRY_NAME/log" --exclude="$SENTRY_NAME/run" \
+    --exclude="$SENTRY_NAME/recordings" \
     --exclude="$SENTRY_NAME/src/tj_vision.tar.xz" \
     --exclude="$SENTRY_NAME/.venv" --exclude="$SENTRY_NAME/.native_build.json" \
     --exclude="$SENTRY_NAME/app/.cache" --exclude='*/__pycache__' \
