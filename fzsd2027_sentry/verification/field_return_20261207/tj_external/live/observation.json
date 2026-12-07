@@ -1,0 +1,153 @@
+{
+  "started_local": "2026-12-06T20:54:41.222997",
+  "finished_local": "2026-12-06T20:54:56.269463",
+  "readonly": true,
+  "injected_commands": false,
+  "vision_log": "/home/rm/Desktop/tj/tj_vision/logs/2026-12-06_20-50-07.log",
+  "publishers": [],
+  "subscribers": [
+    {
+      "node": "nav_subscriber",
+      "namespace": "/",
+      "type": "geometry_msgs/msg/Twist",
+      "qos": {
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE",
+        "depth": 0
+      }
+    },
+    {
+      "node": "tj_navigation_readonly_observer",
+      "namespace": "/",
+      "type": "geometry_msgs/msg/Twist",
+      "qos": {
+        "reliability": "BEST_EFFORT",
+        "durability": "VOLATILE",
+        "depth": 0
+      }
+    }
+  ],
+  "nodes": [
+    [
+      "livox_ros_driver2",
+      "/sensors/mid360"
+    ],
+    [
+      "_ros2cli_daemon_0_be4476a8d5404e2da48c91c72d06b8e3",
+      "/"
+    ],
+    [
+      "auto_aim_target_pos_publisher",
+      "/"
+    ],
+    [
+      "nav_subscriber",
+      "/"
+    ],
+    [
+      "neupan_web",
+      "/"
+    ],
+    [
+      "tj_navigation_readonly_observer",
+      "/"
+    ],
+    [
+      "joy_node",
+      "/red_standard_robot1"
+    ],
+    [
+      "_ros2cli_daemon_0_6f6b629a956c497fb9a851c872a07791",
+      "/"
+    ]
+  ],
+  "topics": {
+    "twist": {
+      "count": 755,
+      "rate_hz": 50.624456103667605,
+      "last": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nonzero_frames": 0,
+      "ranges": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "internal": {
+      "count": 296,
+      "rate_hz": 20.053660122144628,
+      "last": [
+        0.0,
+        0.0,
+        0.0,
+        1
+      ],
+      "nonzero_frames": 0,
+      "ranges": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "odometry": {
+      "count": 0,
+      "rate_hz": 0
+    },
+    "points": {
+      "count": 0,
+      "rate_hz": 0
+    }
+  },
+  "fresh_vision_receive_logs": [
+    "[2026-12-06 20:54:41.306] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:42.308] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:43.308] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:44.310] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:45.311] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:46.312] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:47.314] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:48.316] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:49.317] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:50.318] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:51.318] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:52.319] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:53.321] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:54.321] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 20:54:55.323] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0"
+  ],
+  "vision_log_bytes_added": 132252,
+  "interpretation": {
+    "continuous_twist_observed": true,
+    "vision_reports_received_command": true,
+    "nonzero_live_command_verified": false,
+    "per_frame_vision_freshness_proven": false,
+    "reason": "All observed commands were zero. Subscribe2Nav retains its received flag and cached message indefinitely; repeated nav_received=true alone does not timestamp new callbacks.",
+    "missing_navigation_inputs": [
+      "/robot/odometry",
+      "/robot/lidar/points"
+    ],
+    "target_modified_by_this_task": false
+  }
+}

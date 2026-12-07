@@ -5,7 +5,10 @@ filter box. This catches a broad crop deleting external obstacles in air above
 or beside the body. It does not claim unknown real mounting offsets are known.
 """
 from itertools import product
+from pathlib import Path
 import numpy as np
+import pytest
+import yaml
 from scipy.spatial.transform import Rotation
 
 from lidar_geometry import body_self_mask, mounting_transform, resolve_body_filter
@@ -13,6 +16,27 @@ from fzsd_sentry_hardware.geometry import remove_self_returns
 
 def default_boxes():
     return resolve_body_filter()[0]
+
+
+def test_field_margin_and_simulation_override_remain_distinct():
+    directory = Path(__file__).resolve().parents[1] / 'config'
+    real = yaml.safe_load((directory / 'mid360.yaml').read_text())
+    simulation = yaml.safe_load((directory / 'sim_lidar.yaml').read_text())
+    real_boxes, real_margin = resolve_body_filter(real, directory)
+    sim_boxes, sim_margin = resolve_body_filter(simulation, directory)
+    assert real_boxes == sim_boxes
+    assert real_margin == .20
+    assert sim_margin == .02
+
+
+def test_field_margin_accepts_boundary_and_rejects_excess():
+    boxes = [0., 0., 0., 1., 1., 1.]
+    point = np.asarray([[-.15, .5, .5]])
+    assert body_self_mask(point, boxes, .20).item()
+    assert not body_self_mask(point, boxes, .02).item()
+    for invalid in (.201, float('nan'), -.01):
+        with pytest.raises(ValueError):
+            body_self_mask(point, boxes, invalid)
 
 
 def box_corners(center, size):

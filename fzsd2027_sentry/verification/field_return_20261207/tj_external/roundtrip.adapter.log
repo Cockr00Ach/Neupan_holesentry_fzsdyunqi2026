@@ -1,0 +1,7 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-06 20:37:20.424 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 20:37:20.424 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[WARN] [1796560641.851225033] [neupan_twist_output]: Rejected command; published zero: unsupported_type
+{"serial_opened": false, "input_topic": "/neupan_comm_test/chassis_cmd", "output_topic": "/neupan_comm_test/cmd_vel", "message_type": "geometry_msgs/msg/Twist", "publish_rate_hz": 50.0, "qos": "reliable/volatile/keep_last:1", "accepted": 40, "rejected": 12, "last_reason": "shutdown", "sensor_topics": {"odometry": null, "points": null}, "sensor_reason": "disabled", "seconds": 9.722857670999929}

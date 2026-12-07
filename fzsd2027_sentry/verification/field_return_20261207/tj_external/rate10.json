@@ -1,0 +1,8 @@
+{
+  "configured_hz": 10.0,
+  "measured_hz": 10.00524456160086,
+  "steady_samples": 33,
+  "passed": true,
+  "isolated_ros_domain": 48,
+  "physical_hardware_started": false
+}

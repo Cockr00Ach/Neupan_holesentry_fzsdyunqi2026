@@ -14,6 +14,8 @@ cd fzsd2027_sentry
 
 大型 PCD/BIN 地图已使用 Git LFS，克隆后需拉取 LFS 数据；[完整获取步骤](fzsd2027_sentry/docs/GIT_CHECKOUT.md)。历史说明见原 [README](README)。
 
-正式通信仅发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`，默认50Hz，由外部程序订阅；不启动串口。配置见 [robot_io.yaml](fzsd2027_sentry/config/robot_io.yaml)，接口说明见 [通信说明](fzsd2027_sentry/app/communication/README.md)。传感器和现场修正见 [MID360](fzsd2027_sentry/docs/MID360.md) 与 [2026-12-04 修正](fzsd2027_sentry/docs/FIELD_FIXES_20261204.md)。
+正式通信仅发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`，默认200Hz，由外部程序订阅；不启动串口。配置见 [robot_io.yaml](fzsd2027_sentry/config/robot_io.yaml)，接口说明见 [通信说明](fzsd2027_sentry/app/communication/README.md)。传感器和现场修正见 [MID360](fzsd2027_sentry/docs/MID360.md) 与 [2026-12-04 修正](fzsd2027_sentry/docs/FIELD_FIXES_20261204.md)。
 
 最新共享车身过滤、低障碍处理、倾斜雷达专项场景及两段实际导航记录见 [2026-12-05 复测](fzsd2027_sentry/docs/PERCEPTION_NAV_20261205.md)。4cm 台面通行判定和实车定位漂移仍未验收。
+
+实车返回包（雷达 .3、200Hz 及平移取反等）已整合，见 [2026-12-07 整合说明](fzsd2027_sentry/docs/FIELD_INTEGRATION_20261207.md)。

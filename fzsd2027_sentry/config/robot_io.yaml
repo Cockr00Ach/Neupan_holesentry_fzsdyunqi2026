@@ -1,7 +1,10 @@
 # tj_vision io/ros2/subscribe2nav.cpp: geometry_msgs/Twist, SensorDataQoS.
 command_topic: /red_standard_robot1/cmd_vel
 command_type: geometry_msgs/msg/Twist
-command_rate_hz: 50.0
+command_rate_hz: 200.0
+# fzsd2025 fake_vel_transform: controller +x=back, +y=right.
+# The planner already rotates world velocity into the body frame; invert once here.
+command_linear_sign: -1
 command_timeout: 0.25
 sensor_timeout: 0.35
 mapping_size:

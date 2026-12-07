@@ -1,0 +1,50 @@
+{
+  "readonly": true,
+  "vision_log": "/home/rm/Desktop/tj/tj_vision/logs/2026-12-06_21-38-22.log",
+  "nonzero_nav_logs": [
+    "[2026-12-06 21:39:01.477] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.002 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:05.484] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.005 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:06.486] [info] [ROS->Serial] nav_received=true vx=-0.399 vy=-0.000 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:07.487] [info] [ROS->Serial] nav_received=true vx=-0.133 vy=-0.000 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:08.487] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.003 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:13.492] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.007 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:14.492] [info] [ROS->Serial] nav_received=true vx=-0.243 vy=-0.000 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:15.493] [info] [ROS->Serial] nav_received=true vx=-0.033 vy=0.005 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:17.495] [info] [ROS->Serial] nav_received=true vx=-0.096 vy=-0.004 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:18.496] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.002 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:20.498] [info] [ROS->Serial] nav_received=true vx=-0.159 vy=-0.008 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:26.504] [info] [ROS->Serial] nav_received=true vx=-0.083 vy=0.002 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:33.510] [info] [ROS->Serial] nav_received=true vx=-0.065 vy=-0.002 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:34.510] [info] [ROS->Serial] nav_received=true vx=-0.036 vy=0.006 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:35.510] [info] [ROS->Serial] nav_received=true vx=-0.152 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:36.511] [info] [ROS->Serial] nav_received=true vx=-0.000 vy=0.008 wz=0.000 tracking=0",
+    "[2026-12-06 21:39:38.514] [info] [ROS->Serial] nav_received=true vx=-0.016 vy=-0.001 wz=0.000 tracking=0"
+  ],
+  "serial_write_warnings": [],
+  "serial_initialization": [
+    "[2026-12-06 21:38:22.076] [info] [Serial] port=/dev/ttyACM0, baudrate=115200, read_timeout_ms=20, rx_size=62, rx_head_size=2, tx_size=35"
+  ],
+  "planner_latest": [
+    "[INFO] [1796564359.895585466] [neupan_bridge]: pose=(0.01, 0.05, -1.65) min_dist=0.577 points=491 lidar_h=0.51 v=(-0.02, -0.00)",
+    "[INFO] [1796564361.912769445] [neupan_bridge]: pose=(0.04, 0.20, -1.61) min_dist=-0.006 points=879 lidar_h=0.51 v=(-0.00, 0.00)",
+    "[INFO] [1796564363.917984328] [neupan_bridge]: pose=(0.00, 0.11, -1.60) min_dist=-0.002 points=334 lidar_h=0.51 v=(0.00, -0.00)",
+    "[WARN] [1796564365.812292113] [neupan_bridge]: stalled at almost zero command (0.00 m/s) with 0.89 m to the goal; re-anchoring",
+    "[INFO] [1796564365.821889828] [neupan_bridge]: reverse escape: backing out 1.20 m at 0.40 m/s",
+    "[INFO] [1796564368.842500175] [neupan_bridge]: no A* path (after reverse); using a straight reference path",
+    "[INFO] [1796564369.049698853] [neupan_bridge]: pose=(0.00, 0.11, -1.60) min_dist=0.565 points=648 lidar_h=0.51 v=(-0.00, 0.00)",
+    "[WARN] [1796564371.112539059] [neupan_bridge]: stalled at almost zero command (0.00 m/s) with 0.87 m to the goal; re-anchoring",
+    "[INFO] [1796564371.132769628] [neupan_bridge]: lateral escape: 2.00 m towards +105 deg",
+    "[WARN] [1796564371.151049027] [neupan_bridge]: no A* path found (path blocked); keeping the current reference path",
+    "[INFO] [1796564371.200177583] [neupan_bridge]: pose=(0.00, 0.12, -1.60) min_dist=0.571 points=782 lidar_h=0.51 v=(-0.00, 0.00)",
+    "[INFO] [1796564371.204367532] [neupan_bridge]: no A* path (rolling window); using a straight reference path",
+    "[INFO] [1796564373.295708183] [neupan_bridge]: pose=(0.00, 0.11, -1.60) min_dist=-0.006 points=493 lidar_h=0.51 v=(-0.17, -0.01)",
+    "[WARN] [1796564373.605448455] [neupan_bridge]: stalled at almost zero command (0.12 m/s) with 0.89 m to the goal; re-anchoring",
+    "[INFO] [1796564373.610995158] [neupan_bridge]: reverse escape: backing out 1.20 m at 0.40 m/s",
+    "[INFO] [1796564376.646117809] [neupan_bridge]: no A* path (after reverse); using a straight reference path",
+    "[INFO] [1796564376.823104278] [neupan_bridge]: pose=(-0.00, 0.11, -1.60) min_dist=-0.007 points=803 lidar_h=0.51 v=(-0.02, -0.00)",
+    "[INFO] [1796564378.912799781] [neupan_bridge]: pose=(0.00, 0.11, -1.60) min_dist=0.700 points=296 lidar_h=0.51 v=(0.00, -0.00)",
+    "[WARN] [1796564379.079699195] [neupan_bridge]: stalled at almost zero command (0.06 m/s) with 0.88 m to the goal; re-anchoring",
+    "[WARN] [1796564379.080127579] [neupan_bridge]: cannot get around the obstacle; stopping (send a new goal to retry)"
+  ],
+  "controller_execution_verified": false
+}

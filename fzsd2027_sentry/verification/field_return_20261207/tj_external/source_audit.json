@@ -1,0 +1,24 @@
+{
+  "target": "/home/rm/Desktop/tj/tj_vision",
+  "target_file_count": 1874,
+  "target_file_metadata_unchanged": false,
+  "changed_files": [
+    "debug/aim_test2026-12-06_20-35-23-896.csv",
+    "logs/2026-12-06_20-35-23.log"
+  ],
+  "source_sha256": {
+    "io/ros2/subscribe2nav.cpp": "81d909a1136a2009118f1e32c31f317cffbbec606cc4efacf71046602915697b",
+    "io/ros2/subscribe2nav.hpp": "ff9f0988262f7d44a8da24aa7cafe4764f247c0599db76a852dc2af3ee4c59e4",
+    "io/ros2/ros2.cpp": "cd87bc1d64b29b361423327df143786f97db38ad3dcede35043ae6c4a3fd2548",
+    "src/aaa_yq.cpp": "202082d509139130923052505c0b176f939541afb8902b867e8dcc98ad0f1d24",
+    "src/aaa_fzsd.cpp": "0bc811d256f3e35190de76645f297707de8e887c33c1df776ab7931c14186fb3"
+  },
+  "compiled_subscriber": "/home/rm/Neupan_holesentry_fzsdyunqi2026-main/fzsd2027_sentry/run/tj_external_build/tj_subscribe_readonly",
+  "compiled_subscriber_sha256": "cefc99e1b02eb768e7a9b49a76bd675c7dbe8d50d3e5b9cdc1b8fcbd7ac2669d",
+  "roundtrip_passed": true,
+  "twist_contract_passed": true,
+  "physical_hardware_tested": false,
+  "source_and_config_metadata_unchanged": true,
+  "target_writes_by_this_task": false,
+  "note": "This task did not launch tj_vision or write its files. Two runtime log files changed during observation; source/configuration metadata remained unchanged."
+}

@@ -1,0 +1,58 @@
+{
+  "reference_workspace_readonly": "/home/rm/fzsd2025",
+  "tj_vision_modified": false,
+  "fzsd2025_modified": false,
+  "checks": [
+    {
+      "file": "launch/rm_sentry_reality_launch.py",
+      "installed_matches_source": true,
+      "source_sha256": "24842728487e270374c1f2a34da958b218389442fa4dbe9511b8f360e536d48a"
+    },
+    {
+      "file": "launch/navigation_launch.py",
+      "installed_matches_source": true,
+      "source_sha256": "240d38b8e6f95a978552209484a8f489e410b80bd39b106cea578033228f9e65"
+    },
+    {
+      "file": "launch/joy_teleop_launch.py",
+      "installed_matches_source": true,
+      "source_sha256": "2983afbe670e710949a102368ca09b4df7edad6c262c62848e5d448a50c9d4fe"
+    },
+    {
+      "file": "config/reality/nav2_params.yaml",
+      "installed_matches_source": true,
+      "source_sha256": "1fad297b60194204fbb13351e64e7b4da334f4a97f715c1f2f630e33644dd0f1"
+    }
+  ],
+  "sources": {
+    "/home/rm/fzsd2025/nav.sh": "7da579b2ce05e679fd3096bb340d9b535bcf7ab6611e68093bf6b148f6d88cc6",
+    "/home/rm/fzsd2025/slam.sh": "4eeb68b6c32bb6435af2e08609bcf5f8b46ce1d60b21c805e1142a4317dba34c",
+    "/home/rm/fzsd2025/src/fzsd2025_sentry_nav/fake_vel_transform/src/fake_vel_transform.cpp": "8e0d0c84370e058fa63f906682f92c36e40b5f0b42e2313b1aed505bc1a0932f",
+    "/home/rm/fzsd2025/src/fzsd2025_sentry_nav/pb2025_nav_bringup/launch/rm_sentry_reality_launch.py": "24842728487e270374c1f2a34da958b218389442fa4dbe9511b8f360e536d48a",
+    "/home/rm/fzsd2025/src/fzsd_vision_serial_driver/src/fzsd_vision_serial_driver.cpp": "9c35adf3ba495e7b7dd8629a4299a6c933406f2af5ef810077fac00d273f894f",
+    "/home/rm/Desktop/tj/tj_vision/io/ros2/subscribe2nav.cpp": "81d909a1136a2009118f1e32c31f317cffbbec606cc4efacf71046602915697b"
+  },
+  "conclusions": {
+    "same_topic": "/red_standard_robot1/cmd_vel",
+    "same_type": "geometry_msgs/msg/Twist",
+    "old_linear_transform": "vx_out=-(vx*cos(yaw)+vy*sin(yaw)); vy_out=-(-vx*sin(yaw)+vy*cos(yaw))",
+    "old_angular_transform": "wz_out=wz+spin_speed (configured initial spin 0)",
+    "current_linear_transform": "planner world-to-body rotation followed by unchanged Twist forwarding",
+    "old_nav_launch_starts_legacy_serial_driver": false,
+    "old_launch_sends_tracking_enable": false,
+    "legacy_serial_driver_is_a_different_protocol": true,
+    "exact_old_visual_executable_unknown": false,
+    "sign_difference_does_not_explain_complete_no_motion": true
+  },
+  "user_confirmed_same_visual_entry": "./build/aaa_yq",
+  "correction": {
+    "workspace_only": true,
+    "command_linear_sign": -1,
+    "world_to_body_rotation_unchanged": true,
+    "angular_sign_unchanged": true,
+    "real_vehicle_restarted": false,
+    "real_motion_verified": false,
+    "isolated_test_passed": true
+  },
+  "reference_source_hashes_unchanged": true
+}

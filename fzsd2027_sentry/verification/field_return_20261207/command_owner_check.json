@@ -1,0 +1,7 @@
+{
+  "subscriber_only": [],
+  "existing_publisher": [
+    "/owner_check_fixture"
+  ],
+  "publisher_removed": []
+}

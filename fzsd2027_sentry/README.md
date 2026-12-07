@@ -1,5 +1,7 @@
 # fzsd2027_sentry
 
+最新实车返回代码已整合：见 [2026-12-07 整合说明](docs/FIELD_INTEGRATION_20261207.md)。当前实车默认雷达 .3、主机 .50，Twist 为 200Hz 且平移取反；仿真过滤余量与现场参数分开。
+
 NeuPAN 哨兵导航与自主建图的独立交付目录。核心算法、权重、网页、地图、ROS 消息和修改过的仿真源码均在本目录，运行不依赖原工作区。
 
 ## 先在本机运行
@@ -26,6 +28,20 @@ python3 -m pip install --user -r requirements.txt  # 新电脑缺 Python 依赖�
 
 ## 搬到实车
 
+xky实车内容：
+先开tj_vision：
+
+cd /home/rm/Desktop/tj/tj_vision
+source ./setup.bash
+export ROS_DOMAIN_ID=0
+./build/aaa_yq
+
+再进入这个fzsd2027跑
+./stop_robot.sh
+export ROS_DOMAIN_ID=0
+./run_tj_nav.sh --with-mid360 --mapping
+
+
 在目标电脑重新构建，不能直接复用另一架构的 `build/` 和 `install/`：
 
 ```bash
@@ -46,7 +62,7 @@ python3 -m pip install --user -r requirements.txt
 ./stop_robot.sh
 ```
 
-默认实车输入为 `/robot/odometry`（`nav_msgs/Odometry`）和 `/robot/lidar/points`（`sensor_msgs/PointCloud2`），输出为 `/red_standard_robot1/cmd_vel`（`geometry_msgs/Twist`）。**必须按现有定位、雷达和通信节点修改这些话题及坐标约定**，详见 [实车接入说明](docs/REAL_ROBOT.md)。实车入口不启动 Gazebo、串口或旧 Nav2；加 `--with-mid360` 启动随包雷达和里程计。MID360 为 192.168.1.148、主机 .50，roll −45°；详见 [传感器接入](docs/MID360.md) 和 [tj_vision 通信](docs/TJ_VISION_COMMUNICATION.md)。已有地图需 initialpose 对齐，实测安装平移仍待确认。
+默认实车输入为 `/robot/odometry`（`nav_msgs/Odometry`）和 `/robot/lidar/points`（`sensor_msgs/PointCloud2`），输出为 `/red_standard_robot1/cmd_vel`（`geometry_msgs/Twist`）。**必须按现有定位、雷达和通信节点修改这些话题及坐标约定**，详见 [实车接入说明](docs/REAL_ROBOT.md)。实车入口不启动 Gazebo、串口或旧 Nav2；加 `--with-mid360` 启动随包雷达和里程计。MID360 为 192.168.1.3、主机 .50，roll −45°；详见 [传感器接入](docs/MID360.md) 和 [tj_vision 通信](docs/TJ_VISION_COMMUNICATION.md)。已有地图需 initialpose 对齐，实测安装平移仍待确认。
 
 实车配置固定使用底盘速度模式，关闭仿真时钟、启动路线和重复 TF；初始速度上限 0.6 m/s，内部 MPC 限速与其匹配。仿真保留原有导航/探索速度配置。
 
@@ -72,4 +88,6 @@ python3 -m pip install --user -r requirements.txt
 
 后续共享车身过滤、低障碍识别及实际 Gazebo 导航记录：见 [2026-12-05 复测与复现命令](docs/PERCEPTION_NAV_20261205.md)。4cm 台面的通行判定、实车 LIO 漂移和安装 y 实测值仍未验收。
 
-对外通信只发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`（默认50Hz），接收方无需安装内部自定义消息包。配置在 `config/robot_io.yaml`，正式入口 `app/communication/twist_output.py`；本项目不接管串口。
+对外通信只发布标准 `geometry_msgs/msg/Twist` 到 `/red_standard_robot1/cmd_vel`（默认200Hz），接收方无需安装内部自定义消息包。配置在 `config/robot_io.yaml`，正式入口 `app/communication/twist_output.py`；本项目不接管串口。
+
+对接本机 `/home/rm/Desktop/tj/tj_vision` 使用 `./run_tj_nav.sh`（参数同 `run_robot.sh`）；实际订阅源码验证用 `./verify_tj_communication.sh`。两者均不修改 tj_vision，双端启动步骤见 [tj_vision 通信](docs/TJ_VISION_COMMUNICATION.md)。

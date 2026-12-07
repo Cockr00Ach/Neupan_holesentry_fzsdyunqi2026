@@ -13,6 +13,7 @@ import yaml
 from processes import living,record,stop
 from sensor_config import load_profile, require_host_address
 from run_mid360 import launch_arguments
+from command_owners import command_publishers
 
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'app'
@@ -64,6 +65,9 @@ def main():
     if io.get('command_type','geometry_msgs/msg/Twist')!='geometry_msgs/msg/Twist':
         parser.error('the external velocity interface requires geometry_msgs/msg/Twist')
     command_rate=float(io.get('command_rate_hz',50.))
+    linear_sign=io.get('command_linear_sign',1)
+    if type(linear_sign) is not int or linear_sign not in (-1,1):
+        parser.error('command_linear_sign must be -1 or 1')
     if not 1. <= command_rate <= 200.:
         parser.error('command_rate_hz must be finite and between 1 and 200')
     if params.get('chassis_mode','velocity')!='velocity':
@@ -82,11 +86,15 @@ def main():
         except (OSError,ValueError,KeyError) as error:parser.error(str(error))
         if abs(float(params.get('lidar_height',0.))-float(sensor_profile.get('cloud_height',.506)))>1e-6:
             parser.error('robot lidar_height must match the sensor profile cloud_height')
-    subprocess.run([sys.executable,str(ROOT/'runtime/doctor.py'),
-                    *(['--hardware'] if args.with_mid360 else [])],check=True)
+    diagnosis=subprocess.run([sys.executable,str(ROOT/'runtime/doctor.py'),
+                    *(['--hardware'] if args.with_mid360 else [])])
+    if diagnosis.returncode:
+        setup_mode='--robot' if args.with_mid360 else '--interfaces-only'
+        parser.exit(1, f'依赖检查失败。请在本工作区运行 ./setup.sh {setup_mode}，成功后重试。\n')
     state={'profile':'real_ros_inputs','dry_run':args.dry_run,
            'command_topic':command,'internal_command_topic':INTERNAL,'cancel_topic':CANCEL,
            'command_type':'geometry_msgs/msg/Twist','command_rate_hz':command_rate,
+           'command_linear_sign':linear_sign,
            'command_qos':'reliable/volatile/keep_last:1',
            'ros_domain_id':int(os.environ.get('ROS_DOMAIN_ID','0')),
            'odometry':params['odom_topic'],'points':params['points_topic'],
@@ -102,6 +110,11 @@ def main():
         parser.error('this folder already has active services; use ./stop_robot.sh or ./stop_sim.sh first')
     if args.with_mid360 and living('sensors'):
         parser.error('standalone sensors already running; omit --with-mid360 or use ./stop_mid360.sh')
+    owners = command_publishers(command)
+    if owners:
+        parser.error(f'速度话题 {command} 已有发布者：{", ".join(owners)}。'
+                     '请先停止旧导航/手柄速度输出，或将其重映射到独立话题，再启动本导航。'
+                     '多个节点直接发布同一速度话题会交替覆盖控制命令。')
     if map_path and living('sensors'):
         sensor_state=ROOT/'run/sensors.json'
         started=json.loads(sensor_state.read_text()) if sensor_state.exists() else {}
@@ -143,6 +156,7 @@ def main():
         launch('command_adapter',[sys.executable,str(APP/'communication/twist_output.py'),
             '--input-topic',INTERNAL,'--output-topic',command,
             '--publish-rate',str(command_rate),
+            '--linear-sign',str(linear_sign),
             '--timeout',str(io.get('command_timeout',.25)),
             '--max-linear',str(float(params.get('max_linear_speed',.6))*1.01),
             '--max-angular','2.0', '--odom-topic',str(params['odom_topic']),

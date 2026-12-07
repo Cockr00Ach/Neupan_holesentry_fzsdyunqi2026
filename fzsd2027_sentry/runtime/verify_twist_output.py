@@ -83,12 +83,15 @@ def main():
         return all(math.isfinite(value) and abs(value) <= 1.e-9 for value in vector)
 
     def equals(vector, expected):
-        wanted = (expected[0], expected[1], 0., 0., 0., expected[2])
+        wanted = (linear_sign*expected[0], linear_sign*expected[1], 0., 0., 0., expected[2])
         return all(math.isfinite(actual) and abs(actual-target) <= 1.e-6
                    for actual, target in zip(vector, wanted))
 
     try:
         configuration = yaml.safe_load((ROOT/'config/robot_io.yaml').read_text())
+        linear_sign = configuration.get('command_linear_sign', 1)
+        check('receiver_axis_convention', type(linear_sign) is int and linear_sign in (-1,1),
+              linear_sign=linear_sign)
         command_timeout = float(configuration['command_timeout'])
         sensor_timeout = float(configuration['sensor_timeout'])
         report['configuration'] = dict(path=str(ROOT/'config/robot_io.yaml'),
@@ -96,6 +99,7 @@ def main():
             command_type=configuration.get('command_type'),
             command_timeout=command_timeout, sensor_timeout=sensor_timeout,
             publish_rate=float(configuration['command_rate_hz']))
+        report['configuration']['linear_sign'] = linear_sign
         check('configured_topic', configuration.get('command_topic') == OUTPUT_TOPIC,
               configured=configuration.get('command_topic'), expected=OUTPUT_TOPIC)
         if 'command_type' in configuration:
@@ -126,6 +130,7 @@ def main():
         cli = [sys.executable, '-u', report['adapter'],
                '--input-topic', report['input_topics']['command'],
                '--output-topic', OUTPUT_TOPIC,
+               '--linear-sign', str(linear_sign),
                '--odom-topic', report['input_topics']['odometry'],
                '--points-topic', report['input_topics']['points'],
                '--timeout', str(command_timeout), '--sensor-timeout', str(sensor_timeout),

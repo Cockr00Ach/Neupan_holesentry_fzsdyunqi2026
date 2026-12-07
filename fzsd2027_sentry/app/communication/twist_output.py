@@ -226,6 +226,8 @@ def main(argv=None):
     parser.add_argument('--input-topic', default='/red_standard_robot1/robot_base/chassis_cmd')
     parser.add_argument('--output-topic', default='/red_standard_robot1/cmd_vel')
     parser.add_argument('--publish-rate', type=float, default=50., help='fixed Twist publication rate in Hz')
+    parser.add_argument('--linear-sign', type=int, choices=(-1, 1), default=1,
+                        help='receiver planar axis convention; -1 matches fzsd2025 hardware output')
     parser.add_argument('--timeout', type=float, default=.25)
     parser.add_argument('--max-linear', type=float, default=5.)
     parser.add_argument('--max-angular', type=float, default=5.)
@@ -273,7 +275,9 @@ def main(argv=None):
 
         def publish(self, velocity):
             message = Twist()
-            message.linear.x, message.linear.y, message.angular.z = velocity
+            message.linear.x = args.linear_sign * velocity[0]
+            message.linear.y = args.linear_sign * velocity[1]
+            message.angular.z = velocity[2]
             self.publisher.publish(message)
 
         def ros_time(self):
@@ -310,6 +314,7 @@ def main(argv=None):
         print(json.dumps({'serial_opened': False, 'input_topic': args.input_topic,
                           'output_topic': args.output_topic, 'message_type': 'geometry_msgs/msg/Twist',
                           'publish_rate_hz': args.publish_rate, 'qos': 'reliable/volatile/keep_last:1',
+                          'linear_sign': args.linear_sign,
                           'accepted': gate.accepted,
                           'rejected': gate.rejected, 'last_reason': gate.reason,
                           'sensor_topics': {'odometry': args.odom_topic, 'points': args.points_topic},

@@ -1,0 +1,45 @@
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, lidar type:8, handle:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, can not get index, lidar type:8, device_num:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, can not get index, lidar type:8, device_num:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, can not get index, lidar type:8, device_num:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, can not get index, lidar type:8, device_num:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] Storage point data failed, lidar type:8, handle:50440384.
+[livox_ros_driver2_node-3] Can not get index, the livox lidar type:8, handle:50440384
+[livox_ros_driver2_node-3] found lidar not defined in the user-defined config, ip: 192.168.1.3
+[livox_ros_driver2_node-3] GetFreeIndex key:livox_lidar_50440384.
+[livox_ros_driver2_node-3] begin to change work mode to 'Normal', handle: 50440384
+[livox_ros_driver2_node-3] successfully change work mode, handle: 50440384
+[livox_ros_driver2_node-3] successfully enable Livox Lidar imu, ip: 192.168.1.3
+[livox_ros_driver2_node-3] Init queue, real query size:64.
+[livox_ros_driver2_node-3] Lidar[1] storage queue size: 51
+[pointlio_mapping-2] lidar_type: 1
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[pointlio_mapping-2] [WARN] [1796561695.965517036] [laserMapping]: catch sig 2
+[INFO] [livox_ros_driver2_node-3]: sending signal 'SIGINT' to process[livox_ros_driver2_node-3]
+[INFO] [pointlio_mapping-2]: sending signal 'SIGINT' to process[pointlio_mapping-2]
+[INFO] [sensor_adapter-1]: sending signal 'SIGINT' to process[sensor_adapter-1]
+[pointlio_mapping-2] [WARN] [1796561695.981754558] [laserMapping]: catch sig 2
+[livox_ros_driver2_node-3] [INFO] [1796561695.965502850] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[livox_ros_driver2_node-3] [INFO] [1796561695.982831808] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensor_adapter-1] Traceback (most recent call last):
+[sensor_adapter-1]   File "/home/rm/Neupan_holesentry_fzsdyunqi2026-main/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter", line 33, in <module>
+[sensor_adapter-1]     sys.exit(load_entry_point('fzsd_sentry_hardware==0.1.0', 'console_scripts', 'sensor_adapter')())
+[sensor_adapter-1]   File "/home/rm/Neupan_holesentry_fzsdyunqi2026-main/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/python3.10/site-packages/fzsd_sentry_hardware/sensor_adapter.py", line 290, in main
+[sensor_adapter-1]     node.destroy_node()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1685, in destroy_node
+[sensor_adapter-1]     self.destroy_publisher(self._publishers[0])
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1565, in destroy_publisher
+[sensor_adapter-1]     publisher.destroy()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 99, in destroy
+[sensor_adapter-1]     self.__publisher.destroy_when_not_in_use()
+[sensor_adapter-1] KeyboardInterrupt
+[INFO] [pointlio_mapping-2]: process has finished cleanly [pid 13061]
+[ERROR] [sensor_adapter-1]: process has died [pid 13059, exit code -2, cmd '/home/rm/Neupan_holesentry_fzsdyunqi2026-main/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter --ros-args -r __node:=sensor_adapter --params-file /tmp/launch_params_cucjxo79'].
+[livox_ros_driver2_node-3] Livox Lidar SDK Deinit completely!
+[livox_ros_driver2_node-3] lddc destory!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

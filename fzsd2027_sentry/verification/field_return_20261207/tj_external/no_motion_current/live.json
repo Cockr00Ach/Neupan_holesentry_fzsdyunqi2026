@@ -1,0 +1,93 @@
+{
+  "twist": {
+    "count": 429,
+    "hz": 49.989866813401754,
+    "nonzero_frames": 356
+  },
+  "internal": {
+    "count": 103,
+    "hz": 11.090196934793317,
+    "nonzero_frames": 88
+  },
+  "odometry": {
+    "count": 496,
+    "hz": 49.987892472870264,
+    "xy_range": [
+      [
+        0.19398642835200658,
+        0.21171697749229498
+      ],
+      [
+        0.570642139510819,
+        0.586051571057215
+      ]
+    ]
+  },
+  "fresh_vision_logs": [
+    "[2026-12-06 23:03:38.427] [info] [ROS->Serial] nav_received=true vx=0.248 vy=0.442 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:39.429] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:40.430] [info] [ROS->Serial] nav_received=true vx=0.151 vy=0.151 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:41.430] [info] [ROS->Serial] nav_received=true vx=0.225 vy=0.300 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:42.431] [info] [ROS->Serial] nav_received=true vx=0.202 vy=0.438 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:43.431] [info] [ROS->Serial] nav_received=true vx=-0.015 vy=0.502 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:44.433] [info] [ROS->Serial] nav_received=true vx=0.000 vy=0.000 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:45.435] [info] [ROS->Serial] nav_received=true vx=0.016 vy=0.016 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:46.436] [info] [ROS->Serial] nav_received=true vx=0.096 vy=0.096 wz=0.000 tracking=0",
+    "[2026-12-06 23:03:47.438] [info] [ROS->Serial] nav_received=true vx=-0.010 vy=0.172 wz=0.000 tracking=0"
+  ],
+  "vision_log": "/home/rm/Desktop/tj/tj_vision/logs/2026-12-06_22-55-16.log",
+  "serial_write_errors": [],
+  "velocity_publishers": [
+    "neupan_twist_output"
+  ],
+  "vision_receive_subscribers": [
+    "sentry_no_motion_readonly_check",
+    "nav_subscriber"
+  ],
+  "readonly": true,
+  "injected_messages": false,
+  "source_protocol": {
+    "file": "/home/rm/Desktop/tj/tj_vision/io/serial/serial.hpp",
+    "tx_size": 35,
+    "head": {
+      "offset": 0,
+      "size": 2,
+      "value": "0x00a5"
+    },
+    "tracking": {
+      "offset": 3,
+      "observed": 0
+    },
+    "vx": {
+      "offset": 20,
+      "type": "float32"
+    },
+    "vy": {
+      "offset": 24,
+      "type": "float32"
+    },
+    "wz": {
+      "offset": 28,
+      "type": "float32"
+    },
+    "gyroscope": {
+      "offset": 32,
+      "size": 1
+    },
+    "crc": {
+      "offset": 33,
+      "size": 2,
+      "algorithm": "CRC16/MODBUS",
+      "covered_bytes": 33
+    }
+  },
+  "diagnosis": {
+    "ros_nonzero_received_by_vision": true,
+    "duplicate_velocity_publisher_observed": false,
+    "serial_writes_on_wire_captured": false,
+    "controller_receive_and_enable_verified": false,
+    "next_required_evidence": "MCU serial parser, decoded velocity and chassis mode/enable state",
+    "tracking_zero_is_only_a_hypothesis": true,
+    "tj_vision_modified": false
+  }
+}

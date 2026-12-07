@@ -36,7 +36,9 @@ def main():
     if args.seconds < 0: parser.error('--seconds must be nonnegative')
     try: profile = load_profile(args.config)
     except (OSError, ValueError, KeyError) as error: parser.error(str(error))
-    subprocess.run([sys.executable, str(ROOT / 'runtime/doctor.py'), '--hardware'], check=True)
+    diagnosis = subprocess.run([sys.executable, str(ROOT / 'runtime/doctor.py'), '--hardware'])
+    if diagnosis.returncode:
+        parser.exit(1, '依赖检查失败。请在本工作区运行 ./setup.sh --robot，成功后重试。\n')
     report = {'lidar_ip': profile['lidar_ip'], 'host_ip': profile['host_ip'],
               'host_ip_assigned': profile['host_ip'] in host_addresses(),
               'driver_started': not args.no_driver and not args.check,

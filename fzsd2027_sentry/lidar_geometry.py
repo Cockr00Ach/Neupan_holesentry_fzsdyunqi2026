@@ -58,8 +58,8 @@ def body_self_mask(body, boxes, margin=.02):
     bounds = np.asarray(boxes,dtype=float).reshape(-1,6)
     if not np.isfinite(bounds).all() or np.any(bounds[:,3:]<=bounds[:,:3]):
         raise ValueError('invalid body bounds')
-    if not np.isfinite(margin) or not 0 <= margin <= .10:
-        raise ValueError('body margin must be within 0..0.10 m')
+    if not np.isfinite(margin) or not 0 <= margin <= .20:
+        raise ValueError('body margin must be within 0..0.20 m')
     mask=np.zeros(len(body),dtype=bool)
     for box in bounds:
         mask |= np.all((body>=box[:3]-margin)&(body<=box[3:]+margin),axis=1)

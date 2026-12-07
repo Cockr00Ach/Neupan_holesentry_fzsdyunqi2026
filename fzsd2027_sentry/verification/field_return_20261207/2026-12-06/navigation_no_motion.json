@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "point_lio_self_margin_m": 0.2,
+  "command_topic": "/red_standard_robot1/cmd_vel",
+  "internal_command_sample": {
+    "frames": 70,
+    "frames_above_0_02_mps": 48,
+    "peak_linear_mps": 0.5271549143225766
+  },
+  "final_command_sample": {
+    "frames": 311,
+    "frames_above_0_02_mps": 182,
+    "peak_linear_mps": 0.5271549143225766
+  },
+  "publishers": [
+    "/neupan_twist_output",
+    "/red_standard_robot1/fake_vel_transform",
+    "/red_standard_robot1/pb_teleop_twist_joy_node"
+  ],
+  "receiver": "/nav_subscriber",
+  "vision_log_observation": {
+    "source": "/home/rm/Desktop/tj/tj_vision/logs/2026-12-06_22-42-54.log",
+    "example": "[2026-12-06 22:48:55.283] [info] [ROS->Serial] nav_received=true vx=0.002 vy=-0.334 wz=0.000 tracking=0",
+    "serial_port": "/dev/ttyACM0",
+    "baudrate": 115200,
+    "tx_frame_bytes": 35
+  },
+  "limits": [
+    "Multiple publishers were discovered; their individual message values were not established before services stopped.",
+    "The vision log confirms received nonzero navigation velocity; it does not confirm MCU acceptance or physical movement.",
+    "MCU requirements for remote-control mode and tracking=0 remain unconfirmed."
+  ]
+}

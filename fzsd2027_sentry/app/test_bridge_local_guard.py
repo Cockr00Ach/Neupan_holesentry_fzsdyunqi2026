@@ -126,3 +126,28 @@ def test_disabled_live_guard_does_not_change_command_or_route_owner(bridge):
     np.testing.assert_allclose(published_world(bridge),[1.,.6])
     bridge._live_velocity_guard.assert_not_called()
     assert bridge.global_planner is None and bridge._local_guard_count == 0
+
+
+def test_blocked_command_reports_guard_and_recovers_when_moving_away(bridge):
+    bridge.failed, bridge.arrived, bridge._escape = False, False, None
+    bridge.planner.initial_path = [np.zeros((3, 1))]
+    bridge._publish_action(np.array([[.6], [0.]]))
+    np.testing.assert_array_equal(published_world(bridge), [0., 0.])
+    assert bridge._mode() == 'blocked'
+    assert bridge._motion_block_reason == 'local_obstacle_guard'
+
+    bridge._publish_action(np.array([[-.6], [0.]]))
+    assert published_world(bridge)[0] < 0.
+    assert bridge._mode() == 'driving'
+    assert bridge._motion_block_reason is None
+
+
+def test_stop_and_failure_do_not_retain_blocked_mode(bridge):
+    bridge.failed, bridge.arrived, bridge._escape = False, False, None
+    bridge.planner.initial_path = [np.zeros((3, 1))]
+    bridge._publish_action(np.array([[.6], [0.]]))
+    assert bridge._mode() == 'blocked'
+    bridge.failed = True
+    assert bridge._mode() == 'failed'
+    bridge._publish_stop(force_velocity=True)
+    assert bridge._motion_block_reason is None

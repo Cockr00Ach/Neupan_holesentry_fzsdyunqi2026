@@ -1,0 +1,8 @@
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-06 20:37:19.888 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 20:37:19.888 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+[INFO] [1796560639.906297189] [nav_subscriber]: subscriber for /red_standard_robot1/cmd_vel initialized.
+[INFO] [1796560649.919293330] [nav_subscriber]: subscriber for /red_standard_robot1/cmd_vel shutting down.
+{"readonly":true,"serial_opened":false,"topic":"/neupan_comm_test/cmd_vel","seconds":10.0038814,"observed_frames":469,"successful_original_reads":1808,"last_original":{"vx":0,"vy":0,"wz":0},"original_values_seen":[{"vx":0.8,"vy":-0.3,"wz":0.2},{"vx":-0.2,"vy":0.6,"wz":-0.4},{"vx":2.5,"vy":0,"wz":0},{"vx":0,"vy":0,"wz":0},{"vx":0.5,"vy":-0.4,"wz":0.3},{"vx":0,"vy":0,"wz":0}],"original_values_truncated":false}

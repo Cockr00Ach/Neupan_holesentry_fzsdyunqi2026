@@ -65,7 +65,7 @@ void readParameters(std::shared_ptr<rclcpp::Node> & nh)
   lidar_max_input_range = nh->declare_parameter<double>("preprocess.max_input_range", 80.);
   if (base_r.size()!=9 || base_t.size()!=3 || lidar_self_boxes.size()%6 ||
       !std::isfinite(lidar_max_input_range) || lidar_max_input_range<=0. ||
-      !std::isfinite(lidar_self_margin) || lidar_self_margin<0. || lidar_self_margin>.10)
+      !std::isfinite(lidar_self_margin) || lidar_self_margin<0. || lidar_self_margin>.20)
     throw std::runtime_error("Invalid lidar self-filter calibration");
   for (size_t i=0; i<9; ++i) lidar_base_rotation(i/3,i%3)=base_r[i];
   for (size_t i=0; i<3; ++i) lidar_base_translation(i)=base_t[i];

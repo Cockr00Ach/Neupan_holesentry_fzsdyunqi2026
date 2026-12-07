@@ -1,0 +1,111 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter
+-- Found rclcpp: 16.0.19 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")
+-- Found FastRTPS: /opt/ros/humble/include
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found geometry_msgs: 4.9.1 (/opt/ros/humble/share/geometry_msgs/cmake)
+-- Read-only tj_vision subscriber: /home/baymaxwish/fzsd2027_sentry/app/communication/vendor/tj_vision
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/baymaxwish/fzsd2027_sentry/run/tj_external_build
+[ 66%] Building CXX object CMakeFiles/tj_subscribe_readonly.dir/subscribe_readonly.cpp.o
+[ 66%] Building CXX object CMakeFiles/tj_subscribe_readonly.dir/vendor/tj_vision/io/ros2/subscribe2nav.cpp.o
+[100%] Linking CXX executable tj_subscribe_readonly
+[100%] Built target tj_subscribe_readonly
+{
+  "passed": true,
+  "serial_opened": false,
+  "synthetic_vectors": true,
+  "input_topic": "/neupan_comm_test/chassis_cmd",
+  "output_topic": "/neupan_comm_test/cmd_vel",
+  "checks": {
+    "velocity_1": [
+      0.8,
+      -0.3,
+      0.2
+    ],
+    "velocity_2": [
+      -0.2,
+      0.6,
+      -0.4
+    ],
+    "velocity_3": [
+      2.5,
+      0.0,
+      0.0
+    ],
+    "follow_rejected": true,
+    "nan_rejected": true,
+    "unknown_mode_rejected": true,
+    "timeout_zero_after_wall_seconds": 0.2694
+  },
+  "original_subscriber": {
+    "readonly": true,
+    "serial_opened": false,
+    "topic": "/neupan_comm_test/cmd_vel",
+    "seconds": 10.002299,
+    "observed_frames": 486,
+    "successful_original_reads": 1889,
+    "last_original": {
+      "vx": 0,
+      "vy": 0,
+      "wz": 0
+    },
+    "original_values_seen": [
+      {
+        "vx": 0,
+        "vy": 0,
+        "wz": 0
+      },
+      {
+        "vx": 0.8,
+        "vy": -0.3,
+        "wz": 0.2
+      },
+      {
+        "vx": -0.2,
+        "vy": 0.6,
+        "wz": -0.4
+      },
+      {
+        "vx": 2.5,
+        "vy": 0,
+        "wz": 0
+      },
+      {
+        "vx": 0,
+        "vy": 0,
+        "wz": 0
+      },
+      {
+        "vx": 0.5,
+        "vy": -0.4,
+        "wz": 0.3
+      },
+      {
+        "vx": 0,
+        "vy": 0,
+        "wz": 0
+      }
+    ],
+    "original_values_truncated": false
+  },
+  "output_frames": 138
+}

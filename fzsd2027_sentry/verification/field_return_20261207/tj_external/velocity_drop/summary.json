@@ -1,0 +1,210 @@
+{
+  "twist": {
+    "frames": 725,
+    "rate": 48.276239110357,
+    "nonzero": 329,
+    "last": [
+      -0.0,
+      -0.0,
+      0.0
+    ]
+  },
+  "lio": {
+    "frames": 722,
+    "rate": 48.11757153580748,
+    "age_min": 0.002893209457397461,
+    "age_max": 0.3667280673980713,
+    "age_over_035": 2
+  },
+  "odom": {
+    "frames": 717,
+    "rate": 49.305430118844754,
+    "age_min": 0.0059278011322021484,
+    "age_max": 0.6739747524261475,
+    "age_over_035": 3
+  },
+  "points": {
+    "frames": 717,
+    "rate": 49.32199480351508,
+    "age_min": 0.02377939224243164,
+    "age_max": 0.38643813133239746,
+    "age_over_035": 3
+  },
+  "internal": {
+    "frames": 148,
+    "rate": 10.475768646573664,
+    "nonzero": 67,
+    "last": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "status": {
+    "frames": 85,
+    "rate": 5.98765601963464,
+    "last": {
+      "mode": "driving",
+      "motion_block_reason": null,
+      "chassis_mode": "velocity",
+      "follow_state": "velocity",
+      "gimbal_relative_yaw": null,
+      "chassis_command_type": "velocity",
+      "event": "new goal (-0.72, 1.92)",
+      "pose": [
+        -1.103,
+        1.508,
+        2.614
+      ],
+      "cmd": [
+        0.0,
+        0.0
+      ],
+      "raw_action": [
+        0.448,
+        0.663
+      ],
+      "measured_speed": 0.127,
+      "solve_ms": 40.23,
+      "map_guard_count": 0,
+      "local_guard_interventions": 335,
+      "global_map": null,
+      "goal": [
+        -0.72,
+        1.92,
+        0.0
+      ],
+      "min_dist": 0.323,
+      "points": 540,
+      "dune_points": 180,
+      "nrmp_points": 20,
+      "lidar_height": 0.506,
+      "self_returns_removed": 0,
+      "ground_plane": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw_mounted_points": false,
+      "box": [
+        0.6,
+        0.5,
+        0.5
+      ],
+      "z_robot": 0.25,
+      "max_linear": 0.6,
+      "kinematics": "omni",
+      "adjust": {
+        "q_s": 2.0,
+        "p_u": 1.0,
+        "eta": 12.0,
+        "d_max": 0.65,
+        "d_min": 0.15
+      },
+      "adjust_defaults": {
+        "q_s": 2.0,
+        "p_u": 1.0,
+        "eta": 12.0,
+        "d_max": 0.65,
+        "d_min": 0.15
+      },
+      "ref_speed": 0.6,
+      "ref_speed_default": 0.6,
+      "live": {
+        "max_linear": 0.6,
+        "max_angular": 0.8,
+        "collision_threshold": 0.03,
+        "goal_tolerance": 0.35,
+        "local_inflation": 0.45,
+        "slowdown_distance": 0.8,
+        "min_ref_speed": 0.6,
+        "replan_interval": 0.8,
+        "max_path_deviation": 2.0,
+        "speed_adapt": true,
+        "align_yaw": false,
+        "align_yaw_gain": 1.5,
+        "guidance_mode": false,
+        "guide_lookahead": 3.0,
+        "guide_window": 7.0,
+        "vfh_range": 4.0,
+        "vfh_clearance": 0.9,
+        "vfh_w_goal": 1.0,
+        "vfh_w_clear": 1.6,
+        "vfh_w_smooth": 0.5
+      },
+      "guide": null,
+      "live_defaults": {
+        "max_linear": 0.6,
+        "max_angular": 0.8,
+        "collision_threshold": 0.03,
+        "goal_tolerance": 0.35,
+        "local_inflation": 0.45,
+        "slowdown_distance": 0.8,
+        "min_ref_speed": 0.6,
+        "replan_interval": 0.8,
+        "max_path_deviation": 2.0,
+        "speed_adapt": true,
+        "align_yaw": false,
+        "align_yaw_gain": 1.5,
+        "guidance_mode": false,
+        "guide_lookahead": 3.0,
+        "guide_window": 7.0,
+        "freeze_route": false,
+        "freeze_window": 4.0,
+        "vfh_range": 4.0,
+        "vfh_clearance": 0.9,
+        "vfh_w_goal": 1.0,
+        "vfh_w_clear": 1.6,
+        "vfh_w_smooth": 0.5
+      }
+    },
+    "modes": [
+      "blocked",
+      "driving"
+    ]
+  },
+  "sensors": {
+    "frames": 30,
+    "rate": 2.0655398036244095,
+    "last": {
+      "raw_clouds": 4994,
+      "lio_odometry": 5007,
+      "odometry": 5007,
+      "clouds": 4581,
+      "rejected_clouds": 413,
+      "rejected_odometry": 0,
+      "clock_resets": 0,
+      "self_returns_removed": 988357,
+      "aligned": true,
+      "alignment_required": false,
+      "motion_fault": null,
+      "alignment_source": "local_mapping_origin",
+      "input_age_seconds": {
+        "odometry": 0.001,
+        "points": 0.012
+      },
+      "input_stamps": {
+        "odometry": 1796572561.1670322,
+        "points": 1796572561.1488645
+      },
+      "covariance_available": false,
+      "cloud_waiting": 0,
+      "map_frame": "map",
+      "odom_frame": "odom",
+      "base_frame": "base_footprint",
+      "lidar_frame": "front_mid360",
+      "sensor_frame": "neupan_sensor",
+      "mount_xyz": [
+        0.16,
+        0.0,
+        0.256
+      ],
+      "mount_rpy_degrees": [
+        -45.0,
+        0.0,
+        90.0
+      ],
+      "ready": true
+    }
+  }
+}

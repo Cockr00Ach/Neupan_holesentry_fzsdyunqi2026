@@ -1,0 +1,36 @@
+{"event": "configured_topic", "monotonic": 3202.352737613, "passed": true, "configured": "/red_standard_robot1/cmd_vel", "expected": "/red_standard_robot1/cmd_vel"}
+{"event": "configured_type", "monotonic": 3202.352827864, "passed": true, "configured": "geometry_msgs/msg/Twist", "expected": "geometry_msgs/msg/Twist"}
+{"event": "configured_watchdogs", "monotonic": 3202.352847695, "passed": true, "command_timeout": 0.25, "sensor_timeout": 0.35}
+{"event": "adapter_started", "monotonic": 3202.66269718, "pid": 44, "command": ["/usr/bin/python3", "-u", "/home/rm/Neupan_holesentry_fzsdyunqi2026-main/fzsd2027_sentry/app/communication/twist_output.py", "--input-topic", "/verify_twist_output/chassis_cmd", "--output-topic", "/red_standard_robot1/cmd_vel", "--odom-topic", "/verify_twist_output/odometry", "--points-topic", "/verify_twist_output/points", "--timeout", "0.25", "--sensor-timeout", "0.35", "--publish-rate", "50.0"]}
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+[37;1m2026-12-06 20:37:11.006 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 20:37:11.006 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+{"event": "ros_graph_output_contract", "monotonic": 3203.528944225, "passed": true, "topic": "/red_standard_robot1/cmd_vel", "topic_type": "geometry_msgs/msg/Twist", "node": "neupan_twist_output", "publishers": 1}
+{"event": "publisher_qos", "monotonic": 3203.529041982, "passed": true, "observed": {"reliability": "RELIABLE", "durability": "VOLATILE", "history": "UNKNOWN", "depth": 0}}
+[WARN] [1796560631.220634133] [neupan_twist_output]: Rejected command; published zero: sensor_missing_odometry
+{"event": "missing_sensors_zero", "monotonic": 3203.783047539, "passed": true, "samples": 11}
+{"event": "positive_x", "monotonic": 3204.414234625, "passed": true, "commanded_xyz_yaw": [0.7, 0.0, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [0.7, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "negative_x", "monotonic": 3204.734467688, "passed": true, "commanded_xyz_yaw": [-0.6, 0.0, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [-0.6, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "positive_y", "monotonic": 3205.06085214, "passed": true, "commanded_xyz_yaw": [0.0, 0.5, 0.0], "sample_count": 11, "matching_samples": 11, "first_observed": [0.0, 0.5, 0.0, 0.0, 0.0, 0.0]}
+{"event": "negative_y", "monotonic": 3205.383113257, "passed": true, "commanded_xyz_yaw": [0.0, -0.4, 0.0], "sample_count": 12, "matching_samples": 12, "first_observed": [0.0, -0.4, 0.0, 0.0, 0.0, 0.0]}
+{"event": "positive_yaw", "monotonic": 3205.703647964, "passed": true, "commanded_xyz_yaw": [0.0, 0.0, 0.8], "sample_count": 11, "matching_samples": 11, "first_observed": [0.0, 0.0, 0.0, 0.0, 0.0, 0.8]}
+{"event": "negative_yaw", "monotonic": 3206.02875132, "passed": true, "commanded_xyz_yaw": [0.0, 0.0, -0.9], "sample_count": 12, "matching_samples": 12, "first_observed": [0.0, 0.0, 0.0, 0.0, 0.0, -0.9]}
+{"event": "combined_planar", "monotonic": 3206.352774124, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "odometry_before_stop", "monotonic": 3206.605591158, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 8, "matching_samples": 8, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+[WARN] [1796560634.625049284] [neupan_twist_output]: Rejected command; published zero: sensor_stale_odometry
+{"event": "odometry_stopped_commands_continue_zero", "monotonic": 3207.240288891, "passed": true, "samples": 10, "command_stream_continued": true, "sensor_timeout": 0.35, "examined_after_seconds": 0.43}
+{"event": "odometry_recovery_requires_new_command", "monotonic": 3207.46466625, "passed": true, "samples": 8, "new_command_published": false, "sensor_recovery_seconds": 0.18}
+{"event": "odometry_fresh_command_resumes", "monotonic": 3207.789495894, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "points_before_stop", "monotonic": 3208.040838675, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 7, "matching_samples": 7, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "points_stopped_commands_continue_zero", "monotonic": 3208.67501585, "passed": true, "samples": 10, "command_stream_continued": true, "sensor_timeout": 0.35, "examined_after_seconds": 0.43}
+{"event": "points_recovery_requires_new_command", "monotonic": 3208.896026575, "passed": true, "samples": 7, "new_command_published": false, "sensor_recovery_seconds": 0.18}
+{"event": "points_fresh_command_resumes", "monotonic": 3209.220545527, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "command_stream_stopped_zero", "monotonic": 3209.773351678, "passed": true, "samples": 11, "sensors_continued": true, "command_timeout": 0.25, "examined_after_seconds": 0.33}
+{"event": "motion_before_sigint", "monotonic": 3210.095999349, "passed": true, "commanded_xyz_yaw": [0.3, -0.2, 0.4], "sample_count": 11, "matching_samples": 11, "first_observed": [0.3, -0.2, 0.0, 0.0, 0.0, 0.4]}
+{"event": "configured_publication_rate", "monotonic": 3210.096167213, "passed": true, "configured_hz": 50.0, "measured_hz": 49.98249312078247, "observed_seconds": 6.2621926289998555, "samples": 314}
+{"serial_opened": false, "input_topic": "/verify_twist_output/chassis_cmd", "output_topic": "/red_standard_robot1/cmd_vel", "message_type": "geometry_msgs/msg/Twist", "publish_rate_hz": 50.0, "qos": "reliable/volatile/keep_last:1", "accepted": 105, "rejected": 21, "last_reason": "shutdown", "sensor_topics": {"odometry": "/verify_twist_output/odometry", "points": "/verify_twist_output/points"}, "sensor_reason": "ready", "seconds": 6.7517148469996755}
+{"event": "sigint_final_zero", "monotonic": 3210.597825795, "passed": true, "received_after_sigint": 20, "exit_code": 0, "final_twist": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"event": "unused_twist_components_zero", "monotonic": 3210.597979005, "passed": true, "total_samples": 349, "nonzero_z_roll_pitch": 0}
+{"event": "verification_finished", "monotonic": 3210.606202377, "passed": true, "received_samples": 349}

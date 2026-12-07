@@ -1992,6 +1992,8 @@ class NeuPANBridge(Node):
         if (getattr(self, 'chassis_mode', 'velocity') == 'follow_gimbal'
                 and self._follow_state() != 'ready'):
             return 'waiting for gimbal state'
+        if getattr(self, '_motion_block_reason', None):
+            return 'blocked'
         if self._escape:
             return 'reversing'
         return 'driving'
@@ -2003,6 +2005,7 @@ class NeuPANBridge(Node):
         nrmp = self.planner.nrmp_points
         return {
             'mode': self._mode(),
+            'motion_block_reason': getattr(self, '_motion_block_reason', None),
             'chassis_mode': getattr(self, 'chassis_mode', 'velocity'),
             'follow_state': self._follow_state(),
             'gimbal_relative_yaw': getattr(self, '_gimbal_yaw', None),
@@ -2399,6 +2402,7 @@ class NeuPANBridge(Node):
         chassis-frame velocity.  Rotating it by -yaw is therefore required (it used to be
         a no-op only because the robot always drove with yaw ~ 0).
         """
+        self._motion_block_reason = None
         follow = getattr(self, 'chassis_mode', 'velocity') == 'follow_gimbal'
         if follow and self._follow_state() != 'ready':
             self._publish_stop(force_velocity=True)
@@ -2453,6 +2457,8 @@ class NeuPANBridge(Node):
                     self.robot_state[:2, 0], world_cmd, self.robot_velocity_world,
                     footprint_radius=math.hypot(self.box_length, self.box_width) / 2.0
                     + margin,reaction_time=delay)
+                if np.linalg.norm(world_cmd) > 1e-3 and np.linalg.norm(safe) < 1e-3:
+                    self._motion_block_reason = source + '_obstacle_guard'
                 if np.linalg.norm(safe - world_cmd) > 1e-3:
                     if source == 'map':
                         self._map_guard_count += 1
@@ -2486,6 +2492,7 @@ class NeuPANBridge(Node):
         self.cmd_pub.publish(cmd)
 
     def _publish_stop(self, force_velocity=False):
+        self._motion_block_reason = None
         cmd = ChassisCmd()
         # Normal zero translation preserves the user's heading ownership.
         # Cancel, failed planning and safety stops override yaw as well.

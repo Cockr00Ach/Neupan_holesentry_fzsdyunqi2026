@@ -1,5 +1,8 @@
 frame: base_footprint
-margin: 0.02
+# Metres around each body part, applied in base_footprint before levelling.
+# Allow 20 cm for body surface returns outside the nominal collision geometry.
+# Mounting offsets must still be calibrated in robot_mid360.urdf.
+margin: 0.20
 source: Old rmua19_standard_robot collision geometry, chassis +.076m, wheel cylinders,
   armor/supports and bounded yaw/pitch swept envelopes. Visual meshes/accessories
   still need measured residual verification.
