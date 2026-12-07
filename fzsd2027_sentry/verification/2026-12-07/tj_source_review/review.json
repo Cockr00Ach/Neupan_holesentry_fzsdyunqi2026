@@ -1,0 +1,26 @@
+{
+  "source_archive": "/home/baymaxwish/Downloads/tj_vision.zip",
+  "source_files_unmodified": true,
+  "vision_patch_applied": false,
+  "vision_patch_delivered": false,
+  "serial_opened": false,
+  "user_confirmed": "Gimbal rotates independently; bigYaw is gimbal angle; do not modify tj_vision.",
+  "feedback_fields": {
+    "quaternion": "q[4], wxyz; used by vision for gimbal attitude",
+    "yaw": "raw serial field",
+    "pitch": "raw serial field",
+    "bigYaw": "gimbal angle per user; relative reference and units not established here"
+  },
+  "ros_feedback_published": false,
+  "existing_ros_output": "/serial_driver/aim_target is AutoAim command/target, not measured orientation",
+  "source_hashes": {
+    "io/serial/serial.hpp": "b9f32c1ab9ed4800532373407de2d6b2a7aa15036b326499f8cdfa0083fd54b5",
+    "io/serial/serial.cpp": "ae79c3158bf1c29e51f2fbdf493c17d985c15fd58f8b7ee835ce4007010421fd",
+    "io/ros2/ros2.hpp": "f66d1b40d3a3e4cc1bb452813ffaaca13ab193a95aad3785665a83d8bcfe6171",
+    "io/ros2/ros2.cpp": "cd87bc1d64b29b361423327df143786f97db38ad3dcede35043ae6c4a3fd2548",
+    "src/aaa_yq.cpp": "202082d509139130923052505c0b176f939541afb8902b867e8dcc98ad0f1d24",
+    "src/aaa_fzsd.cpp": "0bc811d256f3e35190de76645f297707de8e887c33c1df776ab7931c14186fb3",
+    "CMakeLists.txt": "ac33f600962e65a5a9e3f14aa039eedbfefa92fe3f12c4ab5de748bb91f7f5c2",
+    "io/CMakeLists.txt": "4bdea418eb40270c0f4a7944e1c89b7c3cccda2194c13593cf51dc52f836b4f1"
+  }
+}
