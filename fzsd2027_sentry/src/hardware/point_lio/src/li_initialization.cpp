@@ -1,4 +1,5 @@
 #include "li_initialization.h"
+#include "mid360_quality.hpp"
 bool data_accum_finished = false, data_accum_start = false, online_calib_finish = false,
      refine_print = false;
 int frame_num_init = 0;
@@ -98,6 +99,8 @@ void livox_pcl_cbk(const livox_ros_driver2::msg::CustomMsg::SharedPtr & incoming
   for (const auto & point : incoming->points) {
     Eigen::Vector3d raw(point.x, point.y, point.z);
     if (!raw.allFinite() || raw.squaredNorm()>lidar_max_input_range*lidar_max_input_range) continue;
+    if (lidar_filter_mid360_quality && !accept_mid360_quality(
+          point.tag, raw.squaredNorm(), lidar_mid360_near_range*lidar_mid360_near_range)) continue;
     bool self = false;
     if (lidar_self_filter) {
       Eigen::Vector3d body=lidar_base_rotation*raw+lidar_base_translation;

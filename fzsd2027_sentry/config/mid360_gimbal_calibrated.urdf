@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- Real vehicle floor calibration, 2026-12-08. The source-model mount put
+     measured floor ~0.10 m above the navigation ground plane. Lower the
+     LiDAR translation by 0.10 m; keep the confirmed -45 deg roll and XY.
+     Total nominal height = 0.2136 + 0.18 = 0.3936 m. This is a point-cloud
+     floor calibration, not a physical survey of the yaw pivot or XY offsets.
+     The original model remains in mid360_gimbal_navigation.urdf for simulation.
+     Evidence: docs/GROUND_CALIBRATION_20261208.md. -->
+<robot name="sentry_gimbal_navigation_calibrated">
+  <link name="gimbal_navigation_base"/>
+  <link name="gimbal_yaw"/>
+  <link name="front_mid360"/>
+  <joint name="navigation_to_yaw_pivot" type="fixed">
+    <parent link="gimbal_navigation_base"/><child link="gimbal_yaw"/>
+    <origin xyz="0 0 0.2136" rpy="0 0 0"/>
+  </joint>
+  <joint name="mid360_mount" type="fixed">
+    <parent link="gimbal_yaw"/><child link="front_mid360"/>
+    <origin xyz="0.04541 0.19059 0.18" rpy="-0.7853981633974483 0 0"/>
+  </joint>
+</robot>

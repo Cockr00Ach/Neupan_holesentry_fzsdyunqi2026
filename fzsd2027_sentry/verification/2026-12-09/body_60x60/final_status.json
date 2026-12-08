@@ -1,0 +1,191 @@
+{
+  "status": {
+    "adjust": {
+      "d_max": 0.65,
+      "d_min": 0.15,
+      "eta": 12.0,
+      "p_u": 1.0,
+      "q_s": 2.0
+    },
+    "adjust_defaults": {
+      "d_max": 0.65,
+      "d_min": 0.15,
+      "eta": 12.0,
+      "p_u": 1.0,
+      "q_s": 2.0
+    },
+    "box": [
+      0.6,
+      0.6,
+      0.5
+    ],
+    "chassis_command_type": "velocity",
+    "chassis_mode": "velocity",
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "dune_points": 0,
+    "event": "",
+    "follow_state": "velocity",
+    "footprint_radius": 0.3,
+    "gimbal_relative_yaw": null,
+    "global_map": null,
+    "goal": null,
+    "ground_clearance": 0.1,
+    "ground_filter": {
+      "buffered_scans": 10,
+      "local_cells": 0,
+      "mode": "terrain",
+      "model_age": 0.06,
+      "seed_points": 392,
+      "support_points": 2373,
+      "valid": false
+    },
+    "ground_plane": [
+      0.0,
+      0.0,
+      0.0040161228233374265
+    ],
+    "guide": null,
+    "kinematics": "omni",
+    "lidar_height": 0.506,
+    "live": {
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "local_inflation": 0.3,
+      "max_angular": 0.8,
+      "max_linear": 0.6,
+      "max_path_deviation": 2.0,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "slowdown_distance": 0.8,
+      "speed_adapt": true,
+      "vfh_clearance": 0.9,
+      "vfh_range": 4.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_goal": 1.0,
+      "vfh_w_smooth": 0.5
+    },
+    "live_defaults": {
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "collision_threshold": 0.03,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "goal_tolerance": 0.35,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "local_inflation": 0.3,
+      "max_angular": 0.8,
+      "max_linear": 0.6,
+      "max_path_deviation": 2.0,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "slowdown_distance": 0.8,
+      "speed_adapt": true,
+      "vfh_clearance": 0.9,
+      "vfh_range": 4.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_goal": 1.0,
+      "vfh_w_smooth": 0.5
+    },
+    "local_guard_interventions": 0,
+    "map_guard_count": 0,
+    "max_linear": 0.6,
+    "measured_speed": 0.127,
+    "min_dist": null,
+    "mode": "waiting for goal",
+    "motion_block_reason": null,
+    "navigation_reference": "gimbal",
+    "nrmp_points": 0,
+    "points": 361,
+    "pose": [
+      0.141,
+      0.063,
+      -0.295
+    ],
+    "raw_action": [
+      0.0,
+      0.0
+    ],
+    "raw_mounted_points": false,
+    "ref_speed": 0.6,
+    "ref_speed_default": 0.6,
+    "self_returns_removed": 0,
+    "sensor_mount_rpy_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor_mount_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor_self_yaw_swept": false,
+    "solve_ms": 0.0,
+    "z_robot": 0.25
+  },
+  "sensors": {
+    "aligned": false,
+    "alignment_required": false,
+    "alignment_source": "lio_rotation_disagrees_with_raw_imu",
+    "base_frame": "gimbal_navigation_base",
+    "clock_resets": 0,
+    "cloud_waiting": 0,
+    "clouds": 3171,
+    "covariance_available": false,
+    "inertial_rotation_check_required": true,
+    "inertial_rotation_state": "lio_rotation_disagrees_with_raw_imu",
+    "input_age_seconds": {
+      "odometry": 128.463,
+      "points": 0.01
+    },
+    "input_stamps": {
+      "odometry": 1796747112.8770618,
+      "points": 1796747241.317019
+    },
+    "lidar_frame": "front_mid360",
+    "lio_odometry": 8723,
+    "map_frame": "map",
+    "motion_fault": "lio_rotation_disagrees_with_raw_imu",
+    "mount_rpy_degrees": [
+      -45.00000000000001,
+      0.0,
+      0.0
+    ],
+    "mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "odom_frame": "odom",
+    "odometry": 3073,
+    "physical_chassis_yaw_available": false,
+    "raw_clouds": 9698,
+    "ready": false,
+    "reference_mode": "gimbal",
+    "rejected_clouds": 1385,
+    "rejected_odometry": 5650,
+    "self_filter_boxes": [
+      -0.3,
+      -0.3,
+      -0.02,
+      0.3,
+      0.3,
+      0.554
+    ],
+    "self_filter_margin": 0.0,
+    "self_filter_rotation_covered": true,
+    "self_filter_yaw_swept": false,
+    "self_returns_removed": 37485,
+    "sensor_frame": "neupan_sensor"
+  }
+}

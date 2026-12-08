@@ -88,7 +88,7 @@ sys.path.insert(0, CUR_DIR)
 
 from neupan import neupan  # noqa: E402
 from mapping_evidence import endpoint_evidence, self_hit_mask
-from real_cloud import ground_relative
+from real_cloud import ground_relative, TerrainGroundFilter
 from lidar_geometry import mounting_transform, process_scan
 from scan_pose import pose_at_time
 from scan_pose3d import pose3d_at_time, rotation_matrix, unit_quaternion
@@ -200,8 +200,10 @@ class NeuPANBridge(Node):
         self.declare_parameter('mapping_floor_tolerance', -1.)
         self.declare_parameter('max_points', 600)
         self.declare_parameter('self_filter_margin', 0.10)
+        self.declare_parameter('footprint_radius', 0.0)  # 0 derives a radius from the box
         self.declare_parameter('points_body_filtered', False)
         self.declare_parameter('fit_local_ground', False)
+        self.declare_parameter('ground_filter_mode', 'plane')
         self.declare_parameter('ground_fit_max_slope', .08)
         self.declare_parameter('expected_points_frame', '')
         self.declare_parameter('raw_mounted_points', False)
@@ -306,6 +308,12 @@ class NeuPANBridge(Node):
 
         self.lidar_height = float(self.get_parameter('lidar_height').value)
         self.ground_clearance = float(self.get_parameter('ground_clearance').value)
+        ground_mode = str(self.get_parameter('ground_filter_mode').value)
+        if ground_mode not in ('plane', 'terrain'):
+            raise ValueError('ground_filter_mode must be plane or terrain')
+        self.terrain_ground = (TerrainGroundFilter(
+            max_slope=float(self.get_parameter('ground_fit_max_slope').value))
+            if ground_mode == 'terrain' else None)
         self.max_points = int(self.get_parameter('max_points').value)
         self.self_margin = float(self.get_parameter('self_filter_margin').value)
         self.max_range = float(self.get_parameter('max_range').value)
@@ -347,6 +355,10 @@ class NeuPANBridge(Node):
         self.box_width = float(getattr(self.planner.robot, 'width', 0.5) or 0.5)
         self.box_height = float(getattr(self.planner.robot, 'height', 0.5) or 0.5)
         self.z_robot = float(getattr(self.planner.robot, 'z_robot', self.box_height / 2.0))
+        radius = float(self.get_parameter('footprint_radius').value)
+        if not math.isfinite(radius) or radius < 0.:
+            raise ValueError('footprint_radius must be finite and nonnegative')
+        self.footprint_radius = radius or math.hypot(self.box_length, self.box_width)/2.
 
         max_linear = float(self.get_parameter('max_linear_speed').value)
         max_angular = float(self.get_parameter('max_angular_speed').value)
@@ -1898,9 +1910,21 @@ class NeuPANBridge(Node):
         ranges = np.linalg.norm(points[0:2, :], axis=0)
         height = self.lidar_height + points[2, :]
         body_filtered = bool(self.get_parameter('points_body_filtered').value) or bool(self.get_parameter('raw_mounted_points').value)
+        ground_estimate_valid = True
         if bool(self.get_parameter('fit_local_ground').value):
-            corrected, plane = ground_relative(np.column_stack([points[0], points[1], height]),
-                max_slope=float(self.get_parameter('ground_fit_max_slope').value))
+            terrain = getattr(self, 'terrain_ground', None)
+            ground_points = np.column_stack([points[0], points[1], height])
+            if terrain is not None:
+                pose3 = pose3d_at_time(self._scan_pose3d_history, stamp)
+                if pose3 is None:
+                    return
+                corrected, plane, ground_status = terrain.process(
+                    ground_points, stamp, scan_pose, base_z=float(pose3[0][2]))
+                ground_estimate_valid = ground_status['valid']
+                self._ground_filter_status = ground_status
+            else:
+                corrected, plane = ground_relative(ground_points,
+                    max_slope=float(self.get_parameter('ground_fit_max_slope').value))
             # decode_xyz has already removed nonfinite entries.
             height = corrected[:, 2]
             self._ground_plane = plane.tolist()
@@ -1929,7 +1953,7 @@ class NeuPANBridge(Node):
             display.data = scene.astype('<f4', copy=False).tobytes()
             scene_pub.publish(display)
 
-        if self.mapping_observations_pub is not None:
+        if self.mapping_observations_pub is not None and ground_estimate_valid:
             floor_tolerance = float(self.get_parameter('mapping_floor_tolerance').value)
             evidence = endpoint_evidence(
                 np.column_stack([points[0],points[1],height]),
@@ -2071,11 +2095,14 @@ class NeuPANBridge(Node):
             'lidar_height': round(self.lidar_height, 3),
             'self_returns_removed': getattr(self, '_self_returns_removed', 0),
             'ground_plane': getattr(self, '_ground_plane', None),
+            'ground_filter': getattr(self, '_ground_filter_status', None),
+            'ground_clearance': self.ground_clearance,
             'raw_mounted_points': bool(self.get_parameter('raw_mounted_points').value),
             'sensor_self_yaw_swept': bool(self.get_parameter('sensor_self_yaw_swept').value),
             'sensor_mount_xyz': list(self.get_parameter('sensor_mount_xyz').value),
             'sensor_mount_rpy_degrees': [math.degrees(v) for v in self.get_parameter('sensor_mount_rpy').value],
             'box': [self.box_length, self.box_width, self.box_height],
+            'footprint_radius': self.footprint_radius,
             'z_robot': self.z_robot,
             'max_linear': self.max_linear,
             'kinematics': 'omni' if self.omni else 'diff',
@@ -2496,8 +2523,8 @@ class NeuPANBridge(Node):
                 world_cmd = np.array([c * vx - s * vy, s * vx + c * vy])
                 safe = guard.constrain_velocity(
                     self.robot_state[:2, 0], world_cmd, self.robot_velocity_world,
-                    footprint_radius=math.hypot(self.box_length, self.box_width) / 2.0
-                    + margin,reaction_time=delay,
+                    footprint_radius=getattr(self, 'footprint_radius',
+                        math.hypot(self.box_length, self.box_width)/2.)+margin,reaction_time=delay,
                     braking_acceleration=max(.1,min(1.5,self.max_linear_accel)))
                 if np.linalg.norm(world_cmd) > 1e-3 and np.linalg.norm(safe) < 1e-3:
                     self._motion_block_reason = source + '_obstacle_guard'

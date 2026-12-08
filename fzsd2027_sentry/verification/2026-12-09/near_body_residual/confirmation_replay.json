@@ -1,0 +1,10 @@
+{
+  "source_frames": 1251,
+  "mapping_frames": 157,
+  "near_occupied_old": 3,
+  "near_occupied_new": 0,
+  "far_occupied_old": 503,
+  "far_occupied_new": 503,
+  "total_old": 582,
+  "total_new": 579
+}

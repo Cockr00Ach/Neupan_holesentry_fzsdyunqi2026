@@ -1,0 +1,15 @@
+{
+  "filter_mid360_quality": true,
+  "mid360_near_range": 0.75,
+  "self_boxes": [
+    -0.3,
+    -0.3,
+    -0.02,
+    0.3,
+    0.3,
+    0.554
+  ],
+  "self_filter": true,
+  "self_margin": 0.0,
+  "self_yaw_swept": false
+}

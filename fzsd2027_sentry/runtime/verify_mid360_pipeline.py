@@ -83,13 +83,13 @@ def synthetic_scene(profile, native_fov=True):
     offsets = np.linspace(0, 19_000_000, count).astype(np.uint32)
     custom = CustomMsg(); custom.header.frame_id = 'front_mid360'; custom.point_num = count; custom.lidar_id = 1
     custom.points = [CustomPoint(offset_time=int(offsets[i]), x=float(p[0]), y=float(p[1]), z=float(p[2]),
-                                 reflectivity=100, tag=0x10, line=i % 4) for i, p in enumerate(lidar_points)]
+                                 reflectivity=100, tag=0x00, line=i % 4) for i, p in enumerate(lidar_points)]
     dtype = np.dtype({'names': ['x', 'y', 'z', 'intensity', 'tag', 'line', 'timestamp'],
                       'formats': ['<f4', '<f4', '<f4', '<f4', 'u1', 'u1', '<f8'],
                       'offsets': [0, 4, 8, 12, 16, 17, 18], 'itemsize': 26})
     packed = np.zeros(count, dtype=dtype)
     for i, name in enumerate(('x', 'y', 'z')): packed[name] = lidar_points[:, i]
-    packed['intensity'] = 100.; packed['tag'] = 0x10; packed['line'] = np.arange(count) % 4
+    packed['intensity'] = 100.; packed['tag'] = 0x00; packed['line'] = np.arange(count) % 4
     packed['timestamp'] = offsets
     cloud = PointCloud2(); cloud.header.frame_id = 'front_mid360'; cloud.height = 1; cloud.width = count
     cloud.point_step = 26; cloud.row_step = count*26; cloud.is_dense = True; cloud.data = packed.tobytes()

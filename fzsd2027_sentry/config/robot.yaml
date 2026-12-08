@@ -18,9 +18,12 @@
     goal_topic: /goal_pose
     initial_path_topic: /initial_path
     lidar_height: 0.506
-    ground_clearance: 0.04
+    # Match fzsd2025 terrain_map intensity / obstacle_scan threshold (user selected).
+    ground_clearance: 0.10
     max_points: 900
-    self_filter_margin: 0.1
+    self_filter_margin: 0.0
+    # 60 cm already includes clearance and rotational diagonal (user confirmed).
+    footprint_radius: 0.30
     max_range: 12.0
     use_local_grid: true
     use_local_planner: true
@@ -29,7 +32,7 @@
     - 40.0
     local_grid_resolution: 0.1
     local_grid_decay: 6.0
-    local_inflation: 0.78
+    local_inflation: 0.30
     local_lookahead: 4.0
     guidance_mode: false
     guide_lookahead: 3.0
@@ -62,11 +65,11 @@
     stuck_distance: 0.05
     use_global_planner: false
     global_map: ''
-    inflation_radius: 0.75
+    inflation_radius: 0.30
     map_guard_enabled: true
-    map_guard_margin: 0.3
+    map_guard_margin: 0.0
     local_guard_enabled: true
-    local_guard_margin: 0.3
+    local_guard_margin: 0.0
     local_guard_update_interval: 0.2
     unknown_obstacle_padding: 0.45
     map_waypoint_interval: 0.35
@@ -86,5 +89,6 @@
     publish_mapping_observations: false
     points_body_filtered: true
     fit_local_ground: true
+    ground_filter_mode: terrain
     expected_points_frame: neupan_sensor
     mapping_floor_tolerance: 0.025

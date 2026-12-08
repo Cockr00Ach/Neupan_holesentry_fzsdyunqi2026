@@ -7,6 +7,7 @@
 #   ./run_sim.sh --gui                # also open the Gazebo GUI (viewer only)
 #   ./run_sim.sh --wait               # do not follow planner.yaml, wait for /goal_pose
 #   ./run_sim.sh --web                # also serve the web view on 127.0.0.1:8088
+#   ./run_sim.sh --webpage            # also open the ready mapping/navigation page
 #   ./run_sim.sh --slam               # also build a 2D SLAM map (/neupan_map)
 #   ./run_sim.sh --gmap map/rmul_2025_slam.yaml   # plan globally on a saved map
 #   ./run_sim.sh --nav-only           # spawn the robots without the 1080p camera
@@ -37,6 +38,7 @@ START_BRIDGE=1
 START_REFEREE=0
 WAIT_FOR_GOAL=0
 START_WEB=0
+OPEN_WEBPAGE=0
 START_SLAM=0
 FAST_NAV=0
 MAPPING_MODE=0
@@ -96,6 +98,7 @@ while [ $# -gt 0 ]; do
         --referee) START_REFEREE=1; shift ;;
         --wait) WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --web) START_WEB=1; shift ;;
+        --webpage) START_WEB=1; OPEN_WEBPAGE=1; shift ;;
         --slam) START_SLAM=1; shift ;;
         --mapping) MAPPING_MODE=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --auto-map) MAPPING_MODE=1; AUTO_MAP=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
@@ -368,6 +371,13 @@ if [ "$START_WEB" = 1 ]; then
     nohup python3 "$HERE/web/web_server.py" --port "$WEB_PORT" > "$LOG_DIR/web.log" 2>&1 &
     record_pid "$!"
     sleep 2
+    if [ "$OPEN_WEBPAGE" = 1 ]; then
+        WEB_PAGE=nav
+        if [ "$MAPPING_MODE" = 1 ]; then WEB_PAGE=mapping; fi
+        nohup python3 "$HERE/open_webpage.py" "http://127.0.0.1:$WEB_PORT/$WEB_PAGE" \
+            > "$LOG_DIR/webpage.log" 2>&1 &
+        record_pid "$!"
+    fi
 fi
 
 # ---------------------------------------------------------------- rviz

@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "hardware_started": false,
+  "results": [
+    {
+      "mode": "mapping",
+      "run": 1,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.07,
+      "exit_code": 0,
+      "shader_fix": true
+    },
+    {
+      "mode": "mapping",
+      "run": 2,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.07,
+      "exit_code": 0,
+      "shader_fix": true
+    },
+    {
+      "mode": "mapping",
+      "run": 3,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.05,
+      "exit_code": 0,
+      "shader_fix": true
+    },
+    {
+      "mode": "neupan",
+      "run": 1,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.12,
+      "exit_code": 0,
+      "shader_fix": true
+    },
+    {
+      "mode": "neupan",
+      "run": 2,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.04,
+      "exit_code": 0,
+      "shader_fix": true
+    },
+    {
+      "mode": "neupan",
+      "run": 3,
+      "window": "0x5000106",
+      "map_subscribers": 1,
+      "cloud_subscribers": 1,
+      "seconds_to_verified": 3.04,
+      "exit_code": 0,
+      "shader_fix": true
+    }
+  ],
+  "root_cause": "Disabled CameraDisplay receives transformerChanged during configuration load; CameraDisplay::unsubscribe -> message_filters::Signal1<Image>::removeCallback crashes or hangs.",
+  "fix": "Remove unused CameraDisplay from mapping.rviz and neupan.rviz; keep map and point cloud displays. Fall back to bounded Qt GL probe when glxinfo is absent.",
+  "automated_tests": {
+    "command": "source env.sh && python3 -m pytest -q app/test_startup_ui.py app/test_rviz_resources.py",
+    "passed": 38
+  },
+  "entrypoint_check": "run_tj_nav.sh --with-mid360 --mapping --rviz --webpage --dry-run --check passed; no sensors or controllers started"
+}

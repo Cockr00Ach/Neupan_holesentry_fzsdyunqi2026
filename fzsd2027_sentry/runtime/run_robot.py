@@ -40,11 +40,13 @@ def main():
     parser.add_argument('--cmd-topic',help='Twist topic consumed by your existing communication node')
     parser.add_argument('--mapping-output',help='online map save prefix, without .pgm/.yaml')
     parser.add_argument('--dry-run',action='store_true',help='publish only to an isolated preview topic')
-    parser.add_argument('--rviz',action='store_true')
+    parser.add_argument('--rviz',action='store_true',help='open RViz (optional; closing it keeps navigation running)')
     parser.add_argument('--with-mid360',action='store_true',help='start the bundled MID360, Point-LIO and input adapter')
     parser.add_argument('--sensors-config',default=str(ROOT/'config/mid360.yaml'))
     parser.add_argument('--no-lidar-driver',action='store_true',help='with --with-mid360, consume external current-timestamp CustomMsg/IMU')
-    parser.add_argument('--no-web',action='store_true')
+    web=parser.add_mutually_exclusive_group()
+    web.add_argument('--webpage',action='store_true',help='open the mapping/navigation page after the web server is ready')
+    web.add_argument('--no-web',action='store_true',help='disable the background web server')
     parser.add_argument('--port',type=int)
     parser.add_argument('--check',action='store_true',help='inspect configuration and imports, then exit')
     parser.add_argument('--stop',action='store_true',help='cancel, send zeros, stop only recorded robot processes')
@@ -109,7 +111,9 @@ def main():
            'point_lio_started':bool(args.with_mid360 and not args.check),
            'sensor_profile':sensor_profile,
            'map_alignment_required':bool(args.with_mid360 and map_path),
-           'gazebo_started':False,'physical_hardware_verified':False}
+           'gazebo_started':False,'physical_hardware_verified':False,
+           'rviz_requested':args.rviz,'webpage_requested':args.webpage,
+           'web_enabled':not args.no_web}
     print(json.dumps(state,indent=2),flush=True)
     if args.check:return 0
     if living('robot') or living('sim'):
@@ -135,11 +139,11 @@ def main():
     record('robot',os.getpid())
     children=[];streams=[]
 
-    def launch(name,arguments):
+    def launch(name,arguments,optional=False):
         stream=(logs/f'{name}.log').open('w');streams.append(stream)
         child=subprocess.Popen(arguments,stdin=subprocess.DEVNULL,stdout=stream,
                                stderr=subprocess.STDOUT,start_new_session=True)
-        children.append((name,child));record('robot',child.pid)
+        children.append((name,child,optional));record('robot',child.pid)
 
     remap=['--ros-args','-r','/neupan_cancel:='+CANCEL,
            '-r',f'/{ns}/chassis_odometry_gt:='+str(params['odom_topic']),
@@ -175,22 +179,32 @@ def main():
             launch('map_builder',[sys.executable,str(APP/'web/map_builder.py'),
                 '--size',*map(str,size),'--center',*map(str,center),
                 '--autosave',str(mapping_output),
-                '--obstacle-confirmations',str(io.get('map_obstacle_confirmations',3)),*remap])
+                '--obstacle-confirmations',str(io.get('map_obstacle_confirmations',3)),
+                '--obstacle-confirmation-window',str(io.get('map_obstacle_confirmation_window',.5)),
+                '--obstacle-confirmation-radius',str(io.get('map_obstacle_confirmation_radius',.85)),*remap])
             launch('autonomous_mapper',[sys.executable,str(APP/'autonomous_mapper.py'),
                 '--robot',ns,*(['--auto'] if args.auto else []),*remap])
         if not args.no_web:
             launch('web',[sys.executable,str(APP/'web/web_server.py'),'--port',str(port),*remap])
+        url=f'http://127.0.0.1:{port}/'+('mapping' if args.mapping else 'nav')
+        if args.webpage:
+            launch('webpage',[sys.executable,str(APP/'open_webpage.py'),url],optional=True)
         if args.rviz:
             launch('rviz',['bash',str(APP/'run_rviz.sh'),'-d',
-                str(APP/('mapping.rviz' if args.mapping else 'neupan.rviz')),*remap])
-        print(f'UI: http://127.0.0.1:{port}/'+('mapping' if args.mapping else 'nav'),flush=True)
+                str(APP/('mapping.rviz' if args.mapping else 'neupan.rviz')),*remap],optional=True)
+        if not args.no_web:
+            print(f'UI: {url}'+(' (opening browser)' if args.webpage else ' (use --webpage to open browser)'),flush=True)
         print('Waiting for Odometry and navigation sensor PointCloud2. Logs: '+str(logs),flush=True)
         if args.with_mid360 and map_path:
             print('Existing-map navigation requires map alignment: publish /initialpose or configure a verified initial_map_pose.',flush=True)
         began=time.monotonic()
         while not args.seconds or time.monotonic()-began<args.seconds:
-            for name,child in children:
+            for name,child,optional in children[:]:
                 if child.poll() is not None:
+                    if optional:
+                        print(f'{name} exited ({child.returncode}); navigation continues. Log: {logs/name}.log',flush=True)
+                        children.remove((name,child,optional))
+                        continue
                     raise RuntimeError(f'{name} exited ({child.returncode}); see {logs/name}.log')
             time.sleep(.2)
     except KeyboardInterrupt:

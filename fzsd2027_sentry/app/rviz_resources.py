@@ -114,7 +114,11 @@ def prepare_environment(environment=None, cache=None, probe=None):
         return environment, result
     try:
         if probe is None:
-            completed = subprocess.run(['glxinfo'], env=environment, capture_output=True,
+            # mesa-utils is not installed on every robot. Probe the same desktop
+            # context with Qt rather than silently losing the map shader fix.
+            command = (['glxinfo'] if shutil.which('glxinfo', path=environment.get('PATH'))
+                       else [sys.executable, str(HERE/'rviz_gl_probe.py')])
+            completed = subprocess.run(command, env=environment, capture_output=True,
                                        text=True, timeout=5, check=True)
             probe = completed.stdout
         supported, reason, graphics = graphics_capability(probe)

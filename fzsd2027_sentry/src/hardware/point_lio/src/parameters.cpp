@@ -1,6 +1,8 @@
 #include "parameters.h"
 
 bool lidar_self_filter = false;
+bool lidar_filter_mid360_quality = false;
+double lidar_mid360_near_range = .75;
 bool lidar_self_yaw_swept = false;
 Eigen::Matrix3d lidar_base_rotation = Eigen::Matrix3d::Identity();
 Eigen::Vector3d lidar_base_translation = Eigen::Vector3d::Zero();
@@ -59,6 +61,10 @@ ofstream fout_out, fout_imu_pbp;
 void readParameters(std::shared_ptr<rclcpp::Node> & nh)
 {
   lidar_self_filter = nh->declare_parameter<bool>("preprocess.self_filter", false);
+  lidar_filter_mid360_quality = nh->declare_parameter<bool>("preprocess.filter_mid360_quality", false);
+  lidar_mid360_near_range = nh->declare_parameter<double>("preprocess.mid360_near_range", .75);
+  if (!std::isfinite(lidar_mid360_near_range) || lidar_mid360_near_range < 0.)
+    throw std::runtime_error("Invalid MID360 quality near range");
   lidar_self_yaw_swept = nh->declare_parameter<bool>("preprocess.self_yaw_swept", false);
   auto base_r = nh->declare_parameter<std::vector<double>>("preprocess.base_rotation", {1.,0.,0.,0.,1.,0.,0.,0.,1.});
   auto base_t = nh->declare_parameter<std::vector<double>>("preprocess.base_translation", {0.,0.,0.});

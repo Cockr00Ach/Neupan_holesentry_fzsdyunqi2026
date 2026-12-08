@@ -173,23 +173,8 @@ Visualization Manager:
       Use rainbow: true
       Value: false
 
-    # ===== Camera =====
-    - Class: rviz_default_plugins/Camera
-      Enabled: false
-      Far Plane Distance: 100
-      Image Rendering: background and overlay
-      Name: Camera
-      Overlay Alpha: 0.5
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /red_standard_robot1/front_industrial_camera/image
-      Value: true
-      Visibility:
-        TF: false
-      Zoom Factor: 1
+    # Do not instantiate CameraDisplay, even disabled: its unsubscribe callback
+    # can crash while Humble reloads the saved TF transformer at startup.
 
     # ==========================================
     # NeuPAN Visualization Group
@@ -237,7 +222,7 @@ Visualization Manager:
       Class: rviz_default_plugins/Path
       Color: 255; 0; 0
       Enabled: true
-      Line Style: Solid
+      Line Style: Lines
       Line Width: 0.03
       Name: Opt Trajectory
       Offset:
@@ -258,7 +243,7 @@ Visualization Manager:
       Class: rviz_default_plugins/Path
       Color: 0; 128; 255
       Enabled: true
-      Line Style: Dashed
+      Line Style: Lines
       Line Width: 0.02
       Name: Ref Trajectory
       Offset:
@@ -279,7 +264,7 @@ Visualization Manager:
       Class: rviz_default_plugins/Path
       Color: 200; 200; 200
       Enabled: true
-      Line Style: Dashed
+      Line Style: Lines
       Line Width: 0.02
       Name: Initial Path
       Offset:
@@ -355,7 +340,7 @@ Visualization Manager:
     # ===== current goal =====
     - Alpha: 1
       Class: rviz_default_plugins/PoseWithCovariance
-      Color: [0, 255, 0, 1]
+      Color: 0; 255; 0
       Enabled: true
       Head Length: 0.3
       Head Radius: 0.1

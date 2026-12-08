@@ -1,6 +1,8 @@
 """Real mounting, chassis-centred self returns and 3-D mapping regressions."""
 import numpy as np
 from scipy.spatial.transform import Rotation
+from pathlib import Path
+import yaml
 
 from real_cloud import ground_relative
 from mapping_evidence import endpoint_evidence
@@ -11,6 +13,39 @@ from web.map_builder import GridMapper
 from lidar_geometry import process_scan, mounting_transform
 from fzsd_sentry_hardware.geometry import MotionMonitor
 from runtime.sim_lidar import load_sim_lidar
+from lidar_geometry import fixed_mount
+
+
+def test_measured_tilted_floor_uses_calibrated_real_mount_and_keeps_low_obstacles():
+    root = Path(__file__).resolve().parents[1]
+    # Actual domain-0 returns captured before calibration, already levelled by
+    # Point-LIO. The selected floor band is documented in the capture report.
+    data = np.load(root/'verification/2026-12-08/ground_calibration/measured_cloud_before.npz')
+    points, floor = data['points'], data['floor_mask']
+    before, plane_before = ground_relative(points)
+    assert np.mean(before[floor, 2] >= .04) > .70
+
+    profile = yaml.safe_load((root/'config/mid360.yaml').read_text())
+    old = fixed_mount(root/'config/mid360_gimbal_navigation.urdf',
+                      'gimbal_navigation_base', 'front_mid360')
+    new = fixed_mount(root/'config'/profile['mount_urdf'],
+                      profile['base_frame'], 'front_mid360')
+    np.testing.assert_allclose(new[:3, :3], old[:3, :3])
+    np.testing.assert_allclose(new[:2, 3], old[:2, 3])
+    # Use the measured base attitude to propagate the physical translation,
+    # including its XY effect; never adjust only the rendered/map obstacle Z.
+    rotation = Rotation.from_euler('xyz', data['base_rpy_degrees'], degrees=True).as_matrix()
+    yaw = np.arctan2(rotation[1, 0], rotation[0, 0])
+    shift = Rotation.from_euler('z', -yaw).as_matrix() @ rotation @ (new[:3, 3]-old[:3, 3])
+    curb = np.array([[1.5, .6, .05], [2., .7, .12], [2.5, .8, .18]])
+    curb[:, 2] += np.column_stack([curb[:, :2], np.ones(3)]) @ data['floor_plane_before']
+    corrected, plane = ground_relative(np.vstack([points, curb])+shift)
+    assert abs(plane[2]) < .01
+    assert np.mean(corrected[:-3][floor, 2] >= .04) < .005
+    np.testing.assert_allclose(corrected[-3:, 2], [.05, .12, .18], atol=.005)
+    evidence = endpoint_evidence(corrected[-3:], ground_clearance=.04,
+                                 ground_tolerance=.025, footprint_radius=0.)
+    assert len(evidence) == 3 and np.all(evidence[:, 3] == 1.)
 
 
 def test_offset_lidar_turns_but_vehicle_origin_does_not_orbit():

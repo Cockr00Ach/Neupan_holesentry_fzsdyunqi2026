@@ -212,3 +212,16 @@ def decode_xyz(message):
                            offset=field.offset, strides=(row_step, point_step))
         values.append(value.reshape(-1).astype(float))
     return np.column_stack(values)
+
+
+def decode_mid360_tags(message):
+    """Decode the raw UINT8 tag without assuming contiguous/unpadded rows."""
+    field = next((f for f in message.fields if f.name == 'tag'), None)
+    if field is None or field.datatype != 2 or field.count != 1:
+        raise ValueError('MID360 quality filtering requires a scalar uint8 tag')
+    if (field.offset < 0 or field.offset >= message.point_step
+            or message.row_step < message.width*message.point_step
+            or len(message.data) < message.row_step*message.height):
+        raise ValueError('invalid MID360 tag layout')
+    return np.ndarray((message.height, message.width), dtype='u1', buffer=message.data,
+                      offset=field.offset, strides=(message.row_step, message.point_step)).reshape(-1)

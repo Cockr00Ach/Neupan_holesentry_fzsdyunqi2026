@@ -23,8 +23,8 @@ def resolve_body_filter(profile=None, directory=None):
                 Path(__file__).resolve().parent/'config/robot_body.yaml')
         if not path.is_absolute(): path = Path(directory or '.')/path
         data = yaml.safe_load(path.read_text())
-        if data.get('frame') != 'base_footprint':
-            raise ValueError('body filter must use base_footprint coordinates')
+        if data.get('frame') not in ('base_footprint', profile.get('base_frame', 'base_footprint')):
+            raise ValueError('body filter must use base_footprint or the configured base_frame coordinates')
         boxes = [value for part in data['parts'] for value in part['bounds']]
         margin = float(profile.get('self_filter_margin', data.get('margin', .02)))
     if not len(boxes): raise ValueError('body filter must contain geometry')
@@ -80,6 +80,24 @@ def valid_sensor_returns(points, min_range=.10):
     points=np.asarray(points,dtype=float).reshape(-1,3)
     keep=np.isfinite(points).all(axis=1)&(np.linalg.norm(points,axis=1)>=min_range)
     return points[keep]
+
+
+def mid360_quality_mask(points, tags, near_range=.75):
+    """MID360 tag groups: other/particles/dragging, 0=high, 1=medium, 2=low.
+
+    Reject low-confidence returns everywhere. In the measured near-body zone,
+    keep high-confidence returns only; do not remove a genuine nearby obstacle
+    just because its range is short. Bits 6..7 are reserved, not quality flags.
+    Protocol: Livox-SDK/livox_wiki_en, mid360/livox_eth_protocol_mid360.md §2.4.
+    This is MID360-specific, not the different legacy Livox return-number tag.
+    """
+    points = np.asarray(points, dtype=float).reshape(-1, 3)
+    tags = np.asarray(tags, dtype=np.uint8).reshape(-1)
+    if len(tags) != len(points) or not np.isfinite(near_range) or near_range < 0.:
+        raise ValueError('invalid MID360 tags or near range')
+    low = ((tags & 3) >= 2) | (((tags >> 2) & 3) >= 2) | (((tags >> 4) & 3) >= 2)
+    near = np.sum(points*points, axis=1) <= near_range*near_range
+    return ~low & (~near | ((tags & 0x3f) == 0))
 
 
 def body_self_mask(body, boxes, margin=.02, yaw_swept=False):
