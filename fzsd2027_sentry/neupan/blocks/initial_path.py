@@ -183,8 +183,10 @@ class InitialPath:
             if dis < min_dis:
                 min_dis = dis
                 self.point_index = index
-                if dis < threshold:
-                    break
+                # Scan the bounded forward window completely. The first point
+                # within close_threshold can still lie behind the vehicle;
+                # selecting it repeatedly makes a dense Cartesian reference
+                # alternate braking and acceleration instead of progressing.
 
         return min_dis
 

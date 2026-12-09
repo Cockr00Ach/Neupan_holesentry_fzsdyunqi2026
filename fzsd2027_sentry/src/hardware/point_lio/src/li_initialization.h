@@ -1,4 +1,5 @@
 #pragma once
+#include <std_msgs/msg/string.hpp>
 
 #include <common_lib.h>
 
@@ -36,3 +37,4 @@ void imu_cbk(const sensor_msgs::msg::Imu::ConstSharedPtr & msg_in);
 bool sync_packages(MeasureGroup & meas);
 
 // #endif
+extern rclcpp::Publisher<std_msgs::msg::String>::SharedPtr input_health_pub;

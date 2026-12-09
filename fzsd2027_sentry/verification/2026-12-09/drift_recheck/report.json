@@ -1,0 +1,366 @@
+{
+  "physical_hardware_tested": false,
+  "ros_replay_performed": false,
+  "captures": [
+    {
+      "capture": "robot_20261208T210136_308207Z",
+      "source": "imported decoded bag rows; raw SQLite bag not available locally",
+      "start_local": "2026-12-09T05:01:38.147+08:00",
+      "imu_source_gap_seconds": 5.6801042556762695,
+      "imu_receipt_gap_seconds": 5.68004035949707,
+      "last_imu_local": "2026-12-09T05:01:50.488+08:00",
+      "resume_local": "2026-12-09T05:01:56.168+08:00",
+      "corresponding_kernel_events": [
+        {
+          "time": 1796763710.494244,
+          "local": "2026-12-09T05:01:50.494+08:00",
+          "state": "Down",
+          "detail": ""
+        },
+        {
+          "time": 1796763716.07279,
+          "local": "2026-12-09T05:01:56.072+08:00",
+          "state": "Up",
+          "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+        }
+      ],
+      "first_resumed_lidar": {
+        "t": 18.02069115638733,
+        "s": 1796763710.4903722,
+        "timebase": 1796763710.4903722,
+        "n": 384,
+        "count": 384,
+        "offset_min": 0.0,
+        "offset_max": 1.382714923,
+        "offset_back": 1,
+        "near": 0.5026041666666666,
+        "far": 0.2109375,
+        "range50": 0.7434970140457153,
+        "tag_bad": 0.0625
+      },
+      "first_bad_native_lio": {
+        "t": 18.02922821044922,
+        "s": 1796763711.8730772,
+        "frame": "camera_init",
+        "p": [
+          0.797748444041497,
+          0.21753421846522272,
+          0.09027134387917628
+        ],
+        "q": [
+          -0.26589282099900136,
+          -0.07274821955650418,
+          -0.37507928190318185,
+          0.8850560640871209
+        ],
+        "v": [
+          -2.2944268775918704,
+          -4.8633631161729225,
+          -1.2528189008853294
+        ],
+        "w": [
+          0.20996117315392207,
+          0.09156338880517785,
+          -0.4644771142925436
+        ],
+        "child": "body"
+      },
+      "first_bad_delay_after_imu_resume_seconds": 0.00761103630065918,
+      "final_map_xyz": [
+        2171.1417342778054,
+        1789.5264407628745,
+        -2608.3679584664023
+      ],
+      "peak_native_lio_speed": 258.1597823664543,
+      "peak_final_command_translation": 0.5039480657655059,
+      "map_odom_max_translation_plus_quaternion_change": 0.0,
+      "initialpose_message_count": 0,
+      "post_resume_gyro_norm_median": 0.008046448646233318,
+      "post_resume_acceleration_g_norm_median": 0.992689451338551,
+      "last_sensor_status": {
+        "raw_clouds": 10273,
+        "lio_odometry": 10247,
+        "odometry": 10111,
+        "clouds": 10104,
+        "rejected_clouds": 159,
+        "rejected_odometry": 2,
+        "clock_resets": 0,
+        "self_returns_removed": 31278,
+        "quality_returns_removed": 1015251,
+        "aligned": true,
+        "alignment_required": true,
+        "motion_fault": null,
+        "alignment_source": "initialpose",
+        "input_age_seconds": {
+          "odometry": 0.018,
+          "points": 0.01
+        },
+        "input_stamps": {
+          "odometry": 1796763747.510905,
+          "points": 1796763747.5106483
+        },
+        "covariance_available": false,
+        "cloud_waiting": 0,
+        "map_frame": "map",
+        "odom_frame": "odom",
+        "base_frame": "gimbal_navigation_base",
+        "lidar_frame": "front_mid360",
+        "sensor_frame": "neupan_sensor",
+        "reference_mode": "gimbal",
+        "physical_chassis_yaw_available": false,
+        "self_filter_yaw_swept": false,
+        "self_filter_rotation_covered": true,
+        "self_filter_boxes": [
+          -0.3,
+          -0.3,
+          -0.02,
+          0.3,
+          0.3,
+          0.554
+        ],
+        "self_filter_margin": 0.0,
+        "mid360_quality_filter": true,
+        "mid360_near_range": 0.75,
+        "inertial_rotation_check_required": false,
+        "lio_motion_check_required": false,
+        "inertial_rotation_state": "disabled",
+        "mount_xyz": [
+          0.04541,
+          0.19059,
+          0.3936
+        ],
+        "mount_rpy_degrees": [
+          -45.00000000000001,
+          0.0,
+          0.0
+        ],
+        "ready": true
+      },
+      "custom_offset_oversized": true,
+      "limitations": "Kernel and decoded rows are imported evidence. Absolute point span and uint32 wrap values from original PointCloud2 require the missing raw bag for independent byte-level validation."
+    },
+    {
+      "capture": "robot_20261208T210723_360994Z",
+      "source": "imported decoded bag rows; raw SQLite bag not available locally",
+      "start_local": "2026-12-09T05:07:25.218+08:00",
+      "imu_source_gap_seconds": 5.674472332000732,
+      "imu_receipt_gap_seconds": 5.674092054367065,
+      "last_imu_local": "2026-12-09T05:07:31.868+08:00",
+      "resume_local": "2026-12-09T05:07:37.543+08:00",
+      "corresponding_kernel_events": [
+        {
+          "time": 1796764051.876249,
+          "local": "2026-12-09T05:07:31.876+08:00",
+          "state": "Down",
+          "detail": ""
+        },
+        {
+          "time": 1796764057.48325,
+          "local": "2026-12-09T05:07:37.483+08:00",
+          "state": "Up",
+          "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+        }
+      ],
+      "first_resumed_lidar": {
+        "t": 12.32639479637146,
+        "s": 1796764051.8541675,
+        "timebase": 1796764051.8541677,
+        "n": 3168,
+        "count": 3168,
+        "offset_min": 0.0,
+        "offset_max": 1.395480144,
+        "offset_back": 20,
+        "near": 0.5018939393939394,
+        "far": 0.13320707070707072,
+        "range50": 0.7106142044067383,
+        "tag_bad": 0.02683080808080808
+      },
+      "first_bad_native_lio": {
+        "t": 12.330989599227905,
+        "s": 1796764053.2496476,
+        "frame": "camera_init",
+        "p": [
+          0.4585463279690037,
+          0.06022204120424903,
+          0.016620591167353024
+        ],
+        "q": [
+          -0.3808855050037948,
+          0.04956885347079957,
+          -0.16359790052930914,
+          0.9086830513361469
+        ],
+        "v": [
+          4.068590560935055,
+          -5.3676480136070985,
+          1.7655924477780287
+        ],
+        "w": [
+          0.03579635626964253,
+          0.15947000208703488,
+          -0.19222778800057538
+        ],
+        "child": "body"
+      },
+      "first_bad_delay_after_imu_resume_seconds": 0.006022930145263672,
+      "final_map_xyz": [
+        -15.700471441834765,
+        -12.211067534555761,
+        24.143000982022468
+      ],
+      "peak_native_lio_speed": 28.635528788071415,
+      "peak_final_command_translation": 0.5216680756226314,
+      "map_odom_max_translation_plus_quaternion_change": 0.0,
+      "initialpose_message_count": 0,
+      "post_resume_gyro_norm_median": 0.008868728097303557,
+      "post_resume_acceleration_g_norm_median": 0.9920022999603961,
+      "last_sensor_status": {
+        "raw_clouds": 4457,
+        "lio_odometry": 4424,
+        "odometry": 3043,
+        "clouds": 3036,
+        "rejected_clouds": 1400,
+        "rejected_odometry": 1,
+        "clock_resets": 1,
+        "self_returns_removed": 7870,
+        "quality_returns_removed": 264870,
+        "aligned": false,
+        "alignment_required": true,
+        "motion_fault": null,
+        "alignment_source": "waiting_after_lio_clock_reset",
+        "input_age_seconds": {
+          "odometry": 0.016,
+          "points": 0.009
+        },
+        "input_stamps": {
+          "odometry": 1796764075.4741352,
+          "points": 1796764075.473912
+        },
+        "covariance_available": false,
+        "cloud_waiting": 10,
+        "map_frame": "map",
+        "odom_frame": "odom",
+        "base_frame": "gimbal_navigation_base",
+        "lidar_frame": "front_mid360",
+        "sensor_frame": "neupan_sensor",
+        "reference_mode": "gimbal",
+        "physical_chassis_yaw_available": false,
+        "self_filter_yaw_swept": false,
+        "self_filter_rotation_covered": true,
+        "self_filter_boxes": [
+          -0.3,
+          -0.3,
+          -0.02,
+          0.3,
+          0.3,
+          0.554
+        ],
+        "self_filter_margin": 0.0,
+        "mid360_quality_filter": true,
+        "mid360_near_range": 0.75,
+        "inertial_rotation_check_required": false,
+        "lio_motion_check_required": false,
+        "inertial_rotation_state": "disabled",
+        "mount_xyz": [
+          0.04541,
+          0.19059,
+          0.3936
+        ],
+        "mount_rpy_degrees": [
+          -45.00000000000001,
+          0.0,
+          0.0
+        ],
+        "ready": false
+      },
+      "custom_offset_oversized": true,
+      "limitations": "Kernel and decoded rows are imported evidence. Absolute point span and uint32 wrap values from original PointCloud2 require the missing raw bag for independent byte-level validation."
+    }
+  ],
+  "link_events": [
+    {
+      "time": 1796763710.494244,
+      "local": "2026-12-09T05:01:50.494+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763716.07279,
+      "local": "2026-12-09T05:01:56.072+08:00",
+      "state": "Up",
+      "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796763865.771256,
+      "local": "2026-12-09T05:04:25.771+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763869.04025,
+      "local": "2026-12-09T05:04:29.040+08:00",
+      "state": "Up",
+      "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796763874.56625,
+      "local": "2026-12-09T05:04:34.566+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763886.66025,
+      "local": "2026-12-09T05:04:46.660+08:00",
+      "state": "Up",
+      "detail": "100 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796763907.291247,
+      "local": "2026-12-09T05:05:07.291+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763911.547248,
+      "local": "2026-12-09T05:05:11.547+08:00",
+      "state": "Up",
+      "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796763911.843239,
+      "local": "2026-12-09T05:05:11.843+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763914.931241,
+      "local": "2026-12-09T05:05:14.931+08:00",
+      "state": "Up",
+      "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796763915.047278,
+      "local": "2026-12-09T05:05:15.047+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796763929.869273,
+      "local": "2026-12-09T05:05:29.869+08:00",
+      "state": "Up",
+      "detail": "100 Mbps Full Duplex, Flow Control: RX/TX"
+    },
+    {
+      "time": 1796764051.876249,
+      "local": "2026-12-09T05:07:31.876+08:00",
+      "state": "Down",
+      "detail": ""
+    },
+    {
+      "time": 1796764057.48325,
+      "local": "2026-12-09T05:07:37.483+08:00",
+      "state": "Up",
+      "detail": "1000 Mbps Full Duplex, Flow Control: RX/TX"
+    }
+  ]
+}

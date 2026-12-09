@@ -161,6 +161,7 @@
     <a class="workspace-link" href="/mapping" data-workspace="mapping">自主建图</a>
   </nav>
   <div class="btns">
+    <button id="btn-initial-pose" class="navigation-only" title="在图上按住当前位置，向云台前方拖出朝向">设置初始位置</button>
     <button id="btn-goal" title="点击地图设置目标 (G)">目标模式</button>
     <button id="btn-route" title="手绘参考路线 (R)">绘制路线</button>
     <button id="btn-send-route" title="发送手绘路线 (Enter)">发送路线</button>
@@ -294,6 +295,8 @@
     view: { scale: 55, cx: 0, cy: 0 },   // scale = px per metre
     follow: true,
     goalMode: false,
+    initialPoseMode: false,
+    poseDrag: null,
     routeMode: false,
     routePoints: [],
     layers: { cloud: true, dune: true, nrmp: true, initial: true, ref: true,
@@ -619,7 +622,7 @@
     mctx.fillStyle = 'rgba(34,197,94,.22)';
     mctx.strokeStyle = COLORS.robot; mctx.lineWidth = 2;
     mctx.beginPath();
-    if(unknown)mctx.arc(0,0,Math.hypot(box[0],box[1])/2*s,0,2*Math.PI);
+    if(unknown)mctx.arc(0,0,(st.footprint_radius??Math.hypot(box[0],box[1])/2)*s,0,2*Math.PI);
     else mctx.rect(-box[0] / 2 * s, -box[1] / 2 * s, box[0] * s, box[1] * s);
     mctx.fill(); mctx.stroke();
     // heading
@@ -701,6 +704,16 @@
     if (state.layers.plan) drawPath(d.plan, COLORS.plan, 2.5, []);
     if (state.layers.cloud) drawPoints(d.cloud, COLORS.cloud, 2.2, true);
     drawRoute();
+    if (state.poseDrag) {
+      const p = state.poseDrag;
+      const [x, y] = w2s(...p.start), [ex, ey] = w2s(...p.end);
+      const angle = Math.atan2(ey-y, ex-x);
+      mctx.strokeStyle = '#ffcd50'; mctx.lineWidth = 3;
+      mctx.beginPath(); mctx.moveTo(x,y); mctx.lineTo(ex,ey);
+      mctx.lineTo(ex-12*Math.cos(angle-.5),ey-12*Math.sin(angle-.5));
+      mctx.moveTo(ex,ey); mctx.lineTo(ex-12*Math.cos(angle+.5),ey-12*Math.sin(angle+.5));
+      mctx.stroke();
+    }
     if (state.layers.dune) drawPoints(d.dune, COLORS.dune, 3.2, false);
     if (state.layers.nrmp) drawPoints(d.nrmp, COLORS.nrmp, 2.4, false);
     drawGuide();
@@ -795,7 +808,7 @@
         axes.forEach((a,i)=>{const e=[p[0]+.4*(cy*a[0]-sy*a[1]),p[1]+.4*(sy*a[0]+cy*a[1]),p[2]+.4*a[2]];line3([p,e],['#ff5c6c','#35d46a','#4aa3ff'][i]);const q=proj(e[0]-state.view.cx,e[1]-state.view.cy,e[2]);ictx.fillText('L'+['X','Y','Z'][i],...q);});
       }
       if(unknown) {
-        const radius=Math.hypot(box[0],box[1])/2;
+        const radius=st.footprint_radius??Math.hypot(box[0],box[1])/2;
         for(const z of [0,box[2]])line3(Array.from({length:49},(_,i)=>[x+radius*Math.cos(i*Math.PI/24),y+radius*Math.sin(i*Math.PI/24),z]),'#22c55e');
       }
       const corners = [];
@@ -838,13 +851,18 @@
     const fresh=state.data?.sensors_received_at && Date.now()/1000-state.data.sensors_received_at<2;
     const yawDeg=st.pose ? (st.pose[2]*180/Math.PI).toFixed(1)+'°' : '--';
     const sim=simulationFrame();
-    $('view-diagnostics').textContent=`导航参考 yaw：${yawDeg}\n${st.navigation_reference==='gimbal'?(sim?'云台方向（Gazebo真值）：':'云台方向（LIO估计）：')+yawDeg:'实测云台方向：未接入'}\n底盘独立方向：${sim?(sim.chassis_yaw*180/Math.PI).toFixed(1)+'°（Gazebo真值）':'未测量'}\n惯性校验：${sensor.inertial_rotation_check_required?(sensor.inertial_rotation_state||'通过'):'未启用'}\n自身过滤：${(sensor.self_filter_yaw_swept||st.sensor_self_yaw_swept)?'底盘全转角包络':'固定车身'}\n安装 RPY：${sensor.mount_rpy_degrees?.map(v=>v.toFixed(1)+'°').join(' / ')||'--'}\n传感器状态：${fresh?(sensor.ready?'就绪':'未就绪'):'无新状态'}\n输入年龄：odom ${sensor.input_age_seconds?.odometry??'--'}s / cloud ${sensor.input_age_seconds?.points??'--'}s\n停车原因：${st.motion_block_reason||sensor.motion_fault||st.event||st.mode||'--'}\n保护介入：局部 ${st.local_guard_interventions||0} / 全局 ${st.map_guard_count||0}\n规划耗时：${st.solve_ms??'--'}ms\n当前障碍点：${st.points??0}`;
-    $('motion-hud').textContent=`导航参考 yaw ${yawDeg} · ${st.mode||'--'}\n${st.motion_block_reason||st.event||'等待目标'}\n${st.navigation_reference==='gimbal'?(sim?'Gazebo 真值：云台和底盘独立显示':'云台方向由LIO估计 · 底盘独立方向未知'):'底盘/云台独立姿态：未接入'}`;
+    const stopLabel={pointcloud_stale:'导航点云过期',planning_live_detour:'正在规划局部绕障路线',control_loop_error:'控制计算异常'}[st.motion_block_reason]||st.motion_block_reason;
+    $('view-diagnostics').textContent=`导航参考 yaw：${yawDeg}\n${st.navigation_reference==='gimbal'?(sim?'云台方向（Gazebo真值）：':'云台方向（LIO估计）：')+yawDeg:'实测云台方向：未接入'}\n底盘独立方向：${sim?(sim.chassis_yaw*180/Math.PI).toFixed(1)+'°（Gazebo真值）':'未测量'}\nLIO运动检查：${sensor.lio_motion_check_required===false?'已关闭':'已启用'}\n时间连续性：${sensor.stream_fault||((sensor.max_input_gap??0)>0?'已启用':'无新状态')}\n惯性校验：${sensor.inertial_rotation_check_required?(sensor.inertial_rotation_state||'通过'):'未启用'}\n自身过滤：${(sensor.self_filter_rotation_covered||st.sensor_self_rotation_covered)?'已含旋转的最终外廓':(sensor.self_filter_yaw_swept||st.sensor_self_yaw_swept)?'底盘全转角包络':'固定车身'}\n安装 RPY：${sensor.mount_rpy_degrees?.map(v=>v.toFixed(1)+'°').join(' / ')||'--'}\n传感器状态：${fresh?(sensor.ready?'就绪':'未就绪'):'无新状态'}\n输入年龄：odom ${sensor.input_age_seconds?.odometry??'--'}s / cloud ${sensor.input_age_seconds?.points??'--'}s\n导航源年龄：pose ${st.pose_source_age??'--'}s / cloud ${st.pointcloud_source_age??'--'}s\n停车原因：${stopLabel||sensor.motion_fault||st.event||st.mode||'--'}\n保护介入：局部 ${st.local_guard_interventions||0} / 全局 ${st.map_guard_count||0}\n规划耗时：${st.solve_ms??'--'}ms\n当前障碍点：${st.points??0}`;
+    $('motion-hud').textContent=`导航参考 yaw ${yawDeg} · ${st.mode||'--'}\n${stopLabel||st.event||'等待目标'}\n${st.navigation_reference==='gimbal'?(sim?'Gazebo 真值：云台和底盘独立显示':'云台方向由LIO估计 · 底盘独立方向未知'):'底盘/云台独立姿态：未接入'}`;
+    if (sensor.alignment_source === 'waiting_for_initialpose') {
+      $('motion-hud').textContent = '等待地图初始位置：车辆和点云尚未对齐\n点击“设置初始位置”，按住车在图上的实际位置，向云台前方拖出箭头。\n也可在 RViz 使用 2D Pose Estimate。';
+    }
     if(sim) {
       $('view-diagnostics').textContent+=`\n仿真真值 C底盘 ${(sim.chassis_yaw*180/Math.PI).toFixed(1)}° / G云台 ${(sim.gimbal_yaw*180/Math.PI).toFixed(1)}°\n关节相对角 ${(sim.joint_yaw*180/Math.PI).toFixed(1)}°（不代表实车反馈）`;
       $('motion-hud').textContent+='\n橙 C = Gazebo 底盘真值；导航轴 = G 云台';
     }
-    const mode = st.mode || '--';
+    const mode = state.data?.sensors?.alignment_source === 'waiting_for_initialpose'
+      ? '等待初始位置' : (st.mode || '--');
     const el = $('chip-mode');
     el.className = 'chip mode-' + mode.replace(/\s+/g, '-');
     el.innerHTML = `状态 <b>${mode}</b>`;
@@ -1047,12 +1065,18 @@
   let dragStart = null;
   map.addEventListener('mousedown', (e) => {
     if (e.button !== 0 && e.button !== 1) return;
+    if (state.initialPoseMode && e.button === 0) {
+      const start = s2w(e.offsetX, e.offsetY);
+      state.poseDrag = {start, end: start};
+      return;
+    }
     state.dragging = true; state.moved = false;
     dragStart = { x: e.offsetX, y: e.offsetY, cx: state.view.cx, cy: state.view.cy };
   });
   map.addEventListener('mousemove', (e) => {
     const [wx, wy] = s2w(e.offsetX, e.offsetY);
     $('cursor').textContent = `x ${wx.toFixed(2)} , y ${wy.toFixed(2)}`;
+    if (state.poseDrag) { state.poseDrag.end = [wx, wy]; draw(); return; }
     if (!state.dragging) return;
     const dx = e.offsetX - dragStart.x, dy = e.offsetY - dragStart.y;
     if (Math.hypot(dx, dy) > 3) state.moved = true;
@@ -1064,6 +1088,16 @@
     }
   });
   map.addEventListener('mouseup', (e) => {
+    if (state.poseDrag && e.button === 0) {
+      const {start, end} = state.poseDrag;
+      state.poseDrag = null; draw();
+      const dx = end[0]-start[0], dy = end[1]-start[1];
+      if (Math.hypot(dx,dy)*state.view.scale < 12) {
+        toast('请按住实际位置，拖出至少12像素的云台朝向箭头', true); return;
+      }
+      sendInitialPose(start[0], start[1], Math.atan2(dy,dx));
+      return;
+    }
     const wasDrag = state.moved;
     state.dragging = false;
     if (wasDrag) return;
@@ -1082,7 +1116,7 @@
     e.preventDefault();
     if (state.routePoints.length) { state.routePoints.pop(); draw(); }
   });
-  map.addEventListener('mouseleave', () => { state.dragging = false; });
+  map.addEventListener('mouseleave', () => { state.dragging = false; state.poseDrag = null; draw(); });
   map.addEventListener('wheel', (e) => {
     e.preventDefault();
     const before = s2w(e.offsetX, e.offsetY);
@@ -1121,6 +1155,30 @@
     } catch (err) { toast('网络错误', true); }
   }
 
+  async function sendInitialPose(x, y, yaw) {
+    try {
+      const r = await fetch('/api/initialpose', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({x, y, yaw})
+      });
+      const j = await r.json();
+      if (!r.ok || !j.ok) { toast(j.error || '设置失败', true); return; }
+      state.initialPoseMode = false;
+      $('btn-initial-pose').classList.remove('active'); map.style.cursor = 'grab';
+      toast('初始位置已发送，等待定位对齐；请核对点云与地图');
+    } catch (e) { toast('网络错误', true); }
+  }
+
+  $('btn-initial-pose').onclick = () => {
+    layoutView('2d');
+    state.initialPoseMode = !state.initialPoseMode; state.poseDrag = null;
+    state.goalMode = state.routeMode = false;
+    $('btn-goal').classList.remove('active'); $('btn-route').classList.remove('active');
+    $('btn-initial-pose').classList.toggle('active', state.initialPoseMode);
+    map.style.cursor = state.initialPoseMode ? 'crosshair' : 'grab';
+    toast(state.initialPoseMode ? '按住车体中心的实际位置，向云台前方拖出箭头后松开' : '已退出初始位置设置');
+  };
+
   async function sendRoute() {
     if (state.routePoints.length < 2) {
       toast('至少需要两个点', true);
@@ -1138,6 +1196,8 @@
   }
 
   $('btn-goal').onclick = () => { layoutView('2d');
+    state.initialPoseMode = false; state.poseDrag = null;
+    $('btn-initial-pose').classList.remove('active');
     state.goalMode = !state.goalMode;
     $('btn-goal').classList.toggle('active', state.goalMode);
     if (state.goalMode) {
@@ -1148,6 +1208,8 @@
     toast(state.goalMode ? '目标模式：点击地图设点' : '目标模式已关闭');
   };
   $('btn-route').onclick = () => { layoutView('2d');
+    state.initialPoseMode = false; state.poseDrag = null;
+    $('btn-initial-pose').classList.remove('active');
     state.routeMode = !state.routeMode;
     $('btn-route').classList.toggle('active', state.routeMode);
     if (state.routeMode) {

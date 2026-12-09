@@ -1,0 +1,9 @@
+frame: gimbal_navigation_base
+# User-confirmed FINAL envelope: physical vehicle is smaller; clearance and
+# rotation are already covered. Do not inflate or yaw-sweep this box again.
+margin: 0.0
+source: User confirmed 60x60 cm final horizontal envelope, 2026-12-09.
+parts:
+- name: final_rotation_envelope
+  # Preserve the previous vertical self-filter extent; only XY was remeasured.
+  bounds: [-0.30, -0.30, -0.02, 0.30, 0.30, 0.554]

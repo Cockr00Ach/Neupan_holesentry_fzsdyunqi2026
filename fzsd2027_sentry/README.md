@@ -1,6 +1,12 @@
 # fzsd2027_sentry
 
+2026-12-09 已整合现场分支及录包解码证据。左置盲区Gazebo两段导航20.8s/12.4s、过期点云停车0次；这是仿真验证，实车仍需复测。当前修改与证据归属见 [整合记录](docs/FIELD_INTEGRATION_20261209.md)，中断后的锁定/重启流程见 [漂移追查](docs/DRIFT_RECOVERY_20261209.md)，左置雷达盲区仿真见 [实车安装仿真](docs/FIELD_SIMULATION_20261209.md)。
+
 当前实车默认使用云台前向导航：雷达安装为云台侧置、roll −45°，定位原点移到转轴的地面投影；不再把可独立转动的底盘朝向与 LiDAR 朝向混用。完整修改、实测范围和复现命令见 [云台导航修正](docs/GIMBAL_NAVIGATION_20261207.md)，状态见 [调整任务表](TASKS.md)。
+
+2026-12-09：按用户确认，实车使用已含余量和旋转范围的最终 **60×60cm** 外廓，自身过滤与静态保护不再重复展开；地面阈值沿用用户选择的10cm。修改、实测与当前LIO异常记录见 [最终外廓说明](docs/BODY_ENVELOPE_20261209.md)。
+
+近车小块黑格的后续修复：补上MID360标签质量过滤，并限制近车零星命中的地图累计时间。静态实测条带黑格35→7→0，连续65秒保持0；两项运动门禁继续关闭，新增时间连续性保护保持启用，详见 [近车残留点追溯与实测](docs/NEAR_BODY_RESIDUAL_20261209.md)。
 
 返回包中的 MID360 地址 .3、主机 .50、200Hz 标准 Twist 与平移取反继续保留。tj_vision 不修改、不额外占用串口。网页支持主画面 3D 点云、安装轴、路径与停车诊断；没有底盘反馈时显示全转角包络。
 
@@ -14,14 +20,14 @@ NeuPAN 哨兵导航与自主建图的独立交付目录。核心算法、权重�
 cd fzsd2027_sentry
 python3 -m pip install --user -r requirements.txt  # 新电脑缺 Python 依赖时执行
 ./setup.sh --simulation
-./run_nav.sh --rviz --headless
+./run_nav.sh --rviz --webpage --headless
 ```
 
 打开 `http://127.0.0.1:8088/nav`，点击目标。默认等待目标，不自动跑旧路线。
 
 ```bash
 ./stop_sim.sh
-./run_mapping.sh --auto --rviz       # 空图自主探索；不带 --auto 时在网页开始
+./run_mapping.sh --auto --rviz --webpage  # 空图自主探索；不带 --auto 时在网页开始
 ./stop_sim.sh
 ./run_mapping.sh --world rmuc_2025 --rviz --gui  # RMUC 场景，等待操作
 ```
@@ -33,16 +39,36 @@ python3 -m pip install --user -r requirements.txt  # 新电脑缺 Python 依赖�
 xky实车内容：
 先开tj_vision：
 
+```bash
 cd /home/rm/Desktop/tj/tj_vision
 source ./setup.bash
 export ROS_DOMAIN_ID=0
 ./build/aaa_yq
+```
 
-再进入这个fzsd2027跑
+再进入这个fzsd2027目录：
+
+```bash
 ./stop_robot.sh
 export ROS_DOMAIN_ID=0
-./run_tj_nav.sh --with-mid360 --mapping
+./run_tj_nav.sh --with-mid360 --mapping --rviz --webpage
+```
 
+界面按参数选择，建图和导航都适用：
+
+```bash
+./run_tj_nav.sh --with-mid360 --mapping                  # 不弹出窗口
+./run_tj_nav.sh --with-mid360 --mapping --rviz           # 只打开 RViz
+./run_tj_nav.sh --with-mid360 --mapping --webpage        # 只打开建图网页
+./run_tj_nav.sh --with-mid360 --mapping --rviz --webpage # 两个都打开
+./run_tj_nav.sh --with-mid360 --map /绝对路径/地图.yaml --rviz --webpage
+./run_tj_nav.sh --with-mid360 --map /home/rm/Neupan_holesentry_fzsdyunqi2026/fzsd2027_sentry/1030.yaml --rviz --webpage
+./run_tj_nav.sh --with-mid360 --map /home/rm/Neupan_holesentry_fzsdyunqi2026/fzsd2027_sentry/app/map/generated/mapping_20261209_031115_422.yaml --rviz --webpage
+```
+
+`--webpage` 等网页服务就绪后打开 `/mapping` 或 `/nav`；`--rviz` 使用对应显示配置。默认保留后台网页服务，便于手动访问；实车加 `--no-web` 可关闭它，不能与 `--webpage` 同用。仿真入口 `run_mapping.sh`、`run_nav.sh` 也支持这两个界面开关。
+
+RViz 已移除会在 Humble 加载配置时触发崩溃的闲置相机插件。地图着色器修复自动检查当前显卡，并生成本机资源缓存，无需手工填写缓存路径或使用缺失的 `rviz_mapping_light.rviz`。RViz 关闭或启动失败不会退出实车导航；日志见 `run/robot/logs/rviz.log`，打开网页的日志见 `webpage.log`。需要软件渲染时可单次使用 `LIBGL_ALWAYS_SOFTWARE=1 QT_OPENGL=software ./run_tj_nav.sh ... --rviz`。
 
 在目标电脑重新构建，不能直接复用另一架构的 `build/` 和 `install/`：
 
@@ -50,7 +76,7 @@ export ROS_DOMAIN_ID=0
 cd fzsd2027_sentry
 python3 -m pip install --user -r requirements.txt
 ./setup.sh --robot                 # 编译 MID360、Point-LIO、适配器和通信消息；不启动设备
-# 核对 config/mid360_gimbal_navigation.urdf、config/robot.yaml 和 config/robot_io.yaml
+# 核对 config/mid360_gimbal_calibrated.urdf、config/robot.yaml 和 config/robot_io.yaml
 ./run_robot.sh --dry-run --check
 ./run_robot.sh --with-mid360 --mapping --dry-run  # 启动雷达/LIO，速度仅发隔离预览话题
 ```
@@ -86,7 +112,7 @@ python3 -m pip install --user -r requirements.txt
 
 这是现有工作的迁移快照，**没有将未完成的坡面原型或实车串口当作已验收功能**。已知边界见 [交付状态](docs/DELIVERY_STATUS.md)；历史调参记录仍保留在 `app/TUNING_NOTES.md`。原有 ROS 包名、机器人名及训练模型名保留，以兼容现有接口。
 
-实车点云反馈的后续修正：见 [2026-12-04 安装、自过滤和仿真处理](docs/FIELD_FIXES_20261204.md)。历史多车仿真入口保留旧底盘固定安装；复现实车云台安装使用 `--lidar-config "$PWD/config/sim_gimbal.yaml"`，完整命令见最新云台导航修正。固定安装 profile 支持 xyz/rpy，云台 profile 应编辑其 URDF，避免参考链与 Gazebo 安装不同步。
+实车点云反馈的后续修正：见 [2026-12-04 安装、自过滤和仿真处理](docs/FIELD_FIXES_20261204.md)。历史多车仿真入口保留旧底盘固定安装；复现当前实车校准安装与参数使用 `./run_sim.sh --field --world perception_test --headless --nav-only --wait`，旧云台安装可用 `--lidar-config "$PWD/config/sim_gimbal.yaml"`，完整命令见最新云台导航修正。固定安装 profile 支持 xyz/rpy，云台 profile 应编辑其 URDF，避免参考链与 Gazebo 安装不同步。
 
 后续共享车身过滤、低障碍识别及实际 Gazebo 导航记录：见 [2026-12-05 复测与复现命令](docs/PERCEPTION_NAV_20261205.md)。4cm 台面的通行判定、实车 LIO 漂移和安装 y 实测值仍未验收。
 

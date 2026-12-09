@@ -37,6 +37,7 @@ find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(PCL REQUIRED COMPONENTS common io filters kdtree)
@@ -69,6 +70,7 @@ add_executable(pointlio_mapping
 )
 
 ament_target_dependencies(pointlio_mapping
+  std_msgs
   rclcpp
   geometry_msgs
   nav_msgs

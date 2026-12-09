@@ -1,0 +1,66 @@
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {},
+  "errors": []
+}
+[0.232s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'rmoss_interfaces' is in: /home/baymaxwish/fzsd2027_sentry/install/rmoss_interfaces
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding rmoss_interfaces
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> livox_ros_driver2
+Starting >>> fzsd_rm_interfaces
+Finished <<< fzsd_rm_interfaces [0.49s]
+Starting >>> rmoss_interfaces
+Finished <<< rmoss_interfaces [0.50s]
+Starting >>> vision_interfaces
+Finished <<< vision_interfaces [0.47s]
+Finished <<< livox_ros_driver2 [8.92s]
+Starting >>> point_lio
+Finished <<< point_lio [0.15s]
+Starting >>> fzsd_sentry_hardware
+Finished <<< fzsd_sentry_hardware [1.28s]
+
+Summary: 6 packages finished [10.5s]
+{
+  "root": "/home/baymaxwish/fzsd2027_sentry",
+  "passed": true,
+  "python": {
+    "numpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/numpy/__init__.py",
+    "scipy": "/home/baymaxwish/.local/lib/python3.10/site-packages/scipy/__init__.py",
+    "torch": "/home/baymaxwish/.local/lib/python3.10/site-packages/torch/__init__.py",
+    "cvxpy": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpy/__init__.py",
+    "cvxpylayers": "/home/baymaxwish/.local/lib/python3.10/site-packages/cvxpylayers/__init__.py",
+    "gctl": "/home/baymaxwish/.local/lib/python3.10/site-packages/gctl/__init__.py",
+    "yaml": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+    "flask": "/home/baymaxwish/.local/lib/python3.10/site-packages/flask/__init__.py",
+    "PIL": "/usr/lib/python3/dist-packages/PIL/__init__.py",
+    "neupan": "/home/baymaxwish/fzsd2027_sentry/neupan/__init__.py"
+  },
+  "ros_prefixes": {
+    "rmoss_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/rmoss_interfaces",
+    "fzsd_rm_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_rm_interfaces",
+    "vision_interfaces": "/home/baymaxwish/fzsd2027_sentry/install/vision_interfaces",
+    "livox_ros_driver2": "/home/baymaxwish/fzsd2027_sentry/install/livox_ros_driver2",
+    "point_lio": "/home/baymaxwish/fzsd2027_sentry/install/point_lio",
+    "fzsd_sentry_hardware": "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware"
+  },
+  "errors": []
+}

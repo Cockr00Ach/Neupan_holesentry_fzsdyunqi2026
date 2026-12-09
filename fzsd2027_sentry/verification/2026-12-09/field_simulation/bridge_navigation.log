@@ -1,0 +1,33 @@
+[INFO] [1796791723.430938008] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2027_sentry/app/../config/planner_robot.yaml
+[INFO] [1796791723.563802435] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796791723.564183144] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.60x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796791723.567450919] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796791723.645674408] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (3.0868324639247104, -2.313051629479382)
+[INFO] [1796791723.704012579] [neupan_bridge]: global map loaded: /home/baymaxwish/fzsd2027_sentry/verification/2026-12-09/field_simulation/fixture.yaml (240x240 cells)
+[INFO] [1796791724.191842686] [neupan_bridge]: new goal (-1.60, 2.20, 0.00)
+[INFO] [1796791724.532179929] [neupan_bridge]: reference path rebuilt (new goal, global A* (map)): 6 waypoints
+down sample the obs points from 334 to 180
+[INFO] [1796791724.628560003] [neupan_bridge]: pose=(3.09, -2.31, 1.20) min_dist=0.702 points=119 lidar_h=0.51 v=(0.02, 0.01)
+[INFO] [1796791724.969781238] [neupan_bridge]: progress: commanded 0.30 m/s, moved 0.011 m in 1.0 s, oscillating=False
+[INFO] [1796791726.641228036] [neupan_bridge]: pose=(3.31, -1.64, 1.20) min_dist=0.666 points=122 lidar_h=0.51 v=(0.54, 0.11)
+[INFO] [1796791728.741689615] [neupan_bridge]: pose=(3.19, -0.60, 1.20) min_dist=0.736 points=113 lidar_h=0.51 v=(0.27, 0.50)
+[INFO] [1796791730.818222299] [neupan_bridge]: pose=(2.65, 0.40, 1.20) min_dist=1.366 points=109 lidar_h=0.51 v=(0.38, 0.39)
+[INFO] [1796791732.938050347] [neupan_bridge]: pose=(2.16, 1.49, 1.20) min_dist=1.528 points=117 lidar_h=0.51 v=(0.39, 0.40)
+[INFO] [1796791733.794201571] [neupan_bridge]: reference path rebuilt (rolling window, global A* (map)): 8 waypoints
+[INFO] [1796791735.030315126] [neupan_bridge]: pose=(1.69, 2.54, 1.20) min_dist=0.800 points=153 lidar_h=0.51 v=(0.43, 0.39)
+[INFO] [1796791737.089859419] [neupan_bridge]: pose=(1.43, 3.52, 1.20) min_dist=0.677 points=104 lidar_h=0.51 v=(0.19, 0.56)
+[INFO] [1796791739.177771714] [neupan_bridge]: pose=(0.41, 3.97, 1.20) min_dist=0.619 points=101 lidar_h=0.51 v=(-0.04, 0.59)
+[INFO] [1796791741.226467644] [neupan_bridge]: pose=(-0.68, 4.06, 1.20) min_dist=0.578 points=60 lidar_h=0.51 v=(-0.32, 0.39)
+[INFO] [1796791743.395441056] [neupan_bridge]: pose=(-1.46, 3.42, 1.20) min_dist=0.729 points=104 lidar_h=0.51 v=(-0.47, -0.14)
+[INFO] [1796791744.918354930] [neupan_bridge]: >>> arrived (distance 0.35 m)
+[INFO] [1796791746.027259539] [neupan_bridge]: new goal (2.80, 2.50, 0.00)
+[INFO] [1796791746.093055247] [neupan_bridge]: reference path rebuilt (new goal, global A* (map)): 7 waypoints
+[INFO] [1796791746.185715530] [neupan_bridge]: pose=(-1.56, 2.48, 1.20) min_dist=0.645 points=284 lidar_h=0.51 v=(0.02, 0.02)
+[INFO] [1796791746.514262099] [neupan_bridge]: progress: commanded 0.33 m/s, moved 0.007 m in 1.0 s, oscillating=False
+[INFO] [1796791748.223940531] [neupan_bridge]: pose=(-1.46, 3.24, 1.20) min_dist=0.669 points=131 lidar_h=0.51 v=(0.57, 0.06)
+[INFO] [1796791750.272123142] [neupan_bridge]: pose=(-0.84, 4.04, 1.20) min_dist=0.599 points=59 lidar_h=0.51 v=(0.09, -0.53)
+[INFO] [1796791752.282285714] [neupan_bridge]: progress: commanded 0.50 m/s, moved 0.250 m in 1.0 s, oscillating=False
+[INFO] [1796791752.394604818] [neupan_bridge]: pose=(0.03, 4.00, 1.20) min_dist=0.637 points=83 lidar_h=0.51 v=(-0.00, -0.44)
+[INFO] [1796791754.416172478] [neupan_bridge]: pose=(0.89, 3.97, 1.20) min_dist=0.663 points=109 lidar_h=0.51 v=(-0.25, -0.43)
+[INFO] [1796791756.449166389] [neupan_bridge]: pose=(1.75, 3.23, 1.20) min_dist=0.866 points=99 lidar_h=0.51 v=(-0.14, -0.56)
+[INFO] [1796791758.316179168] [neupan_bridge]: >>> arrived (distance 0.26 m)

@@ -115,3 +115,21 @@ def test_dune_avoids_obstacle_beyond_small_reference_bias(angle):
     assert min_clearance > 0.40
     assert max_lateral > 0.80
     assert travelled < 6.2
+
+
+def test_dense_reference_uses_nearest_forward_sample_not_first_within_threshold():
+    from neupan.blocks.initial_path import InitialPath
+    path=InitialPath.__new__(InitialPath)
+    path.point_index=0;path.curve_index=0
+    path.curve_list=[[np.array([[i*.06],[0.],[0.],[1.]]) for i in range(30)]]
+    state=np.array([[.089],[0.],[0.]])
+    gap=path.closest_point(state,threshold=.10,ind_range=10)
+    assert path.point_index==1
+    assert gap==pytest.approx(.029)
+    # The pointer stays forward-only, including beside a self-crossing route.
+    state[0,0]=.241
+    path.closest_point(state,threshold=.10,ind_range=10)
+    assert path.point_index==4
+    state[0,0]=.06
+    path.closest_point(state,threshold=.10,ind_range=10)
+    assert path.point_index==4

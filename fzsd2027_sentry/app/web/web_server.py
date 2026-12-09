@@ -45,7 +45,7 @@ import numpy as np
 import rclpy
 import yaml
 from flask import Flask, Response, jsonify, request, send_from_directory
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry, Path
 from PIL import Image
 from rclpy.executors import MultiThreadedExecutor
@@ -220,6 +220,7 @@ class WebBridge(Node):
                                      lambda msg, k=key: self.on_markers(k, msg), 10)
 
         self.goal_pub = self.create_publisher(PoseStamped, '/goal_pose', 10)
+        self.initial_pose_pub = self.create_publisher(PoseWithCovarianceStamped, '/initialpose', 10)
         self.path_pub = self.create_publisher(Path, '/initial_path', 10)
         self.cancel_pub = self.create_publisher(Empty, '/neupan_cancel', 10)
         self.exploration_pub = self.create_publisher(String, '/neupan_explore_control', 10)
@@ -358,6 +359,21 @@ class WebBridge(Node):
         STORE.update(**{key: pts})
 
     # ---- commands --------------------------------------------------------- #
+    def send_initial_pose(self, x, y, yaw):
+        # Clear any previous navigation request before changing map alignment.
+        self.exploration_control('manual')
+        self.cancel_pub.publish(Empty())
+        msg = PoseWithCovarianceStamped()
+        msg.header.frame_id = 'map'
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.pose.pose.position.x = x
+        msg.pose.pose.position.y = y
+        msg.pose.pose.orientation.z = math.sin(yaw / 2.0)
+        msg.pose.pose.orientation.w = math.cos(yaw / 2.0)
+        msg.pose.covariance[0] = msg.pose.covariance[7] = 0.25
+        msg.pose.covariance[35] = math.radians(15.0) ** 2
+        self.initial_pose_pub.publish(msg)
+
     def send_goal(self, x, y, yaw=0.0):
         self.exploration_control('manual')
         msg = PoseStamped()
@@ -572,6 +588,23 @@ def api_stream():
                     headers={'Cache-Control': 'no-cache',
                              'X-Accel-Buffering': 'no',
                              'Connection': 'keep-alive'})
+
+
+@app.route('/api/initialpose', methods=['POST'])
+def api_initial_pose():
+    payload = request.get_json(silent=True)
+    try:
+        if not isinstance(payload, dict):
+            raise ValueError()
+        x, y, yaw = (float(payload[key]) for key in ('x', 'y', 'yaw'))
+        if not all(math.isfinite(v) for v in (x, y, yaw)):
+            raise ValueError()
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return jsonify({'ok': False, 'error': '初始位置需要有限的 x、y 和 yaw。'}), 400
+    if NODE is None:
+        return jsonify({'ok': False, 'error': 'ROS node not ready'}), 503
+    NODE.send_initial_pose(x, y, yaw)
+    return jsonify({'ok': True, 'initial_pose': [x, y, yaw]})
 
 
 @app.route('/api/goal', methods=['POST'])

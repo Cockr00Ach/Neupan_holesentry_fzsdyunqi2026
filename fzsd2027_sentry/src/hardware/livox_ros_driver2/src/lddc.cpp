@@ -23,6 +23,8 @@
 //
 
 #include "lddc.h"
+#include "comm/frame_time_guard.h"
+#include <algorithm>
 
 #include <inttypes.h>
 #include <math.h>
@@ -153,11 +155,21 @@ void Lddc::PrepareExit()
   }
 }
 
+bool Lddc::ValidPacketTime(const StoragePacket & pkg)
+{
+  const uint64_t limit = std::max<uint64_t>(250000000ULL, 3ULL * publish_period_ns_);
+  if (pkg.points_num == pkg.points.size() && valid_frame_times(pkg.points, pkg.base_time, limit)) return true;
+  RCLCPP_WARN_THROTTLE(cur_node_->get_logger(), *cur_node_->get_clock(), 1000,
+    "Discarded malformed/cross-gap LiDAR frame before uint32 offset conversion");
+  return false;
+}
+
 void Lddc::PublishPointcloud2(LidarDataQueue * queue, uint8_t index)
 {
   while (!QueueIsEmpty(queue)) {
     StoragePacket pkg;
     QueuePop(queue, &pkg);
+    if (!ValidPacketTime(pkg)) continue;
     if (pkg.points.empty()) {
       printf("Publish point cloud2 failed, the pkg points is empty.\n");
       continue;
@@ -175,6 +187,7 @@ void Lddc::PublishCustomPointcloud(LidarDataQueue * queue, uint8_t index)
   while (!QueueIsEmpty(queue)) {
     StoragePacket pkg;
     QueuePop(queue, &pkg);
+    if (!ValidPacketTime(pkg)) continue;
     if (pkg.points.empty()) {
       printf("Publish custom point cloud failed, the pkg points is empty.\n");
       continue;
@@ -192,6 +205,7 @@ void Lddc::PublishPointcloud2AndCustomMsg(LidarDataQueue * queue, uint8_t index)
   while (!QueueIsEmpty(queue)) {
     StoragePacket pkg;
     QueuePop(queue, &pkg);
+    if (!ValidPacketTime(pkg)) continue;
     if (pkg.points.empty()) {
       printf("Publish point cloud failed, the pkg points is empty.\n");
       continue;
@@ -224,6 +238,7 @@ void Lddc::PublishPclMsg(LidarDataQueue * queue, uint8_t index)
   while (!QueueIsEmpty(queue)) {
     StoragePacket pkg;
     QueuePop(queue, &pkg);
+    if (!ValidPacketTime(pkg)) continue;
     if (pkg.points.empty()) {
       printf("Publish point cloud failed, the pkg points is empty.\n");
       continue;

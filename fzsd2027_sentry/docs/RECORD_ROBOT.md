@@ -32,7 +32,7 @@ export ROS_DOMAIN_ID=0       # 必须与实车导航和视觉一致
 
 默认 `recordings/robot_<UTC时间>/`：
 
-- `bag/`：完整 MID360 CustomMsg、原始 PointCloud2/IMU、原生 LIO、换算后里程计/点云、导航状态/路径/地图、内部 ChassisCmd、最终标准 Twist、TF、目标和参数修改事件、rosout。会继续发现后出现的选定话题，不录相机视频。
+- `bag/`：完整 MID360 CustomMsg、原始 PointCloud2/IMU、原生 LIO（含 input_health 时间故障状态）、换算后里程计/点云、导航状态/路径/地图、内部 ChassisCmd、最终标准 Twist、TF、目标和参数修改事件、rosout。会继续发现后出现的选定话题，不录相机视频。
 - `samples.jsonl`：便于快速查看的接收时间、消息源 Header、IMU/位姿/速度/状态等；标量最多 50Hz、点云等仅 5Hz 元数据。完整点云和原速率消息在 bag 内，不能用该 JSONL 推算最终 200Hz 通信频率。
 - `events.jsonl`：手工故障标记、开始和停止时刻。
 - `snapshot/start`、`snapshot/end`：配置、安装 URDF、启动状态和有上限的日志尾部，带文件哈希与修改时间。启动状态文件可能是旧运行留下的，以 bag 内实际状态和 TF 为准。
@@ -50,6 +50,6 @@ tar -czf 实车记录.tar.gz -C recordings robot_实际时间
 
 把该 tar.gz 发来，或发整个本次录制目录；再注明“哪个动作出现什么问题”，有录像就一起给出。不要只发截图或 samples.jsonl，否则无法回放原始点云。
 
-本机验证：隔离 ROS domain 70 用合成数据检查完整 CustomMsg/PointCloud2 可反序列化、后出现的话题、录制前已发布的静态 TF、Ctrl+C 完整关闭、配置快照和禁止覆盖旧记录；不启动实车。复现 `source env.sh; ROS_DOMAIN_ID=70 python3 runtime/verify_record_robot.py`，结果在 `verification/2026-12-07/recording/report.json`。
+本机验证：隔离 ROS domain 70 用合成数据检查完整 CustomMsg/PointCloud2 可反序列化、后出现的话题、录制前已发布的静态 TF、Ctrl+C 完整关闭、配置快照和禁止覆盖旧记录；不启动实车。复现 `source env.sh; ROS_DOMAIN_ID=70 python3 runtime/verify_record_robot.py`，结果在 `verification/2026-12-09/recording/report.json`。
 
 历史 bag 回放请使用与实车隔离的 domain，并正确配置仿真时钟或离线分析；不要把历史速度话题直接回放到在线底盘通信所在的 domain。

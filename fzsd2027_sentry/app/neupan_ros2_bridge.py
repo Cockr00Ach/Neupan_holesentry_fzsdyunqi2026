@@ -88,7 +88,7 @@ sys.path.insert(0, CUR_DIR)
 
 from neupan import neupan  # noqa: E402
 from mapping_evidence import endpoint_evidence, self_hit_mask
-from real_cloud import ground_relative
+from real_cloud import ground_relative, TerrainGroundFilter
 from lidar_geometry import mounting_transform, process_scan
 from scan_pose import pose_at_time
 from scan_pose3d import pose3d_at_time, rotation_matrix, unit_quaternion
@@ -180,10 +180,12 @@ class NeuPANBridge(Node):
         self.declare_parameter('base_frame', 'base_footprint')
         self.declare_parameter('navigation_reference', 'chassis')
         self.declare_parameter('sensor_self_yaw_swept', False)
+        self.declare_parameter('sensor_self_rotation_covered',False)
         self.declare_parameter('planner_config', '')
         self.declare_parameter('control_rate', 20.0)
         self.declare_parameter('publish_visualization', True)
         self.declare_parameter('viz_rate', 15.0)      # plan/ref/markers publish rate [Hz]
+        self.declare_parameter('pointcloud_processing_rate',0.0)  # 0 keeps immediate legacy processing
         self.declare_parameter('cloud_rate', 12.0)    # filtered cloud publish rate [Hz]
         self.declare_parameter('status_rate', 20.0)   # /neupan_status rate [Hz]
         self.declare_parameter('publish_tf', True)
@@ -200,8 +202,10 @@ class NeuPANBridge(Node):
         self.declare_parameter('mapping_floor_tolerance', -1.)
         self.declare_parameter('max_points', 600)
         self.declare_parameter('self_filter_margin', 0.10)
+        self.declare_parameter('footprint_radius', 0.0)  # 0 derives a radius from the box
         self.declare_parameter('points_body_filtered', False)
         self.declare_parameter('fit_local_ground', False)
+        self.declare_parameter('ground_filter_mode', 'plane')
         self.declare_parameter('ground_fit_max_slope', .08)
         self.declare_parameter('expected_points_frame', '')
         self.declare_parameter('raw_mounted_points', False)
@@ -265,6 +269,7 @@ class NeuPANBridge(Node):
         self.declare_parameter('use_global_planner', False)
         self.declare_parameter('global_map', '')
         self.declare_parameter('inflation_radius', 0.45)
+        self.declare_parameter('route_preferred_clearance',0.0)
         self.declare_parameter('map_waypoint_interval', 0.35)
 
         # command smoothing (silky motion): first-order filter + acceleration limit
@@ -306,6 +311,12 @@ class NeuPANBridge(Node):
 
         self.lidar_height = float(self.get_parameter('lidar_height').value)
         self.ground_clearance = float(self.get_parameter('ground_clearance').value)
+        ground_mode = str(self.get_parameter('ground_filter_mode').value)
+        if ground_mode not in ('plane', 'terrain'):
+            raise ValueError('ground_filter_mode must be plane or terrain')
+        self.terrain_ground = (TerrainGroundFilter(
+            max_slope=float(self.get_parameter('ground_fit_max_slope').value))
+            if ground_mode == 'terrain' else None)
         self.max_points = int(self.get_parameter('max_points').value)
         self.self_margin = float(self.get_parameter('self_filter_margin').value)
         self.max_range = float(self.get_parameter('max_range').value)
@@ -347,6 +358,10 @@ class NeuPANBridge(Node):
         self.box_width = float(getattr(self.planner.robot, 'width', 0.5) or 0.5)
         self.box_height = float(getattr(self.planner.robot, 'height', 0.5) or 0.5)
         self.z_robot = float(getattr(self.planner.robot, 'z_robot', self.box_height / 2.0))
+        radius = float(self.get_parameter('footprint_radius').value)
+        if not math.isfinite(radius) or radius < 0.:
+            raise ValueError('footprint_radius must be finite and nonnegative')
+        self.footprint_radius = radius or math.hypot(self.box_length, self.box_width)/2.
 
         max_linear = float(self.get_parameter('max_linear_speed').value)
         max_angular = float(self.get_parameter('max_angular_speed').value)
@@ -371,6 +386,7 @@ class NeuPANBridge(Node):
                 self.global_planner = GlobalPlanner(
                     map_path,
                     inflation_radius=float(self.get_parameter('inflation_radius').value),
+                    preferred_clearance=float(self.get_parameter('route_preferred_clearance').value),
                     downsample_interval=float(
                         self.get_parameter('map_waypoint_interval').value))
                 self.get_logger().info(
@@ -383,6 +399,7 @@ class NeuPANBridge(Node):
         self.use_local_grid = bool(self.get_parameter('use_local_grid').value) or \
             self.use_local_planner
         self.local_inflation = float(self.get_parameter('local_inflation').value)
+        self.route_preferred_clearance=float(self.get_parameter('route_preferred_clearance').value)
         self.local_lookahead = float(self.get_parameter('local_lookahead').value)
         self.guidance_mode = bool(self.get_parameter('guidance_mode').value)
         self.guide_lookahead = float(self.get_parameter('guide_lookahead').value)
@@ -528,8 +545,14 @@ class NeuPANBridge(Node):
             history=HistoryPolicy.KEEP_LAST,
             depth=2,
         )
-        self.create_subscription(PointCloud2, points_topic, self.pointcloud_callback, cloud_qos)
-        self.create_subscription(Odometry, odom_topic, self.odom_callback, 10)
+        self.pointcloud_processing_rate=float(self.get_parameter('pointcloud_processing_rate').value)
+        if not math.isfinite(self.pointcloud_processing_rate) or self.pointcloud_processing_rate<0.:
+            raise ValueError('pointcloud_processing_rate must be finite and nonnegative')
+        self._pending_pointcloud=deque(maxlen=12)
+        self.create_subscription(PointCloud2, points_topic, self.receive_pointcloud, cloud_qos)
+        if self.pointcloud_processing_rate>0.:
+            self._pointcloud_timer=self.create_timer(1./self.pointcloud_processing_rate,self.process_pending_pointcloud)
+        self.create_subscription(Odometry, odom_topic, self.odom_callback, 1)
         self.create_subscription(PoseStamped, goal_topic, self.goal_callback, 10)
         self.create_subscription(Path, initial_path_topic, self.initial_path_callback, 10)
 
@@ -741,6 +764,7 @@ class NeuPANBridge(Node):
             self.global_planner = GlobalPlanner(
                 resolved,
                 inflation_radius=float(self.get_parameter('inflation_radius').value),
+                preferred_clearance=float(self.get_parameter('route_preferred_clearance').value),
                 downsample_interval=float(self.get_parameter('map_waypoint_interval').value))
         except Exception as exc:  # pragma: no cover - bad map file
             self.get_logger().warn(f'cannot load {resolved}: {exc}')
@@ -904,7 +928,7 @@ class NeuPANBridge(Node):
                          start_xy[1] + reach * math.sin(bearing + offset)), offset))
         return out
 
-    def _segment_clear(self, a, b, step=0.3):
+    def _segment_clear(self, a, b, step=0.3, inflation=None):
         """True when the straight segment a->b is free on the rolling grid."""
         if self.local_grid is None:
             return True
@@ -913,7 +937,7 @@ class NeuPANBridge(Node):
         steps = max(2, int(math.ceil(length / step)))
         pts = [(a[0] + (b[0] - a[0]) * t / steps, a[1] + (b[1] - a[1]) * t / steps)
                for t in range(steps + 1)]
-        return bool(self.local_grid.free_mask(pts, self.local_inflation).all())
+        return bool(self.local_grid.free_mask(pts, self.local_inflation if inflation is None else inflation).all())
 
     def _clearance(self):
         """Distance (m) from every grid cell to the nearest observed obstacle (cached)."""
@@ -1111,20 +1135,24 @@ class NeuPANBridge(Node):
         # Prefer one stable plan to the goal: replanning short carrots every second
         # makes the reference jitter and the robot zig-zags.  A plan is accepted when
         # it is not an absurd detour through unobserved space.
-        path = self.local_grid.plan(start_xy, goal_xy, self.local_inflation)
-        if path:
-            length = _path_length(path)
-            if length <= max(2.0 * distance + 2.0, distance + 4.0):
-                return self._smooth_path(path)
-
-        # Fallback: a short carrot on (or around) the direct bearing
-        for target, _offset in self._carrot_candidates(start_xy, goal_xy):
-            path = self.local_grid.plan(start_xy, target, self.local_inflation)
+        preferred=max(self.local_inflation,getattr(self,'route_preferred_clearance',0.))
+        radii=list(dict.fromkeys([preferred,self.local_inflation]))
+        for radius in radii:
+            path = self.local_grid.plan(start_xy, goal_xy, radius)
             if path:
-                return self._smooth_path(path)
+                length = _path_length(path)
+                if length <= max(2.0 * distance + 2.0, distance + 4.0):
+                    return self._smooth_path(path,inflation=radius)
+
+        # Fallback: a short carrot, retaining physical feasibility in tight spaces.
+        for radius in radii:
+            for target, _offset in self._carrot_candidates(start_xy, goal_xy):
+                path = self.local_grid.plan(start_xy, target, radius)
+                if path:
+                    return self._smooth_path(path,inflation=radius)
         return None
 
-    def _smooth_path(self, path, iterations=2, spacing=0.35):
+    def _smooth_path(self, path, iterations=2, spacing=0.35, inflation=None):
         """Chaikin-smooth and decimate an A* polyline so NeuPAN tracks a calm reference."""
         pts = np.array([[float(p[0]), float(p[1])] for p in path], dtype=float)
         if len(pts) < 3:
@@ -1144,7 +1172,7 @@ class NeuPANBridge(Node):
             kept.append(pts[-1])
         # Rounding and decimation can cut across an inflated obstacle corner.
         # Preserve the original feasible A* polyline when that happens.
-        if not all(self._segment_clear(a, b) for a, b in zip(kept[:-1], kept[1:])):
+        if not all(self._segment_clear(a, b, inflation=inflation) for a, b in zip(kept[:-1], kept[1:])):
             return path
         out = []
         for i, p in enumerate(kept):
@@ -1187,7 +1215,7 @@ class NeuPANBridge(Node):
                 # Join ahead of the closest sample, never point back at an old
                 # reference start.  Validate the join against the PGM itself.
                 join = None
-                distance = (self._avoid_distance if self._avoid_route else None)
+                distance = (self._avoid_distance if self._avoid_route else getattr(self.global_planner,'route_distance',None))
                 for candidate in range(idx, min(len(route), idx + 5)):
                     if self.global_planner.segment_free(start_xy, route[candidate], distance=distance):
                         join = candidate
@@ -1274,7 +1302,7 @@ class NeuPANBridge(Node):
         extra = xy[near < 8.0]
         # The map search is synchronous.  Do not hold the old forward command
         # while callbacks cannot process a newly discovered obstruction.
-        self._publish_stop()
+        self._publish_stop(reason='planning_live_detour')
         detour = None
         for reach in (5.0, 8.0):
             anchor = min(len(route)-1, nearest + int(np.searchsorted(arc, reach)))
@@ -1845,6 +1873,32 @@ class NeuPANBridge(Node):
             return None
         return pts.T.astype(np.float64)
 
+    def receive_pointcloud(self, msg: PointCloud2):
+        if self.pointcloud_processing_rate<=0.:
+            self.pointcloud_callback(msg)
+        else:
+            # Bound raw history to 12 frames (0.24s at the real 50Hz rate).
+            # A scan may arrive before its odometry in another DDS stream.
+            self._pending_pointcloud.append(msg)
+
+    def process_pending_pointcloud(self):
+        pending=self._pending_pointcloud
+        if not pending or self.robot_state is None:return
+        now=self.get_clock().now().nanoseconds*1e-9
+        # Use the newest alignable scan, not a FIFO and not an always-future
+        # latest scan which can starve processing while odometry catches up.
+        for index in range(len(pending)-1,-1,-1):
+            msg=pending[index]
+            stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
+            age=now-stamp
+            if age>.8 or age<-.1:
+                del pending[index]
+                continue
+            if pose_at_time(self._scan_pose_history,stamp) is None:continue
+            for _ in range(index+1):pending.popleft()
+            self.pointcloud_callback(msg)
+            return
+
     def pointcloud_callback(self, msg: PointCloud2):
         if self.robot_state is None:
             return
@@ -1898,9 +1952,21 @@ class NeuPANBridge(Node):
         ranges = np.linalg.norm(points[0:2, :], axis=0)
         height = self.lidar_height + points[2, :]
         body_filtered = bool(self.get_parameter('points_body_filtered').value) or bool(self.get_parameter('raw_mounted_points').value)
+        ground_estimate_valid = True
         if bool(self.get_parameter('fit_local_ground').value):
-            corrected, plane = ground_relative(np.column_stack([points[0], points[1], height]),
-                max_slope=float(self.get_parameter('ground_fit_max_slope').value))
+            terrain = getattr(self, 'terrain_ground', None)
+            ground_points = np.column_stack([points[0], points[1], height])
+            if terrain is not None:
+                pose3 = pose3d_at_time(self._scan_pose3d_history, stamp)
+                if pose3 is None:
+                    return
+                corrected, plane, ground_status = terrain.process(
+                    ground_points, stamp, scan_pose, base_z=float(pose3[0][2]))
+                ground_estimate_valid = ground_status['valid']
+                self._ground_filter_status = ground_status
+            else:
+                corrected, plane = ground_relative(ground_points,
+                    max_slope=float(self.get_parameter('ground_fit_max_slope').value))
             # decode_xyz has already removed nonfinite entries.
             height = corrected[:, 2]
             self._ground_plane = plane.tolist()
@@ -1929,7 +1995,7 @@ class NeuPANBridge(Node):
             display.data = scene.astype('<f4', copy=False).tobytes()
             scene_pub.publish(display)
 
-        if self.mapping_observations_pub is not None:
+        if self.mapping_observations_pub is not None and ground_estimate_valid:
             floor_tolerance = float(self.get_parameter('mapping_floor_tolerance').value)
             evidence = endpoint_evidence(
                 np.column_stack([points[0],points[1],height]),
@@ -2071,11 +2137,18 @@ class NeuPANBridge(Node):
             'lidar_height': round(self.lidar_height, 3),
             'self_returns_removed': getattr(self, '_self_returns_removed', 0),
             'ground_plane': getattr(self, '_ground_plane', None),
+            'ground_filter': getattr(self, '_ground_filter_status', None),
+            'ground_clearance': self.ground_clearance,
             'raw_mounted_points': bool(self.get_parameter('raw_mounted_points').value),
             'sensor_self_yaw_swept': bool(self.get_parameter('sensor_self_yaw_swept').value),
+            'sensor_self_rotation_covered': bool(self.get_parameter('sensor_self_rotation_covered').value),
             'sensor_mount_xyz': list(self.get_parameter('sensor_mount_xyz').value),
             'sensor_mount_rpy_degrees': [math.degrees(v) for v in self.get_parameter('sensor_mount_rpy').value],
             'box': [self.box_length, self.box_width, self.box_height],
+            'footprint_radius': self.footprint_radius,
+            'reference_clearance': getattr(self.global_planner,'last_route_clearance',None),
+            'pointcloud_source_age': (None if self._cloud_stamp is None else round(self.get_clock().now().nanoseconds*1e-9-self._cloud_stamp,3)),
+            'pose_source_age': (None if not self._scan_pose_history else round(self.get_clock().now().nanoseconds*1e-9-self._scan_pose_history[-1][0],3)),
             'z_robot': self.z_robot,
             'max_linear': self.max_linear,
             'kinematics': 'omni' if self.omni else 'diff',
@@ -2133,7 +2206,7 @@ class NeuPANBridge(Node):
             self.get_logger().error(
                 f'control loop error #{self._control_errors}: {exc!r}',
                 throttle_duration_sec=2.0)
-            self._publish_stop(force_velocity=True)
+            self._publish_stop(force_velocity=True, reason='control_loop_error')
 
     def _control_loop(self):
         if self.robot_state is None:
@@ -2227,7 +2300,7 @@ class NeuPANBridge(Node):
 
         stamp = self.get_clock().now().nanoseconds * 1e-9
         if self._cloud_stamp is None or stamp - self._cloud_stamp > 0.8:
-            self._publish_stop(force_velocity=True)
+            self._publish_stop(force_velocity=True, reason='pointcloud_stale')
             return
         solve_start = time.perf_counter()
         points = self.obstacle_points
@@ -2496,8 +2569,8 @@ class NeuPANBridge(Node):
                 world_cmd = np.array([c * vx - s * vy, s * vx + c * vy])
                 safe = guard.constrain_velocity(
                     self.robot_state[:2, 0], world_cmd, self.robot_velocity_world,
-                    footprint_radius=math.hypot(self.box_length, self.box_width) / 2.0
-                    + margin,reaction_time=delay,
+                    footprint_radius=getattr(self, 'footprint_radius',
+                        math.hypot(self.box_length, self.box_width)/2.)+margin,reaction_time=delay,
                     braking_acceleration=max(.1,min(1.5,self.max_linear_accel)))
                 if np.linalg.norm(world_cmd) > 1e-3 and np.linalg.norm(safe) < 1e-3:
                     self._motion_block_reason = source + '_obstacle_guard'
@@ -2533,8 +2606,8 @@ class NeuPANBridge(Node):
         self._last_chassis_type = cmd.type
         self.cmd_pub.publish(cmd)
 
-    def _publish_stop(self, force_velocity=False):
-        self._motion_block_reason = None
+    def _publish_stop(self, force_velocity=False, reason=None):
+        self._motion_block_reason = reason
         cmd = ChassisCmd()
         # Normal zero translation preserves the user's heading ownership.
         # Cancel, failed planning and safety stops override yaw as well.

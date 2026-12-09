@@ -7,10 +7,12 @@
 #   ./run_sim.sh --gui                # also open the Gazebo GUI (viewer only)
 #   ./run_sim.sh --wait               # do not follow planner.yaml, wait for /goal_pose
 #   ./run_sim.sh --web                # also serve the web view on 127.0.0.1:8088
+#   ./run_sim.sh --webpage            # also open the ready mapping/navigation page
 #   ./run_sim.sh --slam               # also build a 2D SLAM map (/neupan_map)
 #   ./run_sim.sh --gmap map/rmul_2025_slam.yaml   # plan globally on a saved map
 #   ./run_sim.sh --nav-only           # spawn the robots without the 1080p camera
 #                                     (real-time factor ~1.0 instead of ~0.7)
+#   ./run_sim.sh --field              # calibrated left MID360, real body/FOV and 0.6m/s profile
 #   ./run_sim.sh --lidar-config ../config/sim_lidar.yaml  # coupled real mounting/FOV
 #   ./run_sim.sh --scene big_dynamic  # PGM guidance + two physical blue patrol robots
 #
@@ -28,6 +30,8 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 WS=$(cd "$HERE/.." && pwd)
 
 LIDAR_CONFIG=${SENTRY_SIM_LIDAR_CONFIG:-$WS/config/sim_lidar.yaml}
+BRIDGE_CONFIG="$HERE/bridge_params.yaml"
+FIELD_SIM=0
 WORLD=rmul_2025
 ROBOT=red_standard_robot1
 GOAL=""
@@ -37,6 +41,7 @@ START_BRIDGE=1
 START_REFEREE=0
 WAIT_FOR_GOAL=0
 START_WEB=0
+OPEN_WEBPAGE=0
 START_SLAM=0
 FAST_NAV=0
 MAPPING_MODE=0
@@ -85,6 +90,8 @@ fi
 
 while [ $# -gt 0 ]; do
     case "$1" in
+        --field) FIELD_SIM=1; LIDAR_CONFIG="$WS/config/sim_mid360_field.yaml"; BRIDGE_CONFIG="$WS/config/robot.yaml"; shift ;;
+        --bridge-config) BRIDGE_CONFIG="$2"; shift 2 ;;
         --lidar-config) LIDAR_CONFIG="$2"; shift 2 ;;
         --world) WORLD="$2"; shift 2 ;;
         --robot) ROBOT="$2"; shift 2 ;;
@@ -96,6 +103,7 @@ while [ $# -gt 0 ]; do
         --referee) START_REFEREE=1; shift ;;
         --wait) WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --web) START_WEB=1; shift ;;
+        --webpage) START_WEB=1; OPEN_WEBPAGE=1; shift ;;
         --slam) START_SLAM=1; shift ;;
         --mapping) MAPPING_MODE=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
         --auto-map) MAPPING_MODE=1; AUTO_MAP=1; START_SLAM=1; START_WEB=1; WAIT_FOR_GOAL=1; GOAL=""; shift ;;
@@ -118,7 +126,7 @@ if [ "$MAPPING_MODE" = 1 ] && [ -n "$GLOBAL_MAP" ]; then
 fi
 if [ "$MAPPING_MODE" = 1 ]; then
     START_EXPLORE=0
-    PLANNER_CONFIG="$HERE/mapping_planner.yaml"
+    if [ "$FIELD_SIM" = 0 ]; then PLANNER_CONFIG="$HERE/mapping_planner.yaml"; fi
 fi
 
 source /opt/ros/humble/setup.bash
@@ -132,7 +140,7 @@ fi
 # Select the robot list from gz_world.yaml for this world (spawn_robots.launch.py
 # reads this environment variable at generation time).
 export GZ_WORLD_NAME="$WORLD"
-if [ "$MAPPING_MODE" = 1 ]; then
+if [ "$MAPPING_MODE" = 1 ] || [ "$FIELD_SIM" = 1 ]; then
     export NEUPAN_SPAWN_ROBOTS="$ROBOT"
 fi
 
@@ -206,9 +214,15 @@ fi
 nohup ros2 launch rmu_gazebo_simulator spawn_robots.launch.py \
     > "$LOG_DIR/spawn.log" 2>&1 &
     record_pid "$!"
-for _ in $(seq 1 30); do
-    if timeout 3 ros2 topic list 2>/dev/null | grep -q "$ROBOT/chassis_odometry_gt"; then break; fi
-    sleep 1
+# A subscriber can make a topic appear even when robot spawning failed.
+# Require actual messages before reporting a usable simulator.
+for spec in "$ROBOT/chassis_odometry_gt nav_msgs/msg/Odometry" "$ROBOT/livox/lidar sensor_msgs/msg/PointCloud2"; do
+    read -r input_topic input_type <<< "$spec"
+    if ! timeout 35 ros2 topic echo --once --field header "/$input_topic" "$input_type" > "$LOG_DIR/input_${input_type##*/}.log" 2>&1; then
+        echo "Simulation input missing: /$input_topic. Inspect $LOG_DIR/spawn.log and gazebo.log" >&2
+        bash "$WS/stop_sim.sh"
+        exit 2
+    fi
 done
 
 nohup ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock \
@@ -319,16 +333,17 @@ if [ "$START_BRIDGE" = 1 ]; then
     if [ -n "${NEUPAN_BRIDGE_ARGS:-}" ]; then
         EXTRA_ARGS="$EXTRA_ARGS $NEUPAN_BRIDGE_ARGS"
     fi
-    if [ "$MAPPING_MODE" = 1 ]; then
+    if [ "$MAPPING_MODE" = 1 ] && [ "$FIELD_SIM" = 0 ]; then
         EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=1.8 -p max_linear_accel:=1.8 -p cmd_filter_tau:=0.12 -p local_inflation:=0.6"
     fi
+    if [ "$FIELD_SIM" = 1 ]; then EXTRA_ARGS="$EXTRA_ARGS -p publish_tf:=true"; fi
     if [ "$START_SLAM" = 1 ]; then
         EXTRA_ARGS="$EXTRA_ARGS -p publish_mapping_observations:=true"
     fi
     # use_sim_time so that the TF / path / marker stamps match the Gazebo sensor stamps
     # (RViz drops clouds whose stamps are older than the TF cache otherwise)
     nohup python3 "$HERE/neupan_ros2_bridge.py" --ros-args \
-        --params-file "$HERE/bridge_params.yaml" "${LIDAR_PARAMS[@]}" -p robot_ns:="$ROBOT" -p use_sim_time:=true $EXTRA_ARGS \
+        --params-file "$BRIDGE_CONFIG" "${LIDAR_PARAMS[@]}" -p robot_ns:="$ROBOT" -p use_sim_time:=true $EXTRA_ARGS \
         > "$LOG_DIR/neupan_bridge.log" 2>&1 &
         record_pid "$!"
     sleep 3
@@ -348,6 +363,7 @@ if [ "$START_SLAM" = 1 ]; then
         MAP_ARGS+=(--autosave "$HERE/map/generated/${WORLD}_mapping_latest")
     fi
     if [ "$LIDAR_CONFIG" != legacy ]; then MAP_ARGS+=(--obstacle-confirmations 3); fi
+    if [ "$FIELD_SIM" = 1 ]; then MAP_ARGS+=(--obstacle-confirmation-window .5 --obstacle-confirmation-radius .85); fi
     nohup python3 "$HERE/web/map_builder.py" "${MAP_ARGS[@]}" --ros-args -p use_sim_time:=true \
         > "$LOG_DIR/map_builder.log" 2>&1 &
         record_pid "$!"
@@ -368,6 +384,13 @@ if [ "$START_WEB" = 1 ]; then
     nohup python3 "$HERE/web/web_server.py" --port "$WEB_PORT" > "$LOG_DIR/web.log" 2>&1 &
     record_pid "$!"
     sleep 2
+    if [ "$OPEN_WEBPAGE" = 1 ]; then
+        WEB_PAGE=nav
+        if [ "$MAPPING_MODE" = 1 ]; then WEB_PAGE=mapping; fi
+        nohup python3 "$HERE/open_webpage.py" "http://127.0.0.1:$WEB_PORT/$WEB_PAGE" \
+            > "$LOG_DIR/webpage.log" 2>&1 &
+        record_pid "$!"
+    fi
 fi
 
 # ---------------------------------------------------------------- rviz

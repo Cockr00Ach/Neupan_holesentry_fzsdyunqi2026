@@ -43,6 +43,8 @@ extern state_input state_in;
 extern state_output state_out;
 extern std::string lid_topic, imu_topic;
 extern bool prop_at_freq_of_imu, check_satu, con_frame, cut_frame;
+extern bool lidar_filter_mid360_quality;
+extern double lidar_mid360_near_range;
 extern bool use_imu_as_input, space_down_sample;
 extern bool extrinsic_est_en, publish_odometry_without_downsample;
 extern int init_map_size, con_frame_num;
@@ -94,3 +96,5 @@ extern Eigen::Matrix3d lidar_base_rotation;
 extern Eigen::Vector3d lidar_base_translation;
 extern std::vector<double> lidar_self_boxes;
 extern double lidar_self_margin, lidar_max_input_range;
+
+extern double input_max_gap, input_max_scan_span;

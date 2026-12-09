@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 import yaml
+from lidar_geometry import resolve_body_filter
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,9 +48,15 @@ def load_profile(filename):
     mode = data.get('reference_mode','chassis')
     if mode not in ('chassis','gimbal'):
         raise ValueError('reference_mode must be chassis or gimbal')
+    covered = bool(data.get('self_filter_rotation_covered', False))
+    swept = bool(data.get('self_filter_yaw_swept', False))
+    if covered:
+        _, margin = resolve_body_filter(data, path.parent)
+        if swept or margin != 0.:
+            raise ValueError('a final rotation envelope must not be swept or inflated again')
     if mode == 'gimbal' and (data.get('base_frame') != 'gimbal_navigation_base'
-                            or not data.get('self_filter_yaw_swept')):
-        raise ValueError('gimbal reference needs an explicit navigation frame and swept self filtering')
+                            or not (swept or covered)):
+        raise ValueError('gimbal reference needs an explicit navigation frame and swept filtering or a final rotation envelope')
     data['profile_path'] = str(path)
     return data
 

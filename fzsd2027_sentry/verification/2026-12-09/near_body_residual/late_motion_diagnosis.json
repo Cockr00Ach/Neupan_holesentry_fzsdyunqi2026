@@ -1,0 +1,33 @@
+{
+  "imu_samples": 801,
+  "acceleration_g_median": [
+    0.009635243564844131,
+    -0.7529146671295166,
+    0.6451926231384277
+  ],
+  "gyro_norm_p50_p95": [
+    0.011270338849845926,
+    0.014066540481784386
+  ],
+  "odometry_position_first_last": [
+    [
+      -36.261810988801805,
+      -58.337119903286016,
+      -42.911903646314215
+    ],
+    [
+      -36.26022641378239,
+      -58.334747444105446,
+      -42.902768696965474
+    ]
+  ],
+  "odometry_speed_p50_p95": [
+    0.08630752922431989,
+    0.12781148213988133
+  ],
+  "independent_cloud_translation_m": null,
+  "independent_cloud_rotation_degrees": null,
+  "cloud_match_p50_m": 1.2628964890839502,
+  "independent_cloud_registration_valid": false,
+  "registration_note": "ICP lacked enough correspondences under the 0.15m gate. Do not interpret the initial identity transform as measured zero motion. User confirmed manual movement/rotation in this later segment."
+}

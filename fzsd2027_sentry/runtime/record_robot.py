@@ -24,7 +24,7 @@ import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
 CORE=['/sensors/mid360/livox/lidar','/sensors/mid360/livox/lidar/pointcloud',
-      '/sensors/mid360/livox/imu','/sensors/mid360/aft_mapped_to_init',
+      '/sensors/mid360/livox/imu','/sensors/mid360/aft_mapped_to_init','/sensors/mid360/input_health',
       '/robot/local_odometry','/robot/odometry','/robot/lidar/points','/robot/sensors/status',
       '/fzsd2027_sentry/chassis_cmd','/red_standard_robot1/cmd_vel',
       '/fzsd2027_sentry/preview/cmd_vel','/neupan_comm_preview/cmd_vel',
@@ -55,7 +55,7 @@ def clean(value):
 def snapshot(out, stage):
     dest=out/'snapshot'/stage;dest.mkdir(parents=True)
     sources=list((ROOT/'config').glob('*.yaml'))+list((ROOT/'config').glob('*.json'))+list((ROOT/'config').glob('*.urdf'))
-    sources += [ROOT/'run/robot.json',ROOT/'run/sensors.json',ROOT/'verification/2026-12-07/gimbal_navigation/source_manifest.json']
+    sources += [ROOT/'run/robot.json',ROOT/'run/sensors.json',ROOT/'verification/2026-12-07/gimbal_navigation/source_manifest.json',ROOT/'verification/2026-12-09/source_manifest.json']
     manifest=[]
     for p in sources:
         if not p.is_file():continue
@@ -109,14 +109,14 @@ def main():
     nav=yaml.safe_load((ROOT/'config/robot.yaml').read_text())['/**']['ros__parameters']
     sensor=yaml.safe_load((ROOT/'config/mid360.yaml').read_text());ns=sensor.get('namespace','/sensors/mid360').rstrip('/')
     topics=list(dict.fromkeys(topics+[str(io['command_topic']),str(nav['odom_topic']),str(nav['points_topic']),str(nav['goal_topic']),
-                                    ns+'/livox/lidar',ns+'/livox/lidar/pointcloud',ns+'/livox/imu',ns+'/aft_mapped_to_init']))
+                                    ns+'/livox/lidar',ns+'/livox/lidar/pointcloud',ns+'/livox/imu',ns+'/aft_mapped_to_init',ns+'/input_health']))
     essential=[t for t in ESSENTIAL if not t.startswith('/sensors/mid360/') and t not in ('/robot/odometry','/robot/lidar/points')]
     essential += [ns+'/livox/lidar',ns+'/livox/imu',ns+'/aft_mapped_to_init',str(nav['odom_topic']),str(nav['points_topic']),str(io['command_topic'])]
     out.mkdir();snapshot(out,'start')
     qos={t:{'reliability':'best_effort','durability':'volatile','history':'keep_last','depth':200} for t in topics}
     # Late recording must retain existing latched transforms/maps. All other
     # subscriptions accept reliable and best-effort publishers without backpressure.
-    for t in ['/tf_static','/neupan_map','/neupan_global_map']:
+    for t in ['/tf_static','/neupan_map','/neupan_global_map','/sensors/mid360/input_health',ns+'/input_health']:
         qos[t]={'reliability':'reliable','durability':'transient_local','history':'keep_last','depth':10}
     qos_file=out/'record_qos.yaml';qos_file.write_text(yaml.safe_dump(qos))
     command=['ros2','bag','record','-s','sqlite3','-o',str(out/'bag'),
@@ -175,7 +175,7 @@ def main():
                     try:kind=kinds[0];cls=get_message(kind)
                     except (ImportError,AttributeError,ValueError):continue
                     profile=QoSProfile(depth=200,reliability=ReliabilityPolicy.BEST_EFFORT)
-                    if topic in ('/tf_static','/neupan_map','/neupan_global_map'):
+                    if topic in ('/tf_static','/neupan_map','/neupan_global_map','/sensors/mid360/input_health',ns+'/input_health'):
                         profile=QoSProfile(depth=10,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
                     subscriptions[topic]=node.create_subscription(cls,topic,lambda m,t=topic,k=kind,c=cls:receive(m,t,k,c),profile,raw=kind in HEAVY);types[topic]=kind
                 free=shutil.disk_usage(out).free

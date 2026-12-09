@@ -1,4 +1,6 @@
 #include "li_initialization.h"
+#include "input_time_guard.hpp"
+#include "mid360_quality.hpp"
 bool data_accum_finished = false, data_accum_start = false, online_calib_finish = false,
      refine_print = false;
 int frame_num_init = 0;
@@ -24,8 +26,27 @@ std::deque<PointCloudXYZI::Ptr> lidar_buffer;
 std::deque<double> time_buffer;
 std::deque<sensor_msgs::msg::Imu::ConstSharedPtr> imu_deque;
 
+rclcpp::Publisher<std_msgs::msg::String>::SharedPtr input_health_pub;
+namespace {
+InputTimeGuard input_time_guard;
+void report_input_fault() {
+  if (input_time_guard.fault.empty()) return;
+  lidar_buffer.clear(); time_buffer.clear(); imu_deque.clear(); ptr_con->clear();
+  frame_ct = 0; lidar_pushed = imu_pushed = false;
+  if (input_health_pub) {
+    std_msgs::msg::String health;
+    health.data="{\"state\":\"fault\",\"fault\":\""+input_time_guard.fault+"\"}";
+    input_health_pub->publish(health);
+  }
+  RCLCPP_ERROR(rclcpp::get_logger("li_initialization"),
+    "LIO input fault latched: %s; no pose output. Repair stream, restart LIO and realign map.",
+    input_time_guard.fault.c_str());
+}
+}
+
 void standard_pcl_cbk(const sensor_msgs::msg::PointCloud2::SharedPtr & msg)
 {
+  if (!input_time_guard.fault.empty()) return;
   // mtx_buffer.lock();
   scan_count++;
   double preprocess_start_time = omp_get_wtime();
@@ -89,6 +110,15 @@ void standard_pcl_cbk(const sensor_msgs::msg::PointCloud2::SharedPtr & msg)
 
 void livox_pcl_cbk(const livox_ros_driver2::msg::CustomMsg::SharedPtr & incoming)
 {
+  if (!input_time_guard.fault.empty()) return;
+  if (!input_time_guard.observe(0, rclcpp::Time(incoming->header.stamp).seconds(), input_max_gap)) {
+    report_input_fault(); return;
+  }
+  for (const auto &point : incoming->points) {
+    if (point.offset_time * 1.e-9 > input_max_scan_span) {
+      input_time_guard.invalid_scan(); report_input_fault(); return;
+    }
+  }
   // Match against the world, never against the chassis rotating with the LiDAR.
   // Preserve raw XYZ, per-point time offsets and IMU/LiDAR extrinsic semantics.
   auto msg = incoming;
@@ -98,6 +128,8 @@ void livox_pcl_cbk(const livox_ros_driver2::msg::CustomMsg::SharedPtr & incoming
   for (const auto & point : incoming->points) {
     Eigen::Vector3d raw(point.x, point.y, point.z);
     if (!raw.allFinite() || raw.squaredNorm()>lidar_max_input_range*lidar_max_input_range) continue;
+    if (lidar_filter_mid360_quality && !accept_mid360_quality(
+          point.tag, raw.squaredNorm(), lidar_mid360_near_range*lidar_mid360_near_range)) continue;
     bool self = false;
     if (lidar_self_filter) {
       Eigen::Vector3d body=lidar_base_rotation*raw+lidar_base_translation;
@@ -195,6 +227,10 @@ void imu_cbk(const sensor_msgs::msg::Imu::ConstSharedPtr & msg_in)
     get_time_sec(msg_in->header.stamp) - timediff_imu_wrt_lidar - time_lag_IMU_wtr_lidar);
 
   double timestamp = get_time_sec(msg->header.stamp);
+  if (!input_time_guard.fault.empty()) return;
+  if (!input_time_guard.observe(1, timestamp, input_max_gap)) {
+    report_input_fault(); return;
+  }
   // printf("time_diff%f, %f, %f\n", last_timestamp_imu - timestamp, last_timestamp_imu, timestamp);
 
   if (timestamp < last_timestamp_imu) {
@@ -215,6 +251,7 @@ void imu_cbk(const sensor_msgs::msg::Imu::ConstSharedPtr & msg_in)
 
 bool sync_packages(MeasureGroup & meas)
 {
+  if (!input_time_guard.fault.empty()) return false;
   {
     if (!imu_en) {
       if (!lidar_buffer.empty()) {

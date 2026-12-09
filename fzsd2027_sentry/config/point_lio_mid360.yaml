@@ -1,4 +1,4 @@
-# Raw Livox IMU + LiDAR; mounting roll belongs to robot_mid360.urdf.
+# Raw Livox IMU + LiDAR; mounting belongs to the sensor profile's mount_urdf.
 # gravity_init is nominal -45deg fallback; stationary IMU initialization estimates gravity.
 /**:
   ros__parameters:

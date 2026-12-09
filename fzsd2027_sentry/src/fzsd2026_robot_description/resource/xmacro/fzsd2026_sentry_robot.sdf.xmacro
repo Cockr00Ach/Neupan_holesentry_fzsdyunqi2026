@@ -17,6 +17,9 @@
     <xmacro_define_value name="global_lidar_sensor_z" value="0.03" />
     <xmacro_define_value name="global_lidar_min_angle" value="-0.45" />
     <xmacro_define_value name="global_lidar_max_angle" value="0.90757121104" />
+    <xmacro_define_value name="global_lidar_horizontal_samples" value="400" />
+    <xmacro_define_value name="global_lidar_vertical_samples" value="32" />
+    <xmacro_define_value name="global_lidar_update_rate" value="10" />
     <!--pb2025_sentry_robot model-->
     <model name="fzsd2026_sentry_robot">
 
@@ -25,7 +28,7 @@
         <!-- Keep the ray origin above the gimbal housing (top z=0.3731 in chassis).
              The old z=0.3 + sensor offset 0.03 placed it inside that housing and
              occluded the whole front sector.  Height is calibrated from the floor. -->
-        <xmacro_block name="livox" prefix="front_" parent="${global_lidar_parent}" pose="${global_lidar_pose}" update_rate="10" samples="400" visualize="true" sensor_z="${global_lidar_sensor_z}" vertical_min="${global_lidar_min_angle}" vertical_max="${global_lidar_max_angle}"/>
+        <xmacro_block name="livox" prefix="front_" parent="${global_lidar_parent}" pose="${global_lidar_pose}" update_rate="${global_lidar_update_rate}" samples="${global_lidar_horizontal_samples}" visualize="true" sensor_z="${global_lidar_sensor_z}" vertical_min="${global_lidar_min_angle}" vertical_max="${global_lidar_max_angle}" vertical_samples="${global_lidar_vertical_samples}"/>
         
         <!--industrial camera - 工业相机安装在gimbal_pitch上-->
         <xmacro_block name="industrial_camera" prefix="front_" parent="gimbal_pitch" pose="0.1 0 0.045 0 0 0" update_rate="30" horizontal_fov="1" width="1920" height="1080" condition="${global_camera}"/>

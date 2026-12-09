@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "independent_footprint": {
+    "size": [
+      0.6,
+      0.5
+    ],
+    "obstacle_source": "/home/baymaxwish/fzsd2027_sentry/verification/2026-12-09/field_simulation/world_objects.json",
+    "overlap_samples": 0,
+    "minimum_separating_axis_gap": 0.5335871318048467
+  },
+  "scene_checks": {
+    "startup": {
+      "points": 11565,
+      "p95_m": 0.013696767389774323,
+      "within_3cm_fraction": 0.9961089494163424
+    },
+    "chassis_turn_gimbal_stabilized": {
+      "points": 98121,
+      "p95_m": 0.014035997390747068,
+      "within_3cm_fraction": 0.9965858480855271
+    },
+    "gimbal_turn_chassis_stopped": {
+      "points": 69504,
+      "p95_m": 0.013922284543514227,
+      "within_3cm_fraction": 0.9931946362799263
+    },
+    "forward_translation": {
+      "points": 13898,
+      "p95_m": 0.014842536645010113,
+      "within_3cm_fraction": 0.995826737660095
+    },
+    "diagonal_translation": {
+      "points": 16337,
+      "p95_m": 0.015925919637084004,
+      "within_3cm_fraction": 0.9857991063230703
+    },
+    "navigation_-1.6_2.2": {
+      "points": 104243,
+      "p95_m": 0.014366499945521354,
+      "within_3cm_fraction": 0.9941291021939123
+    },
+    "navigation_2.8_2.5": {
+      "points": 58921,
+      "p95_m": 0.013442096710205076,
+      "within_3cm_fraction": 0.9926172332445138
+    }
+  },
+  "imu_comparison": {
+    "constant_yaw_zero_offset_rad": 0.0,
+    "absolute_yaw_not_measured": true,
+    "p95_relative_heading_error_rad": 0.0024891525944544133
+  }
+}

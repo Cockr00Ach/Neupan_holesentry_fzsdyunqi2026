@@ -1,0 +1,60 @@
+{
+  "diagnosis": "Near-field confidence-tagged reflection/dragging noise plus unlimited-time accumulation of sparse map hits. Independent raw-IMU floor fit does not classify the traced collision returns as flat floor.",
+  "near_collision_observations": 716,
+  "non_high_confidence_near_observations": 685,
+  "independent_ground_height_quantiles_m": [
+    0.09468763083755212,
+    0.116934652429657,
+    0.5680377041845508
+  ],
+  "body_box_unchanged": [
+    -0.3,
+    -0.3,
+    -0.02,
+    0.3,
+    0.3,
+    0.554
+  ],
+  "mount_unchanged": true,
+  "quality_near_range_m": 0.75,
+  "near_map_confirmation_count": 3,
+  "near_map_confirmation_window_seconds": 0.5,
+  "near_map_confirmation_radius_m": 0.85,
+  "occupied_cells_by_live_stage": {
+    "before": 35,
+    "after": 7,
+    "final": 0
+  },
+  "strip_body_bounds_m": {
+    "x": [
+      -0.45,
+      0.45
+    ],
+    "y": [
+      0.3,
+      0.7
+    ]
+  },
+  "confirmation_replay": {
+    "source_frames": 1251,
+    "mapping_frames": 157,
+    "near_occupied_old": 3,
+    "near_occupied_new": 0,
+    "far_occupied_old": 503,
+    "far_occupied_new": 503,
+    "total_old": 582,
+    "total_new": 579
+  },
+  "final_live_duration_seconds": 65,
+  "final_map_samples": 130,
+  "maximum_final_strip_occupied": 0,
+  "passed": true,
+  "limitations": [
+    "Static observation test; no physical obstacle insertion or vehicle-motion test was performed.",
+    "Tag and geometry evidence support near-field noise rather than floor, but do not identify the exact reflecting vehicle component.",
+    "Reliable instantaneous collision returns are retained; only permanent map confirmation is timed locally.",
+    "Unobserved ground remains unknown."
+  ],
+  "late_map_snapshot_valid_for_comparison": false,
+  "late_map_note": "User confirmed that the vehicle/gimbal was being manually moved or rotated during the later out-of-map observation. Do not treat the late zero occupancy as evidence of a fix or infer LIO drift solely from that map coordinate."
+}

@@ -177,3 +177,20 @@ def test_smoothed_path_does_not_cut_obstacle_corner(bridge):
     assert all(bridge._segment_clear(a,b) for a,b in zip(path,path[1:]))
     rounded = bridge._smooth_path(path,spacing=.35)
     assert all(bridge._segment_clear(a,b) for a,b in zip(rounded,rounded[1:]))
+
+
+@pytest.mark.parametrize('source', ['local', 'map'])
+def test_final_rotation_envelope_is_not_expanded_by_another_diagonal(bridge, source):
+    bridge.box_length = bridge.box_width = .6
+    bridge.footprint_radius = .30
+    bridge.parameters['local_guard_margin'] = bridge.parameters['map_guard_margin'] = 0.
+    guard = Mock()
+    guard.constrain_velocity = Mock(side_effect=lambda p, cmd, measured, **kw: cmd)
+    if source == 'map':
+        bridge.global_planner = guard
+    else:
+        bridge._live_velocity_guard = lambda: (guard, .2)
+    bridge._publish_action(np.array([[.1], [0.]]))
+    assert guard.constrain_velocity.call_args.kwargs['footprint_radius'] == pytest.approx(.30)
+    # Sensor/cache latency and braking remain part of the dynamic stop distance.
+    assert guard.constrain_velocity.call_args.kwargs['reaction_time'] >= .15

@@ -8,6 +8,7 @@ python3 -m pytest -q src/fzsd_sentry_hardware/test app/communication/test_veloci
 ROS_DOMAIN_ID=44 python3 runtime/verify_sensor_adapter.py
 ROS_DOMAIN_ID=68 python3 runtime/verify_gimbal_adapter.py
 ROS_DOMAIN_ID=45 python3 runtime/verify_mid360_pipeline.py
+ROS_DOMAIN_ID=72 python3 runtime/verify_lio_stream_fault.py
 cmake -S app/communication -B run/tj_communication_build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build run/tj_communication_build --target tj_subscribe_readonly -j2
 ROS_DOMAIN_ID=46 python3 app/communication/test_ros_roundtrip.py \

@@ -43,7 +43,7 @@ except ImportError:  # pragma: no cover
 class GlobalPlanner:
     """Static-map A* planner producing world-frame reference waypoints."""
 
-    def __init__(self, map_yaml_path, inflation_radius=0.4, downsample_interval=0.2):
+    def __init__(self, map_yaml_path, inflation_radius=0.4, downsample_interval=0.2, preferred_clearance=0.0):
         """
         Args:
             map_yaml_path: str, absolute path to the map_server ``.yaml`` file.
@@ -57,6 +57,7 @@ class GlobalPlanner:
 
         self.map_yaml_path = map_yaml_path
         self.inflation_radius = inflation_radius
+        self.preferred_clearance = max(float(inflation_radius),float(preferred_clearance))
         self.downsample_interval = downsample_interval
         self.guard_map_boundary = True
 
@@ -440,14 +441,15 @@ class GlobalPlanner:
         return bool(np.all((self.distance if distance is None else distance)[self.height - 1 - gy, gx]
                            > self.inflation_radius + margin))
 
-    def _smooth(self, points, distance=None):
+    def _smooth(self, points, distance=None, clearance=None):
         # String pulling removes the grid's 45-degree staircase.  The extra
         # clearance leaves room to round each bend without cutting a corner.
+        margin=max(0.,float(clearance or self.inflation_radius)-self.inflation_radius)
         out = [points[0]]
         i = 0
         while i < len(points) - 1:
             j = len(points) - 1
-            while j > i + 1 and not self.segment_free(points[i], points[j], 0.10, distance):
+            while j > i + 1 and not self.segment_free(points[i], points[j], max(.10,margin) if clearance is None else margin, distance):
                 j -= 1
             out.append(points[j])
             i = j
@@ -457,7 +459,7 @@ class GlobalPlanner:
                 a, b = np.asarray(a), np.asarray(b)
                 rounded.extend((0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b))
             rounded.append(out[-1])
-            if all(self.segment_free(a, b, distance=distance) for a, b in zip(rounded[:-1], rounded[1:])):
+            if all(self.segment_free(a, b, margin=margin, distance=distance) for a, b in zip(rounded[:-1], rounded[1:])):
                 out = rounded
             else:
                 break
@@ -469,7 +471,7 @@ class GlobalPlanner:
         arc = np.linspace(0.0, arc_length[-1], max(2, int(np.ceil(arc_length[-1] / self.downsample_interval)) + 1))
         result = np.column_stack([np.interp(arc, arc_length, out[:, k]) for k in range(2)])
         # Resampling also skips corners: validate the final continuous polyline.
-        return result.tolist() if all(self.segment_free(a, b, distance=distance) for a, b in zip(result[:-1], result[1:])) else out.tolist()
+        return result.tolist() if all(self.segment_free(a, b, margin=margin, distance=distance) for a, b in zip(result[:-1], result[1:])) else out.tolist()
 
     def _downsample(self, path, interval):
         """Keep points spaced >= interval (m) along the path."""
@@ -527,7 +529,31 @@ class GlobalPlanner:
 
         if self._is_obstacle(*start, grid) or self._is_obstacle(*goal, grid):
             return None
-        grid_path = self._astar(start, goal, grid, distance)
+        # Prefer a comfortable MPC reference when a wider corridor exists.
+        # This does not change the physical footprint or the velocity guard;
+        # a narrow but physically traversable map still uses the hard radius.
+        route_clearance=self.inflation_radius
+        route_distance=distance
+        grid_path=None
+        preferred=getattr(self,'preferred_clearance',self.inflation_radius)
+        selected_clearance=self.inflation_radius
+        if preferred>self.inflation_radius:
+            yy,xx=np.indices(distance.shape)
+            endpoint=np.minimum(np.hypot(xx-start[0],yy-(self.height-1-start[1])),
+                                np.hypot(xx-goal[0],yy-(self.height-1-goal[1])))*self.resolution
+            # Relax comfort gradually when one bottleneck is narrower. Jumping
+            # straight from a wide preference to the hard radius recreates the
+            # corner-hugging reference which caused repeated MPC reversals.
+            candidates=np.arange(preferred,self.inflation_radius,-.1)
+            for candidate in candidates:
+                required=np.minimum(candidate,self.inflation_radius+endpoint)
+                reference_distance=distance-required+self.inflation_radius
+                comfortable=reference_distance<=self.inflation_radius
+                if self._is_obstacle(*start,comfortable) or self._is_obstacle(*goal,comfortable):continue
+                grid_path=self._astar(start,goal,comfortable,distance)
+                if grid_path is not None:
+                    route_distance=reference_distance;selected_clearance=float(candidate);break
+        if grid_path is None:grid_path = self._astar(start, goal, grid, distance)
         if grid_path is None:
             return None
 
@@ -536,7 +562,9 @@ class GlobalPlanner:
             waypoints.append(self.grid_to_world(gx, gy))
         waypoints[0] = tuple(start_xy)
         waypoints[-1] = tuple(goal_xy)
-        waypoints = self._smooth(waypoints, distance)
+        waypoints = self._smooth(waypoints, route_distance, clearance=(route_clearance if route_distance is not distance else None))
+        self.route_distance=route_distance
+        self.last_route_clearance=selected_clearance
 
         # assign yaw as the direction toward the next waypoint
         result = []

@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 <sdf version="1.7">
+  <xmacro_define_value name="global_lidar_vertical_samples" value="32" />
   <!--xmacro_define_block: livox-->
-  <xmacro_define_block name="livox" params="prefix parent pose update_rate samples sensor_z vertical_min vertical_max">
+  <xmacro_define_block name="livox" params="prefix parent pose update_rate samples sensor_z vertical_min vertical_max vertical_samples">
     <joint name="${prefix}livox_joint" type="fixed">
       <pose relative_to="${parent}">${pose}</pose>
       <parent>${parent}</parent>
@@ -14,6 +15,9 @@
         <xmacro_block name="inertia_cylinder" m="0.005" r="0.04" l="0.04" />
       </inertial>
       <visual name="visual">
+        <!-- Keep the housing visible to GUI/cameras, not to its own optical
+             sensor embedded in the mesh. Vehicle body occlusion stays enabled. -->
+        <visibility_flags>1073741824</visibility_flags>
         <pose>0.0 0.0 0.0 0 0 ${pi}</pose>
         <geometry>
           <mesh>
@@ -36,6 +40,7 @@
         <visualize>true</visualize>
         <update_rate>${update_rate}</update_rate>
         <ray>
+          <visibility_mask>3221225471</visibility_mask>
           <scan>
             <horizontal>
               <samples>${samples}</samples>
@@ -44,7 +49,7 @@
               <max_angle>6.2831852</max_angle>
             </horizontal>
             <vertical>
-              <samples>32</samples>
+              <samples>${vertical_samples}</samples>
               <!-- sim-only: widen the vertical FOV downward so low barriers (0.2-0.3 m)
                    are seen at close range; the real Mid360 is -7 deg .. +52 deg -->
               <min_angle>${vertical_min}</min_angle>
@@ -83,6 +88,6 @@
       </collision>
     </link>
     <!--update_rate(10-15),samples(400)-->
-    <xmacro_block name="livox" prefix="simple_" parent="base_link" pose="0 0 0.2 0 0 0" update_rate="10" samples="1500" sensor_z="0.03" vertical_min="-0.45" vertical_max="0.90757121104"/>
+    <xmacro_block name="livox" prefix="simple_" parent="base_link" pose="0 0 0.2 0 0 0" update_rate="10" samples="1500" sensor_z="0.03" vertical_min="-0.45" vertical_max="0.90757121104" vertical_samples="32"/>
   </model>
 </sdf>

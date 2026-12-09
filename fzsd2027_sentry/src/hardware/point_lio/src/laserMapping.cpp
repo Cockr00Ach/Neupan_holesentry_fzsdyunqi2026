@@ -337,6 +337,10 @@ int main(int argc, char ** argv)
   executor.add_node(nh);
 
   readParameters(nh);
+  input_health_pub=nh->create_publisher<std_msgs::msg::String>("input_health",rclcpp::QoS(1).reliable().transient_local());
+  std_msgs::msg::String initial_health;
+  initial_health.data="{\"state\":\"waiting_for_sensor_data\",\"fault\":null}";
+  input_health_pub->publish(initial_health);
   if (runtime_pos_log || pcd_save_en) {
     if (output_directory.empty()) {
       RCLCPP_ERROR(LOGGER, "Set output_directory before enabling Point-LIO logs or PCD saving");

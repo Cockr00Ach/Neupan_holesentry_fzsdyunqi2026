@@ -1,0 +1,17 @@
+{
+  "final_length_m": 0.6,
+  "final_width_m": 0.6,
+  "extra_margin_m": 0.0,
+  "yaw_swept": false,
+  "rotation_already_covered": true,
+  "guard_radius_m": 0.3,
+  "regression_tests_passed": 108,
+  "raw_near_body_returns": 34203,
+  "old_filtered_returns": 1959,
+  "new_filtered_returns": 3949,
+  "additional_returns_filtered": 1990,
+  "formerly_filtered_returns_retained": 0,
+  "physical_stripe_completely_eliminated_verified": false,
+  "limitation": "Static parameter/mask checks passed. Live LIO subsequently latched motion faults; the robot test was stopped. The stripe has not been fully verified. Point counts include repeat observations, not unique objects.",
+  "final_motion_fault": "lio_rotation_disagrees_with_raw_imu"
+}

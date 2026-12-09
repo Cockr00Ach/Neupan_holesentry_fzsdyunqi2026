@@ -16,8 +16,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path,
                         default=ROOT / 'app/map/generated/perception_navigation_fixture')
+    parser.add_argument('--objects',type=Path,default=ROOT/'config/perception_test_objects.json')
     args = parser.parse_args()
-    objects = json.loads((ROOT / 'config/perception_test_objects.json').read_text())
+    objects = json.loads(args.objects.read_text())
     ground = next(obj for obj in objects if obj['name'] == 'ground')
     resolution, origin, count = .05, -6., 240
     coordinates = origin + (np.arange(count) + .5) * resolution
@@ -27,7 +28,7 @@ def main():
     sx, sy = ground['size'][:2]
     pixels[(abs(xx - gx) < sx / 2) & (abs(yy - gy) < sy / 2)] = 254
     for obj in objects:
-        if obj['name'] in ('ground', 'high_ceiling'):
+        if obj['classification'] in ('floor','floor_noise','ceiling'):
             continue
         x, y = obj['position'][:2]
         sx, sy = obj['size'][:2]

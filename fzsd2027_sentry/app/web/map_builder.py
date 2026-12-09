@@ -110,7 +110,9 @@ def decode_observations(msg: PointCloud2):
 class GridMapper:
     """Log-odds grid with endpoint fusion and an explicit planar-scan helper."""
 
-    def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0), obstacle_confirmations=1):
+    def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0),
+                 obstacle_confirmations=1, obstacle_confirmation_window=0.,
+                 obstacle_confirmation_radius=0.):
         self.resolution = float(resolution)
         self.width = int(round(size[0] / self.resolution))
         self.height = int(round(size[1] / self.resolution))
@@ -121,6 +123,14 @@ class GridMapper:
         if not 1 <= self.obstacle_confirmations <= 100:
             raise ValueError('obstacle_confirmations must be between 1 and 100')
         self.hit_counts = np.zeros_like(self.logodds, dtype=np.uint16)
+        self.obstacle_confirmation_window = float(obstacle_confirmation_window)
+        self.obstacle_confirmation_radius = float(obstacle_confirmation_radius)
+        if not np.isfinite(self.obstacle_confirmation_window) or self.obstacle_confirmation_window < 0.:
+            raise ValueError('obstacle_confirmation_window must be finite and nonnegative')
+        if not np.isfinite(self.obstacle_confirmation_radius) or self.obstacle_confirmation_radius < 0.:
+            raise ValueError('obstacle_confirmation_radius must be finite and nonnegative')
+        self.first_hit = np.full_like(self.logodds, -np.inf, dtype=np.float64)
+        self.last_evidence_stamp = None
         self.updates = 0
 
     # geometry ---------------------------------------------------------- #
@@ -134,13 +144,28 @@ class GridMapper:
                 self.origin[1] + (gy + 0.5) * self.resolution)
 
     # update ------------------------------------------------------------ #
-    def update_observations(self, occupied_points, free_points):
+    def update_observations(self, occupied_points, free_points, stamp=None, confirmation_center=None):
         """Fuse only measured endpoints, with one increment per cell/frame.
 
         The input classes must share a sensor frame. The bridge is responsible
         for distinguishing floor from obstacles; this function neither infers
         free rays nor fills unknown gaps between measured cells.
         """
+        if self.obstacle_confirmation_window:
+            if stamp is None or not np.isfinite(stamp):
+                raise ValueError('timed obstacle confirmation requires a finite source stamp')
+            if self.last_evidence_stamp is not None and stamp < self.last_evidence_stamp:
+                pending = ((self.hit_counts < self.obstacle_confirmations)
+                           & np.isfinite(self.first_hit))
+                self.hit_counts[pending] = 0
+                self.logodds[pending] = np.minimum(self.logodds[pending], 0.)
+                self.first_hit.fill(-np.inf)
+            self.last_evidence_stamp = stamp
+            if self.obstacle_confirmation_radius and (confirmation_center is None
+                    or np.asarray(confirmation_center).shape != (2,)
+                    or not np.isfinite(confirmation_center).all()):
+                raise ValueError('local timed confirmation requires the robot center')
+
         def ids(points):
             if points is None or len(points) == 0:
                 return np.empty(0, dtype=np.int64)
@@ -157,11 +182,32 @@ class GridMapper:
             return
         free_ids = np.setdiff1d(free_ids, occupied_ids, assume_unique=True)
         flat = self.logodds.ravel()
+        hits = self.hit_counts.ravel()
+        first = self.first_hit.ravel()
+        timed_ids = occupied_ids
+        if self.obstacle_confirmation_window and self.obstacle_confirmation_radius:
+            x, y = self.cell_to_world(occupied_ids % self.width, occupied_ids // self.width)
+            near = ((x-confirmation_center[0])**2+(y-confirmation_center[1])**2
+                    <= self.obstacle_confirmation_radius**2)
+            timed_ids = occupied_ids[near]
+        if self.obstacle_confirmation_window:
+            expired = timed_ids[(hits[timed_ids] < self.obstacle_confirmations)
+                & (stamp-first[timed_ids] > self.obstacle_confirmation_window)]
+            hits[expired] = 0
+            flat[expired] = np.minimum(flat[expired], 0.)
+            starting = timed_ids[hits[timed_ids] == 0]
+            first[starting] = stamp
         flat[free_ids] += L_FREE
         flat[occupied_ids] += L_OCC
-        hits = self.hit_counts.ravel()
         hits[free_ids] = 0
+        first[free_ids] = -np.inf
         hits[occupied_ids] = np.minimum(hits[occupied_ids].astype(np.uint32)+1, 65535)
+        if self.obstacle_confirmation_window:
+            # Fresh consistent obstacle observations supersede old free space.
+            # Confirmed map objects remain until directly observed free again;
+            # only sparse, UNCONFIRMED evidence expires between isolated hits.
+            confirmed = timed_ids[hits[timed_ids] >= self.obstacle_confirmations]
+            flat[confirmed] = np.maximum(flat[confirmed], L_OCC)
         np.clip(self.logodds, L_MIN, L_MAX, out=self.logodds)
         self.updates += 1
 
@@ -313,9 +359,11 @@ class GridMapper:
 
 class MapBuilderNode(Node):
     def __init__(self, resolution=0.05, size=(24.0, 24.0), center=(0.0, -1.0),
-                 autosave='', obstacle_confirmations=1):
+                 autosave='', obstacle_confirmations=1, obstacle_confirmation_window=0.,
+                 obstacle_confirmation_radius=0.):
         super().__init__('neupan_map_builder')
-        self.mapper = GridMapper(resolution, size, center, obstacle_confirmations)
+        self.mapper = GridMapper(resolution, size, center, obstacle_confirmations,
+                                 obstacle_confirmation_window, obstacle_confirmation_radius)
         self.autosave = autosave
         self.pose = None
         self.last_cloud = None
@@ -373,7 +421,10 @@ class MapBuilderNode(Node):
             self.get_logger().warning('ignored unclassified or malformed mapping cloud',
                                       throttle_duration_sec=10.)
             return
-        self.mapper.update_observations(*observations)
+        if self.mapper.obstacle_confirmation_radius and self.pose is None:
+            return
+        self.mapper.update_observations(*observations, stamp=stamp[0]+stamp[1]*1e-9,
+                                        confirmation_center=getattr(self, 'pose', None))
         self.last_cloud, self.last_observation_stamp = now, stamp
 
     def publish_map(self):
@@ -404,7 +455,9 @@ class MapBuilderNode(Node):
                                   self.mapper.height * self.mapper.resolution),
                                  (self.mapper.origin[0] + self.mapper.width * self.mapper.resolution / 2,
                                   self.mapper.origin[1] + self.mapper.height * self.mapper.resolution / 2),
-                                 self.mapper.obstacle_confirmations)
+                                 self.mapper.obstacle_confirmations,
+                                 self.mapper.obstacle_confirmation_window,
+                                 self.mapper.obstacle_confirmation_radius)
         self.last_cloud = self.last_observation_stamp = None
         self.last_clock = None
         self.get_logger().info('map cleared')
@@ -418,13 +471,16 @@ def main():
     parser.add_argument('--size', type=float, nargs=2, default=[24.0, 24.0])
     parser.add_argument('--center', type=float, nargs=2, default=[0.0, -1.0])
     parser.add_argument('--obstacle-confirmations', type=int, default=1)
+    parser.add_argument('--obstacle-confirmation-window', type=float, default=0.)
+    parser.add_argument('--obstacle-confirmation-radius', type=float, default=0.)
     parser.add_argument('--autosave', default='',
                         help='write the map here when the node is stopped (Ctrl-C)')
     args = parser.parse_args(remove_ros_args()[1:])
 
     rclpy.init()
     node = MapBuilderNode(args.resolution, tuple(args.size), tuple(args.center),
-                          args.autosave, args.obstacle_confirmations)
+                          args.autosave, args.obstacle_confirmations,
+                          args.obstacle_confirmation_window, args.obstacle_confirmation_radius)
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

@@ -9,17 +9,18 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, HistoryPolicy
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPolicy
 from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import PointCloud2, PointField, Imu
 from std_msgs.msg import String
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
-from lidar_geometry import resolve_body_filter
+from lidar_geometry import resolve_body_filter, mid360_quality_mask
 from .inertial_check import InertialRotationCheck
+from .stream_check import StreamContinuity
 
 from .geometry import (
-    PoseHistory, align_map_pose, decode_xyz, fixed_mount, imu_to_base_pose,
+    PoseHistory, align_map_pose, decode_xyz, decode_mid360_tags, fixed_mount, imu_to_base_pose,
     imu_to_base_twist, inverse, lio_extrinsic, navigation_points,
     navigation_sensor_tf, planar_transform, transform, vector, yaw,
     remove_self_returns,
@@ -72,15 +73,24 @@ class SensorAdapter(Node):
             'self_filter_boxes': default_boxes,
             'self_filter_margin': default_margin,
             'self_filter_yaw_swept': False, 'reference_mode': 'chassis',
-            'raw_imu_topic': '/sensors/mid360/livox/imu',
+            'self_filter_rotation_covered': False,
+            'raw_imu_topic': '/sensors/mid360/livox/imu', 'max_input_gap': .25,
+            'lio_health_topic':'/sensors/mid360/input_health',
             'require_inertial_rotation_check': False,
+            'require_lio_motion_check': True,
+            'filter_mid360_quality': False, 'mid360_near_range': .75,
         }
         for name, value in defaults.items():
             self.declare_parameter(name, value)
         self.p = {name: self.get_parameter(name).value for name in defaults}
+        if self.p['self_filter_rotation_covered'] and (
+                self.p['self_filter_yaw_swept'] or float(self.p['self_filter_margin']) != 0.):
+            raise ValueError('a final rotation envelope must not be swept or inflated again')
         self.height = float(self.p['cloud_height'])
         self.max_age = float(self.p['max_input_age'])
         self.wait = float(self.p['cloud_wait'])
+        if not math.isfinite(float(self.p['mid360_near_range'])) or self.p['mid360_near_range'] < 0.:
+            raise ValueError('mid360_near_range must be finite and nonnegative')
         if not all(math.isfinite(value) and value > 0. for value in (self.height, self.max_age, self.wait)):
             raise ValueError('cloud_height, max_input_age and cloud_wait must be positive and finite')
         self.base_lidar = fixed_mount(self.p['mount_urdf'], self.p['base_frame'], self.p['lidar_frame'])
@@ -92,13 +102,16 @@ class SensorAdapter(Node):
                                  else 'local_mapping_origin' if self.aligned else 'waiting_for_initialpose')
         self.history = PoseHistory(extrapolation=float(self.p['max_extrapolation']))
         self.motion = MotionMonitor()
+        self.native_input_fault=None
+        self.stream = StreamContinuity(float(self.p['max_input_gap']))
         self.inertial = InertialRotationCheck()
-        self.inertial_state = 'waiting_for_raw_imu'
+        self.inertial_state = ('waiting_for_raw_imu' if self.p['require_inertial_rotation_check']
+                               else 'disabled')
         self.pending_clouds = deque(maxlen=10)
         self.pending_initial_pose = None
         self.counts = dict(raw_clouds=0, lio_odometry=0, odometry=0, clouds=0,
                            rejected_clouds=0, rejected_odometry=0, clock_resets=0,
-                           self_returns_removed=0)
+                           self_returns_removed=0, quality_returns_removed=0)
         self.last_input_wall = dict(odometry=None, points=None)
         self.last_input_stamp = dict(odometry=None, points=None)
         self.tf = TransformBroadcaster(self)
@@ -116,6 +129,8 @@ class SensorAdapter(Node):
         imu_qos = QoSProfile(depth=200, history=HistoryPolicy.KEEP_LAST,
                              reliability=ReliabilityPolicy.BEST_EFFORT)
         self.create_subscription(Imu, self.p['raw_imu_topic'], self.raw_imu, imu_qos)
+        self.create_subscription(String,self.p['lio_health_topic'],self.native_health,
+            QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.create_subscription(PointCloud2, self.p['raw_points_topic'], self.pointcloud, qos_profile_sensor_data)
         self.create_subscription(PoseWithCovarianceStamped, self.p['initial_pose_topic'], self.initial_pose, 10)
         self.create_timer(.02, self.drain_clouds)
@@ -129,11 +144,33 @@ class SensorAdapter(Node):
     def raw_imu(self, message):
         stamp=seconds(message.header.stamp)
         if self.valid_stamp(stamp):
+            if not self.stream.observe('imu',stamp):
+                self.latch_stream_fault()
+                return
             w=message.angular_velocity
             self.inertial.add(stamp,(w.x,w.y,w.z))
 
+    def native_health(self,message):
+        try:state=json.loads(message.data)
+        except (TypeError,ValueError):return
+        fault=state.get('fault') if isinstance(state,dict) else None
+        if isinstance(fault,str) and fault:
+            self.native_input_fault=fault
+            self.stream.fault='native_'+fault
+            self.latch_stream_fault()
+
+    def latch_stream_fault(self):
+        if not self.stream.fault:return
+        self.motion.fault=self.stream.fault
+        self.aligned=False
+        self.alignment_source=self.stream.fault
+        self.pending_clouds.clear()
+
     def odometry(self, message):
         self.counts['lio_odometry'] += 1
+        if getattr(getattr(self,'stream',None),'fault',None):
+            self.counts['rejected_odometry'] += 1
+            return
         stamp = seconds(message.header.stamp)
         if (message.header.frame_id != self.p['lio_frame'] or
                 message.child_frame_id != self.p['lio_child_frame'] or not self.valid_stamp(stamp)):
@@ -156,7 +193,8 @@ class SensorAdapter(Node):
             linear, angular = imu_to_base_twist(
                 (twist.linear.x, twist.linear.y, twist.linear.z),
                 (twist.angular.x, twist.angular.y, twist.angular.z), self.base_imu)
-            if self.motion.observe(stamp, local_base, linear, angular):
+            if (self.p['require_lio_motion_check']
+                    and self.motion.observe(stamp, local_base, linear, angular)):
                 self.aligned = False
                 self.alignment_source = self.motion.fault
                 self.pending_clouds.clear()
@@ -243,6 +281,10 @@ class SensorAdapter(Node):
         if message.header.frame_id != self.p['lidar_frame'] or not self.valid_stamp(stamp):
             self.counts['rejected_clouds'] += 1
             return
+        if not self.stream.observe('lidar',stamp):
+            self.latch_stream_fault()
+            self.counts['rejected_clouds'] += 1
+            return
         self.last_input_wall['points'], self.last_input_stamp['points'] = time.monotonic(), stamp
         if len(self.pending_clouds) == self.pending_clouds.maxlen:
             self.counts['rejected_clouds'] += 1
@@ -263,6 +305,11 @@ class SensorAdapter(Node):
                 continue
             try:
                 raw = decode_xyz(message)
+                if self.p['filter_mid360_quality']:
+                    quality = mid360_quality_mask(raw, decode_mid360_tags(message),
+                                                  float(self.p['mid360_near_range']))
+                    self.counts['quality_returns_removed'] += int(np.count_nonzero(~quality))
+                    raw = raw[quality]
                 raw, removed = remove_self_returns(raw, self.base_lidar,
                     self.p['self_filter_boxes'], float(self.p['self_filter_margin']),
                     yaw_swept=bool(self.p['self_filter_yaw_swept']))
@@ -291,7 +338,7 @@ class SensorAdapter(Node):
         out = String()
         out.data = json.dumps(dict(
             **self.counts, aligned=self.aligned, alignment_required=bool(self.p['alignment_required']),
-            motion_fault=self.motion.fault,
+            motion_fault=self.motion.fault, native_input_fault=self.native_input_fault, stream_fault=self.stream.fault, max_input_gap=self.stream.max_gap,
             alignment_source=self.alignment_source, input_age_seconds=ages,
             input_stamps=self.last_input_stamp, covariance_available=False,
             cloud_waiting=len(self.pending_clouds), map_frame=self.p['map_frame'],
@@ -300,7 +347,13 @@ class SensorAdapter(Node):
             reference_mode=self.p['reference_mode'],
             physical_chassis_yaw_available=self.p['reference_mode']=='chassis',
             self_filter_yaw_swept=bool(self.p['self_filter_yaw_swept']),
+            self_filter_rotation_covered=bool(self.p['self_filter_rotation_covered']),
+            self_filter_boxes=self.p['self_filter_boxes'],
+            self_filter_margin=float(self.p['self_filter_margin']),
+            mid360_quality_filter=bool(self.p['filter_mid360_quality']),
+            mid360_near_range=float(self.p['mid360_near_range']),
             inertial_rotation_check_required=bool(self.p['require_inertial_rotation_check']),
+            lio_motion_check_required=bool(self.p['require_lio_motion_check']),
             inertial_rotation_state=self.inertial_state,
             mount_xyz=self.base_lidar[:3, 3].tolist(),
             mount_rpy_degrees=Rotation.from_matrix(self.base_lidar[:3,:3]).as_euler('xyz', degrees=True).tolist(),

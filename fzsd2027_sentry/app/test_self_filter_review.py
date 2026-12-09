@@ -24,8 +24,10 @@ def test_field_margin_and_simulation_override_remain_distinct():
     simulation = yaml.safe_load((directory / 'sim_lidar.yaml').read_text())
     real_boxes, real_margin = resolve_body_filter(real, directory)
     sim_boxes, sim_margin = resolve_body_filter(simulation, directory)
-    assert real_boxes == sim_boxes
-    assert real_margin == .02
+    assert real_boxes == [-.30, -.30, -.02, .30, .30, .554]
+    assert real_margin == 0.
+    assert not real['self_filter_yaw_swept'] and real['self_filter_rotation_covered']
+    assert sim_boxes == default_boxes()
     legacy = yaml.safe_load((directory / "mid360_legacy.yaml").read_text())
     assert resolve_body_filter(legacy,directory)[1] == .20
     assert sim_margin == .02

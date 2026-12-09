@@ -40,13 +40,22 @@ def load_sim_lidar(filename):
             'lidar_height':float(config.get('cloud_height',.506)),
             'ground_clearance':float(config.get('min_obstacle_height',.04)),
             'mapping_floor_tolerance':float(config.get('ground_tolerance',.025)),
-            'points_body_filtered':True,'fit_local_ground':True,'expected_points_frame':''}
+            'points_body_filtered':True,'fit_local_ground':True,'expected_points_frame':'',
+            'ground_filter_mode':str(config.get('ground_filter_mode','plane'))}
     if gimbal:
-        params.update(sensor_self_yaw_swept=True,navigation_reference='gimbal',base_frame='gimbal_navigation_base')
+        swept=bool(config.get('self_filter_yaw_swept',True))
+        if config.get('self_filter_rotation_covered') and (swept or margin!=0.):
+            raise ValueError('final rotation envelope must not be swept or inflated again')
+        params.update(sensor_self_rotation_covered=bool(config.get('self_filter_rotation_covered',False)),sensor_self_yaw_swept=swept,navigation_reference='gimbal',base_frame='gimbal_navigation_base')
     sdf={'global_lidar_pose':' '.join(str(float(x)) for x in np.r_[xyz_chassis,rpy]),
          'global_lidar_sensor_z':'0',
          'global_lidar_min_angle':str(np.deg2rad(float(config.get('vertical_min_deg',-7)))),
          'global_lidar_max_angle':str(np.deg2rad(float(config.get('vertical_max_deg',52))))}
+    for key,default in [('horizontal_samples',400),('vertical_samples',32),('update_rate',10)]:
+        value=float(config.get(key,default))
+        if not np.isfinite(value) or value<=0 or (key!='update_rate' and value!=int(value)):
+            raise ValueError('invalid LiDAR sampling '+key)
+        sdf['global_lidar_'+key]=str(int(value) if key!='update_rate' else value)
     if gimbal:
         sdf['global_lidar_parent']='gimbal_yaw'
         sdf['global_lidar_pose']=origin.get('xyz')+' '+origin.get('rpy')

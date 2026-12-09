@@ -314,3 +314,21 @@ def test_pgm_guard_braking_rollout_with_latency_keeps_whole_footprint_clear(
     request.node.user_properties.extend([('guard_margin',guard_margin),
                                          ('continuous_footprint_clearance',clearance)])
     assert clearance > (.25 if guard_margin == .30 else .02)
+
+
+def test_preferred_route_clearance_survives_smoothing_without_changing_hard_footprint():
+    mask=np.zeros((140,140),dtype=bool);mask[60:80,60:80]=True
+    planner=GlobalPlanner.from_obstacle_mask(mask,.05,[-3.5,-3.5],inflation_radius=.30)
+    planner.preferred_clearance=.65
+    path=planner.plan((-2.,0.),(2.,0.))
+    assert path and planner.inflation_radius==.30
+    assert all(planner.segment_free(a,b,margin=.35) for a,b in zip(path,path[1:]))
+
+
+def test_preferred_route_still_allows_narrow_hard_feasible_corridor():
+    mask=np.zeros((100,140),dtype=bool);mask[:40]=True;mask[60:]=True
+    planner=GlobalPlanner.from_obstacle_mask(mask,.05,[-3.5,-2.5],inflation_radius=.30)
+    planner.preferred_clearance=.65
+    path=planner.plan((-2.,0.),(2.,0.))
+    assert path and planner.inflation_radius==.30
+    assert all(planner.segment_free(a,b) for a,b in zip(path,path[1:]))

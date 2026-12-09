@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "pose_source": "Gazebo ground truth through simulation-only reference adapter, not LIO",
+  "stages": [],
+  "navigation": [],
+  "lidar_profile": "config/sim_mid360_field.yaml",
+  "sensor_mount_xyz": [
+    0.04541,
+    0.19059,
+    0.3936
+  ],
+  "visibility": {
+    "frames": 0,
+    "left_near_low_returns": 0,
+    "right_near_low_returns": 0,
+    "startup_left_probe_returns": 0,
+    "startup_right_probe_returns": 0
+  },
+  "error": "actual inputs timed out",
+  "pose_samples": 0,
+  "scene_frames": 0
+}

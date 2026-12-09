@@ -89,6 +89,7 @@ public:
   Lds * lds_;
 
 private:
+  bool ValidPacketTime(const StoragePacket & pkg);
   void PollingLidarPointCloudData(uint8_t index, LidarDevice * lidar);
   void PollingLidarImuData(uint8_t index, LidarDevice * lidar);
 

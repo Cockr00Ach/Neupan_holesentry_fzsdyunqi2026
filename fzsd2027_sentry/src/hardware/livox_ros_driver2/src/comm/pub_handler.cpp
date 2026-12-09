@@ -1,3 +1,5 @@
+#include "frame_time_guard.h"
+#include <iostream>
 //
 // The MIT License (MIT)
 //
@@ -226,7 +228,11 @@ void PubHandler::CheckTimer(uint32_t id)
     if (now_time - last_pub_time_ < std::chrono::nanoseconds(publish_interval_)) {
       return;
     }
-    last_pub_time_ += std::chrono::nanoseconds(publish_interval_);
+    // Do not emit a burst of tiny catch-up frames after a seconds-long outage.
+    if (now_time-last_pub_time_ > std::chrono::nanoseconds(3*publish_interval_))
+      last_pub_time_ = now_time;
+    else
+      last_pub_time_ += std::chrono::nanoseconds(publish_interval_);
     for (auto & process_handler : lidar_process_handlers_) {
       frame_.base_time[frame_.lidar_num] = process_handler.second->GetLidarBaseTime();
       uint32_t handle = process_handler.first;
@@ -334,6 +340,13 @@ uint32_t LidarPubHandler::GetLidarPointCloudsSize()
 // convert to standard format and extrinsic compensate
 void LidarPubHandler::PointCloudProcess(RawPacket & pkt)
 {
+  {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!points_clouds_.empty() && discontinuous_packet(pkt.time_stamp, points_clouds_.back().offset_time)) {
+      points_clouds_.clear();
+      std::cerr << "MID360: discarded incomplete frame after packet time discontinuity" << std::endl;
+    }
+  }
   if (pkt.lidar_type == LidarProtoType::kLivoxLidarType) {
     LivoxLidarPointCloudProcess(pkt);
   } else {

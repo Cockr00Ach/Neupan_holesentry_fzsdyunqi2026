@@ -83,13 +83,13 @@ def synthetic_scene(profile, native_fov=True):
     offsets = np.linspace(0, 19_000_000, count).astype(np.uint32)
     custom = CustomMsg(); custom.header.frame_id = 'front_mid360'; custom.point_num = count; custom.lidar_id = 1
     custom.points = [CustomPoint(offset_time=int(offsets[i]), x=float(p[0]), y=float(p[1]), z=float(p[2]),
-                                 reflectivity=100, tag=0x10, line=i % 4) for i, p in enumerate(lidar_points)]
+                                 reflectivity=100, tag=0x00, line=i % 4) for i, p in enumerate(lidar_points)]
     dtype = np.dtype({'names': ['x', 'y', 'z', 'intensity', 'tag', 'line', 'timestamp'],
                       'formats': ['<f4', '<f4', '<f4', '<f4', 'u1', 'u1', '<f8'],
                       'offsets': [0, 4, 8, 12, 16, 17, 18], 'itemsize': 26})
     packed = np.zeros(count, dtype=dtype)
     for i, name in enumerate(('x', 'y', 'z')): packed[name] = lidar_points[:, i]
-    packed['intensity'] = 100.; packed['tag'] = 0x10; packed['line'] = np.arange(count) % 4
+    packed['intensity'] = 100.; packed['tag'] = 0x00; packed['line'] = np.arange(count) % 4
     packed['timestamp'] = offsets
     cloud = PointCloud2(); cloud.header.frame_id = 'front_mid360'; cloud.height = 1; cloud.width = count
     cloud.point_step = 26; cloud.row_step = count*26; cloud.is_dense = True; cloud.data = packed.tobytes()
@@ -279,24 +279,19 @@ def main():
                       sustained_zero_frames=len(late), internal_commands_during_outage=len(internal)-internal_before,
                       tested_outage_seconds=1.15, allowed_zero_deadline_seconds=.55)
         event('outage_zero_verified', **outage)
-        report['stage'] = 'fresh_sensor_recovery_without_cached_command'
-        bridges = [p for p in living('robot') if 'neupan_ros2_bridge.py' in p['command'] and p['ppid'] == child.pid]
-        if len(bridges) != 1: raise RuntimeError('cannot identify this test child bridge for cache-recovery verification')
-        paused_bridge = bridges[0]; os.kill(paused_bridge['pid'], signal.SIGSTOP)
+        report['stage'] = 'sensor_resume_requires_reinitialization'
         resumed = time.monotonic(); prior_native = len(native); prior_clouds = len(cloud_events)
         spin(.9, inputs=True)
         recovery_preview = [(t, v) for t, v in preview if t >= resumed+.2]
-        if len(native) <= prior_native+2 or len(cloud_events) <= prior_clouds+2:
-            raise RuntimeError('native LIO and adapted clouds did not recover after restoring inputs')
+        if len(native) != prior_native or len(cloud_events) != prior_clouds:
+            raise RuntimeError('discontinuous input stream resumed native/adapted output without reinitialization')
+        if sensor_status.get('ready') or not sensor_status.get('stream_fault'):
+            raise RuntimeError('adapter did not retain source-time discontinuity fault')
         if len(recovery_preview) < 8 or any(max(map(abs, v)) > 1.e-7 for _, v in recovery_preview):
-            raise RuntimeError('restored sensors replayed a cached command without a new planner command')
-        current = process(paused_bridge['pid'])
-        if current is None or current['started'] != paused_bridge['started']:
-            raise RuntimeError('owned bridge identity changed during recovery test')
-        os.kill(paused_bridge['pid'], signal.SIGCONT); paused_bridge = None
-        fresh_command = time.monotonic()
-        wait_for(lambda: any(t >= fresh_command and speed((t, v)) > .025 for t, v in preview),
-                 6., 'preview did not resume after a fresh planner command')
+            raise RuntimeError('restored timestamps or cached commands bypassed the stream fault')
+        send_goal(); spin(.4, inputs=True)
+        if any(max(map(abs, v)) > 1.e-7 for t, v in preview if t >= resumed+.2):
+            raise RuntimeError('new navigation goal bypassed the stream fault')
         cancel.publish(Empty()); spin(.5)
         if not preview or max(map(abs, preview[-1][1])) > 1.e-7: raise RuntimeError('cancel failed to publish zero')
         report.update(passed=True, stage='complete', native_odometry_messages=len(native),
@@ -308,7 +303,7 @@ def main():
                       preview_frames=len(preview), max_preview_linear=max(map(speed, preview)), goal=target,
                       last_preview=preview[-1][1], web_health=health, outage=outage,
                       no_cached_command_on_recovery=True, recovery_zero_frames=len(recovery_preview),
-                      recovery_bridge_pause_test=True, sensor_status=sensor_status)
+                      recovery_requires_lio_restart=True, native_stopped_after_gap=True, sensor_status=sensor_status)
         event('passed', preview_frames=len(preview), known_map_cells=known_history[-1][1])
     except Exception as error:
         report['error'] = str(error); event('failed', stage=report['stage'], error=str(error))

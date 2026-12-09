@@ -12,7 +12,7 @@ from std_msgs.msg import String
 from livox_ros_driver2.msg import CustomMsg,CustomPoint
 import yaml
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'verification/2026-12-07/recording'
+OUT=ROOT/'verification/2026-12-09/recording'
 
 def main():
  if os.environ.get('ROS_DOMAIN_ID')!='70':raise RuntimeError('Synthetic-only test requires ROS_DOMAIN_ID=70')
@@ -21,6 +21,8 @@ def main():
  rclpy.init();node=rclpy.create_node('verify_robot_recording_fixture')
  pubs={}
  for t,cls,qos in [('/sensors/mid360/livox/imu',Imu,qos_profile_sensor_data),('/sensors/mid360/livox/lidar',CustomMsg,qos_profile_sensor_data),('/sensors/mid360/livox/lidar/pointcloud',PointCloud2,qos_profile_sensor_data),('/robot/lidar/points',PointCloud2,qos_profile_sensor_data),('/sensors/mid360/aft_mapped_to_init',Odometry,10),('/robot/odometry',Odometry,10),('/red_standard_robot1/cmd_vel',Twist,10),('/neupan_status',String,10),('/robot/sensors/status',String,10)]:pubs[t]=node.create_publisher(cls,t,qos)
+ native_health=node.create_publisher(String,'/sensors/mid360/input_health',QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL,reliability=ReliabilityPolicy.RELIABLE))
+ native_health.publish(String(data='{"state":"fault","fault":"imu_source_gap"}'))
  static=node.create_publisher(TFMessage,'/tf_static',QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL,reliability=ReliabilityPolicy.RELIABLE))
  tf=TransformStamped();tf.header.frame_id='map';tf.child_frame_id='recording_fixture';tf.transform.rotation.w=1.;static.publish(TFMessage(transforms=[tf]))
  with (OUT/'test.log').open('w') as log:
@@ -52,7 +54,7 @@ def main():
    os.killpg(child.pid,signal.SIGINT);child.wait(timeout=40)
    if child.returncode:raise RuntimeError('recorder did not exit cleanly')
    summary=json.loads((folder/'summary.json').read_text());counts=summary['recorded_message_counts']
-   required=['/sensors/mid360/livox/lidar','/sensors/mid360/livox/lidar/pointcloud','/sensors/mid360/livox/imu','/robot/odometry','/robot/lidar/points','/red_standard_robot1/cmd_vel','/tf_static','/recording_fixture/late']
+   required=['/sensors/mid360/livox/lidar','/sensors/mid360/livox/lidar/pointcloud','/sensors/mid360/livox/imu','/robot/odometry','/robot/lidar/points','/red_standard_robot1/cmd_vel','/tf_static','/recording_fixture/late','/sensors/mid360/input_health']
    if any(counts.get(t,0)<1 for t in required):raise RuntimeError('required full-rate or late topic missing: '+str(counts))
    if summary['recording_error'] or not summary['bag_closed']:raise RuntimeError('bag finalization failed')
    if control_publishers!={'verify_robot_recording_fixture'}:raise RuntimeError('recording introduced a control publisher: '+str(control_publishers))
@@ -68,7 +70,7 @@ def main():
       checks[topic]=True
    assert len(checks)==2
    # The diagnostics node has no publishers on velocity/control topics.
-   report.update(passed=True,ctrl_c_flush_passed=True,latched_tf_captured=True,late_topic_captured=True,raw_custommsg_and_cloud_deserialized=True,no_recorder_control_publishers=True,recorded_message_counts=counts,recording_directory=str(folder),snapshot_present=(folder/'snapshot/start/config/mid360_gimbal_navigation.urdf').exists())
+   report.update(passed=True,ctrl_c_flush_passed=True,latched_tf_captured=True,latched_native_input_fault_captured=True,late_topic_captured=True,raw_custommsg_and_cloud_deserialized=True,no_recorder_control_publishers=True,recorded_message_counts=counts,recording_directory=str(folder),snapshot_present=(folder/'snapshot/start/config/mid360_gimbal_calibrated.urdf').exists())
    if not report['snapshot_present']:raise RuntimeError('configuration snapshot missing')
    duplicate=subprocess.run([str(ROOT/'record_robot.sh'),'--out',str(folder),'--seconds','1'],capture_output=True,text=True)
    if duplicate.returncode==0:raise RuntimeError('existing capture was overwritten')

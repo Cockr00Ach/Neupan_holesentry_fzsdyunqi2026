@@ -1,0 +1,134 @@
+{
+  "capture_date": "2026-12-08",
+  "ros_domain_id": 0,
+  "real_mid360_used": true,
+  "autonomous_motion_requested": false,
+  "complete_mechanical_survey": false,
+  "old_mount_xyz_m": [
+    0.04541,
+    0.19059,
+    0.49360000000000004
+  ],
+  "new_mount_xyz_m": [
+    0.04541,
+    0.19059,
+    0.3936
+  ],
+  "mount_roll_degrees": -45.0,
+  "measured_floor_plane_before": [
+    0.02685943,
+    -0.0072993,
+    0.09848567
+  ],
+  "obstacle_clearance_m": 0.04,
+  "floor_tolerance_m": 0.025,
+  "before": {
+    "points": 12889,
+    "selected_floor_points": 1336,
+    "production_ground_plane": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "selected_floor_height_p01_p50_p99_m": [
+      0.03342242515087128,
+      0.08540593361854554,
+      0.15893265283107758
+    ],
+    "selected_floor_obstacle_fraction": 0.9633233532934131
+  },
+  "calibrated_replay": {
+    "points": 12889,
+    "selected_floor_points": 1336,
+    "production_ground_plane": [
+      0.026832849708041066,
+      -0.00776722290051125,
+      -0.00010811828965760398
+    ],
+    "selected_floor_height_p01_p50_p99_m": [
+      -0.010189710656777784,
+      -0.0008681459821905848,
+      0.011959806378105736
+    ],
+    "selected_floor_obstacle_fraction": 0.0
+  },
+  "live_after": {
+    "points": 12791,
+    "selected_floor_points": 1284,
+    "production_ground_plane": [
+      0.00917958819715717,
+      0.06029199759482548,
+      0.00020322111861847264
+    ],
+    "selected_floor_height_p01_p50_p99_m": [
+      -0.010742492197928732,
+      -0.0006439754555287759,
+      0.011342722311417438
+    ],
+    "selected_floor_obstacle_fraction": 0.0
+  },
+  "synthetic_curb_heights_after_m": [
+    0.049078091043339524,
+    0.11913817347937009,
+    0.17919825591540076
+  ],
+  "synthetic_curbs_remain_obstacles": true,
+  "latest_sensor_status": {
+    "aligned": true,
+    "alignment_required": false,
+    "alignment_source": "local_mapping_origin",
+    "base_frame": "gimbal_navigation_base",
+    "clock_resets": 0,
+    "cloud_waiting": 0,
+    "clouds": 6824,
+    "covariance_available": false,
+    "inertial_rotation_check_required": true,
+    "inertial_rotation_state": null,
+    "input_age_seconds": {
+      "odometry": 0.035,
+      "points": 0.048
+    },
+    "input_stamps": {
+      "odometry": 1796744019.3717518,
+      "points": 1796744019.3514144
+    },
+    "lidar_frame": "front_mid360",
+    "lio_odometry": 6885,
+    "map_frame": "map",
+    "motion_fault": null,
+    "mount_rpy_degrees": [
+      -45.00000000000001,
+      0.0,
+      0.0
+    ],
+    "mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "odom_frame": "odom",
+    "odometry": 2203,
+    "physical_chassis_yaw_available": false,
+    "raw_clouds": 6847,
+    "ready": true,
+    "reference_mode": "gimbal",
+    "rejected_clouds": 23,
+    "rejected_odometry": 4682,
+    "self_filter_yaw_swept": true,
+    "self_returns_removed": 46152,
+    "sensor_frame": "neupan_sensor"
+  },
+  "latest_mode": "waiting for goal",
+  "limits": "Floor masks select the dominant observed floor band, not every return in the scene. The low curb checks are injected replay points; no physical curb traversal or navigation was tested.",
+  "regression_tests": {
+    "passed": 58,
+    "failed": 0,
+    "command": "source env.sh; python3 -m pytest -q app/test_real_vehicle_cloud.py app/test_obstacle_recognition_review.py app/test_gimbal_navigation.py src/fzsd_sentry_hardware/test/test_geometry.py src/fzsd_sentry_hardware/test/test_gimbal_geometry.py"
+  },
+  "config_sha256": {
+    "config/mid360.yaml": "54a58acba624bc806f78ba6668d07daed3ec5deaae071779787dc40bc6a376ba",
+    "config/mid360_gimbal_calibrated.urdf": "0b0972cb3b5526f3df06322ce5d949352a0e82be090abff08132e56decc507c1",
+    "config/robot.yaml": "5c90384e0301c9db89ee3e01252e9f412ee46a8ee5525b8380bc5cd4bac5d272"
+  },
+  "passed": true
+}

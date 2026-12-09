@@ -1,0 +1,1713 @@
+{
+  "summary": {
+    "frames": 212,
+    "old_failed_fits": 26,
+    "new_failed_fits": 0,
+    "processing_ms_p50_p95_max": [
+      15.239374999964639,
+      21.33783000049334,
+      28.508890999546566
+    ],
+    "old_obstacle_returns": 136972,
+    "new_obstacle_returns": 123178,
+    "note": "Counts cover every packet; removed returns are not all labelled ground truth. This stationary capture uses a fixed pose for offline replay."
+  },
+  "frames": [
+    {
+      "stamp": 1796744847.27037,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.18254899999738,
+      "old_4cm_obstacles": 691,
+      "terrain_10cm_obstacles": 662
+    },
+    {
+      "stamp": 1796744847.42969,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.727579999998852,
+      "old_4cm_obstacles": 712,
+      "terrain_10cm_obstacles": 605
+    },
+    {
+      "stamp": 1796744847.5894222,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.290051999931165,
+      "old_4cm_obstacles": 594,
+      "terrain_10cm_obstacles": 504
+    },
+    {
+      "stamp": 1796744847.7504299,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.217618000358925,
+      "old_4cm_obstacles": 742,
+      "terrain_10cm_obstacles": 707
+    },
+    {
+      "stamp": 1796744847.9091399,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.566951000437257,
+      "old_4cm_obstacles": 441,
+      "terrain_10cm_obstacles": 349
+    },
+    {
+      "stamp": 1796744848.069756,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.898918999482703,
+      "old_4cm_obstacles": 666,
+      "terrain_10cm_obstacles": 651
+    },
+    {
+      "stamp": 1796744848.289409,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.14989900008368,
+      "old_4cm_obstacles": 839,
+      "terrain_10cm_obstacles": 810
+    },
+    {
+      "stamp": 1796744848.4491508,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.949130999411864,
+      "old_4cm_obstacles": 705,
+      "terrain_10cm_obstacles": 568
+    },
+    {
+      "stamp": 1796744848.609158,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.105507999782276,
+      "old_4cm_obstacles": 814,
+      "terrain_10cm_obstacles": 695
+    },
+    {
+      "stamp": 1796744848.7694511,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.90205400013656,
+      "old_4cm_obstacles": 787,
+      "terrain_10cm_obstacles": 740
+    },
+    {
+      "stamp": 1796744848.9303482,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.020511000737315,
+      "old_4cm_obstacles": 483,
+      "terrain_10cm_obstacles": 377
+    },
+    {
+      "stamp": 1796744849.0902653,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 18.322566999813716,
+      "old_4cm_obstacles": 834,
+      "terrain_10cm_obstacles": 801
+    },
+    {
+      "stamp": 1796744849.250036,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.521652000439644,
+      "old_4cm_obstacles": 265,
+      "terrain_10cm_obstacles": 228
+    },
+    {
+      "stamp": 1796744849.409442,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.026641000280506,
+      "old_4cm_obstacles": 859,
+      "terrain_10cm_obstacles": 821
+    },
+    {
+      "stamp": 1796744849.5700023,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.267405999518814,
+      "old_4cm_obstacles": 726,
+      "terrain_10cm_obstacles": 576
+    },
+    {
+      "stamp": 1796744849.7303543,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.803286000547814,
+      "old_4cm_obstacles": 703,
+      "terrain_10cm_obstacles": 609
+    },
+    {
+      "stamp": 1796744849.8894672,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 19.860518999848864,
+      "old_4cm_obstacles": 858,
+      "terrain_10cm_obstacles": 816
+    },
+    {
+      "stamp": 1796744850.0503612,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.3556350000581,
+      "old_4cm_obstacles": 537,
+      "terrain_10cm_obstacles": 392
+    },
+    {
+      "stamp": 1796744850.20875,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.34731600026862,
+      "old_4cm_obstacles": 789,
+      "terrain_10cm_obstacles": 777
+    },
+    {
+      "stamp": 1796744850.369665,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.667317999941588,
+      "old_4cm_obstacles": 268,
+      "terrain_10cm_obstacles": 242
+    },
+    {
+      "stamp": 1796744850.529612,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.971888000014587,
+      "old_4cm_obstacles": 757,
+      "terrain_10cm_obstacles": 738
+    },
+    {
+      "stamp": 1796744850.6896796,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.937477000581566,
+      "old_4cm_obstacles": 628,
+      "terrain_10cm_obstacles": 482
+    },
+    {
+      "stamp": 1796744850.8495862,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.934014000777097,
+      "old_4cm_obstacles": 675,
+      "terrain_10cm_obstacles": 636
+    },
+    {
+      "stamp": 1796744851.0099802,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.240537999692606,
+      "old_4cm_obstacles": 799,
+      "terrain_10cm_obstacles": 764
+    },
+    {
+      "stamp": 1796744851.1691442,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.84694200028025,
+      "old_4cm_obstacles": 659,
+      "terrain_10cm_obstacles": 495
+    },
+    {
+      "stamp": 1796744851.33011,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.688884000155667,
+      "old_4cm_obstacles": 676,
+      "terrain_10cm_obstacles": 651
+    },
+    {
+      "stamp": 1796744851.4906442,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 13.303431999702298,
+      "old_4cm_obstacles": 267,
+      "terrain_10cm_obstacles": 250
+    },
+    {
+      "stamp": 1796744851.6495569,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.646760000687209,
+      "old_4cm_obstacles": 643,
+      "terrain_10cm_obstacles": 620
+    },
+    {
+      "stamp": 1796744851.809631,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.674040000092646,
+      "old_4cm_obstacles": 636,
+      "terrain_10cm_obstacles": 485
+    },
+    {
+      "stamp": 1796744851.9691966,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.450360000613728,
+      "old_4cm_obstacles": 789,
+      "terrain_10cm_obstacles": 750
+    },
+    {
+      "stamp": 1796744852.1296318,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.69473499966989,
+      "old_4cm_obstacles": 719,
+      "terrain_10cm_obstacles": 656
+    },
+    {
+      "stamp": 1796744852.2897196,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.551129000414221,
+      "old_4cm_obstacles": 631,
+      "terrain_10cm_obstacles": 486
+    },
+    {
+      "stamp": 1796744852.4496715,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.40118200066354,
+      "old_4cm_obstacles": 757,
+      "terrain_10cm_obstacles": 725
+    },
+    {
+      "stamp": 1796744852.6090508,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.35171299999638,
+      "old_4cm_obstacles": 372,
+      "terrain_10cm_obstacles": 354
+    },
+    {
+      "stamp": 1796744852.7704062,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.076409999892348,
+      "old_4cm_obstacles": 803,
+      "terrain_10cm_obstacles": 770
+    },
+    {
+      "stamp": 1796744852.9296253,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.235789000646037,
+      "old_4cm_obstacles": 485,
+      "terrain_10cm_obstacles": 379
+    },
+    {
+      "stamp": 1796744853.0922935,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.083188999800768,
+      "old_4cm_obstacles": 839,
+      "terrain_10cm_obstacles": 791
+    },
+    {
+      "stamp": 1796744853.2516186,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.10801800052286,
+      "old_4cm_obstacles": 734,
+      "terrain_10cm_obstacles": 621
+    },
+    {
+      "stamp": 1796744853.4096644,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.73671000005561,
+      "old_4cm_obstacles": 583,
+      "terrain_10cm_obstacles": 473
+    },
+    {
+      "stamp": 1796744853.5694513,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.303028999573144,
+      "old_4cm_obstacles": 895,
+      "terrain_10cm_obstacles": 865
+    },
+    {
+      "stamp": 1796744853.7290354,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.22233800055983,
+      "old_4cm_obstacles": 297,
+      "terrain_10cm_obstacles": 252
+    },
+    {
+      "stamp": 1796744853.8897824,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 13.78318200022477,
+      "old_4cm_obstacles": 677,
+      "terrain_10cm_obstacles": 660
+    },
+    {
+      "stamp": 1796744854.0500348,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.523759000032442,
+      "old_4cm_obstacles": 348,
+      "terrain_10cm_obstacles": 278
+    },
+    {
+      "stamp": 1796744854.2097492,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.330643999528547,
+      "old_4cm_obstacles": 765,
+      "terrain_10cm_obstacles": 724
+    },
+    {
+      "stamp": 1796744854.369199,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.817751000009594,
+      "old_4cm_obstacles": 711,
+      "terrain_10cm_obstacles": 609
+    },
+    {
+      "stamp": 1796744854.529696,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.552118999949016,
+      "old_4cm_obstacles": 611,
+      "terrain_10cm_obstacles": 507
+    },
+    {
+      "stamp": 1796744854.6911764,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.682456999456917,
+      "old_4cm_obstacles": 774,
+      "terrain_10cm_obstacles": 744
+    },
+    {
+      "stamp": 1796744854.8492014,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.082535999477841,
+      "old_4cm_obstacles": 434,
+      "terrain_10cm_obstacles": 354
+    },
+    {
+      "stamp": 1796744855.0096643,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.125183999771252,
+      "old_4cm_obstacles": 657,
+      "terrain_10cm_obstacles": 645
+    },
+    {
+      "stamp": 1796744855.1715868,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 22.127357000499615,
+      "old_4cm_obstacles": 264,
+      "terrain_10cm_obstacles": 231
+    },
+    {
+      "stamp": 1796744855.3290598,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.259265000575397,
+      "old_4cm_obstacles": 741,
+      "terrain_10cm_obstacles": 723
+    },
+    {
+      "stamp": 1796744855.4896667,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.853681999535183,
+      "old_4cm_obstacles": 686,
+      "terrain_10cm_obstacles": 588
+    },
+    {
+      "stamp": 1796744855.649676,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.649170000164304,
+      "old_4cm_obstacles": 675,
+      "terrain_10cm_obstacles": 580
+    },
+    {
+      "stamp": 1796744855.8092244,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.3488760001419,
+      "old_4cm_obstacles": 748,
+      "terrain_10cm_obstacles": 708
+    },
+    {
+      "stamp": 1796744855.9692328,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.48919200013188,
+      "old_4cm_obstacles": 489,
+      "terrain_10cm_obstacles": 362
+    },
+    {
+      "stamp": 1796744856.1289256,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.836226999454084,
+      "old_4cm_obstacles": 873,
+      "terrain_10cm_obstacles": 848
+    },
+    {
+      "stamp": 1796744856.2892845,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.35456599938334,
+      "old_4cm_obstacles": 393,
+      "terrain_10cm_obstacles": 342
+    },
+    {
+      "stamp": 1796744856.4498017,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.16026600004261,
+      "old_4cm_obstacles": 840,
+      "terrain_10cm_obstacles": 809
+    },
+    {
+      "stamp": 1796744856.6089835,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.136131000166642,
+      "old_4cm_obstacles": 696,
+      "terrain_10cm_obstacles": 542
+    },
+    {
+      "stamp": 1796744856.7687366,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.78376099991874,
+      "old_4cm_obstacles": 837,
+      "terrain_10cm_obstacles": 738
+    },
+    {
+      "stamp": 1796744856.9295707,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.682384999716305,
+      "old_4cm_obstacles": 798,
+      "terrain_10cm_obstacles": 748
+    },
+    {
+      "stamp": 1796744857.0896292,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.00967800024955,
+      "old_4cm_obstacles": 531,
+      "terrain_10cm_obstacles": 407
+    },
+    {
+      "stamp": 1796744857.2499716,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.606062999926507,
+      "old_4cm_obstacles": 872,
+      "terrain_10cm_obstacles": 856
+    },
+    {
+      "stamp": 1796744857.4297607,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.958947000195622,
+      "old_4cm_obstacles": 685,
+      "terrain_10cm_obstacles": 570
+    },
+    {
+      "stamp": 1796744857.5892823,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.32807699975092,
+      "old_4cm_obstacles": 662,
+      "terrain_10cm_obstacles": 587
+    },
+    {
+      "stamp": 1796744857.7491047,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.659502999573306,
+      "old_4cm_obstacles": 766,
+      "terrain_10cm_obstacles": 727
+    },
+    {
+      "stamp": 1796744857.9093137,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.255582000259892,
+      "old_4cm_obstacles": 478,
+      "terrain_10cm_obstacles": 363
+    },
+    {
+      "stamp": 1796744858.069667,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 17.57653399999981,
+      "old_4cm_obstacles": 687,
+      "terrain_10cm_obstacles": 673
+    },
+    {
+      "stamp": 1796744858.229734,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.480579000017315,
+      "old_4cm_obstacles": 305,
+      "terrain_10cm_obstacles": 263
+    },
+    {
+      "stamp": 1796744858.3896048,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.363726999567007,
+      "old_4cm_obstacles": 804,
+      "terrain_10cm_obstacles": 785
+    },
+    {
+      "stamp": 1796744858.549509,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.13257799999701,
+      "old_4cm_obstacles": 667,
+      "terrain_10cm_obstacles": 537
+    },
+    {
+      "stamp": 1796744858.7095735,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.578960999846458,
+      "old_4cm_obstacles": 812,
+      "terrain_10cm_obstacles": 715
+    },
+    {
+      "stamp": 1796744858.8690856,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.018387999291008,
+      "old_4cm_obstacles": 814,
+      "terrain_10cm_obstacles": 767
+    },
+    {
+      "stamp": 1796744859.0298831,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.093284000111453,
+      "old_4cm_obstacles": 523,
+      "terrain_10cm_obstacles": 394
+    },
+    {
+      "stamp": 1796744859.190354,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.530476000094495,
+      "old_4cm_obstacles": 761,
+      "terrain_10cm_obstacles": 729
+    },
+    {
+      "stamp": 1796744859.3498192,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 16.164672999366303,
+      "old_4cm_obstacles": 278,
+      "terrain_10cm_obstacles": 236
+    },
+    {
+      "stamp": 1796744859.5098922,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.18139299989707,
+      "old_4cm_obstacles": 863,
+      "terrain_10cm_obstacles": 830
+    },
+    {
+      "stamp": 1796744859.669668,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.68932799970935,
+      "old_4cm_obstacles": 663,
+      "terrain_10cm_obstacles": 531
+    },
+    {
+      "stamp": 1796744859.829304,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.107128000039665,
+      "old_4cm_obstacles": 731,
+      "terrain_10cm_obstacles": 634
+    },
+    {
+      "stamp": 1796744859.989244,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.107288999701268,
+      "old_4cm_obstacles": 825,
+      "terrain_10cm_obstacles": 757
+    },
+    {
+      "stamp": 1796744860.1497889,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.46442100031709,
+      "old_4cm_obstacles": 547,
+      "terrain_10cm_obstacles": 412
+    },
+    {
+      "stamp": 1796744860.3096201,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.428861999884248,
+      "old_4cm_obstacles": 799,
+      "terrain_10cm_obstacles": 772
+    },
+    {
+      "stamp": 1796744860.4701743,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 14.39820899940969,
+      "old_4cm_obstacles": 297,
+      "terrain_10cm_obstacles": 250
+    },
+    {
+      "stamp": 1796744860.6296,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.50643199920887,
+      "old_4cm_obstacles": 771,
+      "terrain_10cm_obstacles": 758
+    },
+    {
+      "stamp": 1796744860.7897208,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.179246999854513,
+      "old_4cm_obstacles": 547,
+      "terrain_10cm_obstacles": 438
+    },
+    {
+      "stamp": 1796744860.9496036,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.106238999891502,
+      "old_4cm_obstacles": 664,
+      "terrain_10cm_obstacles": 631
+    },
+    {
+      "stamp": 1796744861.1096709,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 27.5985230000515,
+      "old_4cm_obstacles": 601,
+      "terrain_10cm_obstacles": 563
+    },
+    {
+      "stamp": 1796744861.2691894,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.85843500046758,
+      "old_4cm_obstacles": 620,
+      "terrain_10cm_obstacles": 511
+    },
+    {
+      "stamp": 1796744861.42969,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.198156999758794,
+      "old_4cm_obstacles": 674,
+      "terrain_10cm_obstacles": 656
+    },
+    {
+      "stamp": 1796744861.5893154,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.788960999590927,
+      "old_4cm_obstacles": 291,
+      "terrain_10cm_obstacles": 251
+    },
+    {
+      "stamp": 1796744861.749614,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 14.070309000089765,
+      "old_4cm_obstacles": 625,
+      "terrain_10cm_obstacles": 609
+    },
+    {
+      "stamp": 1796744861.909619,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.945520999688597,
+      "old_4cm_obstacles": 456,
+      "terrain_10cm_obstacles": 361
+    },
+    {
+      "stamp": 1796744862.0696108,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.042263999930583,
+      "old_4cm_obstacles": 770,
+      "terrain_10cm_obstacles": 737
+    },
+    {
+      "stamp": 1796744862.2293313,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.775362000567839,
+      "old_4cm_obstacles": 734,
+      "terrain_10cm_obstacles": 640
+    },
+    {
+      "stamp": 1796744862.389611,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.663847999552672,
+      "old_4cm_obstacles": 729,
+      "terrain_10cm_obstacles": 618
+    },
+    {
+      "stamp": 1796744862.5495987,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.53056099985406,
+      "old_4cm_obstacles": 764,
+      "terrain_10cm_obstacles": 732
+    },
+    {
+      "stamp": 1796744862.709265,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.9454130003287,
+      "old_4cm_obstacles": 315,
+      "terrain_10cm_obstacles": 252
+    },
+    {
+      "stamp": 1796744862.8717823,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 14.483324000138964,
+      "old_4cm_obstacles": 895,
+      "terrain_10cm_obstacles": 868
+    },
+    {
+      "stamp": 1796744863.0297027,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.02356799988047,
+      "old_4cm_obstacles": 419,
+      "terrain_10cm_obstacles": 342
+    },
+    {
+      "stamp": 1796744863.189622,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.417874999911874,
+      "old_4cm_obstacles": 863,
+      "terrain_10cm_obstacles": 815
+    },
+    {
+      "stamp": 1796744863.3497808,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.901012999871455,
+      "old_4cm_obstacles": 765,
+      "terrain_10cm_obstacles": 639
+    },
+    {
+      "stamp": 1796744863.529804,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 13.73794099981751,
+      "old_4cm_obstacles": 324,
+      "terrain_10cm_obstacles": 306
+    },
+    {
+      "stamp": 1796744863.689843,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 19.69128200016712,
+      "old_4cm_obstacles": 610,
+      "terrain_10cm_obstacles": 601
+    },
+    {
+      "stamp": 1796744863.849379,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 9.726213999783795,
+      "old_4cm_obstacles": 442,
+      "terrain_10cm_obstacles": 379
+    },
+    {
+      "stamp": 1796744864.0095518,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.527637000152026,
+      "old_4cm_obstacles": 729,
+      "terrain_10cm_obstacles": 691
+    },
+    {
+      "stamp": 1796744864.1699774,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.13872100035951,
+      "old_4cm_obstacles": 724,
+      "terrain_10cm_obstacles": 675
+    },
+    {
+      "stamp": 1796744864.329678,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.03762300035305,
+      "old_4cm_obstacles": 600,
+      "terrain_10cm_obstacles": 499
+    },
+    {
+      "stamp": 1796744864.489332,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.676737000125286,
+      "old_4cm_obstacles": 765,
+      "terrain_10cm_obstacles": 737
+    },
+    {
+      "stamp": 1796744864.6499634,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 9.820195999964199,
+      "old_4cm_obstacles": 288,
+      "terrain_10cm_obstacles": 228
+    },
+    {
+      "stamp": 1796744864.8106458,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 12.419461000718002,
+      "old_4cm_obstacles": 662,
+      "terrain_10cm_obstacles": 644
+    },
+    {
+      "stamp": 1796744864.969792,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.090315000728879,
+      "old_4cm_obstacles": 442,
+      "terrain_10cm_obstacles": 356
+    },
+    {
+      "stamp": 1796744865.129613,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.439572000606859,
+      "old_4cm_obstacles": 857,
+      "terrain_10cm_obstacles": 825
+    },
+    {
+      "stamp": 1796744865.2898765,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.769480999646476,
+      "old_4cm_obstacles": 749,
+      "terrain_10cm_obstacles": 630
+    },
+    {
+      "stamp": 1796744865.4493048,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.992261999897892,
+      "old_4cm_obstacles": 683,
+      "terrain_10cm_obstacles": 554
+    },
+    {
+      "stamp": 1796744865.6095655,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.771685000188882,
+      "old_4cm_obstacles": 885,
+      "terrain_10cm_obstacles": 847
+    },
+    {
+      "stamp": 1796744865.7693095,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.21641499978432,
+      "old_4cm_obstacles": 346,
+      "terrain_10cm_obstacles": 260
+    },
+    {
+      "stamp": 1796744865.9298377,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 12.817533000088588,
+      "old_4cm_obstacles": 909,
+      "terrain_10cm_obstacles": 872
+    },
+    {
+      "stamp": 1796744866.0899162,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.51691799997934,
+      "old_4cm_obstacles": 358,
+      "terrain_10cm_obstacles": 281
+    },
+    {
+      "stamp": 1796744866.2496517,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.682162000397511,
+      "old_4cm_obstacles": 776,
+      "terrain_10cm_obstacles": 734
+    },
+    {
+      "stamp": 1796744866.4092987,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.757323999925575,
+      "old_4cm_obstacles": 674,
+      "terrain_10cm_obstacles": 550
+    },
+    {
+      "stamp": 1796744866.5692122,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 26.213883999844256,
+      "old_4cm_obstacles": 666,
+      "terrain_10cm_obstacles": 541
+    },
+    {
+      "stamp": 1796744866.7291603,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 28.17604699976073,
+      "old_4cm_obstacles": 837,
+      "terrain_10cm_obstacles": 790
+    },
+    {
+      "stamp": 1796744866.889677,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 28.508890999546566,
+      "old_4cm_obstacles": 372,
+      "terrain_10cm_obstacles": 282
+    },
+    {
+      "stamp": 1796744867.049277,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 27.747989999625133,
+      "old_4cm_obstacles": 682,
+      "terrain_10cm_obstacles": 657
+    },
+    {
+      "stamp": 1796744867.2097366,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 20.347556000160694,
+      "old_4cm_obstacles": 350,
+      "terrain_10cm_obstacles": 305
+    },
+    {
+      "stamp": 1796744867.3697758,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.38365600058023,
+      "old_4cm_obstacles": 640,
+      "terrain_10cm_obstacles": 618
+    },
+    {
+      "stamp": 1796744867.5297694,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 23.792893999598164,
+      "old_4cm_obstacles": 630,
+      "terrain_10cm_obstacles": 531
+    },
+    {
+      "stamp": 1796744867.6892946,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.432868000767485,
+      "old_4cm_obstacles": 670,
+      "terrain_10cm_obstacles": 590
+    },
+    {
+      "stamp": 1796744867.8519921,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.572832999874663,
+      "old_4cm_obstacles": 731,
+      "terrain_10cm_obstacles": 689
+    },
+    {
+      "stamp": 1796744868.0092082,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.307252000435255,
+      "old_4cm_obstacles": 577,
+      "terrain_10cm_obstacles": 467
+    },
+    {
+      "stamp": 1796744868.1692197,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.475894999326556,
+      "old_4cm_obstacles": 718,
+      "terrain_10cm_obstacles": 695
+    },
+    {
+      "stamp": 1796744868.3293135,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 11.330732000715216,
+      "old_4cm_obstacles": 304,
+      "terrain_10cm_obstacles": 275
+    },
+    {
+      "stamp": 1796744868.4893346,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.986223000349128,
+      "old_4cm_obstacles": 778,
+      "terrain_10cm_obstacles": 759
+    },
+    {
+      "stamp": 1796744868.649697,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.076320999971358,
+      "old_4cm_obstacles": 600,
+      "terrain_10cm_obstacles": 510
+    },
+    {
+      "stamp": 1796744868.80957,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.33806699969864,
+      "old_4cm_obstacles": 817,
+      "terrain_10cm_obstacles": 752
+    },
+    {
+      "stamp": 1796744868.969568,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.403010999558319,
+      "old_4cm_obstacles": 765,
+      "terrain_10cm_obstacles": 696
+    },
+    {
+      "stamp": 1796744869.1296542,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.280593000170484,
+      "old_4cm_obstacles": 650,
+      "terrain_10cm_obstacles": 544
+    },
+    {
+      "stamp": 1796744869.2899418,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.626826000087021,
+      "old_4cm_obstacles": 783,
+      "terrain_10cm_obstacles": 759
+    },
+    {
+      "stamp": 1796744869.4498165,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.595096000244666,
+      "old_4cm_obstacles": 283,
+      "terrain_10cm_obstacles": 246
+    },
+    {
+      "stamp": 1796744869.609218,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.30033600042225,
+      "old_4cm_obstacles": 833,
+      "terrain_10cm_obstacles": 809
+    },
+    {
+      "stamp": 1796744869.768982,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.40988099975948,
+      "old_4cm_obstacles": 530,
+      "terrain_10cm_obstacles": 413
+    },
+    {
+      "stamp": 1796744869.9292858,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 25.077933999455126,
+      "old_4cm_obstacles": 709,
+      "terrain_10cm_obstacles": 650
+    },
+    {
+      "stamp": 1796744870.0898523,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.992800000574789,
+      "old_4cm_obstacles": 821,
+      "terrain_10cm_obstacles": 745
+    },
+    {
+      "stamp": 1796744870.2497413,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 23.274690000107512,
+      "old_4cm_obstacles": 570,
+      "terrain_10cm_obstacles": 438
+    },
+    {
+      "stamp": 1796744870.4106667,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.330728000255476,
+      "old_4cm_obstacles": 746,
+      "terrain_10cm_obstacles": 715
+    },
+    {
+      "stamp": 1796744870.5692656,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.431408999669657,
+      "old_4cm_obstacles": 171,
+      "terrain_10cm_obstacles": 131
+    },
+    {
+      "stamp": 1796744870.7293534,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.97193999987212,
+      "old_4cm_obstacles": 640,
+      "terrain_10cm_obstacles": 622
+    },
+    {
+      "stamp": 1796744870.8898342,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.23509800042666,
+      "old_4cm_obstacles": 522,
+      "terrain_10cm_obstacles": 410
+    },
+    {
+      "stamp": 1796744871.0506241,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.658733999975084,
+      "old_4cm_obstacles": 879,
+      "terrain_10cm_obstacles": 836
+    },
+    {
+      "stamp": 1796744871.209765,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.91756899961183,
+      "old_4cm_obstacles": 588,
+      "terrain_10cm_obstacles": 511
+    },
+    {
+      "stamp": 1796744871.369293,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.931514000134484,
+      "old_4cm_obstacles": 657,
+      "terrain_10cm_obstacles": 526
+    },
+    {
+      "stamp": 1796744871.5297732,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.78616199933458,
+      "old_4cm_obstacles": 698,
+      "terrain_10cm_obstacles": 668
+    },
+    {
+      "stamp": 1796744871.6893191,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.20395999957691,
+      "old_4cm_obstacles": 279,
+      "terrain_10cm_obstacles": 232
+    },
+    {
+      "stamp": 1796744871.8491757,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 18.625431999680586,
+      "old_4cm_obstacles": 650,
+      "terrain_10cm_obstacles": 633
+    },
+    {
+      "stamp": 1796744872.009325,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.402652000673697,
+      "old_4cm_obstacles": 436,
+      "terrain_10cm_obstacles": 345
+    },
+    {
+      "stamp": 1796744872.1691992,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.310288999899058,
+      "old_4cm_obstacles": 798,
+      "terrain_10cm_obstacles": 772
+    },
+    {
+      "stamp": 1796744872.329732,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.739898999527213,
+      "old_4cm_obstacles": 665,
+      "terrain_10cm_obstacles": 587
+    },
+    {
+      "stamp": 1796744872.4902208,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.18650500060903,
+      "old_4cm_obstacles": 717,
+      "terrain_10cm_obstacles": 597
+    },
+    {
+      "stamp": 1796744872.6490242,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.01873800013709,
+      "old_4cm_obstacles": 891,
+      "terrain_10cm_obstacles": 844
+    },
+    {
+      "stamp": 1796744872.8093677,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.180190000137372,
+      "old_4cm_obstacles": 464,
+      "terrain_10cm_obstacles": 385
+    },
+    {
+      "stamp": 1796744872.969181,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.985021000233246,
+      "old_4cm_obstacles": 897,
+      "terrain_10cm_obstacles": 869
+    },
+    {
+      "stamp": 1796744873.1292486,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.870964000285312,
+      "old_4cm_obstacles": 290,
+      "terrain_10cm_obstacles": 234
+    },
+    {
+      "stamp": 1796744873.289759,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.632712000297033,
+      "old_4cm_obstacles": 857,
+      "terrain_10cm_obstacles": 825
+    },
+    {
+      "stamp": 1796744873.4494736,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.89306599998963,
+      "old_4cm_obstacles": 695,
+      "terrain_10cm_obstacles": 579
+    },
+    {
+      "stamp": 1796744873.629207,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.479026999651978,
+      "old_4cm_obstacles": 270,
+      "terrain_10cm_obstacles": 231
+    },
+    {
+      "stamp": 1796744873.78942,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 15.123823000067205,
+      "old_4cm_obstacles": 641,
+      "terrain_10cm_obstacles": 623
+    },
+    {
+      "stamp": 1796744873.949671,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.494916000126977,
+      "old_4cm_obstacles": 486,
+      "terrain_10cm_obstacles": 388
+    },
+    {
+      "stamp": 1796744874.1092072,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 16.72039799996128,
+      "old_4cm_obstacles": 753,
+      "terrain_10cm_obstacles": 725
+    },
+    {
+      "stamp": 1796744874.269324,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.242326000290632,
+      "old_4cm_obstacles": 672,
+      "terrain_10cm_obstacles": 592
+    },
+    {
+      "stamp": 1796744874.4306042,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 21.134720999725687,
+      "old_4cm_obstacles": 818,
+      "terrain_10cm_obstacles": 669
+    },
+    {
+      "stamp": 1796744874.5893128,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 19.356877000063832,
+      "old_4cm_obstacles": 793,
+      "terrain_10cm_obstacles": 755
+    },
+    {
+      "stamp": 1796744874.7493033,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.413888000191946,
+      "old_4cm_obstacles": 407,
+      "terrain_10cm_obstacles": 316
+    },
+    {
+      "stamp": 1796744874.9092162,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 17.699013000310515,
+      "old_4cm_obstacles": 817,
+      "terrain_10cm_obstacles": 792
+    },
+    {
+      "stamp": 1796744875.0693476,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.282497000043804,
+      "old_4cm_obstacles": 357,
+      "terrain_10cm_obstacles": 276
+    },
+    {
+      "stamp": 1796744875.2293754,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 18.18701100000908,
+      "old_4cm_obstacles": 857,
+      "terrain_10cm_obstacles": 828
+    },
+    {
+      "stamp": 1796744875.3899145,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.346562999591697,
+      "old_4cm_obstacles": 692,
+      "terrain_10cm_obstacles": 585
+    },
+    {
+      "stamp": 1796744875.5496285,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 15.042556000480545,
+      "old_4cm_obstacles": 718,
+      "terrain_10cm_obstacles": 594
+    },
+    {
+      "stamp": 1796744875.7096643,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.524506999805453,
+      "old_4cm_obstacles": 883,
+      "terrain_10cm_obstacles": 835
+    },
+    {
+      "stamp": 1796744875.8756936,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.023641999803658,
+      "old_4cm_obstacles": 487,
+      "terrain_10cm_obstacles": 384
+    },
+    {
+      "stamp": 1796744876.0491266,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.090094999824942,
+      "old_4cm_obstacles": 677,
+      "terrain_10cm_obstacles": 638
+    },
+    {
+      "stamp": 1796744876.2496946,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.84693199936737,
+      "old_4cm_obstacles": 775,
+      "terrain_10cm_obstacles": 730
+    },
+    {
+      "stamp": 1796744876.4096124,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.030722000214155,
+      "old_4cm_obstacles": 653,
+      "terrain_10cm_obstacles": 540
+    },
+    {
+      "stamp": 1796744876.5692391,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.474138999801653,
+      "old_4cm_obstacles": 650,
+      "terrain_10cm_obstacles": 559
+    },
+    {
+      "stamp": 1796744876.729313,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.94838100036577,
+      "old_4cm_obstacles": 687,
+      "terrain_10cm_obstacles": 645
+    },
+    {
+      "stamp": 1796744876.8893735,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.50188999963575,
+      "old_4cm_obstacles": 432,
+      "terrain_10cm_obstacles": 372
+    },
+    {
+      "stamp": 1796744877.049341,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 12.017637000099057,
+      "old_4cm_obstacles": 672,
+      "terrain_10cm_obstacles": 653
+    },
+    {
+      "stamp": 1796744877.2093797,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 10.651350999978604,
+      "old_4cm_obstacles": 376,
+      "terrain_10cm_obstacles": 343
+    },
+    {
+      "stamp": 1796744877.3691673,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.213135000412876,
+      "old_4cm_obstacles": 653,
+      "terrain_10cm_obstacles": 631
+    },
+    {
+      "stamp": 1796744877.5292594,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.650603000613046,
+      "old_4cm_obstacles": 618,
+      "terrain_10cm_obstacles": 519
+    },
+    {
+      "stamp": 1796744877.6891592,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.26678799957881,
+      "old_4cm_obstacles": 770,
+      "terrain_10cm_obstacles": 678
+    },
+    {
+      "stamp": 1796744877.8495092,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.751506000313384,
+      "old_4cm_obstacles": 743,
+      "terrain_10cm_obstacles": 689
+    },
+    {
+      "stamp": 1796744878.0098941,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.717636999492242,
+      "old_4cm_obstacles": 647,
+      "terrain_10cm_obstacles": 520
+    },
+    {
+      "stamp": 1796744878.169505,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.307388999943214,
+      "old_4cm_obstacles": 727,
+      "terrain_10cm_obstacles": 702
+    },
+    {
+      "stamp": 1796744878.3296504,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 9.766660999957821,
+      "old_4cm_obstacles": 315,
+      "terrain_10cm_obstacles": 264
+    },
+    {
+      "stamp": 1796744878.4895968,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 17.15409199914575,
+      "old_4cm_obstacles": 838,
+      "terrain_10cm_obstacles": 821
+    },
+    {
+      "stamp": 1796744878.649388,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.268939000525279,
+      "old_4cm_obstacles": 602,
+      "terrain_10cm_obstacles": 499
+    },
+    {
+      "stamp": 1796744878.809341,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.533221000216145,
+      "old_4cm_obstacles": 801,
+      "terrain_10cm_obstacles": 731
+    },
+    {
+      "stamp": 1796744878.9698975,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 14.648026000031678,
+      "old_4cm_obstacles": 824,
+      "terrain_10cm_obstacles": 747
+    },
+    {
+      "stamp": 1796744879.12928,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.686576999840327,
+      "old_4cm_obstacles": 578,
+      "terrain_10cm_obstacles": 467
+    },
+    {
+      "stamp": 1796744879.28916,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.290511000377592,
+      "old_4cm_obstacles": 899,
+      "terrain_10cm_obstacles": 873
+    },
+    {
+      "stamp": 1796744879.5091772,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.428622999825166,
+      "old_4cm_obstacles": 775,
+      "terrain_10cm_obstacles": 740
+    },
+    {
+      "stamp": 1796744879.669261,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.434740000164311,
+      "old_4cm_obstacles": 562,
+      "terrain_10cm_obstacles": 440
+    },
+    {
+      "stamp": 1796744879.8292172,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.6738090000581,
+      "old_4cm_obstacles": 683,
+      "terrain_10cm_obstacles": 639
+    },
+    {
+      "stamp": 1796744880.0292706,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.05715299986332,
+      "old_4cm_obstacles": 741,
+      "terrain_10cm_obstacles": 704
+    },
+    {
+      "stamp": 1796744880.1891935,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.861168999530491,
+      "old_4cm_obstacles": 787,
+      "terrain_10cm_obstacles": 702
+    },
+    {
+      "stamp": 1796744880.3493235,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 12.103041999580455,
+      "old_4cm_obstacles": 606,
+      "terrain_10cm_obstacles": 486
+    },
+    {
+      "stamp": 1796744880.5093763,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 13.385902000663918,
+      "old_4cm_obstacles": 898,
+      "terrain_10cm_obstacles": 864
+    },
+    {
+      "stamp": 1796744880.669178,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.762352000005194,
+      "old_4cm_obstacles": 315,
+      "terrain_10cm_obstacles": 272
+    },
+    {
+      "stamp": 1796744880.829604,
+      "single_packet_fit": false,
+      "terrain_fit": true,
+      "processing_ms": 12.038259000291873,
+      "old_4cm_obstacles": 664,
+      "terrain_10cm_obstacles": 651
+    },
+    {
+      "stamp": 1796744880.9896984,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 10.528012000577291,
+      "old_4cm_obstacles": 320,
+      "terrain_10cm_obstacles": 279
+    },
+    {
+      "stamp": 1796744881.1698015,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 9.906379999847559,
+      "old_4cm_obstacles": 721,
+      "terrain_10cm_obstacles": 554
+    },
+    {
+      "stamp": 1796744881.3292713,
+      "single_packet_fit": true,
+      "terrain_fit": true,
+      "processing_ms": 11.366545999408117,
+      "old_4cm_obstacles": 786,
+      "terrain_10cm_obstacles": 753
+    }
+  ]
+}

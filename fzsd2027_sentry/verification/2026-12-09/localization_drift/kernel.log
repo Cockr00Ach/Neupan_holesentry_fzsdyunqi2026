@@ -1,0 +1,15 @@
+1796763710.494244 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763716.072790 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+1796763865.771256 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763869.040250 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+1796763874.566250 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763886.660250 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 100 Mbps Full Duplex, Flow Control: RX/TX
+1796763907.291247 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763911.547248 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+1796763911.843239 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763914.931241 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+1796763915.047278 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796763929.869273 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 100 Mbps Full Duplex, Flow Control: RX/TX
+1796763959.119251 rm kernel: traps: livox_ros_drive[15578] trap stack segment ip:782ab02d9a20 sp:7fffde5a0230 error:0 in libspdlog.so.1.9.2[782ab02cf000+34000]
+1796764051.876249 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Down
+1796764057.483250 rm kernel: igc 0000:03:00.0 enp3s0: NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX

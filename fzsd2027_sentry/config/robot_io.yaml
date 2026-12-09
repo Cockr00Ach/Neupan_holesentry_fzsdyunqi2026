@@ -19,3 +19,8 @@ mapping_output: app/map/generated/robot_mapping_latest
 
 # Occupancy needs repeated frames; sparse false hits stay unknown, not free.
 map_obstacle_confirmations: 3
+# Three distinct mapping frames must agree within this SOURCE-time interval.
+# Isolated near-field noise cannot accumulate across many seconds into a wall.
+map_obstacle_confirmation_window: 0.5
+# Local near-field rule only; distant sparse walls retain their existing fusion.
+map_obstacle_confirmation_radius: 0.85
