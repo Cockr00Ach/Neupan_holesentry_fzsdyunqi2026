@@ -13,6 +13,7 @@
 #   ./run_sim.sh --nav-only           # spawn the robots without the 1080p camera
 #                                     (real-time factor ~1.0 instead of ~0.7)
 #   ./run_sim.sh --field              # calibrated left MID360, real body/FOV and 0.6m/s profile
+#   ./run_sim.sh --field --follow-travel --speed 1.2  # simulation travel heading and speed
 #   ./run_sim.sh --lidar-config ../config/sim_lidar.yaml  # coupled real mounting/FOV
 #   ./run_sim.sh --scene big_dynamic  # PGM guidance + two physical blue patrol robots
 #
@@ -32,6 +33,8 @@ WS=$(cd "$HERE/.." && pwd)
 LIDAR_CONFIG=${SENTRY_SIM_LIDAR_CONFIG:-$WS/config/sim_lidar.yaml}
 BRIDGE_CONFIG="$HERE/bridge_params.yaml"
 FIELD_SIM=0
+FOLLOW_TRAVEL=0
+SIM_SPEED=""
 WORLD=rmul_2025
 ROBOT=red_standard_robot1
 GOAL=""
@@ -91,6 +94,10 @@ fi
 while [ $# -gt 0 ]; do
     case "$1" in
         --field) FIELD_SIM=1; LIDAR_CONFIG="$WS/config/sim_mid360_field.yaml"; BRIDGE_CONFIG="$WS/config/robot.yaml"; shift ;;
+        --follow-travel) FOLLOW_TRAVEL=1; shift ;;
+        --speed)
+            if [ $# -lt 2 ]; then echo '--speed requires a value in m/s' >&2; exit 2; fi
+            SIM_SPEED="$2"; shift 2 ;;
         --bridge-config) BRIDGE_CONFIG="$2"; shift 2 ;;
         --lidar-config) LIDAR_CONFIG="$2"; shift 2 ;;
         --world) WORLD="$2"; shift 2 ;;
@@ -127,6 +134,13 @@ fi
 if [ "$MAPPING_MODE" = 1 ]; then
     START_EXPLORE=0
     if [ "$FIELD_SIM" = 0 ]; then PLANNER_CONFIG="$HERE/mapping_planner.yaml"; fi
+fi
+
+if [ -n "$SIM_SPEED" ]; then
+    if [ "$FIELD_SIM" != 1 ] || [ "$FAST_NAV" = 1 ]; then
+        echo '--speed requires --field and cannot be combined with --fast' >&2; exit 2
+    fi
+    python3 -c 'import math,sys;v=float(sys.argv[1]);assert math.isfinite(v) and .1<=v<=2.5,"--speed must be .1..2.5 m/s"' "$SIM_SPEED" || exit 2
 fi
 
 source /opt/ros/humble/setup.bash
@@ -187,6 +201,15 @@ if [ "$LIDAR_CONFIG" != legacy ]; then
 else
     unset SENTRY_SIM_LIDAR_CONFIG
     LEGACY_LIDAR_HEIGHT_ARGS=(-p lidar_height:=0.506)
+fi
+
+if [ "$FOLLOW_TRAVEL" = 1 ] && [ "$SIM_GIMBAL" != 1 ]; then
+    echo '--follow-travel requires a gimbal-mounted simulation profile (--field)' >&2; exit 2
+fi
+if [ -n "$SIM_SPEED" ]; then
+    SPEED_SOURCE=${PLANNER_CONFIG:-$WS/config/planner_robot.yaml}
+    PLANNER_CONFIG="$LOG_DIR/planner_speed.yaml"
+    SIM_ACCEL=$(python3 "$WS/runtime/sim_speed.py" "$SPEED_SOURCE" --output "$PLANNER_CONFIG" --speed "$SIM_SPEED") || exit 2
 fi
 
 # ---------------------------------------------------------------- gazebo
@@ -295,7 +318,9 @@ fi
 
 # ---------------------------------------------------------------- bridge
 if [ "$SIM_GIMBAL" = 1 ]; then
-    nohup python3 "$WS/runtime/sim_gimbal_reference.py" --robot "$ROBOT" > "$LOG_DIR/gimbal_reference.log" 2>&1 &
+    HEADING_ARGS=()
+    if [ "$FOLLOW_TRAVEL" = 1 ]; then HEADING_ARGS+=(--follow-travel); fi
+    nohup python3 "$WS/runtime/sim_gimbal_reference.py" --robot "$ROBOT" "${HEADING_ARGS[@]}" > "$LOG_DIR/gimbal_reference.log" 2>&1 &
     record_pid "$!"
 fi
 if [ "$START_BRIDGE" = 1 ]; then
@@ -335,6 +360,10 @@ if [ "$START_BRIDGE" = 1 ]; then
     fi
     if [ "$MAPPING_MODE" = 1 ] && [ "$FIELD_SIM" = 0 ]; then
         EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=1.8 -p max_linear_accel:=1.8 -p cmd_filter_tau:=0.12 -p local_inflation:=0.6"
+    fi
+    if [ "$FOLLOW_TRAVEL" = 1 ]; then EXTRA_ARGS="$EXTRA_ARGS -p simulation_travel_heading:=true"; fi
+    if [ -n "$SIM_SPEED" ]; then
+        EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=$SIM_SPEED -p max_linear_accel:=$SIM_ACCEL -p cmd_filter_tau:=0.16 -p control_rate:=20.0"
     fi
     if [ "$FIELD_SIM" = 1 ]; then EXTRA_ARGS="$EXTRA_ARGS -p publish_tf:=true"; fi
     if [ "$START_SLAM" = 1 ]; then

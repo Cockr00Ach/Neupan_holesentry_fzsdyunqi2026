@@ -6,7 +6,7 @@
     base_frame: gimbal_navigation_base
     navigation_reference: gimbal
     planner_config: ../config/planner_robot.yaml
-    control_rate: 20.0
+    control_rate: 10.0  # .1s model step; leaves callback time on the field CPU
     torch_threads: 1
     publish_visualization: true
     status_rate: 20.0
@@ -68,7 +68,8 @@
     global_map: ''
     inflation_radius: 0.30
     # Prefer a smooth reference compatible with MPC clearance; retain .30m hard feasibility.
-    route_preferred_clearance: 1.0
+    route_preferred_clearance: 0.55
+    adaptive_route_clearance: true
     map_guard_enabled: true
     map_guard_margin: 0.0
     local_guard_enabled: true

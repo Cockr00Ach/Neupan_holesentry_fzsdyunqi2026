@@ -1,0 +1,63 @@
+[INFO] [1796997996.840643550] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2027_sentry/run/sim/logs/planner_speed.yaml
+[INFO] [1796997996.925994191] [neupan_bridge]: global planner ready: /home/baymaxwish/fzsd2027_sentry/verification/2026-12-11/travel_v3/startup_fixture.yaml (240x240 cells, 0.05 m)
+[INFO] [1796997996.951345095] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796997996.951705761] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.60x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796997996.953543449] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796997996.982348370] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (2.4999999999914317, -2.6000000000023347)
+[INFO] [1796998002.058514403] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796998002.674062407] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796998002.982273853] [neupan_bridge]: global map loaded: /home/baymaxwish/fzsd2027_sentry/verification/2026-12-11/travel_v3/corridor_070/fixture.yaml (240x240 cells)
+[INFO] [1796998004.677023942] [neupan_bridge]: new goal (2.70, 2.60, 0.00)
+[INFO] [1796998004.707196602] [neupan_bridge]: reference path rebuilt (new goal, global shortest path (map)): 3 waypoints
+/home/baymaxwish/fzsd2027_sentry/neupan/configuration/__init__.py:54: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return torch.tensor(value, dtype=tensor_dtype, requires_grad=requires_grad).to(device)
+down sample the obs points from 575 to 180
+[INFO] [1796998004.773514681] [neupan_bridge]: pose=(2.50, -2.60, 0.30) min_dist=0.702 points=332 lidar_h=0.51 v=(0.02, 0.03)
+[INFO] [1796998005.327820432] [neupan_bridge]: progress: commanded 0.32 m/s, moved 0.007 m in 1.0 s, oscillating=False
+[INFO] [1796998006.801664275] [neupan_bridge]: pose=(2.59, -2.25, 1.29) min_dist=0.276 points=331 lidar_h=0.51 v=(0.33, -0.01)
+[INFO] [1796998007.734762730] [neupan_bridge]: progress: commanded 0.32 m/s, moved 0.299 m in 1.0 s, oscillating=False
+[INFO] [1796998008.962772403] [neupan_bridge]: pose=(2.70, -1.68, 1.56) min_dist=0.032 points=523 lidar_h=0.51 v=(0.00, -0.18)
+[INFO] [1796998011.000959803] [neupan_bridge]: pose=(2.70, -1.67, 1.57) min_dist=0.031 points=532 lidar_h=0.51 v=(0.00, -0.17)
+[WARN] [1796998011.855662364] [neupan_bridge]: stalled at almost zero command (0.17 m/s) with 4.27 m to the goal; re-anchoring
+[INFO] [1796998011.863400071] [neupan_bridge]: lateral escape: 2.00 m towards +90 deg
+[INFO] [1796998011.884189906] [neupan_bridge]: reference path rebuilt (rolling window, global shortest path (map)): 2 waypoints
+[INFO] [1796998013.065182043] [neupan_bridge]: pose=(2.70, -1.67, 1.57) min_dist=0.033 points=530 lidar_h=0.51 v=(-0.00, -0.17)
+[INFO] [1796998015.113712860] [neupan_bridge]: pose=(2.70, -1.67, 1.57) min_dist=0.035 points=530 lidar_h=0.51 v=(-0.00, -0.16)
+[WARN] [1796998016.067835361] [neupan_bridge]: stalled at almost zero command (0.16 m/s) with 4.27 m to the goal; re-anchoring
+[INFO] [1796998016.073830557] [neupan_bridge]: reverse escape: backing out 0.95 m at 0.40 m/s
+[INFO] [1796998018.473466126] [neupan_bridge]: reference path rebuilt (after reverse, global shortest path (map)): 2 waypoints
+[INFO] [1796998018.587836977] [neupan_bridge]: pose=(2.70, -1.70, 1.57) min_dist=0.037 points=502 lidar_h=0.51 v=(0.03, -0.01)
+[INFO] [1796998018.784824756] [neupan_bridge]: progress: commanded 0.20 m/s, moved 0.011 m in 1.0 s, oscillating=False
+[INFO] [1796998020.616838844] [neupan_bridge]: pose=(2.71, -1.69, 1.57) min_dist=0.034 points=512 lidar_h=0.51 v=(-0.00, -0.16)
+[WARN] [1796998020.644919548] [neupan_bridge]: stalled at almost zero command (0.16 m/s) with 4.29 m to the goal; re-anchoring
+[INFO] [1796998020.650869711] [neupan_bridge]: lateral escape: 2.00 m towards +90 deg
+[INFO] [1796998020.682105028] [neupan_bridge]: reference path rebuilt (rolling window, global shortest path (map)): 2 waypoints
+[INFO] [1796998022.662913103] [neupan_bridge]: pose=(2.71, -1.69, 1.57) min_dist=0.034 points=512 lidar_h=0.51 v=(-0.00, -0.16)
+[WARN] [1796998022.945317507] [neupan_bridge]: stalled at almost zero command (0.16 m/s) with 4.29 m to the goal; re-anchoring
+[INFO] [1796998022.949127750] [neupan_bridge]: reverse escape: backing out 1.20 m at 0.40 m/s
+[INFO] [1796998025.979586827] [neupan_bridge]: reference path rebuilt (after reverse, global shortest path (map)): 2 waypoints
+[INFO] [1796998026.091344132] [neupan_bridge]: pose=(2.70, -1.73, 1.57) min_dist=0.034 points=479 lidar_h=0.51 v=(0.03, -0.02)
+[INFO] [1796998028.129526290] [neupan_bridge]: pose=(2.70, -1.71, 1.57) min_dist=0.034 points=495 lidar_h=0.51 v=(0.06, -0.16)
+[WARN] [1796998028.245020938] [neupan_bridge]: stalled at almost zero command (0.16 m/s) with 4.31 m to the goal; re-anchoring
+[INFO] [1796998028.251099251] [neupan_bridge]: lateral escape: 2.00 m towards +90 deg
+[INFO] [1796998028.271461407] [neupan_bridge]: reference path rebuilt (rolling window, global shortest path (map)): 2 waypoints
+[INFO] [1796998030.147152222] [neupan_bridge]: pose=(2.70, -1.70, 1.57) min_dist=0.034 points=498 lidar_h=0.51 v=(-0.00, -0.16)
+[WARN] [1796998030.460627699] [neupan_bridge]: stalled at almost zero command (0.17 m/s) with 4.30 m to the goal; re-anchoring
+[INFO] [1796998030.464426637] [neupan_bridge]: reverse escape: backing out 1.20 m at 0.40 m/s
+[INFO] [1796998033.487922276] [neupan_bridge]: reference path rebuilt (after reverse, global shortest path (map)): 2 waypoints
+[INFO] [1796998033.600118326] [neupan_bridge]: pose=(2.70, -1.74, 1.57) min_dist=0.033 points=466 lidar_h=0.51 v=(0.03, -0.02)
+[INFO] [1796998033.807860526] [neupan_bridge]: progress: commanded 0.21 m/s, moved 0.010 m in 1.0 s, oscillating=False
+[INFO] [1796998035.603272484] [neupan_bridge]: pose=(2.70, -1.72, 1.57) min_dist=0.034 points=484 lidar_h=0.51 v=(0.04, -0.17)
+[WARN] [1796998035.634769230] [neupan_bridge]: stalled at almost zero command (0.17 m/s) with 4.32 m to the goal; re-anchoring
+[INFO] [1796998035.640828141] [neupan_bridge]: lateral escape: 2.00 m towards +90 deg
+[INFO] [1796998035.662799560] [neupan_bridge]: reference path rebuilt (rolling window, global shortest path (map)): 2 waypoints
+[INFO] [1796998037.648283704] [neupan_bridge]: pose=(2.70, -1.72, 1.57) min_dist=0.034 points=486 lidar_h=0.51 v=(-0.00, -0.17)
+[WARN] [1796998037.928908304] [neupan_bridge]: stalled at almost zero command (0.18 m/s) with 4.32 m to the goal; re-anchoring
+[INFO] [1796998037.933128812] [neupan_bridge]: reverse escape: backing out 1.20 m at 0.40 m/s
+[INFO] [1796998040.954506830] [neupan_bridge]: reference path rebuilt (after reverse, global shortest path (map)): 2 waypoints
+[INFO] [1796998041.065279834] [neupan_bridge]: pose=(2.70, -1.75, 1.57) min_dist=0.033 points=456 lidar_h=0.51 v=(0.03, -0.02)
+[INFO] [1796998041.449990705] [neupan_bridge]: progress: commanded 0.26 m/s, moved 0.000 m in 1.0 s, oscillating=False
+[INFO] [1796998043.050454794] [neupan_bridge]: pose=(2.70, -1.73, 1.57) min_dist=0.033 points=477 lidar_h=0.51 v=(0.07, -0.17)
+[WARN] [1796998043.751452579] [neupan_bridge]: stalled at almost zero command (0.18 m/s) with 4.33 m to the goal; re-anchoring
+[WARN] [1796998043.751887479] [neupan_bridge]: cannot get around the obstacle; stopping (send a new goal to retry)
+[INFO] [1796998043.809404768] [neupan_bridge]: cancelled: goal cleared, robot stopped

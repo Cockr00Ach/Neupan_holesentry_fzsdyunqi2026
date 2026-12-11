@@ -80,6 +80,11 @@ public:
       if (std::abs(_target[i]) <= config.stopEpsilon || config.gain[i] == 0. ||
           (previousTarget && oldTarget[i]*_target[i] < 0.))
         integral[i] = 0.;
+      // A slowing setpoint must release the compensation learned at the old
+      // speed; otherwise it can keep pushing after the planner starts braking.
+      if (previousTarget && oldTarget[i]*_target[i] > 0. &&
+          std::abs(_target[i])+config.stopEpsilon < std::abs(oldTarget[i]))
+        integral[i] *= std::abs(_target[i]/oldTarget[i]);
       integral[i] = Clamp(integral[i], config.integralLimit[i]);
       if (std::abs(_target[i]) > config.stopEpsilon && config.gain[i] > 0.)
       {

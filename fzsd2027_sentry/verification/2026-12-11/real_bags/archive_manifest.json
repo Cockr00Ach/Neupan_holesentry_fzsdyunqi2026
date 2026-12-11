@@ -1,0 +1,830 @@
+[
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/webpage.log",
+    "bytes": 965
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/web.log",
+    "bytes": 3131
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/sensors.log",
+    "bytes": 8949
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/command_adapter.log",
+    "bytes": 888
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/bridge.log",
+    "bytes": 4337
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/start/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/webpage.log",
+    "bytes": 965
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/web.log",
+    "bytes": 5606
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/sensors.log",
+    "bytes": 8949
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/command_adapter.log",
+    "bytes": 888
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/bridge.log",
+    "bytes": 18975
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/snapshot/end/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/record_qos.yaml",
+    "bytes": 4502
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/session.json",
+    "bytes": 4396
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/recorder.log",
+    "bytes": 257594
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/samples.jsonl",
+    "bytes": 34200219
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/events.jsonl",
+    "bytes": 288
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/topic_graph.json",
+    "bytes": 3725
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/endpoint_history.jsonl",
+    "bytes": 350693
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/health.json",
+    "bytes": 927
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag_info.txt",
+    "bytes": 3821
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/summary.json",
+    "bytes": 6680
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag/bag_0.db3",
+    "bytes": 536895488
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag/bag_1.db3",
+    "bytes": 536936448
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag/bag_2.db3",
+    "bytes": 536870912
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag/bag_3.db3",
+    "bytes": 433340416
+  },
+  {
+    "path": "recordings/robot_20261208T203942_076131Z/bag/metadata.yaml",
+    "bytes": 15738
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/webpage.log",
+    "bytes": 134
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/web.log",
+    "bytes": 2537
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/sensors.log",
+    "bytes": 6106
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/command_adapter.log",
+    "bytes": 666
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/bridge.log",
+    "bytes": 4392
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/start/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/webpage.log",
+    "bytes": 134
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/web.log",
+    "bytes": 3157
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/sensors.log",
+    "bytes": 6106
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/command_adapter.log",
+    "bytes": 993
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/bridge.log",
+    "bytes": 33494
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/snapshot/end/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/record_qos.yaml",
+    "bytes": 4502
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/session.json",
+    "bytes": 4389
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/recorder.log",
+    "bytes": 76992
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/samples.jsonl",
+    "bytes": 8717603
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/events.jsonl",
+    "bytes": 289
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/topic_graph.json",
+    "bytes": 3725
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/endpoint_history.jsonl",
+    "bytes": 105730
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/health.json",
+    "bytes": 913
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/bag/bag_0.db3",
+    "bytes": 498188288
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/bag/metadata.yaml",
+    "bytes": 17149
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/bag_info.txt",
+    "bytes": 3725
+  },
+  {
+    "path": "recordings/robot_20261208T210136_308207Z/summary.json",
+    "bytes": 6664
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/webpage.log",
+    "bytes": 134
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/web.log",
+    "bytes": 2361
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/sensors.log",
+    "bytes": 4158
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/command_adapter.log",
+    "bytes": 444
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/bridge.log",
+    "bytes": 2652
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/start/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/point_lio_mid360.yaml",
+    "bytes": 1942
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/planner_robot.yaml",
+    "bytes": 811
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/sim_lidar.yaml",
+    "bytes": 276
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/mid360_legacy.yaml",
+    "bytes": 280
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/sim_gimbal.yaml",
+    "bytes": 231
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot_body_field_20261206.yaml",
+    "bytes": 1941
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot_io.yaml",
+    "bytes": 987
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot.yaml",
+    "bytes": 2498
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot_body.yaml",
+    "bytes": 1963
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/mid360.yaml",
+    "bytes": 907
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot_body_60x60.yaml",
+    "bytes": 434
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/mid360_user_config.json",
+    "bytes": 881
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/perception_test_objects.json",
+    "bytes": 1615
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/mid360_gimbal_calibrated.urdf",
+    "bytes": 1057
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/gimbal_mount_reference.urdf",
+    "bytes": 884
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/robot_mid360.urdf",
+    "bytes": 602
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/config/mid360_gimbal_navigation.urdf",
+    "bytes": 773
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot.json",
+    "bytes": 1918
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/webpage.log",
+    "bytes": 134
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/web.log",
+    "bytes": 2843
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/autonomous_mapper.log",
+    "bytes": 120
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/sensors.log",
+    "bytes": 4158
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/command_adapter.log",
+    "bytes": 1752
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/map_builder.log",
+    "bytes": 4018
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/bridge.log",
+    "bytes": 4946
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/run/robot/logs/rviz.log",
+    "bytes": 729
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/verification/2026-12-07/gimbal_navigation/source_manifest.json",
+    "bytes": 5067
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/snapshot/end/manifest.json",
+    "bytes": 3176
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/record_qos.yaml",
+    "bytes": 4502
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/session.json",
+    "bytes": 4381
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/recorder.log",
+    "bytes": 49760
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/samples.jsonl",
+    "bytes": 5129998
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/events.jsonl",
+    "bytes": 287
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/topic_graph.json",
+    "bytes": 3725
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/endpoint_history.jsonl",
+    "bytes": 68033
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/health.json",
+    "bytes": 913
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/bag/bag_0.db3",
+    "bytes": 252530688
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/bag/metadata.yaml",
+    "bytes": 18606
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/bag_info.txt",
+    "bytes": 3720
+  },
+  {
+    "path": "recordings/robot_20261208T210723_360994Z/summary.json",
+    "bytes": 6651
+  }
+]

@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "synthetic_inputs": true,
+  "physical_hardware_tested": false,
+  "serial_started": false,
+  "sdk_driver_started": false,
+  "gazebo_started": false,
+  "ros_domain_id": 45,
+  "native_odometry_injected": false,
+  "requested_cloud_hz": 20,
+  "requested_imu_hz": 200,
+  "stage": "complete",
+  "synthetic_scene": {
+    "points_per_cloud": 6500,
+    "ground_points_per_cloud": 1489,
+    "native_fov_degrees": [
+      -7.0,
+      52.0
+    ],
+    "raw_acceleration_g": [
+      0.0,
+      -0.7071067811865476,
+      0.7071067811865475
+    ],
+    "mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "mount_rpy": [
+      -0.7853981633974484,
+      0.0,
+      0.0
+    ],
+    "static_room_metres": [
+      10.0,
+      10.0,
+      3.0
+    ],
+    "random_seed": 20261202
+  },
+  "config_sha256": {
+    "config/point_lio_mid360.yaml": "9cc1f7fc98eef8dcf15dcbc372c0dd581c5b6472d734b8f621d0b3a1ad0453ed",
+    "config/mid360_gimbal_calibrated.urdf": "0b0972cb3b5526f3df06322ce5d949352a0e82be090abff08132e56decc507c1"
+  },
+  "command": [
+    "bash",
+    "/home/baymaxwish/fzsd2027_sentry/run_robot.sh",
+    "--with-mid360",
+    "--no-lidar-driver",
+    "--mapping",
+    "--dry-run",
+    "--port",
+    "8093",
+    "--mapping-output",
+    "/home/baymaxwish/fzsd2027_sentry/verification/mock_mid360/map"
+  ],
+  "adapted_stationary_roll_pitch_degrees": [
+    -0.0033822261846099522,
+    0.002101992576561296
+  ],
+  "native_odometry_messages": 95,
+  "native_first": [
+    -0.00021863632635491295,
+    -0.002712727733491308,
+    -0.00016950794008772596,
+    -0.38272729037197883,
+    -2.709408227204175e-05,
+    4.338423262167522e-06,
+    0.9238613643028964,
+    0.0019639835421146933,
+    -0.000292169842793236,
+    -0.000712399706184717,
+    9.996166777503031e-05,
+    0.0008481219561817607,
+    0.0003008227773644376
+  ],
+  "native_last": [
+    2.2846632083488965e-05,
+    -0.0027685522237325608,
+    -0.00029377940431853106,
+    -0.3827179845382137,
+    -1.1207011364773963e-05,
+    5.9483614792040615e-06,
+    0.9238652196884584,
+    0.0006670112003691138,
+    -0.001371765151895635,
+    -0.0008344118469603335,
+    -0.00020312679066913328,
+    -4.679894609266972e-05,
+    -9.690215088257906e-05
+  ],
+  "native_max_body_linear": 0.0037842492033585717,
+  "native_covariance": "unspecified",
+  "adapted_odometry_messages": 95,
+  "adapted_last": [
+    -0.056378123223218765,
+    -0.1786564966824767,
+    -0.00012608991026286098,
+    -3.7399325719688945e-05,
+    -8.07758903272605e-06,
+    9.78430699824158e-06,
+    0.9999999992201551,
+    0.0006959317881777182,
+    -0.0016282726544572161,
+    0.00040995630533327305,
+    -0.00020312679066913328,
+    -0.00010161202013514408,
+    -3.5428315866123195e-05
+  ],
+  "adapted_cloud_messages": 94,
+  "known_map_cells": 1742,
+  "known_cell_observations": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1523,
+    1720,
+    1736,
+    1736,
+    1742,
+    1742,
+    1742,
+    1742,
+    1742,
+    1742,
+    1742
+  ],
+  "preview_frames": 1707,
+  "max_preview_linear": 0.5218909311069913,
+  "goal": [
+    -0.07499970309436321,
+    0.5250002313405275
+  ],
+  "last_preview": [
+    -0.0,
+    -0.0,
+    0.0
+  ],
+  "web_health": {
+    "mode": "driving",
+    "ok": true,
+    "ros": true,
+    "seq": 145
+  },
+  "outage": {
+    "last_nonzero_delay_seconds": 0.2959517360013706,
+    "sustained_zero_frames": 120,
+    "internal_commands_during_outage": 12,
+    "tested_outage_seconds": 1.15,
+    "allowed_zero_deadline_seconds": 0.55
+  },
+  "no_cached_command_on_recovery": true,
+  "recovery_zero_frames": 141,
+  "recovery_requires_lio_restart": true,
+  "native_stopped_after_gap": true,
+  "sensor_status": {
+    "raw_clouds": 128,
+    "lio_odometry": 95,
+    "odometry": 95,
+    "clouds": 94,
+    "rejected_clouds": 34,
+    "rejected_odometry": 0,
+    "clock_resets": 0,
+    "self_returns_removed": 0,
+    "quality_returns_removed": 0,
+    "aligned": false,
+    "alignment_required": false,
+    "motion_fault": "native_imu_source_gap",
+    "native_input_fault": "imu_source_gap",
+    "stream_fault": "native_imu_source_gap",
+    "max_input_gap": 0.25,
+    "alignment_source": "native_imu_source_gap",
+    "input_age_seconds": {
+      "odometry": 2.539,
+      "points": 2.576
+    },
+    "input_stamps": {
+      "odometry": 1796999918.378888,
+      "points": 1796999918.3598967
+    },
+    "covariance_available": false,
+    "cloud_waiting": 0,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "gimbal_navigation_base",
+    "lidar_frame": "front_mid360",
+    "sensor_frame": "neupan_sensor",
+    "reference_mode": "gimbal",
+    "physical_chassis_yaw_available": false,
+    "self_filter_yaw_swept": false,
+    "self_filter_rotation_covered": true,
+    "self_filter_boxes": [
+      -0.3,
+      -0.3,
+      -0.02,
+      0.3,
+      0.3,
+      0.554
+    ],
+    "self_filter_margin": 0.0,
+    "mid360_quality_filter": true,
+    "mid360_near_range": 0.75,
+    "inertial_rotation_check_required": false,
+    "lio_motion_check_required": false,
+    "inertial_rotation_state": "disabled",
+    "mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "mount_rpy_degrees": [
+      -45.00000000000001,
+      0.0,
+      0.0
+    ],
+    "ready": false
+  },
+  "elapsed_seconds": 20.390035673000966,
+  "input_messages": {
+    "custom": 318,
+    "cloud": 318,
+    "imu": 3055
+  },
+  "observed_native_odometry": 95,
+  "observed_adapted_odometry": 95,
+  "observed_adapted_clouds": 94,
+  "observed_preview_frames": 1707,
+  "observed_known_cells": 1742,
+  "invalid_native_messages": 0,
+  "final_sensor_status": {
+    "raw_clouds": 128,
+    "lio_odometry": 95,
+    "odometry": 95,
+    "clouds": 94,
+    "rejected_clouds": 34,
+    "rejected_odometry": 0,
+    "clock_resets": 0,
+    "self_returns_removed": 0,
+    "quality_returns_removed": 0,
+    "aligned": false,
+    "alignment_required": false,
+    "motion_fault": "native_imu_source_gap",
+    "native_input_fault": "imu_source_gap",
+    "stream_fault": "native_imu_source_gap",
+    "max_input_gap": 0.25,
+    "alignment_source": "native_imu_source_gap",
+    "input_age_seconds": {
+      "odometry": 2.539,
+      "points": 2.576
+    },
+    "input_stamps": {
+      "odometry": 1796999918.378888,
+      "points": 1796999918.3598967
+    },
+    "covariance_available": false,
+    "cloud_waiting": 0,
+    "map_frame": "map",
+    "odom_frame": "odom",
+    "base_frame": "gimbal_navigation_base",
+    "lidar_frame": "front_mid360",
+    "sensor_frame": "neupan_sensor",
+    "reference_mode": "gimbal",
+    "physical_chassis_yaw_available": false,
+    "self_filter_yaw_swept": false,
+    "self_filter_rotation_covered": true,
+    "self_filter_boxes": [
+      -0.3,
+      -0.3,
+      -0.02,
+      0.3,
+      0.3,
+      0.554
+    ],
+    "self_filter_margin": 0.0,
+    "mid360_quality_filter": true,
+    "mid360_near_range": 0.75,
+    "inertial_rotation_check_required": false,
+    "lio_motion_check_required": false,
+    "inertial_rotation_state": "disabled",
+    "mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "mount_rpy_degrees": [
+      -45.00000000000001,
+      0.0,
+      0.0
+    ],
+    "ready": false
+  },
+  "last_native": [
+    2.2846632083488965e-05,
+    -0.0027685522237325608,
+    -0.00029377940431853106,
+    -0.3827179845382137,
+    -1.1207011364773963e-05,
+    5.9483614792040615e-06,
+    0.9238652196884584,
+    0.0006670112003691138,
+    -0.001371765151895635,
+    -0.0008344118469603335,
+    -0.00020312679066913328,
+    -4.679894609266972e-05,
+    -9.690215088257906e-05
+  ],
+  "last_adapted": [
+    -0.056378123223218765,
+    -0.1786564966824767,
+    -0.00012608991026286098,
+    -3.7399325719688945e-05,
+    -8.07758903272605e-06,
+    9.78430699824158e-06,
+    0.9999999992201551,
+    0.0006959317881777182,
+    -0.0016282726544572161,
+    0.00040995630533327305,
+    -0.00020312679066913328,
+    -0.00010161202013514408,
+    -3.5428315866123195e-05
+  ],
+  "first_adapted_cloud": {
+    "z_quantiles": [
+      -0.5065682530403137,
+      -0.5062700808048248,
+      1.0692466497421265,
+      2.494103932380676,
+      2.4944238662719727
+    ],
+    "point_count_matches_raw": true,
+    "ground_absolute_error_p95_m": 0.0004900932312011719,
+    "ground_absolute_error_max_m": 0.0005682706832885742
+  },
+  "child_exit_code": 0
+}

@@ -1,0 +1,31 @@
+[INFO] [1796996191.615056505] [neupan_bridge]: loading NeuPAN config: /home/baymaxwish/fzsd2027_sentry/run/sim/logs/planner_speed.yaml
+[INFO] [1796996191.699812993] [neupan_bridge]: global planner ready: /home/baymaxwish/fzsd2027_sentry/verification/2026-12-11/travel_final/startup_fixture.yaml (240x240 cells, 0.05 m)
+[INFO] [1796996191.724557289] [neupan_bridge]: no initial waypoints; waiting for a goal
+[INFO] [1796996191.724915160] [neupan_bridge]: NeuPAN bridge ready: omni=True box=(0.60x0.60x0.50) z_robot=0.25 lidar_height=0.506
+[INFO] [1796996191.726623009] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796996191.757285168] [neupan_bridge]: local occupancy grid: 400x400 cells at 0.1 m around (2.4999999999914317, -2.6000000000023347)
+[INFO] [1796996196.727133034] [neupan_bridge]: waiting for a reference path (click 2D Goal Pose)...
+[INFO] [1796996197.163111841] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796996197.475492585] [neupan_bridge]: global map loaded: /home/baymaxwish/fzsd2027_sentry/verification/2026-12-11/travel_final/straight/fixture.yaml (240x240 cells)
+[INFO] [1796996199.165539884] [neupan_bridge]: new goal (3.30, 2.20, 0.00)
+[INFO] [1796996199.191225719] [neupan_bridge]: reference path rebuilt (new goal, global shortest path (map)): 12 waypoints
+/home/baymaxwish/fzsd2027_sentry/neupan/configuration/__init__.py:54: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return torch.tensor(value, dtype=tensor_dtype, requires_grad=requires_grad).to(device)
+down sample the obs points from 289 to 180
+[INFO] [1796996199.253453787] [neupan_bridge]: pose=(2.50, -2.60, 0.30) min_dist=0.915 points=90 lidar_h=0.51 v=(0.03, 0.03)
+[INFO] [1796996199.704203489] [neupan_bridge]: progress: commanded 0.91 m/s, moved 0.051 m in 1.0 s, oscillating=False
+[INFO] [1796996201.303780972] [neupan_bridge]: pose=(2.79, -0.98, 1.42) min_dist=0.646 points=144 lidar_h=0.51 v=(1.08, 0.02)
+[INFO] [1796996203.439803265] [neupan_bridge]: pose=(3.16, 1.34, 1.42) min_dist=1.522 points=81 lidar_h=0.51 v=(1.07, -0.01)
+[INFO] [1796996204.449181102] [neupan_bridge]: >>> arrived (distance 0.05 m)
+[INFO] [1796996205.455438172] [neupan_bridge]: new goal (2.50, -2.60, 0.00)
+[INFO] [1796996205.475942628] [neupan_bridge]: reference path rebuilt (new goal, global shortest path (map)): 12 waypoints
+[INFO] [1796996205.572960375] [neupan_bridge]: pose=(3.30, 2.19, 1.42) min_dist=1.385 points=75 lidar_h=0.51 v=(-0.03, 0.00)
+[INFO] [1796996207.494719826] [neupan_bridge]: progress: commanded 1.16 m/s, moved 0.124 m in 1.0 s, oscillating=False
+[INFO] [1796996207.646229641] [neupan_bridge]: pose=(3.30, 1.95, -2.32) min_dist=1.297 points=5 lidar_h=0.51 v=(1.02, 0.59)
+[INFO] [1796996209.656252361] [neupan_bridge]: pose=(2.86, -0.30, -1.71) min_dist=0.992 points=0 lidar_h=0.51 v=(1.16, 0.01)
+[INFO] [1796996211.907356789] [neupan_bridge]: >>> arrived (distance 0.05 m)
+[INFO] [1796996212.951751338] [neupan_bridge]: new goal (2.70, 0.00, 0.00)
+[INFO] [1796996212.978392051] [neupan_bridge]: reference path rebuilt (new goal, global shortest path (map)): 6 waypoints
+[INFO] [1796996213.046593006] [neupan_bridge]: pose=(2.52, -2.59, -1.74) min_dist=0.931 points=0 lidar_h=0.51 v=(-0.03, -0.01)
+[INFO] [1796996213.801598037] [neupan_bridge]: cancelled: goal cleared, robot stopped
+[INFO] [1796996214.931187639] [neupan_bridge]: cancelled: goal cleared, robot stopped

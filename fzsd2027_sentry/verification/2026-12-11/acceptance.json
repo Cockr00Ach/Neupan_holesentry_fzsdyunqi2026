@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "physical_hardware_connected": false,
+  "core_tests_passed": 483,
+  "hardware_unit_tests_passed": 86,
+  "accepted_simulation_proofs": [
+    "travel_v4/matrix.json",
+    "travel_repeat/matrix.json",
+    "arena/routes.json",
+    "arena/crossings.json"
+  ],
+  "accepted_original_bag_proofs": [
+    "original_replay_v2/210136/report.json",
+    "original_replay_v2/210723/report.json"
+  ],
+  "simulation_goals_passed": 31,
+  "arena_metres": 302.53,
+  "narrow_widths_passed": [
+    0.7,
+    0.8
+  ],
+  "too_small_width_refused": 0.55,
+  "original_bag_faults_latched": [
+    "imu_source_gap",
+    "invalid_lidar_point_time_span"
+  ],
+  "excluded_intermediate_attempts": [
+    "travel",
+    "travel_final",
+    "travel_v2",
+    "travel_v3",
+    "original_replay"
+  ],
+  "remaining_field_validation": [
+    "MCU/chassis independent attitude and receiver frame",
+    "hardware NIC stability",
+    "new control scheduling and corridor comfort on the vehicle",
+    "continuous slow drift and global relocalization",
+    "unseen low obstacles in the right blind side",
+    "RMUC ramps and platforms"
+  ]
+}

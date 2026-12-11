@@ -1,0 +1,4 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796997694.586829110] [rosbag2_storage]: Opened database '/home/baymaxwish/.cache/fzsd-field-bags/20261209/recordings/robot_20261208T210723_360994Z/bag/bag_0.db3' for READ_ONLY.
+[INFO] [1796997694.586900278] [rosbag2_player]: Set rate to 1
+[INFO] [1796997694.592274740] [rosbag2_storage]: Opened database '/home/baymaxwish/.cache/fzsd-field-bags/20261209/recordings/robot_20261208T210723_360994Z/bag/bag_0.db3' for READ_ONLY.
+[INFO] [1796997708.630870244] [rclcpp]: signal_handler(SIGINT/SIGTERM)

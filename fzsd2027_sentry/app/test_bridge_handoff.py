@@ -80,6 +80,29 @@ def external_path():
     return message
 
 
+def test_certified_live_detour_uses_observed_clearance_and_manual_route_restores_base(bridge):
+    bridge.adaptive_route_clearance=True
+    bridge.global_planner=SimpleNamespace(origin=np.zeros(2),resolution=.05,width=100,height=100,
+                                          distance=np.full((100,100),2.))
+    bridge.planner.initial_path=[np.array([[.5],[.5],[0.]]),np.array([[1.],[.5],[0.]])]
+    bridge.planner.ipath=SimpleNamespace(point_index=0,interval=.2)
+    bridge.planner.update_adjust_parameters=Mock()
+    bridge.footprint_radius=.3;bridge.base_ref_speed=bridge.max_linear=1.2
+    bridge.adjust_current={'d_min':.15,'d_max':.65};bridge._corridor_adjust=None
+    bridge._manual_path=False;bridge._avoid_route=None
+    bridge._adapt_corridor_clearance()
+    assert bridge._corridor_adjust['d_max']==.65 and bridge._corridor_speed_cap==1.2
+    bridge._avoid_route=[(.5,.5),(1.,.5)];bridge._avoid_distance=np.full((100,100),.4)
+    bridge._adapt_corridor_clearance()
+    assert bridge._corridor_adjust['d_max']<.10 and bridge._corridor_speed_cap<.55
+    bridge._avoid_distance[:]=.2  # a newly invalid route cannot relax MPC comfort
+    bridge._adapt_corridor_clearance()
+    assert bridge._corridor_adjust['d_max']==.65
+    bridge._manual_path=True
+    bridge._adapt_corridor_clearance()
+    assert bridge._corridor_adjust['d_max']==.65 and bridge._corridor_speed_cap==1.2
+
+
 def test_external_path_clears_old_recovery_timers_history_and_preserves_cartesian_warm_start(bridge):
     warm = bridge.planner.cur_vel_array.copy()
     bridge.initial_path_callback(external_path())
@@ -149,6 +172,7 @@ def prepare_external_control_cycle(node):
     node._publish_goal = Mock()
     node._due = Mock(return_value=False)
     node.cloud_rate,node.viz_rate = 12.,15.
+    node.max_linear_accel,node.cmd_filter_tau = .8,.1
     node._adapt_speed = Mock()
     node._publish_action = Mock()
     node._publish_visualization = Mock()

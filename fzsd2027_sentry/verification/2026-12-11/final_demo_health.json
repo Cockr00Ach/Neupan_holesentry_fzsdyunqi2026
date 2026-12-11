@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "status": {
+    "adjust": {
+      "d_max": 0.65,
+      "d_min": 0.15,
+      "eta": 12.0,
+      "p_u": 1.0,
+      "q_s": 2.0
+    },
+    "adjust_defaults": {
+      "d_max": 0.65,
+      "d_min": 0.15,
+      "eta": 12.0,
+      "p_u": 1.0,
+      "q_s": 2.0
+    },
+    "box": [
+      0.6,
+      0.6,
+      0.5
+    ],
+    "chassis_command_type": "velocity",
+    "chassis_mode": "velocity",
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "corridor": null,
+    "dune_points": 0,
+    "event": "",
+    "follow_state": "velocity",
+    "footprint_radius": 0.3,
+    "gimbal_relative_yaw": null,
+    "global_map": "/home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml",
+    "goal": null,
+    "goal_plan_ms": 0.0,
+    "ground_clearance": 0.1,
+    "ground_filter": {
+      "buffered_scans": 7,
+      "local_cells": 149,
+      "mode": "terrain",
+      "model_age": 0.08,
+      "seed_points": 593,
+      "support_points": 943,
+      "valid": true
+    },
+    "ground_plane": [
+      -0.0008567834820748956,
+      6.524636020233797e-05,
+      0.0005728258510672742
+    ],
+    "guide": null,
+    "kinematics": "omni",
+    "lidar_height": 0.506,
+    "live": {
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "local_inflation": 0.3,
+      "max_angular": 1.2,
+      "max_linear": 1.2,
+      "max_path_deviation": 2.0,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "slowdown_distance": 0.8,
+      "speed_adapt": true,
+      "vfh_clearance": 0.9,
+      "vfh_range": 4.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_goal": 1.0,
+      "vfh_w_smooth": 0.5
+    },
+    "live_defaults": {
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "collision_threshold": 0.03,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "goal_tolerance": 0.35,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "local_inflation": 0.3,
+      "max_angular": 1.2,
+      "max_linear": 1.2,
+      "max_path_deviation": 2.0,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "slowdown_distance": 0.8,
+      "speed_adapt": true,
+      "vfh_clearance": 0.9,
+      "vfh_range": 4.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_goal": 1.0,
+      "vfh_w_smooth": 0.5
+    },
+    "local_guard_interventions": 0,
+    "map_guard_count": 0,
+    "max_linear": 1.2,
+    "measured_speed": 0.0,
+    "min_dist": null,
+    "mode": "waiting for goal",
+    "motion_block_reason": null,
+    "navigation_reference": "gimbal",
+    "nrmp_points": 0,
+    "pointcloud_source_age": 0.07,
+    "points": 134,
+    "pose": [
+      -15.0,
+      0.0,
+      0.0
+    ],
+    "pose_source_age": 0.009,
+    "raw_action": [
+      0.0,
+      0.0
+    ],
+    "raw_mounted_points": true,
+    "ref_speed": 1.2,
+    "ref_speed_default": 1.2,
+    "reference_clearance": null,
+    "self_returns_removed": 0,
+    "sensor_mount_rpy_degrees": [
+      -45.00000000000001,
+      0.0,
+      0.0
+    ],
+    "sensor_mount_xyz": [
+      0.04541,
+      0.19059,
+      0.3936
+    ],
+    "sensor_self_rotation_covered": true,
+    "sensor_self_yaw_swept": false,
+    "solve_ms": 0.0,
+    "tracking": {
+      "command_to_position_deg": null,
+      "command_to_prediction_deg": null,
+      "command_world": [
+        0.0,
+        0.0
+      ],
+      "position_source": "navigation odometry displacement; not independent MCU feedback",
+      "position_velocity_world": [
+        -0.0,
+        0.0
+      ],
+      "prediction_velocity_world": null
+    },
+    "z_robot": 0.25
+  },
+  "scene_points": 1510,
+  "frame_diagnostics": {
+    "applied_command_world": [
+      0.0,
+      0.0
+    ],
+    "chassis_yaw": 1.803973180590757e-15,
+    "gimbal_yaw": 3.1906006368028305e-15,
+    "heading_translation_scale": 1.0,
+    "joint_yaw": 1.3866274562120736e-15,
+    "pose": [
+      -14.99999801465141,
+      3.080867184953908e-13,
+      3.1906006368028305e-15
+    ],
+    "source": "Gazebo ground truth, not MCU/LIO",
+    "travel_heading_enabled": true,
+    "travel_heading_rate": 0.0,
+    "travel_heading_target": 3.1957931310006973e-15
+  },
+  "web_health": {
+    "mode": "waiting for goal",
+    "ok": true,
+    "ros": true,
+    "seq": 9544
+  },
+  "owned_processes": [
+    {
+      "pid": 53221,
+      "ppid": 2189,
+      "started": "836994",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "ign gazebo -v 2 -r -s /home/baymaxwish/fzsd2027_sentry/install/rmu_gazebo_simulator/share/rmu_gazebo_simulator/resource/worlds/big_arena_world.sdf               "
+    },
+    {
+      "pid": 53241,
+      "ppid": 2189,
+      "started": "837207",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "/usr/bin/python3 /opt/ros/humble/bin/ros2 launch rmu_gazebo_simulator spawn_robots.launch.py "
+    },
+    {
+      "pid": 53461,
+      "ppid": 2189,
+      "started": "837491",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "/usr/bin/python3 /opt/ros/humble/bin/ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock "
+    },
+    {
+      "pid": 53463,
+      "ppid": 2189,
+      "started": "837495",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "python3 /home/baymaxwish/fzsd2027_sentry/runtime/sim_gimbal_reference.py --robot red_standard_robot1 --follow-travel "
+    },
+    {
+      "pid": 53480,
+      "ppid": 2189,
+      "started": "837498",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "python3 /home/baymaxwish/fzsd2027_sentry/app/neupan_ros2_bridge.py --ros-args --params-file /home/baymaxwish/fzsd2027_sentry/config/robot.yaml --params-file /home/baymaxwish/fzsd2027_sentry/run/sim/logs/lidar_params.yaml -p robot_ns:=red_standard_robot1 -p use_sim_time:=true -p odom_topic:=/simulation/gimbal_reference/red_standard_robot1/odometry -p points_topic:=/red_standard_robot1/livox/lidar -r /red_standard_robot1/robot_base/chassis_cmd:=/simulation/gimbal_reference/red_standard_robot1/chassis_cmd -p use_startup_waypoints:=false -p planner_config:=/home/baymaxwish/fzsd2027_sentry/run/sim/logs/planner_speed.yaml -p use_global_planner:=true -p global_map:=/home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml -p simulation_travel_heading:=true -p max_linear_speed:=1.2 -p max_linear_accel:=1.68 -p cmd_filter_tau:=0.16 -p control_rate:=20.0 -p publish_tf:=true "
+    },
+    {
+      "pid": 53564,
+      "ppid": 2189,
+      "started": "837807",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "python3 /home/baymaxwish/fzsd2027_sentry/app/web/web_server.py --port 8088 "
+    },
+    {
+      "pid": 53594,
+      "ppid": 2189,
+      "started": "838011",
+      "boot_id": "0dc1ab98-ebe8-4b61-ae9b-9968415b714c",
+      "command": "/opt/ros/humble/bin/rviz2 -d /home/baymaxwish/fzsd2027_sentry/app/neupan.rviz --ros-args -p use_sim_time:=true "
+    }
+  ],
+  "physical_hardware_tested": false,
+  "expected_mode": "waiting for goal after a fresh launch"
+}

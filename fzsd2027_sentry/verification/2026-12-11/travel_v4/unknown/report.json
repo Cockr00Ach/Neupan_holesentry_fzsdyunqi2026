@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "scenario": "unknown",
+  "passage_gap": null,
+  "legs": [
+    {
+      "goal": [
+        2.5,
+        2.8
+      ],
+      "elapsed_seconds": 10.606291700000838,
+      "mode": "arrived",
+      "ack_seconds": 0.05103350000081264,
+      "first_motion_seconds": 0.20349766200070007,
+      "goal_plan_ms": 30.49,
+      "arrival_measured_speed": 0.168,
+      "goal_distance": 0.06696543309539778,
+      "path_length": 6.256624450264478,
+      "speed_mps": {
+        "p50": 0.6152763851478974,
+        "p95": 1.019566643557188,
+        "max": 1.1269873110032667
+      },
+      "joint_error_deg": {
+        "p50": 1.238668201412031,
+        "p95": 3.4487961649218053,
+        "max": 5.30967902092261
+      },
+      "stale_stop_frames": 0,
+      "pointcloud_source_age": {
+        "p50": 0.042,
+        "p95": 0.13119999999999998,
+        "max": 0.179
+      }
+    }
+  ],
+  "travel_heading_enabled": true,
+  "speed_limit": 1.2,
+  "source": "Gazebo ground truth, not native LIO",
+  "cancel_stop_speed": 0.00012833319763779082,
+  "cancel_stop_angular_rate": 6.450555354624068e-11,
+  "cancel_status": "idle",
+  "independent_footprint": {
+    "actual_size": [
+      0.6,
+      0.5
+    ],
+    "minimum_separating_axis_gap": 0.5753997992832126,
+    "overlap_samples": 0
+  },
+  "body_to_actual_motion_error_deg": {
+    "p50": 2.982731513883113,
+    "p95": 23.83908891968023,
+    "max": 33.589850551732845
+  },
+  "scene_surface_residual_p95": 0.01779912505298853,
+  "unknown_box_scene_hits": 860
+}

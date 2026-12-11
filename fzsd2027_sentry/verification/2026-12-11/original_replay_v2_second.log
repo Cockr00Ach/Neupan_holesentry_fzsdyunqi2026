@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "original_bag": "/home/baymaxwish/.cache/fzsd-field-bags/20261209/recordings/robot_20261208T210723_360994Z/bag",
+  "ros_domain_id": 75,
+  "topics_replayed": [
+    "/sensors/mid360/livox/lidar",
+    "/sensors/mid360/livox/lidar/pointcloud",
+    "/sensors/mid360/livox/imu"
+  ],
+  "original_source_timestamps_preserved": true,
+  "physical_driver_started": false,
+  "controller_started": false,
+  "commands_goals_and_estimated_poses_replayed": false,
+  "adapter_readiness_tested": false,
+  "fault": "imu_source_gap",
+  "native_messages_before_fault": 321,
+  "native_messages_total": 321,
+  "peak_native_speed": 0.7484309053179584,
+  "fault_seconds_after_playback_start": 12.57120141500036,
+  "healthy_inputs_after_fault_cannot_resume": true,
+  "clean_native_shutdown": true
+}

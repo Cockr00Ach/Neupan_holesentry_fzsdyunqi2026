@@ -316,13 +316,13 @@ def test_pgm_guard_braking_rollout_with_latency_keeps_whole_footprint_clear(
     assert clearance > (.25 if guard_margin == .30 else .02)
 
 
-def test_preferred_route_clearance_survives_smoothing_without_changing_hard_footprint():
+def test_soft_comfort_retains_extra_clearance_without_changing_hard_footprint():
     mask=np.zeros((140,140),dtype=bool);mask[60:80,60:80]=True
     planner=GlobalPlanner.from_obstacle_mask(mask,.05,[-3.5,-3.5],inflation_radius=.30)
     planner.preferred_clearance=.65
     path=planner.plan((-2.,0.),(2.,0.))
     assert path and planner.inflation_radius==.30
-    assert all(planner.segment_free(a,b,margin=.35) for a,b in zip(path,path[1:]))
+    assert all(planner.segment_free(a,b,margin=.25) for a,b in zip(path,path[1:]))
 
 
 def test_preferred_route_still_allows_narrow_hard_feasible_corridor():
@@ -332,3 +332,25 @@ def test_preferred_route_still_allows_narrow_hard_feasible_corridor():
     path=planner.plan((-2.,0.),(2.,0.))
     assert path and planner.inflation_radius==.30
     assert all(planner.segment_free(a,b) for a,b in zip(path,path[1:]))
+
+
+def test_narrow_passage_is_not_rejected_for_a_longer_wide_detour():
+    mask=np.zeros((160,200),dtype=bool)
+    # Two finite 3.2m walls leave an .80m passage; a wide detour also exists.
+    mask[48:112,90:92]=True
+    mask[48:112,108:110]=True
+    planner=GlobalPlanner.from_obstacle_mask(mask,.05,[-5.,-4.],inflation_radius=.30)
+    planner.preferred_clearance=.55
+    path=planner.plan((0.,-2.8),(0.,2.8))
+    assert path
+    middle=[p for p in path if abs(p[1])<1.6]
+    assert middle and max(abs(p[0]) for p in middle)<.35
+    assert sum(math.dist(a[:2],b[:2]) for a,b in zip(path,path[1:]))<6.
+    assert all(planner.segment_free(a,b) for a,b in zip(path,path[1:]))
+
+
+def test_passage_narrower_than_the_physical_envelope_stays_blocked():
+    mask=np.ones((160,100),dtype=bool);mask[:,45:56]=False
+    planner=GlobalPlanner.from_obstacle_mask(mask,.05,[-2.5,-4.],inflation_radius=.30)
+    planner.preferred_clearance=.55
+    assert planner.plan((0.,-2.8),(0.,2.8)) is None

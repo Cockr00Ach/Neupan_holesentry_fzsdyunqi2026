@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "scenario": "straight",
+  "passage_gap": null,
+  "legs": [
+    {
+      "goal": [
+        3.3,
+        2.2
+      ],
+      "elapsed_seconds": 5.630577729999459,
+      "mode": "arrived",
+      "ack_seconds": 0.05019290599921078,
+      "first_motion_seconds": 0.20198237799922936,
+      "goal_plan_ms": 24.84,
+      "arrival_measured_speed": 0.144,
+      "goal_distance": 0.0643916093114492,
+      "path_length": 4.807103537734106,
+      "speed_mps": {
+        "p50": 1.104190510480556,
+        "p95": 1.3062988911801685,
+        "max": 1.3301452622498477
+      },
+      "joint_error_deg": {
+        "p50": 0.8419899670945941,
+        "p95": 3.9632760160611378,
+        "max": 5.027677713171066
+      },
+      "stale_stop_frames": 0,
+      "pointcloud_source_age": {
+        "p50": 0.044,
+        "p95": 0.12079999999999991,
+        "max": 0.172
+      }
+    },
+    {
+      "goal": [
+        2.5,
+        -2.6
+      ],
+      "elapsed_seconds": 6.755613332999928,
+      "mode": "arrived",
+      "ack_seconds": 0.05087362799986295,
+      "first_motion_seconds": 0.2030487459996948,
+      "goal_plan_ms": 21.77,
+      "arrival_measured_speed": 0.145,
+      "goal_distance": 0.07962590078506039,
+      "path_length": 4.7575262725300425,
+      "speed_mps": {
+        "p50": 0.9673059908171162,
+        "p95": 1.299984375898733,
+        "max": 1.3179653080550526
+      },
+      "joint_error_deg": {
+        "p50": 1.0625716089878083,
+        "p95": 4.241766801207221,
+        "max": 6.789626102112624
+      },
+      "stale_stop_frames": 0,
+      "pointcloud_source_age": {
+        "p50": 0.045,
+        "p95": 0.10179999999999996,
+        "max": 0.142
+      }
+    }
+  ],
+  "travel_heading_enabled": true,
+  "speed_limit": 1.2,
+  "source": "Gazebo ground truth, not native LIO",
+  "cancel_stop_speed": 0.0005867789223980323,
+  "cancel_stop_angular_rate": 3.928082476346909e-11,
+  "cancel_status": "idle",
+  "independent_footprint": {
+    "actual_size": [
+      0.6,
+      0.5
+    ],
+    "minimum_separating_axis_gap": 0.5949524438211986,
+    "overlap_samples": 0
+  },
+  "body_to_actual_motion_error_deg": {
+    "p50": 0.0014874090596570463,
+    "p95": 12.01277103790917,
+    "max": 36.64266027218984
+  },
+  "scene_surface_residual_p95": 0.01513194153085351,
+  "unknown_box_scene_hits": 0
+}

@@ -12,6 +12,17 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def box_coverage(xx, yy, x, y, sx, sy, resolution):
+    """Occupied pixels overlap the physical box with positive area.
+
+    A face exactly on a pixel boundary does not occupy the neighbouring free
+    pixel. Counting that zero-area contact closed a real .70m corridor by two
+    extra cells. Non-aligned thin objects still occupy every intersected pixel.
+    """
+    return ((abs(xx-x) < sx/2+resolution/2-1e-12)
+            & (abs(yy-y) < sy/2+resolution/2-1e-12))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path,
@@ -33,8 +44,7 @@ def main():
         x, y = obj['position'][:2]
         sx, sy = obj['size'][:2]
         # Half-cell coverage keeps the thin post and nearby 4-cm-wide object.
-        occupied = ((abs(xx - x) <= sx / 2 + resolution / 2)
-                    & (abs(yy - y) <= sy / 2 + resolution / 2))
+        occupied = box_coverage(xx,yy,x,y,sx,sy,resolution)
         pixels[occupied] = 0
     prefix = args.out.resolve()
     prefix.parent.mkdir(parents=True, exist_ok=True)

@@ -191,6 +191,7 @@
     </div>
     <div class="toast" id="toast"></div>
     <div class="hint" id="motion-hud" style="bottom:auto;top:94px;max-width:90%;white-space:pre-line">等待导航状态</div>
+    <div class="hint" style="bottom:38px">圆头浅蓝＝指令速度 · 橙色三角＝位移估计 · 青线＝云台前向 · 红线＝预测轨迹</div>
     <div class="hint">滚轮缩放 · 拖拽平移 · 目标模式左键设点 · 绘制路线：左键加点/右键撤销/Enter 发送 · 双击回中</div>
   </section>
   <aside>
@@ -233,7 +234,7 @@
         <label><input type="checkbox" data-layer="initial" checked><span class="swatch" style="background:#8a93a6"></span>参考路径</label>
         <label><input type="checkbox" data-layer="ref" checked><span class="swatch" style="background:var(--blue)"></span>参考状态</label>
         <label><input type="checkbox" data-layer="plan" checked><span class="swatch" style="background:var(--bad)"></span>优化轨迹</label>
-        <label><input type="checkbox" data-layer="astar" checked><span class="swatch" style="background:var(--accent)"></span>A* 路径</label>
+        <label><input type="checkbox" data-layer="astar" checked><span class="swatch" style="background:var(--accent)"></span>全局路线</label>
         <label><input type="checkbox" data-layer="grid" checked><span class="swatch" style="background:#243041"></span>网格</label>
         <label><input type="checkbox" data-layer="map" checked><span class="swatch" style="background:#6b7a91"></span>栅格地图</label>
         <label><input type="checkbox" data-layer="guide" checked><span class="swatch" style="background:#38bdf8"></span>引导方向</label>
@@ -638,8 +639,9 @@
       const k = 34; // px per m/s
       // Command fields are in navigation-reference axes, canvas is in map.
       const [bx, by] = st.cmd;
-      const vx=Math.cos(yaw)*bx-Math.sin(yaw)*by;
-      const vy=Math.sin(yaw)*bx+Math.cos(yaw)*by;
+      const executed=sim?.applied_command_world;
+      const vx=executed?executed[0]:Math.cos(yaw)*bx-Math.sin(yaw)*by;
+      const vy=executed?executed[1]:Math.sin(yaw)*bx+Math.cos(yaw)*by;
       if (Math.hypot(vx, vy) > 0.05) {
         mctx.strokeStyle = '#7dd3fc'; mctx.lineWidth = 2;
         mctx.beginPath(); mctx.moveTo(cx, cy);
@@ -647,6 +649,14 @@
         mctx.beginPath(); mctx.arc(cx + vx * k, cy - vy * k, 3, 0, 6.2832);
         mctx.fillStyle = '#7dd3fc'; mctx.fill();
       }
+    }
+    const measured=st.tracking?.position_velocity_world;
+    if(measured && Math.hypot(...measured)>.05) {
+      const tx=cx+measured[0]*34,ty=cy-measured[1]*34,a=Math.atan2(ty-cy,tx-cx);
+      mctx.strokeStyle='#fbbf24';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(cx,cy);mctx.lineTo(tx,ty);mctx.stroke();
+      mctx.fillStyle='#fbbf24';mctx.beginPath();mctx.moveTo(tx,ty);
+      mctx.lineTo(tx-7*Math.cos(a-.5),ty-7*Math.sin(a-.5));
+      mctx.lineTo(tx-7*Math.cos(a+.5),ty-7*Math.sin(a+.5));mctx.closePath();mctx.fill();
     }
   }
 
@@ -851,9 +861,11 @@
     const fresh=state.data?.sensors_received_at && Date.now()/1000-state.data.sensors_received_at<2;
     const yawDeg=st.pose ? (st.pose[2]*180/Math.PI).toFixed(1)+'°' : '--';
     const sim=simulationFrame();
+    const tracking=st.tracking||{};
+    const trackingAngle=v=>v==null?'--':v.toFixed(1)+'°';
     const stopLabel={pointcloud_stale:'导航点云过期',planning_live_detour:'正在规划局部绕障路线',control_loop_error:'控制计算异常'}[st.motion_block_reason]||st.motion_block_reason;
-    $('view-diagnostics').textContent=`导航参考 yaw：${yawDeg}\n${st.navigation_reference==='gimbal'?(sim?'云台方向（Gazebo真值）：':'云台方向（LIO估计）：')+yawDeg:'实测云台方向：未接入'}\n底盘独立方向：${sim?(sim.chassis_yaw*180/Math.PI).toFixed(1)+'°（Gazebo真值）':'未测量'}\nLIO运动检查：${sensor.lio_motion_check_required===false?'已关闭':'已启用'}\n时间连续性：${sensor.stream_fault||((sensor.max_input_gap??0)>0?'已启用':'无新状态')}\n惯性校验：${sensor.inertial_rotation_check_required?(sensor.inertial_rotation_state||'通过'):'未启用'}\n自身过滤：${(sensor.self_filter_rotation_covered||st.sensor_self_rotation_covered)?'已含旋转的最终外廓':(sensor.self_filter_yaw_swept||st.sensor_self_yaw_swept)?'底盘全转角包络':'固定车身'}\n安装 RPY：${sensor.mount_rpy_degrees?.map(v=>v.toFixed(1)+'°').join(' / ')||'--'}\n传感器状态：${fresh?(sensor.ready?'就绪':'未就绪'):'无新状态'}\n输入年龄：odom ${sensor.input_age_seconds?.odometry??'--'}s / cloud ${sensor.input_age_seconds?.points??'--'}s\n导航源年龄：pose ${st.pose_source_age??'--'}s / cloud ${st.pointcloud_source_age??'--'}s\n停车原因：${stopLabel||sensor.motion_fault||st.event||st.mode||'--'}\n保护介入：局部 ${st.local_guard_interventions||0} / 全局 ${st.map_guard_count||0}\n规划耗时：${st.solve_ms??'--'}ms\n当前障碍点：${st.points??0}`;
-    $('motion-hud').textContent=`导航参考 yaw ${yawDeg} · ${st.mode||'--'}\n${stopLabel||st.event||'等待目标'}\n${st.navigation_reference==='gimbal'?(sim?'Gazebo 真值：云台和底盘独立显示':'云台方向由LIO估计 · 底盘独立方向未知'):'底盘/云台独立姿态：未接入'}`;
+    $('view-diagnostics').textContent=`导航参考 yaw：${yawDeg}\n${st.navigation_reference==='gimbal'?(sim?'云台方向（Gazebo真值）：':'云台方向（LIO估计）：')+yawDeg:'实测云台方向：未接入'}\n底盘独立方向：${sim?(sim.chassis_yaw*180/Math.PI).toFixed(1)+'°（Gazebo真值）':'未测量'}\nLIO运动检查：${sensor.lio_motion_check_required===false?'已关闭':'已启用'}\n时间连续性：${sensor.stream_fault||((sensor.max_input_gap??0)>0?'已启用':'无新状态')}\n惯性校验：${sensor.inertial_rotation_check_required?(sensor.inertial_rotation_state||'通过'):'未启用'}\n自身过滤：${(sensor.self_filter_rotation_covered||st.sensor_self_rotation_covered)?'已含旋转的最终外廓':(sensor.self_filter_yaw_swept||st.sensor_self_yaw_swept)?'底盘全转角包络':'固定车身'}\n安装 RPY：${sensor.mount_rpy_degrees?.map(v=>v.toFixed(1)+'°').join(' / ')||'--'}\n传感器状态：${fresh?(sensor.ready?'就绪':'未就绪'):'无新状态'}\n输入年龄：odom ${sensor.input_age_seconds?.odometry??'--'}s / cloud ${sensor.input_age_seconds?.points??'--'}s\n导航源年龄：pose ${st.pose_source_age??'--'}s / cloud ${st.pointcloud_source_age??'--'}s\n本段额外净空：${st.corridor?st.corridor.d_min.toFixed(2)+'～'+st.corridor.d_max.toFixed(2)+'m · 限速 '+st.corridor.speed_cap.toFixed(2)+'m/s':'默认'}\n仿真跟头限速：${sim?.travel_heading_enabled?(100*(sim.heading_translation_scale??1)).toFixed(0)+'%':'未启用'}\n指令→红线起始偏角：${trackingAngle(tracking.command_to_prediction_deg)}\n指令→位移估计偏角：${trackingAngle(tracking.command_to_position_deg)}\n停车原因：${stopLabel||sensor.motion_fault||st.event||st.mode||'--'}\n保护介入：局部 ${st.local_guard_interventions||0} / 全局 ${st.map_guard_count||0}\n目标路径生成：${st.goal_plan_ms??'--'}ms\nMPC单次求解：${st.solve_ms??'--'}ms\n当前障碍点：${st.points??0}`;
+    $('motion-hud').textContent=`导航参考 yaw ${yawDeg} · ${st.mode||'--'}\n${stopLabel||st.event||'等待目标'}\n${st.navigation_reference==='gimbal'?(sim?(sim.travel_heading_enabled?'仿真：云台与底盘跟随行进方向':'Gazebo 真值：云台和底盘独立显示'):'云台方向由LIO估计 · 底盘独立方向未知'):'底盘/云台独立姿态：未接入'}`;
     if (sensor.alignment_source === 'waiting_for_initialpose') {
       $('motion-hud').textContent = '等待地图初始位置：车辆和点云尚未对齐\n点击“设置初始位置”，按住车在图上的实际位置，向云台前方拖出箭头。\n也可在 RViz 使用 2D Pose Estimate。';
     }

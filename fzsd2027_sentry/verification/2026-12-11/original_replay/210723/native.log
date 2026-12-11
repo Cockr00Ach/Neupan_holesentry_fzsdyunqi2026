@@ -1,0 +1,61 @@
+[INFO] [launch]: All log files can be found below /home/baymaxwish/.ros/log/2026-12-11-21-53-43-694004-baymaxwish-Lenovo-Legion-R7000P2021-38203
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sensor_adapter-1]: process started with pid [38234]
+[INFO] [pointlio_mapping-2]: process started with pid [38236]
+[sensor_adapter-1] [INFO] [1796997224.332553155] [sensor_adapter]: MID360 adapter loaded mount from URDF; waiting for measured Point-LIO and sensor data
+[pointlio_mapping-2] [INFO] [1796997224.378287012] [ImuProcess]: IMU Initializing: 1.0 %
+[pointlio_mapping-2] [WARN] [1796997224.378344771] [ImuProcess]: reset ImuProcess
+[pointlio_mapping-2] [INFO] [1796997224.394596951] [ImuProcess]: IMU Initializing: 5.0 %
+[pointlio_mapping-2] [INFO] [1796997224.414618352] [ImuProcess]: IMU Initializing: 13.0 %
+[pointlio_mapping-2] [INFO] [1796997224.434619568] [ImuProcess]: IMU Initializing: 25.0 %
+[pointlio_mapping-2] [INFO] [1796997224.454613450] [ImuProcess]: IMU Initializing: 41.0 %
+[pointlio_mapping-2] [INFO] [1796997224.474595739] [ImuProcess]: IMU Initializing: 61.0 %
+[pointlio_mapping-2] [INFO] [1796997224.494597165] [ImuProcess]: IMU Initializing: 85.0 %
+[pointlio_mapping-2] [INFO] [1796997224.494616791] [ImuProcess]: IMU Initializing: 100.0 %
+[pointlio_mapping-2] [ERROR] [1796997236.599121304] [li_initialization]: LIO input fault latched: imu_source_gap; no pose output. Repair stream, restart LIO and realign map.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [pointlio_mapping-2]: sending signal 'SIGINT' to process[pointlio_mapping-2]
+[INFO] [sensor_adapter-1]: sending signal 'SIGINT' to process[sensor_adapter-1]
+[pointlio_mapping-2] [WARN] [1796997238.397504091] [laserMapping]: catch sig 2
+[pointlio_mapping-2] Failed to delete datawriter, at ./src/publisher.cpp:48 during '__function__'
+[pointlio_mapping-2] [ERROR] [1796997238.504854381] [sensors.mid360.point_lio.rclcpp]: Error in destruction of rcl publisher handle: cannot publish data, at ./src/rmw_publish.cpp:62, at ./src/rcl/publisher.c:187
+[pointlio_mapping-2] Failed to delete datawriter, at ./src/publisher.cpp:48 during '__function__'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+[pointlio_mapping-2] This error state is being overwritten:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'cannot publish data, at ./src/rmw_publish.cpp:62, at ./src/rcl/publisher.c:187'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] with this new error message:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'Unable to fini publisher for node., at ./src/rcl/node.c:380'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] rcutils_reset_error() should be called after error handling to avoid this.
+[pointlio_mapping-2] <<<
+[pointlio_mapping-2] 
+[pointlio_mapping-2] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+[pointlio_mapping-2] This error state is being overwritten:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'Unable to fini publisher for node., at ./src/rcl/node.c:380'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] with this new error message:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'cannot publish data, at ./src/rmw_publish.cpp:62'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] rcutils_reset_error() should be called after error handling to avoid this.
+[pointlio_mapping-2] <<<
+[pointlio_mapping-2] 
+[pointlio_mapping-2] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+[pointlio_mapping-2] This error state is being overwritten:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'cannot publish data, at ./src/rmw_publish.cpp:62'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] with this new error message:
+[pointlio_mapping-2] 
+[pointlio_mapping-2]   'Failed to delete datareader, at ./src/subscription.cpp:52'
+[pointlio_mapping-2] 
+[pointlio_mapping-2] rcutils_reset_error() should be called after error handling to avoid this.
+[pointlio_mapping-2] <<<
+[pointlio_mapping-2] __function__:80: 'destroy_subscription' failed
+[INFO] [sensor_adapter-1]: process has finished cleanly [pid 38234]
+[ERROR] [pointlio_mapping-2]: process has died [pid 38236, exit code -11, cmd '/home/baymaxwish/fzsd2027_sentry/install/point_lio/lib/point_lio/pointlio_mapping --ros-args -r __node:=point_lio -r __ns:=/sensors/mid360 --params-file /home/baymaxwish/fzsd2027_sentry/config/point_lio_mid360.yaml --params-file /tmp/launch_params_h471eg5r'].

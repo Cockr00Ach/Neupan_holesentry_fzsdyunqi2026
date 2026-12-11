@@ -1,0 +1,8 @@
+unknown PASS
+general PASS
+corridor_070 FAIL (see /home/baymaxwish/fzsd2027_sentry/verification/2026-12-11/travel_v3/corridor_070/test.log)
+corridor_080 PASS
+corridor_055_bypass PASS
+straight PASS
+baseline PASS
+repeat PASS

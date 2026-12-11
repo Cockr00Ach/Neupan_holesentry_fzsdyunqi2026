@@ -338,6 +338,12 @@ int main(int argc, char ** argv)
 
   readParameters(nh);
   input_health_pub=nh->create_publisher<std_msgs::msg::String>("input_health",rclcpp::QoS(1).reliable().transient_local());
+  // The callbacks share this publisher globally. Release it while the node and
+  // executor still exist, rather than during static destruction after ROS/RMW.
+  // The latter crashed during SIGINT after an otherwise successful fault latch.
+  struct InputHealthScope {
+    ~InputHealthScope() { input_health_pub.reset(); }
+  } input_health_scope;
   std_msgs::msg::String initial_health;
   initial_health.data="{\"state\":\"waiting_for_sensor_data\",\"fault\":null}";
   input_health_pub->publish(initial_health);

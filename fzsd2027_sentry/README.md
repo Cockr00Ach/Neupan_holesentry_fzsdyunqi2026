@@ -1,5 +1,7 @@
 # fzsd2027_sentry
 
+2026-12-11：新增仿真云台/底盘跟随行进方向、提速及提前减速；全局搜索加速并允许实用窄通道。原始实车录包已补齐并核对时间回绕。实现、复现与本轮验收见 [导航优化记录](docs/NAVIGATION_REFINEMENT_20261211.md)。演示：`./run_nav.sh --field --follow-travel --speed 1.2 --world big_arena --rviz`，网页地址 http://127.0.0.1:8088/nav。
+
 2026-12-09 已整合现场分支及录包解码证据。左置盲区Gazebo两段导航20.8s/12.4s、过期点云停车0次；这是仿真验证，实车仍需复测。当前修改与证据归属见 [整合记录](docs/FIELD_INTEGRATION_20261209.md)，中断后的锁定/重启流程见 [漂移追查](docs/DRIFT_RECOVERY_20261209.md)，左置雷达盲区仿真见 [实车安装仿真](docs/FIELD_SIMULATION_20261209.md)。
 
 当前实车默认使用云台前向导航：雷达安装为云台侧置、roll −45°，定位原点移到转轴的地面投影；不再把可独立转动的底盘朝向与 LiDAR 朝向混用。完整修改、实测范围和复现命令见 [云台导航修正](docs/GIMBAL_NAVIGATION_20261207.md)，状态见 [调整任务表](TASKS.md)。

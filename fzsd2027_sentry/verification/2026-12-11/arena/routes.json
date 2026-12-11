@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "legs": [
+    {
+      "goal": [
+        15,
+        0
+      ],
+      "sim_seconds": 27.79,
+      "metres": 29.94,
+      "min_static_clearance": 2.15,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.16,
+      "command_reversals": 0,
+      "solve_ms_p95": 51.5,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        11
+      ],
+      "sim_seconds": 12.13,
+      "metres": 10.97,
+      "min_static_clearance": 1.06,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.14,
+      "command_reversals": 0,
+      "solve_ms_p95": 49.7,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        11
+      ],
+      "sim_seconds": 31.47,
+      "metres": 30.6,
+      "min_static_clearance": 0.163,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.16,
+      "command_reversals": 0,
+      "solve_ms_p95": 45.5,
+      "max_tilt_degrees": 0.01,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        -15,
+        -11
+      ],
+      "sim_seconds": 21.31,
+      "metres": 22.0,
+      "min_static_clearance": 1.056,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.16,
+      "command_reversals": 0,
+      "solve_ms_p95": 49.6,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        -11
+      ],
+      "sim_seconds": 30.58,
+      "metres": 29.98,
+      "min_static_clearance": 0.185,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.15,
+      "command_reversals": 0,
+      "solve_ms_p95": 51.6,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    },
+    {
+      "goal": [
+        15,
+        0
+      ],
+      "sim_seconds": 11.99,
+      "metres": 10.97,
+      "min_static_clearance": 3.417,
+      "min_peer_clearance": 100.0,
+      "cruise_speed": 1.16,
+      "command_reversals": 0,
+      "solve_ms_p95": 49.2,
+      "max_tilt_degrees": 0.0,
+      "map_guard_interventions": 0,
+      "passed": true
+    }
+  ],
+  "blue_robots": {},
+  "blue_pair_clearance": 100.0
+}

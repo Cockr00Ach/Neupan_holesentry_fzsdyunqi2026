@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "scenario": "unknown",
+  "passage_gap": null,
+  "legs": [
+    {
+      "goal": [
+        2.5,
+        2.8
+      ],
+      "elapsed_seconds": 9.921335279000232,
+      "mode": "arrived",
+      "ack_seconds": 0.05037576500035357,
+      "first_motion_seconds": 0.20213527000032627,
+      "goal_plan_ms": 25.83,
+      "arrival_measured_speed": 0.168,
+      "goal_distance": 0.2446324863737796,
+      "path_length": 7.214324982360601,
+      "speed_mps": {
+        "p50": 0.7454489520417577,
+        "p95": 1.213833937264963,
+        "max": 1.3333192946681058
+      },
+      "joint_error_deg": {
+        "p50": 1.2458941969179436,
+        "p95": 5.217643870502224,
+        "max": 6.476617673674922
+      },
+      "stale_stop_frames": 0,
+      "pointcloud_source_age": {
+        "p50": 0.043,
+        "p95": 0.135,
+        "max": 0.258
+      }
+    }
+  ],
+  "travel_heading_enabled": true,
+  "speed_limit": 1.2,
+  "source": "Gazebo ground truth, not native LIO",
+  "cancel_stop_speed": 0.001045063025169761,
+  "cancel_stop_angular_rate": 2.508431233596223e-10,
+  "cancel_status": "idle",
+  "independent_footprint": {
+    "actual_size": [
+      0.6,
+      0.5
+    ],
+    "minimum_separating_axis_gap": 0.8214362799094416,
+    "overlap_samples": 0
+  },
+  "body_to_actual_motion_error_deg": {
+    "p50": 14.613073916579623,
+    "p95": 32.96949120431347,
+    "max": 42.9140705781536
+  },
+  "error": "chassis head did not follow actual travel direction"
+}

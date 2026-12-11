@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /home/baymaxwish/.ros/log/2026-12-11-22-02-44-736259-baymaxwish-Lenovo-Legion-R7000P2021-39328
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sensor_adapter-1]: process started with pid [39359]
+[INFO] [pointlio_mapping-2]: process started with pid [39361]
+[sensor_adapter-1] [INFO] [1796997765.360272313] [sensor_adapter]: MID360 adapter loaded mount from URDF; waiting for measured Point-LIO and sensor data
+[pointlio_mapping-2] [INFO] [1796997765.389776185] [ImuProcess]: IMU Initializing: 1.0 %
+[pointlio_mapping-2] [WARN] [1796997765.389824446] [ImuProcess]: reset ImuProcess
+[pointlio_mapping-2] [INFO] [1796997765.410404081] [ImuProcess]: IMU Initializing: 6.0 %
+[pointlio_mapping-2] [INFO] [1796997765.432346678] [ImuProcess]: IMU Initializing: 14.0 %
+[pointlio_mapping-2] [INFO] [1796997765.452067818] [ImuProcess]: IMU Initializing: 25.0 %
+[pointlio_mapping-2] [INFO] [1796997765.472066440] [ImuProcess]: IMU Initializing: 39.0 %
+[pointlio_mapping-2] [INFO] [1796997765.493776045] [ImuProcess]: IMU Initializing: 56.0 %
+[pointlio_mapping-2] [INFO] [1796997765.513781791] [ImuProcess]: IMU Initializing: 76.0 %
+[pointlio_mapping-2] [INFO] [1796997765.534259247] [ImuProcess]: IMU Initializing: 99.0 %
+[pointlio_mapping-2] [INFO] [1796997765.534287324] [ImuProcess]: IMU Initializing: 100.0 %
+[pointlio_mapping-2] [ERROR] [1796997765.759534111] [li_initialization]: LIO input fault latched: invalid_lidar_point_time_span; no pose output. Repair stream, restart LIO and realign map.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [pointlio_mapping-2]: sending signal 'SIGINT' to process[pointlio_mapping-2]
+[INFO] [sensor_adapter-1]: sending signal 'SIGINT' to process[sensor_adapter-1]
+[pointlio_mapping-2] [WARN] [1796997767.043873946] [laserMapping]: catch sig 2
+[pointlio_mapping-2] [WARN] [1796997767.045738790] [laserMapping]: catch sig 2
+[sensor_adapter-1] Traceback (most recent call last):
+[sensor_adapter-1]   File "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter", line 33, in <module>
+[sensor_adapter-1]     sys.exit(load_entry_point('fzsd_sentry_hardware==0.1.0', 'console_scripts', 'sensor_adapter')())
+[sensor_adapter-1]   File "/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/python3.10/site-packages/fzsd_sentry_hardware/sensor_adapter.py", line 377, in main
+[sensor_adapter-1]     node.destroy_node()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[sensor_adapter-1]     self.destroy_service(self._services[0])
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[sensor_adapter-1]     service.destroy()
+[sensor_adapter-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[sensor_adapter-1]     self.__service.destroy_when_not_in_use()
+[sensor_adapter-1] KeyboardInterrupt
+[ERROR] [sensor_adapter-1]: process has died [pid 39359, exit code -2, cmd '/home/baymaxwish/fzsd2027_sentry/install/fzsd_sentry_hardware/lib/fzsd_sentry_hardware/sensor_adapter --ros-args -r __node:=sensor_adapter --params-file /tmp/launch_params_p803q1ob'].
+[pointlio_mapping-2] lidar_type: 1
+[pointlio_mapping-2] first imu time: 1796997765.388446
+[INFO] [pointlio_mapping-2]: process has finished cleanly [pid 39361]

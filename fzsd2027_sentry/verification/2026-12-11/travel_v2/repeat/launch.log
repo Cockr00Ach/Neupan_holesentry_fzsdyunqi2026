@@ -1,0 +1,43 @@
+logs: /home/baymaxwish/fzsd2027_sentry/run/sim/logs
+Stopped 0 owned sim processes
+{
+  "bridge_params": "/home/baymaxwish/fzsd2027_sentry/run/sim/logs/lidar_params.yaml",
+  "gazebo_mount": {
+    "global_lidar_pose": "0.04541 0.19059 0.18 -0.7853981633974483 0 0",
+    "global_lidar_sensor_z": "0",
+    "global_lidar_min_angle": "-0.12217304763960307",
+    "global_lidar_max_angle": "0.9075712110370514",
+    "global_lidar_horizontal_samples": "200",
+    "global_lidar_vertical_samples": "20",
+    "global_lidar_update_rate": "50.0",
+    "global_lidar_parent": "gimbal_yaw"
+  },
+  "xyz": [
+    0.04541,
+    0.19059,
+    0.3936
+  ],
+  "rpy": [
+    -0.7853981633974484,
+    0.0,
+    0.0
+  ]
+}
+[1/4] starting Gazebo (perception_test, headless server)
+[2/4] spawning robots
+      nav-only: robots spawned without the 1080p camera
+[3/4] starting the NeuPAN bridge
+[4/5] starting the web view on http://127.0.0.1:8088/
+[5/5] RViz not requested (use --rviz)
+
+running:
+  gazebo  pid 35873   (/home/baymaxwish/fzsd2027_sentry/run/sim/logs/gazebo.log)
+  topics : /red_standard_robot1/chassis_odometry_gt /red_standard_robot1/livox/lidar
+  command: /red_standard_robot1/robot_base/chassis_cmd
+  web    : http://127.0.0.1:8088/   (with --web)
+  nav    : http://127.0.0.1:8088/nav
+  map    : /neupan_map   (with --slam;  save: ros2 topic pub --once /neupan_save_map ...)
+  goal   : ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped \
+             "{header: {frame_id: map}, pose: {position: {x: 5.0, y: 0.0}}}"
+
+stop everything: /home/baymaxwish/fzsd2027_sentry/app/stop_sim.sh

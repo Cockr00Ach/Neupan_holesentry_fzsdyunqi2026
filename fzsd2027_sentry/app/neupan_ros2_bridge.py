@@ -169,6 +169,11 @@ def resolve_path(path: str, base_dir: str) -> str:
     return os.path.abspath(path)
 
 
+from corridor import limits as corridor_limits,bilateral_obstacles
+from approach import speed_limit as approach_speed_limit
+from tracking_diagnostics import snapshot as tracking_snapshot
+
+
 class NeuPANBridge(Node):
     def __init__(self):
         super().__init__('neupan_bridge')
@@ -270,6 +275,8 @@ class NeuPANBridge(Node):
         self.declare_parameter('global_map', '')
         self.declare_parameter('inflation_radius', 0.45)
         self.declare_parameter('route_preferred_clearance',0.0)
+        self.declare_parameter('adaptive_route_clearance',False)
+        self.declare_parameter('simulation_travel_heading',False)
         self.declare_parameter('map_waypoint_interval', 0.35)
 
         # command smoothing (silky motion): first-order filter + acceleration limit
@@ -400,6 +407,12 @@ class NeuPANBridge(Node):
             self.use_local_planner
         self.local_inflation = float(self.get_parameter('local_inflation').value)
         self.route_preferred_clearance=float(self.get_parameter('route_preferred_clearance').value)
+        self.adaptive_route_clearance=bool(self.get_parameter('adaptive_route_clearance').value)
+        self.simulation_travel_heading=bool(self.get_parameter('simulation_travel_heading').value)
+        if self.simulation_travel_heading and not bool(self.get_parameter('use_sim_time').value):
+            raise ValueError('travel-heading progress policy is simulation-only')
+        self._corridor_adjust=None
+        self._corridor_speed_cap=float('inf')
         self.local_lookahead = float(self.get_parameter('local_lookahead').value)
         self.guidance_mode = bool(self.get_parameter('guidance_mode').value)
         self.guide_lookahead = float(self.get_parameter('guide_lookahead').value)
@@ -698,6 +711,7 @@ class NeuPANBridge(Node):
         self.robot_state = self.robot_odom.copy()
         twist = msg.twist.twist.linear
         self.robot_speed = math.hypot(twist.x, twist.y)
+        self.robot_yaw_rate=float(msg.twist.twist.angular.z)
         c, s = math.cos(yaw), math.sin(yaw)
         self.robot_velocity_world = np.array([c * twist.x - s * twist.y,
                                               s * twist.x + c * twist.y])
@@ -879,6 +893,7 @@ class NeuPANBridge(Node):
 
     def set_goal(self, goal: np.ndarray):
         """Set a new goal and build the reference path towards it."""
+        planning_started=time.perf_counter()
         self.goal = goal
         self._manual_path = False      # a new goal returns to automatic planning
         self._follow_suspended = False
@@ -906,6 +921,7 @@ class NeuPANBridge(Node):
             self._last_event = 'no traversable path to requested goal'
             self._publish_stop()
         self.planner.reset()
+        self._goal_plan_ms=(time.perf_counter()-planning_started)*1000.
 
     # ------------------------------------------------------------------ #
     # Reference path: the "global" constraint, planned on the rolling grid
@@ -1223,7 +1239,7 @@ class NeuPANBridge(Node):
                     return None, 'no safe join to the cached PGM/live route'
                 path = [[*start_xy, float(start[2, 0])]] + list(active_route[join:])
                 self._last_full_route = active_route
-            source = 'global A* (map)'
+            source = 'global shortest path (map)'
             if self._avoid_route:
                 source += ' + live local detour'
         if path is None and self.use_local_planner and self.local_grid is not None:
@@ -1441,7 +1457,7 @@ class NeuPANBridge(Node):
             return
         if len(self._last_full_route) < 3:
             return
-        if source not in ('local A*', 'global A* (map)'):
+        if source not in ('local A*', 'global shortest path (map)'):
             return
         if self._cloud_count < self.freeze_min_clouds:
             return
@@ -1671,6 +1687,11 @@ class NeuPANBridge(Node):
 
     def _check_progress(self, now):
         """Detect a wedged/oscillating robot and trigger a recovery."""
+        if (getattr(self,'simulation_travel_heading',False)
+                and abs(getattr(self,'robot_yaw_rate',0.))>.2
+                and getattr(self,'robot_speed',0.)<.3):
+            self._stuck_since=self._stalled_since=None
+            return
         # External routes belong to their selector/operator.  Exploration has
         # its own observed-free replanning and progress timeout; an unrequested
         # lateral escape here would leave that verified route.
@@ -1842,6 +1863,45 @@ class NeuPANBridge(Node):
             f'reverse escape: backing out {distance:.2f} m at {self.reverse_speed:.2f} m/s')
         return True
 
+    def _adapt_corridor_clearance(self):
+        if not getattr(self,'adaptive_route_clearance',False):return
+        gp=self.global_planner
+        budget=None
+        path=self.planner.initial_path
+        if gp is not None and path and not self._manual_path:
+            index=self.planner.ipath.point_index
+            interval=max(.02,self.planner.ipath.interval)
+            horizon=max(1.,min(2.,self.base_ref_speed*.9+.4))
+            xy=np.array([p[:2,0] for p in path[index:index+int(horizon/interval)+2]])
+            if len(xy):
+                cells=np.floor((xy-gp.origin)/gp.resolution).astype(int)
+                inside=(cells[:,0]>=0)&(cells[:,0]<gp.width)&(cells[:,1]>=0)&(cells[:,1]<gp.height)
+                if inside.all():
+                    field=gp.distance
+                    if getattr(self,'_avoid_route',None) and getattr(self,'_avoid_distance',None) is not None:
+                        # A certified live detour includes the same padded
+                        # observations as MPC. Ignoring them here restores the
+                        # wide default comfort and pushes MPC off its own detour.
+                        field=np.minimum(field,self._avoid_distance)
+                    values=field[gp.height-1-cells[:,1],cells[:,0]]
+                    narrow=int(np.argmin(values));clearance=float(values[narrow])
+                    padding=gp.resolution/math.sqrt(2.)
+                    if clearance>self.footprint_radius+padding:
+                        budget=corridor_limits(clearance,self.footprint_radius,padding,
+                            float(self.adjust_current['d_min']),float(self.adjust_current['d_max']),self.base_ref_speed)
+                        budget['bilateral']=(len(xy)>1 and budget['available']<.10 and bilateral_obstacles(
+                            field<gp.resolution/4,gp.origin,gp.resolution,xy[narrow],
+                            xy[min(narrow+1,len(xy)-1)]-xy[max(0,narrow-1)]))
+        effective=budget or dict(d_min=float(self.adjust_current['d_min']),
+                                 d_max=float(self.adjust_current['d_max']),speed_cap=self.max_linear)
+        previous=getattr(self,'_corridor_adjust',None)
+        if previous is None or max(abs(effective[k]-previous[k]) for k in ('d_min','d_max'))>.015:
+            self.planner.update_adjust_parameters(d_min=effective['d_min'],d_max=effective['d_max'])
+        else:
+            effective.update(d_min=previous['d_min'],d_max=previous['d_max'])
+        self._corridor_adjust=effective
+        self._corridor_speed_cap=effective['speed_cap']
+
     def _adapt_speed(self):
         """Slow the reference down when the robot gets close to an obstacle."""
         if not self.speed_adapt or self.base_ref_speed <= 0:
@@ -1849,11 +1909,14 @@ class NeuPANBridge(Node):
         md = scalar(self.planner.min_distance)
         if not math.isfinite(md):
             target = self.base_ref_speed
-        elif md >= self.slowdown_distance:
-            target = self.base_ref_speed
         else:
-            target = max(self.min_ref_speed,
-                         self.base_ref_speed * max(0.0, md) / self.slowdown_distance)
+            slowdown=self.slowdown_distance
+            corridor=getattr(self,'_corridor_adjust',None)
+            if corridor is not None:
+                slowdown=min(slowdown,max(.12,1.25*corridor['d_max']))
+            target=(self.base_ref_speed if md>=slowdown else
+                    max(self.min_ref_speed,self.base_ref_speed*max(0.,md)/slowdown))
+        target=min(target,getattr(self,'_corridor_speed_cap',target))
         if abs(target - self._current_ref_speed) > 0.05:
             self.planner.set_reference_speed(target)
             self._current_ref_speed = target
@@ -2122,8 +2185,12 @@ class NeuPANBridge(Node):
             'cmd': [round(float(self._last_action[0]), 3),
                     round(float(self._last_action[1]), 3)],
             'raw_action': [round(float(v), 3) for v in self._raw_action],
+            'tracking': (tracking_snapshot(state,self._last_action,self._scan_pose_history,
+                self.planner.info.get('opt_state_list') if self.planner.info else None,
+                self.get_clock().now().nanoseconds*1e-9) if self.omni else {}),
             'measured_speed': round(float(self.robot_speed), 3),
             'solve_ms': round(self._solve_ms, 2),
+            'goal_plan_ms': round(getattr(self,'_goal_plan_ms',0.),2),
             'map_guard_count': self._map_guard_count,
             'local_guard_interventions': getattr(self,'_local_guard_count',0),
             'global_map': None if self.global_planner is None else self.global_planner.map_yaml_path,
@@ -2147,6 +2214,7 @@ class NeuPANBridge(Node):
             'box': [self.box_length, self.box_width, self.box_height],
             'footprint_radius': self.footprint_radius,
             'reference_clearance': getattr(self.global_planner,'last_route_clearance',None),
+            'corridor':getattr(self,'_corridor_adjust',None),
             'pointcloud_source_age': (None if self._cloud_stamp is None else round(self.get_clock().now().nanoseconds*1e-9-self._cloud_stamp,3)),
             'pose_source_age': (None if not self._scan_pose_history else round(self.get_clock().now().nanoseconds*1e-9-self._scan_pose_history[-1][0],3)),
             'z_robot': self.z_robot,
@@ -2277,6 +2345,9 @@ class NeuPANBridge(Node):
         if self.goal is not None:
             goal_distance = float(np.linalg.norm(self.goal[:2] - self.robot_state[:2]))
             if goal_distance <= self.goal_tolerance:
+                if getattr(self,'robot_speed',0.)>.18:
+                    self._publish_action(np.zeros((2,1)))
+                    return
                 self.arrived = True
                 self._last_event = f'arrived (distance {goal_distance:.2f} m)'
                 self.get_logger().info(f'>>> {self._last_event}')
@@ -2302,6 +2373,8 @@ class NeuPANBridge(Node):
         if self._cloud_stamp is None or stamp - self._cloud_stamp > 0.8:
             self._publish_stop(force_velocity=True, reason='pointcloud_stale')
             return
+        self._adapt_corridor_clearance()
+        self._adapt_speed()
         solve_start = time.perf_counter()
         points = self.obstacle_points
         if self.global_planner is not None:
@@ -2323,8 +2396,11 @@ class NeuPANBridge(Node):
             dx = float(self.goal[0, 0]) - float(self.robot_state[0, 0])
             dy = float(self.goal[1, 0]) - float(self.robot_state[1, 0])
             distance = math.hypot(dx, dy)
-            if distance < 1.5:
-                cap = min(self.max_linear, max(0.25, math.sqrt(1.6 * max(0.0, distance - .10))))
+            braking=max(.3,min(1.2,self.max_linear_accel*.75))
+            latency=.25+self.cmd_filter_tau
+            approach_range=max(1.5,self.max_linear**2/(2*braking)+self.max_linear*latency+self.goal_tolerance)
+            if distance < approach_range:
+                cap=approach_speed_limit(distance,self.max_linear,braking,latency)
                 speed = math.hypot(float(action[0, 0]),
                                    float(action[1, 0]) if action.shape[0] > 1 else 0.0)
                 if speed > cap:
@@ -2347,6 +2423,9 @@ class NeuPANBridge(Node):
                 distance_to_goal = math.hypot(self.robot_state[0, 0] - self.goal[0, 0],
                                               self.robot_state[1, 0] - self.goal[1, 0])
             if self.goal is None or distance_to_goal <= self.goal_tolerance:
+                if self.goal is not None and getattr(self,'robot_speed',0.)>.18:
+                    self._publish_action(np.zeros((2,1)))
+                    return
                 self.arrived = True
                 where = ('end of the reference path' if self.goal is None
                          else f'distance {distance_to_goal:.2f} m')
@@ -2420,7 +2499,9 @@ class NeuPANBridge(Node):
             return
         # gentle, damped approach: a fast final leg overshoots the goal and the robot
         # then has to turn around
-        speed = min(max_speed or self.max_linear, 0.55, max(0.12, 0.9 * distance))
+        speed = min(max_speed or self.max_linear, 0.55, .9*distance,
+                    approach_speed_limit(distance,self.max_linear,
+                        max(.3,min(1.2,self.max_linear_accel*.75)),.25+self.cmd_filter_tau))
         self._publish_action(np.array([[speed * dx / distance], [speed * dy / distance]]))
 
     def gimbal_state_callback(self, msg: Gimbal):
@@ -2531,7 +2612,8 @@ class NeuPANBridge(Node):
             world = np.array([float(action[0, 0]), float(action[1, 0])])
             body = np.array([c * world[0] + s * world[1],
                              -s * world[0] + c * world[1]])
-            body *= min(1.0, self.max_linear / max(1e-8, np.linalg.norm(body)))
+            cap=min(self.max_linear,getattr(self,'_corridor_speed_cap',self.max_linear))
+            body *= min(1.0, cap / max(1e-8, np.linalg.norm(body)))
             vx, vy = float(body[0]), float(body[1])
             speed = math.hypot(vx, vy)
             wz = 0.0

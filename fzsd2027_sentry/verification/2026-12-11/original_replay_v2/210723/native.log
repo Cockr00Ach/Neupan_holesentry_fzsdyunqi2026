@@ -1,0 +1,26 @@
+[INFO] [launch]: All log files can be found below /home/baymaxwish/.ros/log/2026-12-11-22-01-33-951477-baymaxwish-Lenovo-Legion-R7000P2021-39095
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [sensor_adapter-1]: process started with pid [39126]
+[INFO] [pointlio_mapping-2]: process started with pid [39128]
+[sensor_adapter-1] [INFO] [1796997694.599634383] [sensor_adapter]: MID360 adapter loaded mount from URDF; waiting for measured Point-LIO and sensor data
+[pointlio_mapping-2] [INFO] [1796997694.695576396] [ImuProcess]: IMU Initializing: 1.0 %
+[pointlio_mapping-2] [WARN] [1796997694.695629545] [ImuProcess]: reset ImuProcess
+[pointlio_mapping-2] [INFO] [1796997694.695932589] [ImuProcess]: IMU Initializing: 2.0 %
+[pointlio_mapping-2] [INFO] [1796997694.696077999] [ImuProcess]: IMU Initializing: 3.0 %
+[pointlio_mapping-2] [INFO] [1796997694.696421900] [ImuProcess]: IMU Initializing: 4.0 %
+[pointlio_mapping-2] [INFO] [1796997694.713317035] [ImuProcess]: IMU Initializing: 9.0 %
+[pointlio_mapping-2] [INFO] [1796997694.733328299] [ImuProcess]: IMU Initializing: 18.0 %
+[pointlio_mapping-2] [INFO] [1796997694.753354789] [ImuProcess]: IMU Initializing: 31.0 %
+[pointlio_mapping-2] [INFO] [1796997694.773583610] [ImuProcess]: IMU Initializing: 48.0 %
+[pointlio_mapping-2] [INFO] [1796997694.793340021] [ImuProcess]: IMU Initializing: 69.0 %
+[pointlio_mapping-2] [INFO] [1796997694.813373844] [ImuProcess]: IMU Initializing: 94.0 %
+[pointlio_mapping-2] [INFO] [1796997694.813401292] [ImuProcess]: IMU Initializing: 100.0 %
+[pointlio_mapping-2] [ERROR] [1796997706.918041675] [li_initialization]: LIO input fault latched: imu_source_gap; no pose output. Repair stream, restart LIO and realign map.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [pointlio_mapping-2]: sending signal 'SIGINT' to process[pointlio_mapping-2]
+[INFO] [sensor_adapter-1]: sending signal 'SIGINT' to process[sensor_adapter-1]
+[pointlio_mapping-2] [WARN] [1796997708.795908712] [laserMapping]: catch sig 2
+[pointlio_mapping-2] lidar_type: 1
+[pointlio_mapping-2] first imu time: 1796764045.252724
+[INFO] [pointlio_mapping-2]: process has finished cleanly [pid 39128]
+[INFO] [sensor_adapter-1]: process has finished cleanly [pid 39126]

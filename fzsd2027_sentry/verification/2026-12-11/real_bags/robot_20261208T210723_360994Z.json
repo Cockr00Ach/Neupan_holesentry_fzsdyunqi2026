@@ -1,0 +1,459 @@
+{
+  "capture": "robot_20261208T210723_360994Z",
+  "original_bag_read_only": true,
+  "ros_publisher_started": false,
+  "duration_seconds": 30.425730236,
+  "topic_counts": {
+    "/neupan_plan": 42,
+    "/serial_driver/aim_target": 0,
+    "/neupan_initial_path": 42,
+    "/goal_pose": 1,
+    "/initialpose": 0,
+    "/neupan_obstacles": 106,
+    "/red_standard_robot1/cmd_vel": 6087,
+    "/neupan_ref_state": 42,
+    "/initial_path": 0,
+    "/neupan_guide": 0,
+    "/neupan_set_map": 0,
+    "/neupan_global_path": 1,
+    "/neupan_global_map": 1,
+    "/sensors/mid360/livox/lidar/pointcloud": 1522,
+    "/fzsd2027_sentry/chassis_cmd": 541,
+    "/neupan_scene_cloud": 16,
+    "/tf_static": 1,
+    "/sensors/mid360/livox/lidar": 1523,
+    "/tf": 1676,
+    "/sensors/mid360/livox/imu": 4960,
+    "/robot/sensors/status": 61,
+    "/robot/odometry": 392,
+    "/sensors/mid360/aft_mapped_to_init": 1298,
+    "/robot/local_odometry": 1291,
+    "/robot/lidar/points": 384,
+    "/rosout": 73,
+    "/neupan_status": 518,
+    "/neupan_set_params": 0,
+    "/fzsd2027_sentry/cancel": 0
+  },
+  "first_message_epoch": 1796764045.2185335,
+  "healthy_window_seconds": 6.650672912597656,
+  "imu_discontinuities": [
+    {
+      "before_receipt": 1796764051.8692064,
+      "after_receipt": 1796764057.5432985,
+      "before_source": 1796764051.8686202,
+      "after_source": 1796764057.5430925,
+      "source_gap": 5.674472332000732,
+      "receipt_gap": 5.674092054367065
+    }
+  ],
+  "malformed_frame_original_byte_checks": [
+    {
+      "matched": true,
+      "custom_deserialized_by_ros": true,
+      "cloud_deserialized_by_ros": true,
+      "points": 3168,
+      "absolute_span_seconds": 5.69044736,
+      "uint32_offset_max_seconds": 1.395480144,
+      "modulo_2pow32_matches": true,
+      "source_header": 1796764051.8541675,
+      "receipt": 1796764057.5447266
+    }
+  ],
+  "header_decoder_crosschecks": [
+    {
+      "db": "bag_0.db3",
+      "topic": "/sensors/mid360/livox/lidar",
+      "cdr_header_crosschecked": true
+    },
+    {
+      "db": "bag_0.db3",
+      "topic": "/robot/lidar/points",
+      "cdr_header_crosschecked": true
+    },
+    {
+      "db": "bag_0.db3",
+      "topic": "/neupan_scene_cloud",
+      "cdr_header_crosschecked": true
+    },
+    {
+      "db": "bag_0.db3",
+      "topic": "/sensors/mid360/livox/lidar/pointcloud",
+      "cdr_header_crosschecked": true
+    },
+    {
+      "db": "bag_0.db3",
+      "topic": "/neupan_obstacles",
+      "cdr_header_crosschecked": true
+    }
+  ],
+  "map_final_position": [
+    -15.700471441834765,
+    -12.211067534555761,
+    24.143000982022468
+  ],
+  "native_peak_speed": 28.635528788071415,
+  "final_twist_vs_negated_internal_error_mps": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.11313710388565595
+  },
+  "command_vs_red_first_segment_error_deg": {
+    "p50": 2.7719781130165284,
+    "p95": 13.261011473095383,
+    "max": 18.408903924414776
+  },
+  "motion_fit_across_lags": [
+    {
+      "lag_seconds": 0.0,
+      "samples": 20,
+      "moving_samples": 3,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -13.46669462019384,
+      "fitted_speed_gain": 0.11568276228645062,
+      "fit_residual_mps": 0.09583650478309595,
+      "direction_error_deg": {
+        "p50": 11.310325368375365,
+        "p95": 12.427649890394665,
+        "max": 12.551797059507921
+      },
+      "actual_speed": {
+        "p50": 0.01691827813614346,
+        "p95": 0.2438038190096033,
+        "max": 0.37847158741070297
+      },
+      "command_speed": {
+        "p50": 0.36203865034817123,
+        "p95": 0.5032765231683469,
+        "max": 0.5157056907097235
+      }
+    },
+    {
+      "lag_seconds": 0.05,
+      "samples": 19,
+      "moving_samples": 4,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -11.853863420150535,
+      "fitted_speed_gain": 0.23799615513704053,
+      "fit_residual_mps": 0.13087875170474542,
+      "direction_error_deg": {
+        "p50": 11.927234326982685,
+        "p95": 12.642518902663397,
+        "max": 12.659689682919561
+      },
+      "actual_speed": {
+        "p50": 0.014471418462028133,
+        "p95": 0.389098973693558,
+        "max": 0.48474545023925575
+      },
+      "command_speed": {
+        "p50": 0.3620385717165579,
+        "p95": 0.46614875299320885,
+        "max": 0.5216680756226314
+      }
+    },
+    {
+      "lag_seconds": 0.1,
+      "samples": 20,
+      "moving_samples": 5,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -11.579790693014328,
+      "fitted_speed_gain": 0.26267638019204376,
+      "fit_residual_mps": 0.16535737115057278,
+      "direction_error_deg": {
+        "p50": 11.30925083942023,
+        "p95": 13.026239815750454,
+        "max": 13.146495316051784
+      },
+      "actual_speed": {
+        "p50": 0.01865300556383232,
+        "p95": 0.4875864412071714,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.36203865880863284,
+        "p95": 0.5035746424139922,
+        "max": 0.5216680756226313
+      }
+    },
+    {
+      "lag_seconds": 0.15000000000000002,
+      "samples": 21,
+      "moving_samples": 4,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -12.0663810685935,
+      "fitted_speed_gain": 0.22215609011635415,
+      "fit_residual_mps": 0.16759638588978248,
+      "direction_error_deg": {
+        "p50": 11.854613293009592,
+        "p95": 13.056142511482518,
+        "max": 13.146495316051784
+      },
+      "actual_speed": {
+        "p50": 0.018371207329443542,
+        "p95": 0.48474545023925575,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.3620386503481713,
+        "p95": 0.5026223564556428,
+        "max": 0.5157056907097235
+      }
+    },
+    {
+      "lag_seconds": 0.2,
+      "samples": 19,
+      "moving_samples": 5,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -13.417897585897224,
+      "fitted_speed_gain": 0.3474658462183138,
+      "fit_residual_mps": 0.18576933956461283,
+      "direction_error_deg": {
+        "p50": 12.544143285590009,
+        "p95": 15.640658542456887,
+        "max": 16.264199349058163
+      },
+      "actual_speed": {
+        "p50": 0.0189348037982211,
+        "p95": 0.4904274321750868,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.3620386503481713,
+        "p95": 0.46614875299320885,
+        "max": 0.5216680756226314
+      }
+    },
+    {
+      "lag_seconds": 0.25,
+      "samples": 20,
+      "moving_samples": 4,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -13.160259628597156,
+      "fitted_speed_gain": 0.2592752174002319,
+      "fit_residual_mps": 0.18785610640415618,
+      "direction_error_deg": {
+        "p50": 12.152499685759086,
+        "p95": 16.20934164552517,
+        "max": 16.75100498219038
+      },
+      "actual_speed": {
+        "p50": 0.01323944235356361,
+        "p95": 0.4875864412071714,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.3620386503481713,
+        "p95": 0.5032765231683469,
+        "max": 0.5157056907097235
+      }
+    },
+    {
+      "lag_seconds": 0.30000000000000004,
+      "samples": 20,
+      "moving_samples": 4,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -12.70695907483639,
+      "fitted_speed_gain": 0.26301141519736226,
+      "fit_residual_mps": 0.19096871765802703,
+      "direction_error_deg": {
+        "p50": 12.148672798800124,
+        "p95": 16.209180466181902,
+        "max": 16.75100498219038
+      },
+      "actual_speed": {
+        "p50": 0.012425236938475848,
+        "p95": 0.4875864412071714,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.3620385717165579,
+        "p95": 0.46276622693481784,
+        "max": 0.5157056907097234
+      }
+    },
+    {
+      "lag_seconds": 0.35000000000000003,
+      "samples": 17,
+      "moving_samples": 3,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -14.03211510666326,
+      "fitted_speed_gain": 0.2499246199409721,
+      "fit_residual_mps": 0.1903186968302784,
+      "direction_error_deg": {
+        "p50": 13.138841542133866,
+        "p95": 16.38978863818473,
+        "max": 16.75100498219038
+      },
+      "actual_speed": {
+        "p50": 0.01217465816430458,
+        "p95": 0.49610941411091797,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.3620386503481713,
+        "p95": 0.4599799393677175,
+        "max": 0.4599799393677175
+      }
+    },
+    {
+      "lag_seconds": 0.4,
+      "samples": 18,
+      "moving_samples": 2,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -14.011725856517897,
+      "fitted_speed_gain": 0.12964181819575304,
+      "fit_residual_mps": 0.1619801842163881,
+      "direction_error_deg": {
+        "p50": 13.950927631869432,
+        "p95": 16.46507592669178,
+        "max": 16.744425737227598
+      },
+      "actual_speed": {
+        "p50": 0.010636220509459896,
+        "p95": 0.47637821682184456,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.36203861103236457,
+        "p95": 0.5045848565937548,
+        "max": 0.5157056907097235
+      }
+    },
+    {
+      "lag_seconds": 0.45,
+      "samples": 16,
+      "moving_samples": 2,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -13.955353502184984,
+      "fitted_speed_gain": 0.15167722471195705,
+      "fit_residual_mps": 0.17196372732173287,
+      "direction_error_deg": {
+        "p50": 13.95039036739187,
+        "p95": 16.464055124184416,
+        "max": 16.743351208272475
+      },
+      "actual_speed": {
+        "p50": 0.010717878586012752,
+        "p95": 0.48404728185428264,
+        "max": 0.5415652695975671
+      },
+      "command_speed": {
+        "p50": 0.24890158697515635,
+        "p95": 0.4599799393677175,
+        "max": 0.4599799393677176
+      }
+    },
+    {
+      "lag_seconds": 0.5,
+      "samples": 16,
+      "moving_samples": 1,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -24.362455335205027,
+      "fitted_speed_gain": 0.058684020952166606,
+      "fit_residual_mps": 0.11493555016046433,
+      "direction_error_deg": {
+        "p50": 16.743351208272475,
+        "p95": 16.743351208272475,
+        "max": 16.743351208272475
+      },
+      "actual_speed": {
+        "p50": 0.009101887167541126,
+        "p95": 0.13494681155966987,
+        "max": 0.4648746192731878
+      },
+      "command_speed": {
+        "p50": 0.36203861103236457,
+        "p95": 0.47064054363969887,
+        "max": 0.5026223564556428
+      }
+    },
+    {
+      "lag_seconds": 0.55,
+      "samples": 17,
+      "moving_samples": 0,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -46.8210784125225,
+      "fitted_speed_gain": 0.008474907061140917,
+      "fit_residual_mps": 0.013426664302819446,
+      "direction_error_deg": null,
+      "actual_speed": {
+        "p50": 0.00925136329083295,
+        "p95": 0.0253250230824615,
+        "max": 0.026741612791652016
+      },
+      "command_speed": {
+        "p50": 0.36203865034817123,
+        "p95": 0.5052390233064589,
+        "max": 0.5157056907097234
+      }
+    },
+    {
+      "lag_seconds": 0.6000000000000001,
+      "samples": 14,
+      "moving_samples": 0,
+      "direction_fit_valid": false,
+      "fitted_rotation_deg": -54.47024976082769,
+      "fitted_speed_gain": 0.011920897830396588,
+      "fit_residual_mps": 0.012796596407885188,
+      "direction_error_deg": null,
+      "actual_speed": {
+        "p50": 0.00862375688212878,
+        "p95": 0.025590633652934725,
+        "max": 0.026741612791652016
+      },
+      "command_speed": {
+        "p50": 0.36203861103236457,
+        "p95": 0.45997993936771747,
+        "max": 0.4599799393677175
+      }
+    }
+  ],
+  "best_motion_fit": {
+    "lag_seconds": 0.6000000000000001,
+    "samples": 14,
+    "moving_samples": 0,
+    "direction_fit_valid": false,
+    "fitted_rotation_deg": -54.47024976082769,
+    "fitted_speed_gain": 0.011920897830396588,
+    "fit_residual_mps": 0.012796596407885188,
+    "direction_error_deg": null,
+    "actual_speed": {
+      "p50": 0.00862375688212878,
+      "p95": 0.025590633652934725,
+      "max": 0.026741612791652016
+    },
+    "command_speed": {
+      "p50": 0.36203861103236457,
+      "p95": 0.45997993936771747,
+      "max": 0.4599799393677175
+    }
+  },
+  "healthy_mode_seconds": {
+    "idle": 2.17777943611145,
+    "waiting for goal": 0.5,
+    "driving": 4.079010486602783
+  },
+  "control_message_gaps": [
+    {
+      "t": 2.1773736476898193,
+      "seconds": 0.5315239429473877
+    }
+  ],
+  "goal_reference_latency": [
+    {
+      "goal": "new goal (4.02, -13.08, 0.00)",
+      "seconds": 0.39600276947021484
+    }
+  ],
+  "healthy_solve_ms": {
+    "p50": 0.0,
+    "p95": 115.3295,
+    "max": 137.37
+  },
+  "limitations": [
+    "Observed displacement comes from LIO, not independent MCU/chassis or external ground truth. A fitted direction error cannot uniquely identify the receiver frame.",
+    "Command/red differences include command filtering and asynchronous publication.",
+    "No MCU attitude/joint feedback topics contain messages in these bags."
+  ],
+  "zero_output_with_nonzero_planning_command": []
+}

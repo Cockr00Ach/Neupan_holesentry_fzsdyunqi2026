@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "actual_gazebo": true,
+  "physical_hardware_tested": false,
+  "scenario": "corridor",
+  "passage_gap": 0.7,
+  "legs": [
+    {
+      "goal": [
+        2.7,
+        2.6
+      ],
+      "elapsed_seconds": 39.12637935299972,
+      "mode": "failed",
+      "ack_seconds": 0.05075478199978534,
+      "first_motion_seconds": 0.20425587199952133,
+      "goal_plan_ms": 31.72,
+      "arrival_measured_speed": 0.003,
+      "goal_distance": 4.3250862056246415,
+      "path_length": 1.213051234816906,
+      "speed_mps": {
+        "p50": 0.00424797015321642,
+        "p95": 0.27304538984427623,
+        "max": 0.351979322376321
+      },
+      "joint_error_deg": {
+        "p50": 1.0753493607044073,
+        "p95": 2.212548543775393,
+        "max": 6.035611110266593
+      },
+      "stale_stop_frames": 0,
+      "pointcloud_source_age": {
+        "p50": 0.049,
+        "p95": 0.1,
+        "max": 0.162
+      }
+    }
+  ],
+  "travel_heading_enabled": true,
+  "speed_limit": 1.2,
+  "source": "Gazebo ground truth, not native LIO",
+  "error": "goal did not arrive"
+}

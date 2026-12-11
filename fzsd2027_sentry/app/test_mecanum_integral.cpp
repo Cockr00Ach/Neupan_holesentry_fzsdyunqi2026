@@ -64,6 +64,12 @@ int main()
 {
   try
   {
+    PI braking(enabled());
+    braking.Step({{1.,0.}},{{0.,0.}},{{0.,0.}},0.,.1,.1);
+    braking.Step({{1.,0.}},{{0.,0.}},{{0.,0.}},0.,.1,.2);
+    const double learned=braking.IntegralWorld()[0];
+    braking.Step({{.25,0.}},{{.25,0.}},{{0.,0.}},0.,.1,.3);
+    check(near(braking.IntegralWorld()[0],learned*.25),"deceleration retained old integral force");
     for (unsigned axis : {0u,1u}) for (double request : {-.3,-.15,.15,.3,2.})
     {
       const auto original = plant(axis,request,false);

@@ -1,0 +1,100 @@
+{
+  "hardware": "x86_64",
+  "map": "/home/baymaxwish/fzsd2027_sentry/app/map/big_arena.yaml",
+  "map_dimensions": [
+    800,
+    600
+  ],
+  "same_hard_inflation_radius": 0.3,
+  "baseline_profile": {
+    "source_sha256": "20517211b005536c58f41e7e57074180844adaa0a5d49366ffe3875c055fe912",
+    "preferred_clearance": 1.0,
+    "results": [
+      {
+        "start": [
+          -15.0,
+          0.0
+        ],
+        "goal": [
+          15.0,
+          0.0
+        ],
+        "seconds": 0.026811882999936643,
+        "found": true,
+        "length": 30.0
+      },
+      {
+        "start": [
+          15.0,
+          0.0
+        ],
+        "goal": [
+          -15.0,
+          11.0
+        ],
+        "seconds": 1.0966813069999262,
+        "found": true,
+        "length": 32.701218946314434
+      },
+      {
+        "start": [
+          -15.0,
+          11.0
+        ],
+        "goal": [
+          15.0,
+          -11.0
+        ],
+        "seconds": 1.3870942749999813,
+        "found": true,
+        "length": 38.31262752137618
+      }
+    ]
+  },
+  "updated_profile": {
+    "source_sha256": "bbe02372133a7fb8b400d34517e0fc2cb62c5e9d379dc626f49601b0b4e0645a",
+    "preferred_clearance": 0.55,
+    "results": [
+      {
+        "start": [
+          -15.0,
+          0.0
+        ],
+        "goal": [
+          15.0,
+          0.0
+        ],
+        "seconds": 0.19432869799948094,
+        "found": true,
+        "length": 30.0
+      },
+      {
+        "start": [
+          15.0,
+          0.0
+        ],
+        "goal": [
+          -15.0,
+          11.0
+        ],
+        "seconds": 0.24980103699999745,
+        "found": true,
+        "length": 32.827543193956
+      },
+      {
+        "start": [
+          -15.0,
+          11.0
+        ],
+        "goal": [
+          15.0,
+          -11.0
+        ],
+        "seconds": 0.27136897800028237,
+        "found": true,
+        "length": 37.41335738675687
+      }
+    ]
+  },
+  "limitations": "Different comfort objectives, same hard radius and goals. Offline compute time, not end-to-end ROS response or real vehicle validation."
+}

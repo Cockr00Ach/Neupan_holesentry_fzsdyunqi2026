@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-global_planner.py -- lightweight A* global path planner on a static occupancy map.
+global_planner.py -- lightweight weighted global path planner on a static occupancy map.
 
 Reads a map_server-format ``.pgm/.yaml`` pair, inflates obstacles by the robot
-footprint, and runs 8-neighbour A* to produce an obstacle-free reference path.
+footprint, and runs 8-neighbour weighted shortest path to produce an obstacle-free reference path.
 The result is a list of world-frame waypoints ``[x, y, yaw]`` that NeuPAN consumes
 via ``neupan.update_initial_path_from_waypoints``.
 
@@ -18,7 +18,6 @@ Map conventions (map_server):
   - ``world = origin + (grid + 0.5) * resolution``.
 """
 
-import heapq
 import os
 from math import sqrt, atan2
 
@@ -36,12 +35,14 @@ except ImportError:  # pragma: no cover
 
 try:
     from scipy import ndimage
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra
 except ImportError:  # pragma: no cover
     ndimage = None
 
 
 class GlobalPlanner:
-    """Static-map A* planner producing world-frame reference waypoints."""
+    """Static-map shortest-path planner producing world-frame reference waypoints."""
 
     def __init__(self, map_yaml_path, inflation_radius=0.4, downsample_interval=0.2, preferred_clearance=0.0):
         """
@@ -112,7 +113,7 @@ class GlobalPlanner:
             guard.distance = ndimage.distance_transform_edt(~guard.obstacle)*resolution
         else:
             guard.distance = np.full(mask.shape,np.inf)
-        guard.inflated = guard.obstacle | (guard.distance < inflation_radius)
+        guard.inflated = guard.obstacle | (guard.distance <= inflation_radius+resolution/sqrt(2.))
         boundary = guard.obstacle & ~ndimage.binary_erosion(guard.obstacle)
         rows,cols = np.nonzero(boundary)
         guard.surface_xy = np.column_stack([
@@ -333,10 +334,10 @@ class GlobalPlanner:
 
     def _inflate(self, obstacle):
         """Inflate occupied cells by ``inflation_radius`` using the Euclidean distance transform."""
-        inflate_cells = self.inflation_radius / self.resolution
-        # distance from every cell to the nearest obstacle
-        dist = ndimage.distance_transform_edt(~obstacle)
-        return obstacle | (dist < inflate_cells)
+        # EDT measures occupied-cell centres. Occupancy represents the whole
+        # cell: include its half diagonal so a .55m gap cannot admit a .60m body.
+        dist = ndimage.distance_transform_edt(~obstacle)*self.resolution
+        return obstacle | (dist <= self.inflation_radius+self.resolution/sqrt(2.))
 
     # ------------------------------------------------------------------ #
     # Coordinate helpers
@@ -379,55 +380,53 @@ class GlobalPlanner:
         return None
 
     # ------------------------------------------------------------------ #
-    # A* search
+    # Grid search
     # ------------------------------------------------------------------ #
-    def _astar(self, start, goal, grid, distance=None):
-        """8-neighbour A*. Returns a list of (gx, gy) from start to goal, or None."""
-        if start == goal:
-            return [start]
+    def _grid_search(self, start, goal, grid, distance=None):
+        """Compiled weighted shortest path; diagonal moves cannot cut corners.
 
-        def h(a, b):
-            return sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
-
-        open_heap = [(h(start, goal), 0.0, start)]
-        came_from = {}
-        g_score = {start: 0.0}
-        closed = set()
-
-        while open_heap:
-            _, g, current = heapq.heappop(open_heap)
-            if current in closed:
-                continue
-            closed.add(current)
-
-            if current == goal:
-                path = [current]
-                while current in came_from:
-                    current = came_from[current]
-                    path.append(current)
-                return path[::-1]
-
-            cx, cy = current
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if dx == 0 and dy == 0:
-                        continue
-                    nx, ny = cx + dx, cy + dy
-                    if self._is_obstacle(nx, ny, grid):
-                        continue
-                    if dx and dy and (self._is_obstacle(cx + dx, cy, grid)
-                                      or self._is_obstacle(cx, cy + dy, grid)):
-                        continue
-                    step = sqrt(dx * dx + dy * dy)
-                    clearance = (self.distance if distance is None else distance)[self.height - 1 - ny, nx]
-                    step *= 1.0 + 2.0 * max(0.0, (0.9 - clearance) / 0.9) ** 2
-                    tentative = g + step
-                    if tentative < g_score.get((nx, ny), float("inf")):
-                        g_score[(nx, ny)] = tentative
-                        came_from[(nx, ny)] = current
-                        heapq.heappush(open_heap, (tentative + h((nx, ny), goal), tentative, (nx, ny)))
-
-        return None
+        The old Python heap search took over a second on 800x600 maps. Keep
+        the same 8-neighbour clearance objective, but build edges in NumPy and
+        search in SciPy's C implementation. No extra dependency or ROS node.
+        """
+        if start==goal:return [start]
+        if self._is_obstacle(*start,grid) or self._is_obstacle(*goal,grid):return None
+        height,width=grid.shape
+        ids=np.arange(height*width,dtype=np.int32).reshape(height,width)
+        free=~grid
+        field=self.distance if distance is None else distance
+        comfort=getattr(self,'preferred_clearance',self.inflation_radius)
+        penalty=2.*np.maximum(0.,(comfort-field)/max(comfort,.01))**2
+        # The safest line inside a real narrow passage is still narrow. Do not
+        # repeatedly charge its full single-wall penalty along the entire
+        # passage, which otherwise favours a much longer outside detour. Local
+        # clearance ridges retain a small preference for space; wall edges and
+        # obstacle corners keep the normal penalty. The hard mask is unchanged.
+        ridge=free & (field>=ndimage.maximum_filter(field,size=3)-1e-10)
+        penalty[ridge]*=.25
+        cost=1.+penalty
+        sources=[];targets=[];weights=[]
+        # One edge per unordered pair; symmetric costs, directed=False below.
+        for dy,dx in [(0,1),(1,0),(1,1),(1,-1)]:
+            ya,yb=slice(0,height-dy),slice(dy,height)
+            xa=slice(max(0,-dx),min(width,width-dx))
+            xb=slice(max(0,dx),min(width,width+dx))
+            valid=free[ya,xa]&free[yb,xb]
+            if dy and dx:valid&=free[ya,xb]&free[yb,xa]
+            sources.append(ids[ya,xa][valid]);targets.append(ids[yb,xb][valid])
+            weights.append((cost[ya,xa][valid]+cost[yb,xb][valid])*(sqrt(dx*dx+dy*dy)/2.))
+        graph=csr_matrix((np.concatenate(weights),(np.concatenate(sources),np.concatenate(targets))),
+                         shape=(height*width,height*width))
+        first=int(ids[height-1-start[1],start[0]])
+        last=int(ids[height-1-goal[1],goal[0]])
+        costs,predecessor=dijkstra(graph,directed=False,indices=first,return_predecessors=True)
+        if not np.isfinite(costs[last]):return None
+        result=[];node=last
+        while node!=first:
+            result.append((node%width,height-1-node//width));node=int(predecessor[node])
+            if node<0:return None
+        result.append(start)
+        return result[::-1]
 
     def segment_free(self, a, b, margin=0.0, distance=None):
         """Check the entire segment at half-cell spacing, including map bounds."""
@@ -439,7 +438,7 @@ class GlobalPlanner:
         if np.any((gx < 0) | (gx >= self.width) | (gy < 0) | (gy >= self.height)):
             return False
         return bool(np.all((self.distance if distance is None else distance)[self.height - 1 - gy, gx]
-                           > self.inflation_radius + margin))
+                           > self.inflation_radius + margin + self.resolution/sqrt(2.)))
 
     def _smooth(self, points, distance=None, clearance=None):
         # String pulling removes the grid's 45-degree staircase.  The extra
@@ -519,7 +518,7 @@ class GlobalPlanner:
         distance = self.distance
         if extra_points is not None and len(extra_points):
             distance = self.fused_distance(extra_points)
-            grid = distance <= self.inflation_radius
+            grid = distance <= self.inflation_radius+self.resolution/sqrt(2.)
         if not self.is_free(start_xy) or not self.is_free(goal_xy):
             return None
         start = self.world_to_grid(start_xy)
@@ -529,40 +528,34 @@ class GlobalPlanner:
 
         if self._is_obstacle(*start, grid) or self._is_obstacle(*goal, grid):
             return None
-        # Prefer a comfortable MPC reference when a wider corridor exists.
-        # This does not change the physical footprint or the velocity guard;
-        # a narrow but physically traversable map still uses the hard radius.
-        route_clearance=self.inflation_radius
-        route_distance=distance
-        grid_path=None
+        # Comfort is a soft traversal cost, never a second inflated footprint.
+        # Search once; a useful narrow passage must not be rejected merely
+        # because a much longer, wider detour also exists.
+        grid = distance <= self.inflation_radius+self.resolution/sqrt(2.)
+        grid_path=self._grid_search(start,goal,grid,distance)
+        if grid_path is None:return None
         preferred=getattr(self,'preferred_clearance',self.inflation_radius)
+        route_distance=distance
         selected_clearance=self.inflation_radius
         if preferred>self.inflation_radius:
+            # Preserve the chosen centre line while simplifying: taper its
+            # comfort to the clearance actually available at each route sample.
+            route_mask=np.ones(distance.shape,dtype=bool)
+            coords=np.asarray([(self.height-1-y,x) for x,y in grid_path])
+            route_mask[coords[:,0],coords[:,1]]=False
+            _,nearest=ndimage.distance_transform_edt(route_mask,return_indices=True)
+            local=distance[nearest[0],nearest[1]]
+            required=np.maximum(self.inflation_radius,np.minimum(preferred,local-.75*self.resolution))
             yy,xx=np.indices(distance.shape)
             endpoint=np.minimum(np.hypot(xx-start[0],yy-(self.height-1-start[1])),
                                 np.hypot(xx-goal[0],yy-(self.height-1-goal[1])))*self.resolution
-            # Relax comfort gradually when one bottleneck is narrower. Jumping
-            # straight from a wide preference to the hard radius recreates the
-            # corner-hugging reference which caused repeated MPC reversals.
-            candidates=np.arange(preferred,self.inflation_radius,-.1)
-            for candidate in candidates:
-                required=np.minimum(candidate,self.inflation_radius+endpoint)
-                reference_distance=distance-required+self.inflation_radius
-                comfortable=reference_distance<=self.inflation_radius
-                if self._is_obstacle(*start,comfortable) or self._is_obstacle(*goal,comfortable):continue
-                grid_path=self._astar(start,goal,comfortable,distance)
-                if grid_path is not None:
-                    route_distance=reference_distance;selected_clearance=float(candidate);break
-        if grid_path is None:grid_path = self._astar(start, goal, grid, distance)
-        if grid_path is None:
-            return None
-
-        waypoints = []
-        for gx, gy in grid_path:
-            waypoints.append(self.grid_to_world(gx, gy))
-        waypoints[0] = tuple(start_xy)
-        waypoints[-1] = tuple(goal_xy)
-        waypoints = self._smooth(waypoints, route_distance, clearance=(route_clearance if route_distance is not distance else None))
+            required=np.minimum(required,self.inflation_radius+endpoint)
+            route_distance=distance-required+self.inflation_radius
+            selected_clearance=float(np.min(required[coords[:,0],coords[:,1]]))
+        waypoints = [self.grid_to_world(gx, gy) for gx, gy in grid_path]
+        waypoints[0]=list(start_xy);waypoints[-1]=list(goal_xy)
+        waypoints = self._smooth(waypoints,route_distance,
+            clearance=(self.inflation_radius if route_distance is not distance else None))
         self.route_distance=route_distance
         self.last_route_clearance=selected_clearance
 
