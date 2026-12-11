@@ -302,7 +302,7 @@ if [ "$START_BRIDGE" = 1 ]; then
     echo "[3/4] starting the NeuPAN bridge"
     EXTRA_ARGS=""
     if [ "$SIM_GIMBAL" = 1 ]; then
-        EXTRA_ARGS="$EXTRA_ARGS -p odom_topic:=/simulation/gimbal_reference/$ROBOT/odometry -r /$ROBOT/robot_base/chassis_cmd:=/simulation/gimbal_reference/$ROBOT/chassis_cmd"
+        EXTRA_ARGS="$EXTRA_ARGS -p odom_topic:=/simulation/gimbal_reference/$ROBOT/odometry -p points_topic:=/$ROBOT/livox/lidar -r /$ROBOT/robot_base/chassis_cmd:=/simulation/gimbal_reference/$ROBOT/chassis_cmd"
     fi
     if [ "$WORLD" != "rmul_2025" ] && [ "$LIDAR_CONFIG" = legacy ]; then
         # Gazebo sentry: chassis is .076 m above the floor, sensor origin is

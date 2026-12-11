@@ -1,0 +1,35 @@
+{
+  "scope": "Live navigation bring-up, user-selected interactive goals, not a repeat of the independent Gazebo acceptance benchmark",
+  "physical_hardware_started": false,
+  "ros_domain_id": 42,
+  "sim_profile": "config/sim_mid360_field.yaml",
+  "fix": "Explicit /red_standard_robot1/livox/lidar overrides the real-robot points_topic in the gimbal simulation entry.",
+  "observed_moving_samples": 30,
+  "observed_arrival": {
+    "elapsed": 10.92924528200001,
+    "mode": "arrived",
+    "pose": [
+      -0.317,
+      -2.147,
+      0.3
+    ],
+    "goal": [
+      -0.25,
+      -2.44,
+      0.0
+    ],
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "points": 197,
+    "pointcloud_source_age": 0.034,
+    "motion_block_reason": null
+  },
+  "scene_points_observed_after_fix": 1285,
+  "launch_regression_tests_passed": 29,
+  "source_sha256": {
+    "app/run_sim.sh": "a8e233e5c580425e355accac17bd4f8688b579ce8328a262959dc0f612a9d684",
+    "app/CHANGES.md": "c7878022f47f386c8e9634f7d9ef2cc7f941b08fe96ee886296c39aca7833680"
+  }
+}
