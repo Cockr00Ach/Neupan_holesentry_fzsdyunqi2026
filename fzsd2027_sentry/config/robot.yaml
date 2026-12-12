@@ -5,6 +5,7 @@
     odom_frame: odom
     base_frame: gimbal_navigation_base
     navigation_reference: gimbal
+    chassis_clearance: 0.0  # gimbal_navigation_base is already the ground reference
     planner_config: ../config/planner_robot.yaml
     control_rate: 10.0  # .1s model step; leaves callback time on the field CPU
     torch_threads: 1

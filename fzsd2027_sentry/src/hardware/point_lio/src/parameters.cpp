@@ -290,6 +290,9 @@ void readParameters(std::shared_ptr<rclcpp::Node> & nh)
     // LOG(WARNING) << "unknown ivox_nearby_type, use NEARBY18";
     ivox_options_.nearby_type_ = IVoxType::NearbyType::NEARBY18;
   }
+  p_imu->stationary_init_seconds=nh->declare_parameter<double>("mapping.stationary_init_seconds",0.);
+  if (!std::isfinite(p_imu->stationary_init_seconds) || p_imu->stationary_init_seconds<0.)
+    throw std::runtime_error("Invalid stationary initialization duration");
   p_imu->gravity_ << VEC_FROM_ARRAY(gravity);
 }
 

@@ -1,0 +1,20 @@
+{
+  "removed_files": 82,
+  "removed_bytes": 8288547,
+  "active_logs_retained": [
+    "run/tj_vision_communication_20261213/console.log",
+    "run/tj_vision_communication_20261213/ros_logs/aaa_yq_9600_1797092738499.log",
+    "run/tj_vision_communication_20261213/debug/aim_test2026-12-13_00-25-38-859.csv",
+    "run/tj_vision_communication_20261213/logs/2026-12-13_00-25-38.log",
+    "run/robot/logs/webpage.log",
+    "run/robot/logs/web.log",
+    "run/robot/logs/autonomous_mapper.log",
+    "run/robot/logs/command_adapter.log",
+    "run/robot/logs/map_builder.log",
+    "run/robot/logs/bridge.log",
+    "run/robot/logs/rviz.log",
+    "run/sensors/driver_mapping_restart_0029.log",
+    "run/sensors/lio_settled_0051.log"
+  ],
+  "scope": "Inactive .log and .csv in this workspace run/ and log/ only. Historical verification evidence, raw recordings, maps and tj_vision are retained."
+}

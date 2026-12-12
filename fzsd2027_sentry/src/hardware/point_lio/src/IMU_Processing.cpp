@@ -29,6 +29,7 @@ void ImuProcess::Reset()
   after_imu_init_ = false;
 
   time_last_scan = 0.0;
+  stationary.clear();
 }
 
 void ImuProcess::Set_init(Eigen::Vector3d & tmp_gravity, Eigen::Matrix3d & rot)
@@ -92,6 +93,23 @@ void ImuProcess::Process(const MeasureGroup & meas, PointCloudXYZI::Ptr cur_pcl_
     if (imu_need_init_) {
       {
         /// The very first lidar frame
+        if (stationary_init_seconds>0.) {
+          for (const auto &imu:meas.imu) {
+            const auto &a=imu->linear_acceleration; const auto &g=imu->angular_velocity;
+            if (stationary.observe(rclcpp::Time(imu->header.stamp).seconds(),
+                V3D(a.x,a.y,a.z),V3D(g.x,g.y,g.z),stationary_init_seconds)) {
+              mean_acc=stationary.mean_acc; mean_gyr=stationary.mean_gyro;
+              imu_need_init_=false; *cur_pcl_un_=*(meas.lidar);
+              RCLCPP_INFO(logger, "Stationary IMU initialized: gyro bias %.6f %.6f %.6f",
+                mean_gyr.x(),mean_gyr.y(),mean_gyr.z());
+              return;
+            }
+          }
+          static rclcpp::Clock init_clock;
+          RCLCPP_WARN_THROTTLE(logger,init_clock,2000,
+            "Waiting for stationary IMU calibration");
+          return;
+        }
         IMU_init(meas, init_iter_num);
 
         imu_need_init_ = true;

@@ -1,0 +1,14 @@
+{
+  "imu_frames": 2001,
+  "gyro_mean_norm": 0.00875128460126723,
+  "gyro_std_norm": 0.0033182507671753493,
+  "acc_std_norm": 0.010508363234970234,
+  "roll": -0.8426951897392763,
+  "pitch": -0.01182047268358118,
+  "body_median_z_rpy": NaN,
+  "marker_median_z_rpy": NaN,
+  "mount_degrees": [
+    -48.28287778803664,
+    -0.6772631966188798
+  ]
+}

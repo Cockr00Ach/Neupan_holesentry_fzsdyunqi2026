@@ -556,6 +556,11 @@ int main(int argc, char ** argv)
           p_imu->Set_init(tmp_gravity, rot_init);
           kf_input.x_.rot = rot_init;
           kf_output.x_.rot = rot_init;
+          if (p_imu->stationary_init_seconds>0.) {
+            kf_input.x_.bg=p_imu->initial_gyro_bias();
+            kf_output.x_.bg=p_imu->initial_gyro_bias();
+            kf_output.x_.omg.setZero();
+          }
           // kf_input.x_.rot; //.normalize();
           // kf_output.x_.rot; //.normalize();
           kf_output.x_.acc = -rot_init.transpose() * kf_output.x_.gravity;

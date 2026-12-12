@@ -2,7 +2,7 @@
 # gravity_init is nominal -45deg fallback; stationary IMU initialization estimates gravity.
 /**:
   ros__parameters:
-    use_imu_as_input: false
+    use_imu_as_input: true
     prop_at_freq_of_imu: true
     check_satu: true
     init_map_size: 10
@@ -34,6 +34,7 @@
       blind: 0.5
     mapping:
       imu_en: true
+      stationary_init_seconds: 2.0
       extrinsic_est_en: false
       imu_time_inte: 0.005
       lidar_time_inte: 0.1

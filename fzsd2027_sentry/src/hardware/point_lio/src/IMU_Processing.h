@@ -1,5 +1,6 @@
 #pragma once
 #include <math.h>
+#include "stationary_imu_init.hpp"
 
 #include <cmath>
 // #include <deque>
@@ -45,6 +46,8 @@ public:
   int lidar_type;
   V3D gravity_;
   bool imu_en;
+  double stationary_init_seconds = 0.;
+  V3D initial_gyro_bias() const { return mean_gyr; }
   V3D mean_acc;
   bool imu_need_init_ = true;
   bool after_imu_init_ = false;
@@ -56,6 +59,7 @@ public:
 private:
   void IMU_init(const MeasureGroup & meas, int & N);
   V3D mean_gyr;
+  StationaryImuInit stationary;
   int init_iter_num = 1;
   rclcpp::Logger logger;
 };
