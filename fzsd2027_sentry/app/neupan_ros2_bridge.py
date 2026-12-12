@@ -195,6 +195,7 @@ class NeuPANBridge(Node):
         self.declare_parameter('status_rate', 20.0)   # /neupan_status rate [Hz]
         self.declare_parameter('publish_tf', True)
         self.declare_parameter('relay_robot_tf', True)
+        self.declare_parameter('robot_marker_follow_tf', False)
 
         # sensor / point-cloud preprocessing
         self.declare_parameter('odom_topic', '')
@@ -304,6 +305,7 @@ class NeuPANBridge(Node):
         self.base_frame = str(self.get_parameter('base_frame').value)
         self.vis = bool(self.get_parameter('publish_visualization').value)
         self.publish_tf = bool(self.get_parameter('publish_tf').value)
+        self.robot_marker_follow_tf = bool(self.get_parameter('robot_marker_follow_tf').value)
 
         planner_config = str(self.get_parameter('planner_config').value) or os.path.join(
             CUR_DIR, 'planner.yaml')
@@ -2860,6 +2862,18 @@ class NeuPANBridge(Node):
         m.scale.y = self.box_width
         m.scale.z = self.box_height
         m.color.r, m.color.g, m.color.b, m.color.a = 0.0, 1.0, 0.4, 0.45
+        if getattr(self, 'robot_marker_follow_tf', False):
+            # Keep fixed geometry in the measured body frame. RViz re-transforms
+            # frame_locked markers from live TF even while MPC/visualization is
+            # busy. A map-frame copy would freeze the last processed odometry
+            # and incorrectly label that old pose with the current wall time.
+            m.header.frame_id = self.base_frame
+            m.header.stamp.sec = m.header.stamp.nanosec = 0  # latest TF
+            m.frame_locked = True
+            m.pose.position.z = self.z_robot-float(self.get_parameter('chassis_clearance').value)
+            m.pose.orientation.w = 1.0
+            self.robot_marker_pub.publish(m)
+            return
         m.pose.position.x = float(self.robot_state[0, 0])
         m.pose.position.y = float(self.robot_state[1, 0])
         if hasattr(self,'robot_position3d'):

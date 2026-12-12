@@ -1,0 +1,18 @@
+{
+  "marker": {
+    "frame": "gimbal_navigation_base",
+    "stamp": [
+      0,
+      0
+    ],
+    "frame_locked": true,
+    "z": 0.25
+  },
+  "tf_frames": 350,
+  "tf_max_age": 0.021597623825073242,
+  "mode": "waiting for goal",
+  "cmd": [
+    0.0,
+    0.0
+  ]
+}
