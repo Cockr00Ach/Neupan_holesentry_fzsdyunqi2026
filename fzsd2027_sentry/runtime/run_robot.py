@@ -159,6 +159,7 @@ def main():
             '-p','use_sim_time:=false','-p','use_startup_waypoints:=false',
             '-p','publish_tf:=false','-p','relay_robot_tf:=false',
             '-p','publish_mapping_observations:='+str(args.mapping).lower(),
+            '-p','use_live_global_map:='+str(args.mapping).lower(),
             '-p','use_global_planner:='+str(bool(map_path)).lower(),
             *(['-p','global_map:='+str(map_path)] if map_path else []),
             '-r',f'/{ns}/robot_base/chassis_cmd:={INTERNAL}',

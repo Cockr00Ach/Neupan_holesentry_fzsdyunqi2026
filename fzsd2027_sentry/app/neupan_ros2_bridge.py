@@ -13,7 +13,7 @@ This node
 * converts the 3D lidar points into that ground-referenced map frame,
 * runs NeuPAN at a fixed rate and forwards the velocity command to the chassis,
 * broadcasts ``map -> odom`` and ``odom -> base_footprint`` so RViz can show the scene,
-* (optionally) builds the reference path with the A* global planner on a static map,
+* builds global reference paths on the current mapping grid or a loaded static map,
 * publishes the planner internals (paths, DUNE/NRMP points, filtered cloud, goal).
 
 Subscribed
@@ -28,7 +28,7 @@ Published
     /neupan_ref_state             nav_msgs/Path   reference states
     /neupan_initial_path          nav_msgs/Path   initial/reference global path
     /neupan_global_path           nav_msgs/Path   A* path (only when the global planner is on)
-    /neupan_global_map            nav_msgs/OccupancyGrid loaded PGM (transient-local)
+    /neupan_global_map            nav_msgs/OccupancyGrid planning map (transient-local)
     /neupan_obstacles             sensor_msgs/PointCloud2  filtered obstacle points (map frame)
     /neupan_goal                  geometry_msgs/PoseStamped current goal
     /dune_point_markers           visualization_msgs/MarkerArray
@@ -64,6 +64,8 @@ import numpy as np
 import torch
 import rclpy
 from rclpy.node import Node
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
+from rclpy.executors import MultiThreadedExecutor, ExternalShutdownException
 from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile,
                        ReliabilityPolicy)
 from geometry_msgs.msg import PoseStamped, Quaternion, TransformStamped, Twist
@@ -169,6 +171,7 @@ def resolve_path(path: str, base_dir: str) -> str:
     return os.path.abspath(path)
 
 
+from command_direction import preserve_direction
 from corridor import limits as corridor_limits,bilateral_obstacles
 from approach import speed_limit as approach_speed_limit
 from tracking_diagnostics import snapshot as tracking_snapshot
@@ -196,6 +199,8 @@ class NeuPANBridge(Node):
         self.declare_parameter('publish_tf', True)
         self.declare_parameter('relay_robot_tf', True)
         self.declare_parameter('robot_marker_follow_tf', False)
+        self.declare_parameter('independent_odometry_reception', False)
+        self.declare_parameter('guard_preserve_direction', False)
 
         # sensor / point-cloud preprocessing
         self.declare_parameter('odom_topic', '')
@@ -274,6 +279,8 @@ class NeuPANBridge(Node):
         # global planner (A*) on a static map
         self.declare_parameter('use_global_planner', False)
         self.declare_parameter('global_map', '')
+        self.declare_parameter('global_unknown_is_obstacle', True)
+        self.declare_parameter('use_live_global_map', False)
         self.declare_parameter('inflation_radius', 0.45)
         self.declare_parameter('route_preferred_clearance',0.0)
         self.declare_parameter('adaptive_route_clearance',False)
@@ -306,6 +313,7 @@ class NeuPANBridge(Node):
         self.vis = bool(self.get_parameter('publish_visualization').value)
         self.publish_tf = bool(self.get_parameter('publish_tf').value)
         self.robot_marker_follow_tf = bool(self.get_parameter('robot_marker_follow_tf').value)
+        self.guard_preserve_direction = bool(self.get_parameter('guard_preserve_direction').value)
 
         planner_config = str(self.get_parameter('planner_config').value) or os.path.join(
             CUR_DIR, 'planner.yaml')
@@ -383,6 +391,11 @@ class NeuPANBridge(Node):
         self.lateral_deadband = float(self.get_parameter('lateral_deadband').value)
 
         self.global_planner = None
+        self.use_live_global_map = bool(self.get_parameter('use_live_global_map').value)
+        self._pending_global_map = None
+        self._live_global_cells = None
+        self._live_global_geometry = None
+        self._live_global_map_at = -float('inf')
         if bool(self.get_parameter('use_global_planner').value):
             map_path = resolve_path(str(self.get_parameter('global_map').value), CUR_DIR)
             if GlobalPlanner is None:
@@ -394,6 +407,7 @@ class NeuPANBridge(Node):
             else:
                 self.global_planner = GlobalPlanner(
                     map_path,
+                    unknown_is_obstacle=bool(self.get_parameter('global_unknown_is_obstacle').value),
                     inflation_radius=float(self.get_parameter('inflation_radius').value),
                     preferred_clearance=float(self.get_parameter('route_preferred_clearance').value),
                     downsample_interval=float(
@@ -567,9 +581,23 @@ class NeuPANBridge(Node):
         self.create_subscription(PointCloud2, points_topic, self.receive_pointcloud, cloud_qos)
         if self.pointcloud_processing_rate>0.:
             self._pointcloud_timer=self.create_timer(1./self.pointcloud_processing_rate,self.process_pending_pointcloud)
-        self.create_subscription(Odometry, odom_topic, self.odom_callback, 1)
+        if bool(self.get_parameter('independent_odometry_reception').value):
+            # This callback only queues immutable ROS messages. All planner state
+            # and history updates remain in the default, mutually exclusive group.
+            self._pending_odometry = deque(maxlen=128)
+            self._odometry_group = MutuallyExclusiveCallbackGroup()
+            self.create_subscription(Odometry, odom_topic, self.receive_odometry, 1,
+                                     callback_group=self._odometry_group)
+        else:
+            self.create_subscription(Odometry, odom_topic, self.odom_callback, 1)
         self.create_subscription(PoseStamped, goal_topic, self.goal_callback, 10)
         self.create_subscription(Path, initial_path_topic, self.initial_path_callback, 10)
+        if self.use_live_global_map:
+            live_map_qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST,
+                reliability=ReliabilityPolicy.RELIABLE,
+                durability=DurabilityPolicy.TRANSIENT_LOCAL)
+            self.create_subscription(OccupancyGrid, '/neupan_map', self.live_map_callback, live_map_qos)
+            self.create_timer(.5, self.process_live_global_map)
 
         self.cmd_pub = self.create_publisher(
             ChassisCmd, f'/{self.robot_ns}/robot_base/chassis_cmd', 10)
@@ -695,6 +723,16 @@ class NeuPANBridge(Node):
     # ------------------------------------------------------------------ #
     # Callbacks
     # ------------------------------------------------------------------ #
+    def receive_odometry(self, msg):
+        self._pending_odometry.append(msg)
+
+    def _consume_pending_odometry(self):
+        pending = getattr(self, '_pending_odometry', None)
+        if pending is None:return
+        # Bounded drain; the receiver may append while this group is busy.
+        for _ in range(len(pending)):
+            if pending:self.odom_callback(pending.popleft())
+
     def odom_callback(self, msg: Odometry):
         pose = msg.pose.pose
         position3 = np.array([pose.position.x,pose.position.y,pose.position.z],dtype=float)
@@ -760,6 +798,66 @@ class NeuPANBridge(Node):
         self._publish_stop()
         self.get_logger().info('cancelled: goal cleared, robot stopped')
 
+    def live_map_callback(self, msg):
+        # Keep one latest map. Expensive distance fields never accumulate in
+        # the subscription queue or compete with the odometry receive thread.
+        self._pending_global_map = msg
+
+    def process_live_global_map(self):
+        msg = self._pending_global_map
+        if msg is None or time.monotonic()-self._live_global_map_at < 1.:
+            return
+        self._pending_global_map = None
+        if GlobalPlanner is None:
+            self.get_logger().warn('live global planner dependencies unavailable', throttle_duration_sec=5.)
+            return
+        if msg.header.frame_id != self.map_frame:
+            self.get_logger().warn('ignored live map with incompatible frame', throttle_duration_sec=5.)
+            return
+        info = msg.info
+        q = info.origin.orientation
+        if abs(q.x)+abs(q.y)+abs(q.z) > 1e-6 or abs(abs(q.w)-1.) > 1e-6:
+            self.get_logger().warn('ignored rotated live map origin', throttle_duration_sec=5.)
+            return
+        if info.width <= 0 or info.height <= 0 or len(msg.data) != info.width*info.height:
+            return
+        cells = np.asarray(msg.data, dtype=np.int16).reshape(info.height, info.width)
+        geometry = (float(info.resolution), float(info.origin.position.x),
+                    float(info.origin.position.y), info.width, info.height)
+        if geometry == self._live_global_geometry and np.array_equal(cells, self._live_global_cells):
+            return
+        try:
+            planner = GlobalPlanner.from_occupancy_grid(cells, geometry[0], geometry[1:3],
+                inflation_radius=float(self.get_parameter('inflation_radius').value),
+                preferred_clearance=float(self.get_parameter('route_preferred_clearance').value),
+                downsample_interval=float(self.get_parameter('map_waypoint_interval').value),
+                unknown_is_obstacle=bool(self.get_parameter('global_unknown_is_obstacle').value))
+        except (ValueError, ImportError) as exc:
+            self.get_logger().warn(f'cannot use live map: {exc}', throttle_duration_sec=5.)
+            return
+        first = self.global_planner is None
+        self.global_planner = planner
+        self._live_global_cells = cells.copy()
+        self._live_global_geometry = geometry
+        self._live_global_map_at = time.monotonic()
+        self._publish_global_map()
+        if first:
+            self.get_logger().info('global planner now uses current /neupan_map; confirmed walls persist')
+        if self.goal is None or self._manual_path or self.failed or self.arrived:
+            return
+        route = self._avoid_route or self._map_route
+        if route and self.robot_state is not None:
+            nearest = int(np.argmin(np.linalg.norm(np.asarray(route)[:, :2]-self.robot_state[:2, 0], axis=1)))
+            ahead = [self.robot_state[:2, 0]] + [np.asarray(p)[:2] for p in route[nearest:]]
+            if all(planner.segment_free(a, b) for a, b in zip(ahead[:-1], ahead[1:])):
+                return
+        self._map_route = self._avoid_route = None
+        self._unfreeze_route('live map changed on route')
+        self._publish_stop(force_velocity=True, reason='live_map_route_blocked')
+        if not self._update_reference_path(reason='live map updated', force=True):
+            self.failed = True
+            self._last_event = 'live map has no traversable route; send a new goal'
+
     def set_map_callback(self, msg: String):
         """Load (or unload) a static map for the global planner at runtime."""
         path = msg.data.strip()
@@ -779,6 +877,7 @@ class NeuPANBridge(Node):
         try:
             self.global_planner = GlobalPlanner(
                 resolved,
+                unknown_is_obstacle=bool(self.get_parameter('global_unknown_is_obstacle').value),
                 inflation_radius=float(self.get_parameter('inflation_radius').value),
                 preferred_clearance=float(self.get_parameter('route_preferred_clearance').value),
                 downsample_interval=float(self.get_parameter('map_waypoint_interval').value))
@@ -1207,6 +1306,8 @@ class NeuPANBridge(Node):
     def _build_waypoints(self, goal: np.ndarray):
         """Return (waypoints, source) for the reference path towards ``goal``."""
         self._last_full_route = None
+        if getattr(self, 'use_live_global_map', False) and self.global_planner is None:
+            return None, 'waiting for current live map'
         start = self.robot_state
         start_xy = (float(start[0, 0]), float(start[1, 0]))
         goal_xy = (float(goal[0, 0]), float(goal[1, 0]))
@@ -1577,7 +1678,7 @@ class NeuPANBridge(Node):
 
         waypoints, source = self._build_waypoints(goal)
         if waypoints is None:
-            if force and self.global_planner is None:
+            if force and self.global_planner is None and not getattr(self, 'use_live_global_map', False):
                 self.planner.update_initial_path_from_goal(self.robot_state, goal)
                 self.get_logger().info(
                     f'no A* path ({reason}); using a straight reference path')
@@ -1947,6 +2048,7 @@ class NeuPANBridge(Node):
             self._pending_pointcloud.append(msg)
 
     def process_pending_pointcloud(self):
+        self._consume_pending_odometry()
         pending=self._pending_pointcloud
         if not pending or self.robot_state is None:return
         now=self.get_clock().now().nanoseconds*1e-9
@@ -2257,6 +2359,7 @@ class NeuPANBridge(Node):
         }
 
     def publish_status(self):
+        self._consume_pending_odometry()
         msg = String()
         msg.data = json.dumps(self._status_dict(), ensure_ascii=False)
         self.status_pub.publish(msg)
@@ -2278,7 +2381,23 @@ class NeuPANBridge(Node):
                 throttle_duration_sec=2.0)
             self._publish_stop(force_velocity=True, reason='control_loop_error')
 
+    def _stop_at_goal(self):
+        if self.goal is None:return False
+        distance=float(np.linalg.norm(self.goal[:2]-self.robot_state[:2]))
+        if distance>self.goal_tolerance:return False
+        # A goal inside the tolerance is a braking command, never another
+        # approach/recovery request while the chassis is still settling.
+        if getattr(self,'robot_speed',0.)>.18:
+            self._publish_stop(force_velocity=True,reason='settling_at_goal')
+        else:
+            self.arrived=True
+            self._last_event=f'arrived (distance {distance:.2f} m)'
+            self.get_logger().info(f'>>> {self._last_event}')
+            self._publish_stop()
+        return True
+
     def _control_loop(self):
+        self._consume_pending_odometry()
         if self.robot_state is None:
             self.get_logger().info('waiting for odometry...', throttle_duration_sec=2.0)
             self._publish_stop(force_velocity=True)
@@ -2344,17 +2463,7 @@ class NeuPANBridge(Node):
                 self._publish_visualization(self.planner.info)
             return
 
-        if self.goal is not None:
-            goal_distance = float(np.linalg.norm(self.goal[:2] - self.robot_state[:2]))
-            if goal_distance <= self.goal_tolerance:
-                if getattr(self,'robot_speed',0.)>.18:
-                    self._publish_action(np.zeros((2,1)))
-                    return
-                self.arrived = True
-                self._last_event = f'arrived (distance {goal_distance:.2f} m)'
-                self.get_logger().info(f'>>> {self._last_event}')
-                self._publish_stop()
-                return
+        if self._stop_at_goal():return
 
         # Refresh the rolling reference before its end enters the MPC horizon;
         # otherwise every window boundary asks the optimiser to brake to zero.
@@ -2365,7 +2474,7 @@ class NeuPANBridge(Node):
             remaining = (len(path) - idx - 1) * self.planner.ipath.interval
             endpoint_gap = float(np.linalg.norm(path[-1][:2] - self.goal[:2]))
             if remaining < 3.0 and endpoint_gap > .10:
-                self._update_reference_path(reason='rolling window', force=True)
+                self._update_reference_path(reason='rolling window')
             elif self._path_deviation() > self.max_path_deviation:
                 self._map_route = None
                 self._avoid_route = None
@@ -2390,6 +2499,8 @@ class NeuPANBridge(Node):
         action, info = self.planner(self.robot_state, points)
         self._solve_ms = (time.perf_counter() - solve_start) * 1000.0
         self._raw_action = action[:, 0].tolist()
+        self._consume_pending_odometry()
+        if self._stop_at_goal():return
 
         # Final-approach speed cap: the planner may still be at full speed when its
         # reference path ends 0.2 m from the goal.  Stopping instantly then lets the
@@ -2402,7 +2513,8 @@ class NeuPANBridge(Node):
             latency=.25+self.cmd_filter_tau
             approach_range=max(1.5,self.max_linear**2/(2*braking)+self.max_linear*latency+self.goal_tolerance)
             if distance < approach_range:
-                cap=approach_speed_limit(distance,self.max_linear,braking,latency)
+                cap=approach_speed_limit(distance,self.max_linear,braking,latency,
+                    settle_radius=max(.05,self.goal_tolerance-.05))
                 speed = math.hypot(float(action[0, 0]),
                                    float(action[1, 0]) if action.shape[0] > 1 else 0.0)
                 if speed > cap:
@@ -2444,7 +2556,7 @@ class NeuPANBridge(Node):
                 self.get_logger().info(
                     f'reference segment finished, {distance_to_goal:.2f} m to the goal',
                     throttle_duration_sec=1.0)
-                self._update_reference_path(reason='segment finished', force=True)
+                self._update_reference_path(reason='segment finished')
                 if distance_to_goal < 1.5:
                     self._final_approach()      # do not publish the zero action
                 # else: the window just ended far from the goal; do NOT use the
@@ -2503,7 +2615,8 @@ class NeuPANBridge(Node):
         # then has to turn around
         speed = min(max_speed or self.max_linear, 0.55, .9*distance,
                     approach_speed_limit(distance,self.max_linear,
-                        max(.3,min(1.2,self.max_linear_accel*.75)),.25+self.cmd_filter_tau))
+                        max(.3,min(1.2,self.max_linear_accel*.75)),.25+self.cmd_filter_tau,
+                        settle_radius=max(.05,self.goal_tolerance-.05)))
         self._publish_action(np.array([[speed * dx / distance], [speed * dy / distance]]))
 
     def gimbal_state_callback(self, msg: Gimbal):
@@ -2656,6 +2769,8 @@ class NeuPANBridge(Node):
                     footprint_radius=getattr(self, 'footprint_radius',
                         math.hypot(self.box_length, self.box_width)/2.)+margin,reaction_time=delay,
                     braking_acceleration=max(.1,min(1.5,self.max_linear_accel)))
+                if getattr(self,'guard_preserve_direction',False):
+                    safe=preserve_direction(world_cmd,safe)
                 if np.linalg.norm(world_cmd) > 1e-3 and np.linalg.norm(safe) < 1e-3:
                     self._motion_block_reason = source + '_obstacle_guard'
                 if np.linalg.norm(safe - world_cmd) > 1e-3:
@@ -2891,11 +3006,14 @@ class NeuPANBridge(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = NeuPANBridge()
+    executor=MultiThreadedExecutor(num_threads=2)
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
+        executor.spin()
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
+        executor.shutdown()
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

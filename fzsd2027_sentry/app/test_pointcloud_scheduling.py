@@ -8,7 +8,7 @@ from neupan_ros2_bridge import NeuPANBridge
 
 def node():
     return SimpleNamespace(pointcloud_processing_rate=12.,_pending_pointcloud=deque(maxlen=12),
-        robot_state=object(),pointcloud_callback=Mock(),
+        robot_state=object(),pointcloud_callback=Mock(),_consume_pending_odometry=Mock(),
         _scan_pose_history=deque([(1.,0.,0.,0.,0.,0.,0.)]),
         get_clock=lambda:SimpleNamespace(now=lambda:SimpleNamespace(nanoseconds=1_030_000_000)))
 

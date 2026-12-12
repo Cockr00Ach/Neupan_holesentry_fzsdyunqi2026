@@ -1,0 +1,172 @@
+{
+  "goal": [
+    1.24,
+    -0.09,
+    0.0
+  ],
+  "stop_reason": "planner_arrived",
+  "elapsed": 15.071345615000155,
+  "recovery_events": [],
+  "last_status": {
+    "mode": "idle",
+    "navigation_reference": "gimbal",
+    "motion_block_reason": null,
+    "chassis_mode": "velocity",
+    "follow_state": "velocity",
+    "gimbal_relative_yaw": null,
+    "chassis_command_type": "velocity",
+    "event": "cancelled by user",
+    "pose": [
+      0.944,
+      -0.252,
+      0.022
+    ],
+    "cmd": [
+      0.0,
+      0.0
+    ],
+    "raw_action": [
+      0.0,
+      0.0
+    ],
+    "tracking": {
+      "command_world": [
+        0.0,
+        0.0
+      ],
+      "position_velocity_world": [
+        -0.0019,
+        -0.0022
+      ],
+      "prediction_velocity_world": [
+        0.0763,
+        -0.7964
+      ],
+      "command_to_prediction_deg": null,
+      "command_to_position_deg": null,
+      "position_source": "navigation odometry displacement; not independent MCU feedback"
+    },
+    "measured_speed": 0.006,
+    "solve_ms": 0.15,
+    "goal_plan_ms": 27.04,
+    "map_guard_count": 0,
+    "local_guard_interventions": 541,
+    "global_map": null,
+    "goal": null,
+    "min_dist": 0.235,
+    "points": 198,
+    "dune_points": 180,
+    "nrmp_points": 20,
+    "lidar_height": 0.506,
+    "self_returns_removed": 0,
+    "ground_plane": [
+      0.010922826912092136,
+      -0.00043765483883311234,
+      -0.002488793076055315
+    ],
+    "ground_filter": {
+      "valid": true,
+      "seed_points": 368,
+      "buffered_scans": 7,
+      "support_points": 1777,
+      "local_cells": 92,
+      "mode": "terrain",
+      "model_age": 0.0
+    },
+    "ground_clearance": 0.1,
+    "raw_mounted_points": false,
+    "sensor_self_yaw_swept": false,
+    "sensor_self_rotation_covered": false,
+    "sensor_mount_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor_mount_rpy_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "box": [
+      0.6,
+      0.6,
+      0.5
+    ],
+    "footprint_radius": 0.3,
+    "reference_clearance": null,
+    "corridor": {
+      "d_min": 0.15,
+      "d_max": 0.65,
+      "speed_cap": 0.6
+    },
+    "pointcloud_source_age": 0.078,
+    "pose_source_age": 0.018,
+    "z_robot": 0.25,
+    "max_linear": 0.6,
+    "kinematics": "omni",
+    "adjust": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "adjust_defaults": {
+      "q_s": 2.0,
+      "p_u": 1.0,
+      "eta": 12.0,
+      "d_max": 0.65,
+      "d_min": 0.15
+    },
+    "ref_speed": 0.6,
+    "ref_speed_default": 0.6,
+    "live": {
+      "max_linear": 0.6,
+      "max_angular": 0.8,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.3,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    },
+    "guide": null,
+    "live_defaults": {
+      "max_linear": 0.6,
+      "max_angular": 0.8,
+      "collision_threshold": 0.03,
+      "goal_tolerance": 0.35,
+      "local_inflation": 0.3,
+      "slowdown_distance": 0.8,
+      "min_ref_speed": 0.15,
+      "replan_interval": 0.8,
+      "max_path_deviation": 2.0,
+      "speed_adapt": true,
+      "align_yaw": false,
+      "align_yaw_gain": 1.5,
+      "guidance_mode": false,
+      "guide_lookahead": 3.0,
+      "guide_window": 7.0,
+      "freeze_route": false,
+      "freeze_window": 4.0,
+      "vfh_range": 4.0,
+      "vfh_clearance": 0.9,
+      "vfh_w_goal": 1.0,
+      "vfh_w_clear": 1.6,
+      "vfh_w_smooth": 0.5
+    }
+  },
+  "samples": 120
+}

@@ -120,8 +120,11 @@ class LocalGrid:
             self._infl_cache = {key: occ}
             return occ
         cells = max(1.0, inflation_radius / self.resolution)
-        dist = ndimage.distance_transform_edt(~occ)
-        grid = occ | (dist < cells)
+        # A hit occupies the whole cell, not only its centre. Include the cell
+        # half diagonal, matching the saved/live global map clearance contract.
+        dist = (ndimage.distance_transform_edt(~occ) if occ.any()
+                else np.full(occ.shape, np.inf))
+        grid = occ | (dist <= cells + 1. / math.sqrt(2.))
         self._infl_cache = {key: grid}
         return grid
 
@@ -167,7 +170,7 @@ class LocalGrid:
 
         Returns a list of ``[x, y, yaw]`` waypoints (start -> goal) or ``None``.
         """
-        grid = self.inflated_occupancy(inflation_radius)
+        grid = self.inflated_occupancy(inflation_radius).copy()
         gx0, gy0 = self.world_to_grid(start_xy)
         if (free_start and self.in_bounds(gx0, gy0)
                 and not self.occupied().reshape(self.height, self.width)[gy0, gx0]):

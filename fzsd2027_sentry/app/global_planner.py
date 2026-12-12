@@ -44,12 +44,15 @@ except ImportError:  # pragma: no cover
 class GlobalPlanner:
     """Static-map shortest-path planner producing world-frame reference waypoints."""
 
-    def __init__(self, map_yaml_path, inflation_radius=0.4, downsample_interval=0.2, preferred_clearance=0.0):
+    def __init__(self, map_yaml_path, inflation_radius=0.4, downsample_interval=0.2, preferred_clearance=0.0,
+                 unknown_is_obstacle=True):
         """
         Args:
             map_yaml_path: str, absolute path to the map_server ``.yaml`` file.
             inflation_radius: float, metres to inflate obstacles by (robot radius + margin).
             downsample_interval: float, minimum spacing (m) between output waypoints.
+            unknown_is_obstacle: block unknown cells when True; otherwise only
+                confirmed occupied cells constrain the route and inflation.
         """
         if Image is None or yaml is None or ndimage is None:
             raise ImportError(
@@ -61,6 +64,7 @@ class GlobalPlanner:
         self.preferred_clearance = max(float(inflation_radius),float(preferred_clearance))
         self.downsample_interval = downsample_interval
         self.guard_map_boundary = True
+        self.unknown_is_obstacle = bool(unknown_is_obstacle)
 
         self._load_map(map_yaml_path)
         self.obstacle = self._build_occupancy()
@@ -120,6 +124,32 @@ class GlobalPlanner:
             origin[0]+(cols+.5)*resolution,
             origin[1]+(guard.height-rows-.5)*resolution])
         return guard
+
+    @classmethod
+    def from_occupancy_grid(cls, cells, resolution, origin, inflation_radius=.3,
+                            preferred_clearance=0., downsample_interval=.35,
+                            unknown_is_obstacle=True, source='live:/neupan_map'):
+        """Plan on the current map without saving/reloading an intermediate PGM.
+
+        Input rows run south to north, with -1 unknown and 0..100 occupancy.
+        Unknown semantics remain visible even when navigation permits traversal.
+        """
+        cells = np.asarray(cells)
+        if (cells.ndim != 2 or not cells.size or not np.isfinite(cells).all()
+                or np.any((cells < -1) | (cells > 100))):
+            raise ValueError('invalid OccupancyGrid cells')
+        occupied = ((cells >= (19.6 if unknown_is_obstacle else 65))
+                    | ((cells < 0) & bool(unknown_is_obstacle)))
+        planner = cls.from_obstacle_mask(occupied, resolution, origin,
+                                         inflation_radius, downsample_interval)
+        planner.map_yaml_path = source
+        planner.guard_map_boundary = True
+        planner.unknown_is_obstacle = bool(unknown_is_obstacle)
+        planner.preferred_clearance = max(float(inflation_radius), float(preferred_clearance))
+        pixel = np.rint((1. - np.clip(cells, 0, 100)/100.)*254).astype(np.uint8)
+        pixel[cells < 0] = 205
+        planner.pixel = pixel[::-1].copy()
+        return planner
 
     def nearby_surface(self, center_xy, radius=5.0, height=.25):
         points = self.surface_xy[np.linalg.norm(self.surface_xy - center_xy, axis=1) < radius]
@@ -328,9 +358,11 @@ class GlobalPlanner:
             occ = pixel
         else:
             occ = 1.0 - pixel
-        # Only known free space may guide navigation on a saved map.  Intermediate
-        # probabilities (e.g. map_server's 205 unknown gray) must remain blocked.
-        return occ >= self.free_thresh
+        # Keep source map semantics intact; navigation may explicitly allow
+        # unknown ground while retaining inflation around confirmed obstacles.
+        if getattr(self, 'unknown_is_obstacle', True):
+            return occ >= self.free_thresh
+        return occ >= self.occupied_thresh
 
     def _inflate(self, obstacle):
         """Inflate occupied cells by ``inflation_radius`` using the Euclidean distance transform."""

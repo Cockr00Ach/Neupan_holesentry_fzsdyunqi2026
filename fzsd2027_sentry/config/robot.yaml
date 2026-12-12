@@ -15,6 +15,8 @@
     viz_rate: 15.0
     cloud_rate: 12.0
     pointcloud_processing_rate: 12.0
+    independent_odometry_reception: true
+    guard_preserve_direction: true
     publish_tf: false
     odom_topic: /robot/odometry
     points_topic: /robot/lidar/points
@@ -68,6 +70,7 @@
     stuck_distance: 0.05
     use_global_planner: false
     global_map: ''
+    global_unknown_is_obstacle: false
     inflation_radius: 0.30
     # Prefer a smooth reference compatible with MPC clearance; retain .30m hard feasibility.
     route_preferred_clearance: 0.55

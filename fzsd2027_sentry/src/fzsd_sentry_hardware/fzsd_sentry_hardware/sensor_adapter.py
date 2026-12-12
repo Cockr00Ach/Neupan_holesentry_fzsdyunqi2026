@@ -131,7 +131,8 @@ class SensorAdapter(Node):
         self.create_subscription(Imu, self.p['raw_imu_topic'], self.raw_imu, imu_qos)
         self.create_subscription(String,self.p['lio_health_topic'],self.native_health,
             QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL))
-        self.create_subscription(PointCloud2, self.p['raw_points_topic'], self.pointcloud, qos_profile_sensor_data)
+        self.create_subscription(PointCloud2, self.p['raw_points_topic'], self.pointcloud,
+            QoSProfile(depth=64, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.create_subscription(PoseWithCovarianceStamped, self.p['initial_pose_topic'], self.initial_pose, 10)
         self.create_timer(.02, self.drain_clouds)
         self.create_timer(.5, self.status)
@@ -143,10 +144,15 @@ class SensorAdapter(Node):
 
     def raw_imu(self, message):
         stamp=seconds(message.header.stamp)
+        now=self.get_clock().now().nanoseconds*1.e-9
+        if not math.isfinite(stamp) or stamp<=0. or stamp>now+.1:
+            return
+        # Delayed queued samples still prove source continuity. They must not
+        # refresh inertial state, but skipping them would manufacture a gap.
+        if not self.stream.observe('imu',stamp):
+            self.latch_stream_fault()
+            return
         if self.valid_stamp(stamp):
-            if not self.stream.observe('imu',stamp):
-                self.latch_stream_fault()
-                return
             w=message.angular_velocity
             self.inertial.add(stamp,(w.x,w.y,w.z))
 
@@ -278,11 +284,17 @@ class SensorAdapter(Node):
     def pointcloud(self, message):
         self.counts['raw_clouds'] += 1
         stamp = seconds(message.header.stamp)
-        if message.header.frame_id != self.p['lidar_frame'] or not self.valid_stamp(stamp):
+        if (message.header.frame_id != self.p['lidar_frame'] or not math.isfinite(stamp)
+                or stamp<=0 or stamp>self.get_clock().now().nanoseconds*1.e-9+.1):
             self.counts['rejected_clouds'] += 1
             return
         if not self.stream.observe('lidar',stamp):
             self.latch_stream_fault()
+            self.counts['rejected_clouds'] += 1
+            return
+        # Observe all received source stamps before discarding stale work.
+        # Dropping queued old frames must not manufacture a sensor-time gap.
+        if not self.valid_stamp(stamp):
             self.counts['rejected_clouds'] += 1
             return
         self.last_input_wall['points'], self.last_input_stamp['points'] = time.monotonic(), stamp

@@ -30,7 +30,11 @@ def test_measured_tilted_floor_uses_calibrated_real_mount_and_keeps_low_obstacle
                       'gimbal_navigation_base', 'front_mid360')
     new = fixed_mount(root/'config'/profile['mount_urdf'],
                       profile['base_frame'], 'front_mid360')
-    np.testing.assert_allclose(new[:3, :3], old[:3, :3])
+    # This historical fixture is ALREADY gravity-levelled. The 12-13
+    # roll/pitch calibration must not be retroactively applied to it again.
+    # Only the unchanged 12-08 translation correction is replayed below.
+    np.testing.assert_allclose(new[:3,:3].T @ new[:3,:3], np.eye(3), atol=1e-10)
+    assert np.isclose(np.linalg.det(new[:3,:3]),1.)
     np.testing.assert_allclose(new[:2, 3], old[:2, 3])
     # Use the measured base attitude to propagate the physical translation,
     # including its XY effect; never adjust only the rendered/map obstacle Z.

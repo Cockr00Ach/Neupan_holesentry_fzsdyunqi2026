@@ -53,6 +53,7 @@ def test_robot_ui_selection_and_optional_exit(monkeypatch, tmp_path, capsys, map
     assert ('rviz' in launched) == ('--rviz' in flags)
     assert ('webpage' in launched) == ('--webpage' in flags)
     assert ('web' in launched) == ('--no-web' not in flags)
+    assert 'use_live_global_map:='+str(mapping).lower() in launched['bridge']
     if '--rviz' in flags:
         assert str(run_robot.APP / ('mapping.rviz' if mapping else 'neupan.rviz')) in launched['rviz']
         if not core_failure:

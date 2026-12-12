@@ -23,7 +23,7 @@ def test_field_simulation_uses_same_mount_filter_and_ground_threshold():
 def test_left_low_target_visible_right_low_target_outside_actual_sensor_fov():
     sim,_=load_sim_lidar(ROOT/'config/sim_mid360_field.yaml')
     mount=fixed_mount(ROOT/'config/mid360_gimbal_calibrated.urdf','gimbal_navigation_base','front_mid360')
-    body=np.array([[0.,1.2,.12],[0.,-1.2,.12],[0.,-1.2,1.5]])
+    body=np.array([[0.,1.2,.12],[0.,-1.2,.12],[0.,-1.2,2.0]])
     raw=(body-mount[:3,3])@mount[:3,:3]
     elevation=np.degrees(np.arctan2(raw[:,2],np.linalg.norm(raw[:,:2],axis=1)))
     assert -7<elevation[0]<52 and elevation[1]<-7

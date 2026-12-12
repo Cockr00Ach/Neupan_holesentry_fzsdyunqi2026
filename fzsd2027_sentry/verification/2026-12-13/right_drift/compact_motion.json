@@ -1,0 +1,1322 @@
+[
+  {
+    "t": 0.0,
+    "mode": "driving",
+    "xy": [
+      -0.157,
+      -0.385
+    ],
+    "distance": 1.428,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.008,
+    "min_dist": 0.591,
+    "pose_age": 0.021,
+    "solve_ms": 0.07,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 0.256,
+    "mode": "driving",
+    "xy": [
+      -0.157,
+      -0.385
+    ],
+    "distance": 1.428,
+    "raw": [
+      0.451,
+      -0.034
+    ],
+    "cmd_world": [
+      0.0,
+      -0.012
+    ],
+    "speed": 0.006,
+    "min_dist": 0.654,
+    "pose_age": 0.239,
+    "solve_ms": 123.89,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 0.681,
+    "mode": "blocked",
+    "xy": [
+      -0.159,
+      -0.385
+    ],
+    "distance": 1.43,
+    "raw": [
+      0.773,
+      0.118
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.007,
+    "min_dist": 0.375,
+    "pose_age": 0.242,
+    "solve_ms": 126.43,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 1.022,
+    "mode": "driving",
+    "xy": [
+      -0.159,
+      -0.386
+    ],
+    "distance": 1.43,
+    "raw": [
+      0.504,
+      -0.621
+    ],
+    "cmd_world": [
+      -0.0,
+      -0.07
+    ],
+    "speed": 0.004,
+    "min_dist": 0.377,
+    "pose_age": 0.243,
+    "solve_ms": 102.45,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 1.302,
+    "mode": "driving",
+    "xy": [
+      -0.159,
+      -0.384
+    ],
+    "distance": 1.43,
+    "raw": [
+      0.131,
+      -0.789
+    ],
+    "cmd_world": [
+      -0.0,
+      -0.223
+    ],
+    "speed": 0.007,
+    "min_dist": 0.004,
+    "pose_age": 0.304,
+    "solve_ms": 66.04,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 1.553,
+    "mode": "driving",
+    "xy": [
+      -0.162,
+      -0.398
+    ],
+    "distance": 1.435,
+    "raw": [
+      0.778,
+      0.124
+    ],
+    "cmd_world": [
+      -0.0,
+      -0.055
+    ],
+    "speed": 0.115,
+    "min_dist": 0.369,
+    "pose_age": 0.272,
+    "solve_ms": 42.24,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 1.879,
+    "mode": "driving",
+    "xy": [
+      -0.175,
+      -0.454
+    ],
+    "distance": 1.461,
+    "raw": [
+      0.698,
+      -0.336
+    ],
+    "cmd_world": [
+      -0.0,
+      -0.2
+    ],
+    "speed": 0.243,
+    "min_dist": 0.442,
+    "pose_age": 0.36,
+    "solve_ms": 55.65,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 2.262,
+    "mode": "driving",
+    "xy": [
+      -0.183,
+      -0.492
+    ],
+    "distance": 1.479,
+    "raw": [
+      0.756,
+      -0.216
+    ],
+    "cmd_world": [
+      -0.0,
+      -0.2
+    ],
+    "speed": 0.1,
+    "min_dist": 0.431,
+    "pose_age": 0.405,
+    "solve_ms": 101.85,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 2.6,
+    "mode": "driving",
+    "xy": [
+      -0.198,
+      -0.575
+    ],
+    "distance": 1.518,
+    "raw": [
+      0.115,
+      -0.557
+    ],
+    "cmd_world": [
+      0.082,
+      -0.354
+    ],
+    "speed": 0.276,
+    "min_dist": 0.485,
+    "pose_age": 0.361,
+    "solve_ms": 41.99,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 2.846,
+    "mode": "driving",
+    "xy": [
+      -0.216,
+      -0.665
+    ],
+    "distance": 1.565,
+    "raw": [
+      0.798,
+      -0.061
+    ],
+    "cmd_world": [
+      0.227,
+      -0.191
+    ],
+    "speed": 0.351,
+    "min_dist": 0.275,
+    "pose_age": 0.267,
+    "solve_ms": 40.38,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 2.974,
+    "mode": "driving",
+    "xy": [
+      -0.213,
+      -0.756
+    ],
+    "distance": 1.598,
+    "raw": [
+      0.788,
+      -0.138
+    ],
+    "cmd_world": [
+      0.305,
+      -0.153
+    ],
+    "speed": 0.48,
+    "min_dist": 0.282,
+    "pose_age": 0.175,
+    "solve_ms": 50.43,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 3.263,
+    "mode": "driving",
+    "xy": [
+      -0.166,
+      -0.848
+    ],
+    "distance": 1.597,
+    "raw": [
+      0.225,
+      0.107
+    ],
+    "cmd_world": [
+      0.307,
+      -0.062
+    ],
+    "speed": 0.448,
+    "min_dist": 0.712,
+    "pose_age": 0.224,
+    "solve_ms": 108.33,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 3.559,
+    "mode": "driving",
+    "xy": [
+      -0.042,
+      -0.927
+    ],
+    "distance": 1.531,
+    "raw": [
+      0.777,
+      0.078
+    ],
+    "cmd_world": [
+      0.462,
+      0.04
+    ],
+    "speed": 0.514,
+    "min_dist": 0.486,
+    "pose_age": 0.24,
+    "solve_ms": 112.08,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 3.841,
+    "mode": "driving",
+    "xy": [
+      0.116,
+      -0.96
+    ],
+    "distance": 1.421,
+    "raw": [
+      0.355,
+      0.293
+    ],
+    "cmd_world": [
+      0.446,
+      0.102
+    ],
+    "speed": 0.597,
+    "min_dist": 1.288,
+    "pose_age": 0.222,
+    "solve_ms": 107.24,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 4.118,
+    "mode": "driving",
+    "xy": [
+      0.328,
+      -0.967
+    ],
+    "distance": 1.265,
+    "raw": [
+      0.409,
+      0.324
+    ],
+    "cmd_world": [
+      0.434,
+      0.254
+    ],
+    "speed": 0.734,
+    "min_dist": 0.847,
+    "pose_age": 0.199,
+    "solve_ms": 105.2,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 4.433,
+    "mode": "driving",
+    "xy": [
+      0.531,
+      -0.934
+    ],
+    "distance": 1.102,
+    "raw": [
+      0.296,
+      0.398
+    ],
+    "cmd_world": [
+      0.359,
+      0.344
+    ],
+    "speed": 0.748,
+    "min_dist": 0.909,
+    "pose_age": 0.232,
+    "solve_ms": 118.05,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 4.693,
+    "mode": "blocked",
+    "xy": [
+      0.755,
+      -0.828
+    ],
+    "distance": 0.883,
+    "raw": [
+      -0.139,
+      0.309
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.793,
+    "min_dist": 0.646,
+    "pose_age": 0.173,
+    "solve_ms": 54.36,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 5.021,
+    "mode": "driving",
+    "xy": [
+      0.906,
+      -0.714
+    ],
+    "distance": 0.708,
+    "raw": [
+      -0.294,
+      -0.222
+    ],
+    "cmd_world": [
+      -0.138,
+      -0.082
+    ],
+    "speed": 0.341,
+    "min_dist": 0.573,
+    "pose_age": 0.222,
+    "solve_ms": 127.08,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 5.37,
+    "mode": "driving",
+    "xy": [
+      0.898,
+      -0.707
+    ],
+    "distance": 0.705,
+    "raw": [
+      -0.555,
+      -0.05
+    ],
+    "cmd_world": [
+      -0.293,
+      -0.103
+    ],
+    "speed": 0.2,
+    "min_dist": 0.478,
+    "pose_age": 0.211,
+    "solve_ms": 108.68,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 5.671,
+    "mode": "driving",
+    "xy": [
+      0.804,
+      -0.75
+    ],
+    "distance": 0.791,
+    "raw": [
+      0.275,
+      0.363
+    ],
+    "cmd_world": [
+      -0.292,
+      0.004
+    ],
+    "speed": 0.432,
+    "min_dist": 0.976,
+    "pose_age": 0.208,
+    "solve_ms": 99.66,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 5.923,
+    "mode": "driving",
+    "xy": [
+      0.657,
+      -0.776
+    ],
+    "distance": 0.9,
+    "raw": [
+      0.123,
+      0.431
+    ],
+    "cmd_world": [
+      -0.132,
+      0.163
+    ],
+    "speed": 0.499,
+    "min_dist": 0.71,
+    "pose_age": 0.164,
+    "solve_ms": 56.78,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 6.235,
+    "mode": "driving",
+    "xy": [
+      0.577,
+      -0.75
+    ],
+    "distance": 0.936,
+    "raw": [
+      0.484,
+      0.029
+    ],
+    "cmd_world": [
+      0.029,
+      0.163
+    ],
+    "speed": 0.316,
+    "min_dist": 0.648,
+    "pose_age": 0.238,
+    "solve_ms": 115.21,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 6.509,
+    "mode": "driving",
+    "xy": [
+      0.56,
+      -0.66
+    ],
+    "distance": 0.887,
+    "raw": [
+      0.577,
+      -0.196
+    ],
+    "cmd_world": [
+      0.189,
+      0.017
+    ],
+    "speed": 0.22,
+    "min_dist": 0.574,
+    "pose_age": 0.21,
+    "solve_ms": 105.34,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 6.774,
+    "mode": "driving",
+    "xy": [
+      0.603,
+      -0.613
+    ],
+    "distance": 0.824,
+    "raw": [
+      0.211,
+      0.139
+    ],
+    "cmd_world": [
+      0.24,
+      0.017
+    ],
+    "speed": 0.228,
+    "min_dist": 0.732,
+    "pose_age": 0.194,
+    "solve_ms": 99.53,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 7.091,
+    "mode": "driving",
+    "xy": [
+      0.689,
+      -0.625
+    ],
+    "distance": 0.768,
+    "raw": [
+      0.199,
+      -0.369
+    ],
+    "cmd_world": [
+      0.217,
+      0.017
+    ],
+    "speed": 0.357,
+    "min_dist": 0.549,
+    "pose_age": 0.234,
+    "solve_ms": 117.47,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 7.433,
+    "mode": "driving",
+    "xy": [
+      0.814,
+      -0.613
+    ],
+    "distance": 0.675,
+    "raw": [
+      0.25,
+      -0.48
+    ],
+    "cmd_world": [
+      0.229,
+      -0.143
+    ],
+    "speed": 0.296,
+    "min_dist": 0.487,
+    "pose_age": 0.193,
+    "solve_ms": 88.54,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 7.706,
+    "mode": "driving",
+    "xy": [
+      0.886,
+      -0.637
+    ],
+    "distance": 0.652,
+    "raw": [
+      -0.553,
+      -0.214
+    ],
+    "cmd_world": [
+      0.159,
+      -0.22
+    ],
+    "speed": 0.338,
+    "min_dist": 0.455,
+    "pose_age": 0.206,
+    "solve_ms": 91.53,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 7.936,
+    "mode": "driving",
+    "xy": [
+      0.958,
+      -0.719
+    ],
+    "distance": 0.689,
+    "raw": [
+      -0.642,
+      -0.172
+    ],
+    "cmd_world": [
+      0.002,
+      -0.18
+    ],
+    "speed": 0.416,
+    "min_dist": 0.408,
+    "pose_age": 0.178,
+    "solve_ms": 66.44,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 8.158,
+    "mode": "driving",
+    "xy": [
+      0.991,
+      -0.794
+    ],
+    "distance": 0.747,
+    "raw": [
+      -0.642,
+      -0.137
+    ],
+    "cmd_world": [
+      -0.157,
+      -0.141
+    ],
+    "speed": 0.258,
+    "min_dist": 0.426,
+    "pose_age": 0.159,
+    "solve_ms": 51.35,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 8.434,
+    "mode": "driving",
+    "xy": [
+      0.967,
+      -0.847
+    ],
+    "distance": 0.805,
+    "raw": [
+      -0.605,
+      -0.077
+    ],
+    "cmd_world": [
+      -0.317,
+      -0.104
+    ],
+    "speed": 0.279,
+    "min_dist": 0.466,
+    "pose_age": 0.195,
+    "solve_ms": 67.86,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 8.709,
+    "mode": "driving",
+    "xy": [
+      0.872,
+      -0.888
+    ],
+    "distance": 0.879,
+    "raw": [
+      0.08,
+      0.385
+    ],
+    "cmd_world": [
+      -0.317,
+      -0.004
+    ],
+    "speed": 0.448,
+    "min_dist": 1.07,
+    "pose_age": 0.19,
+    "solve_ms": 89.56,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 9.03,
+    "mode": "driving",
+    "xy": [
+      0.735,
+      -0.906
+    ],
+    "distance": 0.96,
+    "raw": [
+      -0.009,
+      0.459
+    ],
+    "cmd_world": [
+      -0.157,
+      0.156
+    ],
+    "speed": 0.548,
+    "min_dist": 0.716,
+    "pose_age": 0.252,
+    "solve_ms": 119.73,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 9.301,
+    "mode": "driving",
+    "xy": [
+      0.616,
+      -0.869
+    ],
+    "distance": 0.998,
+    "raw": [
+      0.192,
+      0.315
+    ],
+    "cmd_world": [
+      -0.001,
+      0.275
+    ],
+    "speed": 0.329,
+    "min_dist": 0.798,
+    "pose_age": 0.202,
+    "solve_ms": 99.58,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 9.526,
+    "mode": "driving",
+    "xy": [
+      0.586,
+      -0.789
+    ],
+    "distance": 0.957,
+    "raw": [
+      0.166,
+      0.442
+    ],
+    "cmd_world": [
+      0.119,
+      0.374
+    ],
+    "speed": 0.373,
+    "min_dist": 0.802,
+    "pose_age": 0.167,
+    "solve_ms": 67.27,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 9.784,
+    "mode": "driving",
+    "xy": [
+      0.617,
+      -0.69
+    ],
+    "distance": 0.865,
+    "raw": [
+      0.46,
+      -0.225
+    ],
+    "cmd_world": [
+      0.223,
+      0.337
+    ],
+    "speed": 0.552,
+    "min_dist": 0.579,
+    "pose_age": 0.185,
+    "solve_ms": 82.71,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 10.107,
+    "mode": "driving",
+    "xy": [
+      0.723,
+      -0.525
+    ],
+    "distance": 0.676,
+    "raw": [
+      -0.049,
+      -0.42
+    ],
+    "cmd_world": [
+      0.224,
+      0.178
+    ],
+    "speed": 0.651,
+    "min_dist": 0.517,
+    "pose_age": 0.19,
+    "solve_ms": 88.8,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 10.417,
+    "mode": "driving",
+    "xy": [
+      0.864,
+      -0.407
+    ],
+    "distance": 0.492,
+    "raw": [
+      -0.539,
+      -0.489
+    ],
+    "cmd_world": [
+      0.067,
+      0.0
+    ],
+    "speed": 0.527,
+    "min_dist": 0.405,
+    "pose_age": 0.179,
+    "solve_ms": 99.68,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 10.665,
+    "mode": "driving",
+    "xy": [
+      0.932,
+      -0.376
+    ],
+    "distance": 0.42,
+    "raw": [
+      -0.229,
+      -0.674
+    ],
+    "cmd_world": [
+      -0.076,
+      -0.162
+    ],
+    "speed": 0.137,
+    "min_dist": 0.35,
+    "pose_age": 0.166,
+    "solve_ms": 69.73,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 11.082,
+    "mode": "driving",
+    "xy": [
+      0.924,
+      -0.395
+    ],
+    "distance": 0.439,
+    "raw": [
+      -0.649,
+      -0.447
+    ],
+    "cmd_world": [
+      -0.187,
+      -0.247
+    ],
+    "speed": 0.172,
+    "min_dist": 0.332,
+    "pose_age": 0.323,
+    "solve_ms": 87.9,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 11.33,
+    "mode": "driving",
+    "xy": [
+      0.858,
+      -0.474
+    ],
+    "distance": 0.542,
+    "raw": [
+      -0.608,
+      -0.166
+    ],
+    "cmd_world": [
+      -0.339,
+      -0.218
+    ],
+    "speed": 0.438,
+    "min_dist": 0.446,
+    "pose_age": 0.272,
+    "solve_ms": 35.64,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 11.521,
+    "mode": "driving",
+    "xy": [
+      0.78,
+      -0.543
+    ],
+    "distance": 0.646,
+    "raw": [
+      -0.046,
+      -0.42
+    ],
+    "cmd_world": [
+      -0.256,
+      -0.296
+    ],
+    "speed": 0.479,
+    "min_dist": 0.525,
+    "pose_age": 0.222,
+    "solve_ms": 87.22,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 11.806,
+    "mode": "driving",
+    "xy": [
+      0.702,
+      -0.597
+    ],
+    "distance": 0.739,
+    "raw": [
+      -0.237,
+      0.184
+    ],
+    "cmd_world": [
+      -0.235,
+      -0.136
+    ],
+    "speed": 0.609,
+    "min_dist": 0.622,
+    "pose_age": 0.308,
+    "solve_ms": 60.04,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 12.02,
+    "mode": "driving",
+    "xy": [
+      0.571,
+      -0.691
+    ],
+    "distance": 0.899,
+    "raw": [
+      0.196,
+      0.494
+    ],
+    "cmd_world": [
+      -0.099,
+      0.008
+    ],
+    "speed": 0.513,
+    "min_dist": 0.767,
+    "pose_age": 0.24,
+    "solve_ms": 43.52,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 12.26,
+    "mode": "driving",
+    "xy": [
+      0.494,
+      -0.735
+    ],
+    "distance": 0.986,
+    "raw": [
+      0.195,
+      0.416
+    ],
+    "cmd_world": [
+      0.041,
+      0.157
+    ],
+    "speed": 0.303,
+    "min_dist": 0.862,
+    "pose_age": 0.281,
+    "solve_ms": 35.61,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 12.621,
+    "mode": "driving",
+    "xy": [
+      0.46,
+      -0.739
+    ],
+    "distance": 1.015,
+    "raw": [
+      0.397,
+      0.12
+    ],
+    "cmd_world": [
+      0.203,
+      0.126
+    ],
+    "speed": 0.1,
+    "min_dist": 0.674,
+    "pose_age": 0.382,
+    "solve_ms": 75.76,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 12.854,
+    "mode": "driving",
+    "xy": [
+      0.496,
+      -0.68
+    ],
+    "distance": 0.95,
+    "raw": [
+      0.275,
+      0.429
+    ],
+    "cmd_world": [
+      0.249,
+      0.273
+    ],
+    "speed": 0.279,
+    "min_dist": 0.858,
+    "pose_age": 0.255,
+    "solve_ms": 35.32,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 12.945,
+    "mode": "driving",
+    "xy": [
+      0.554,
+      -0.638
+    ],
+    "distance": 0.878,
+    "raw": [
+      0.228,
+      0.458
+    ],
+    "cmd_world": [
+      0.241,
+      0.327
+    ],
+    "speed": 0.418,
+    "min_dist": 0.79,
+    "pose_age": 0.126,
+    "solve_ms": 38.19,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 13.092,
+    "mode": "driving",
+    "xy": [
+      0.59,
+      -0.613
+    ],
+    "distance": 0.834,
+    "raw": [
+      0.09,
+      0.393
+    ],
+    "cmd_world": [
+      0.165,
+      0.36
+    ],
+    "speed": 0.46,
+    "min_dist": 0.737,
+    "pose_age": 0.173,
+    "solve_ms": 72.79,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 13.378,
+    "mode": "driving",
+    "xy": [
+      0.711,
+      -0.501
+    ],
+    "distance": 0.67,
+    "raw": [
+      -0.371,
+      0.183
+    ],
+    "cmd_world": [
+      0.052,
+      0.289
+    ],
+    "speed": 0.643,
+    "min_dist": 0.59,
+    "pose_age": 0.179,
+    "solve_ms": 65.05,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 13.714,
+    "mode": "driving",
+    "xy": [
+      0.796,
+      -0.365
+    ],
+    "distance": 0.522,
+    "raw": [
+      0.302,
+      -0.656
+    ],
+    "cmd_world": [
+      0.057,
+      0.147
+    ],
+    "speed": 0.492,
+    "min_dist": 0.345,
+    "pose_age": 0.236,
+    "solve_ms": 135.07,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 13.996,
+    "mode": "driving",
+    "xy": [
+      0.814,
+      -0.264
+    ],
+    "distance": 0.46,
+    "raw": [
+      0.044,
+      -0.799
+    ],
+    "cmd_world": [
+      0.076,
+      -0.012
+    ],
+    "speed": 0.223,
+    "min_dist": 0.235,
+    "pose_age": 0.197,
+    "solve_ms": 98.2,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.137,
+    "mode": "driving",
+    "xy": [
+      0.814,
+      -0.264
+    ],
+    "distance": 0.46,
+    "raw": [
+      0.076,
+      -0.796
+    ],
+    "cmd_world": [
+      0.055,
+      -0.093
+    ],
+    "speed": 0.223,
+    "min_dist": 0.235,
+    "pose_age": 0.339,
+    "solve_ms": 97.57,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.226,
+    "mode": "driving",
+    "xy": [
+      0.856,
+      -0.235
+    ],
+    "distance": 0.41,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.104,
+      -0.04
+    ],
+    "speed": 0.116,
+    "min_dist": 0.235,
+    "pose_age": 0.108,
+    "solve_ms": 0.1,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.302,
+    "mode": "driving",
+    "xy": [
+      0.863,
+      -0.242
+    ],
+    "distance": 0.406,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.182,
+      0.042
+    ],
+    "speed": 0.111,
+    "min_dist": 0.235,
+    "pose_age": 0.083,
+    "solve_ms": 0.1,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.396,
+    "mode": "driving",
+    "xy": [
+      0.869,
+      -0.251
+    ],
+    "distance": 0.404,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.25,
+      0.089
+    ],
+    "speed": 0.142,
+    "min_dist": 0.235,
+    "pose_age": 0.081,
+    "solve_ms": 0.12,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.407,
+    "mode": "driving",
+    "xy": [
+      0.869,
+      -0.251
+    ],
+    "distance": 0.404,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.25,
+      0.089
+    ],
+    "speed": 0.142,
+    "min_dist": 0.235,
+    "pose_age": 0.092,
+    "solve_ms": 0.12,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.518,
+    "mode": "blocked",
+    "xy": [
+      0.886,
+      -0.257
+    ],
+    "distance": 0.391,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.211,
+    "min_dist": 0.235,
+    "pose_age": 0.099,
+    "solve_ms": 0.1,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.59,
+    "mode": "driving",
+    "xy": [
+      0.915,
+      -0.254
+    ],
+    "distance": 0.364,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.327,
+    "min_dist": 0.235,
+    "pose_age": 0.073,
+    "solve_ms": 0.15,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.597,
+    "mode": "driving",
+    "xy": [
+      0.931,
+      -0.251
+    ],
+    "distance": 0.348,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.167,
+    "min_dist": 0.235,
+    "pose_age": 0.018,
+    "solve_ms": 0.15,
+    "event": "new goal (1.24, -0.09)"
+  },
+  {
+    "t": 14.648,
+    "mode": "arrived",
+    "xy": [
+      0.936,
+      -0.251
+    ],
+    "distance": 0.344,
+    "raw": [
+      0.0,
+      0.0
+    ],
+    "cmd_world": [
+      0.0,
+      0.0
+    ],
+    "speed": 0.093,
+    "min_dist": 0.235,
+    "pose_age": 0.029,
+    "solve_ms": 0.15,
+    "event": "arrived (distance 0.34 m)"
+  }
+]
