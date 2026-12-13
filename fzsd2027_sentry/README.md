@@ -48,6 +48,13 @@ export ROS_DOMAIN_ID=0
 ./build/aaa_yq
 ```
 
+录包命令（在 fzsd2027_sentry 目录另开终端运行）：
+
+```bash
+export ROS_DOMAIN_ID=0
+./record_robot.sh --seconds 180
+```
+
 再进入这个fzsd2027目录：
 
 ```bash
