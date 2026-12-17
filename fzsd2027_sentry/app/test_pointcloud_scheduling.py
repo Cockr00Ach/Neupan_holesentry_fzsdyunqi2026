@@ -2,6 +2,7 @@
 from collections import deque
 from types import SimpleNamespace
 from unittest.mock import Mock
+from threading import Lock
 from sensor_msgs.msg import PointCloud2
 from neupan_ros2_bridge import NeuPANBridge
 
@@ -63,4 +64,26 @@ def test_pending_memory_stays_bounded_under_input_burst():
     NeuPANBridge.process_pending_pointcloud(n)
     # Newest received source stamp is too far ahead of the last pose: use
     # neither a fabricated pose nor an old discarded scan.
+    n.pointcloud_callback.assert_not_called()
+
+
+def test_independent_receiver_can_append_while_scan_is_processed():
+    n=node();n._pointcloud_queue_lock=Lock()
+    old,new=frame(0),frame(20_000_000)
+    NeuPANBridge.receive_pointcloud(n,old)
+    def process(msg):
+        assert msg is old
+        NeuPANBridge.receive_pointcloud(n,new)
+    n.pointcloud_callback=Mock(side_effect=process)
+    NeuPANBridge.process_pending_pointcloud(n)
+    assert list(n._pending_pointcloud)==[new]
+
+
+def test_processing_without_a_measured_pose_does_not_renew_cloud_freshness():
+    n=node();n._cloud_stamp=.1
+    n._scan_pose_history.clear()
+    n.robot_state=None
+    # No scan processing or timestamp renewal without a measured pose.
+    NeuPANBridge.receive_pointcloud(n,frame(0))
+    NeuPANBridge.process_pending_pointcloud(n)
     n.pointcloud_callback.assert_not_called()

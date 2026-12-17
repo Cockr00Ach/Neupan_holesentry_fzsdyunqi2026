@@ -16,6 +16,7 @@
     cloud_rate: 12.0
     pointcloud_processing_rate: 12.0
     independent_odometry_reception: true
+    independent_pointcloud_reception: true
     guard_preserve_direction: true
     publish_tf: false
     odom_topic: /robot/odometry
@@ -80,11 +81,12 @@
     local_guard_enabled: true
     local_guard_margin: 0.0
     local_guard_update_interval: 0.2
-    unknown_obstacle_padding: 0.45
+    unknown_obstacle_padding: 0.35
     map_waypoint_interval: 0.35
     max_linear_speed: 0.6
     max_angular_speed: 0.0
     lateral_deadband: 0.0
+    side_obstacle_max_lateral_speed: 0.20  # m/s across the reference route near side obstacles
     cmd_filter_tau: 0.1
     max_linear_accel: 0.8
     max_angular_accel: 8.0

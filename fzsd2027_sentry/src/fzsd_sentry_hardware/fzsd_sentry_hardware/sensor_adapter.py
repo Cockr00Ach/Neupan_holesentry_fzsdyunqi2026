@@ -221,8 +221,10 @@ class SensorAdapter(Node):
             self.counts['rejected_odometry'] += 1
             return
         if not self.height_aligned:
-            # LIO starts at its IMU, not at ground height. Anchor the first
-            # chassis footprint to map z=0; retain subsequent vertical motion.
+            if self.alignment_source == 'local_mapping_origin':
+                # A fresh map starts at the measured footprint, including the
+                # horizontal lever arm between the LIO origin and the base.
+                self.map_odom = align_map_pose(local_base, (0., 0., 0.))
             self.map_odom[2,3] = -local_base[2,3]
             self.height_aligned = True
         self.apply_initial_pose()

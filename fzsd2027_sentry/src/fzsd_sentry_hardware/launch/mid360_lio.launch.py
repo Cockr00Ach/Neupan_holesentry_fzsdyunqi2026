@@ -67,8 +67,9 @@ def setup(context):
                    'preprocess.self_yaw_swept': bool(profile.get('self_filter_yaw_swept',False)),
                    'preprocess.self_margin': body_margin}])
     nodes = [sensor, lio]
+    driver = None
     if LaunchConfiguration('start_driver').perform(context).lower() == 'true':
-        nodes.append(Node(
+        driver = Node(
             package='livox_ros_driver2', executable='livox_ros_driver2_node',
             name='livox_ros_driver2', namespace=namespace, output='screen',
             parameters=[{'use_sim_time': False, 'xfer_format': 4, 'multi_topic': 0,
@@ -76,12 +77,22 @@ def setup(context):
                          'publish_freq': float(profile.get('publish_freq', 50.)),
                          'frame_id': 'front_mid360', 'imu_frame_id': 'mid360_imu',
                          'user_config_path': asset('network_config'),
-                         'cmdline_input_bd_code': 'livox0000000001', 'lvx_file_path': ''}]))
+                         'cmdline_input_bd_code': 'livox0000000001', 'lvx_file_path': ''}])
+        nodes.append(driver)
+    warmup = Node(package='fzsd_sentry_hardware', executable='sensor_stream_warmup',
+                  name='sensor_stream_warmup', namespace=namespace, output='screen',
+                  parameters=[{'use_sim_time':False,'stable_seconds':2.,
+                               'max_gap':float(profile.get('max_input_gap',.25)), 'timeout':30.}])
+    def after_warmup(event, context):
+        if event.returncode == 0:
+            return [sensor, lio]
+        return [EmitEvent(event=Shutdown(reason='MID360 streams did not become continuous'))]
     # A failed device/estimator must not leave a partial pipeline looking alive.
     handlers = [RegisterEventHandler(OnProcessExit(
         target_action=node, on_exit=[EmitEvent(event=Shutdown(reason='sensor pipeline process exited'))]))
         for node in nodes]
-    return handlers + nodes
+    return handlers + [RegisterEventHandler(OnProcessExit(
+        target_action=warmup,on_exit=after_warmup))] + ([driver] if driver is not None else []) + [warmup]
 
 
 def generate_launch_description():

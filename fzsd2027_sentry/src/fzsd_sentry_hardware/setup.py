@@ -20,5 +20,6 @@ setup(
     license='MIT',
     entry_points={'console_scripts': [
         'sensor_adapter = fzsd_sentry_hardware.sensor_adapter:main',
+        'sensor_stream_warmup = fzsd_sentry_hardware.stream_warmup:main',
     ]},
 )

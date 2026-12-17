@@ -27,6 +27,7 @@ def adapter(motion=False, inertial=False):
         inertial=NS(fault='lio_rotation_disagrees_with_raw_imu',
                     observe=Mock(return_value='lio_rotation_disagrees_with_raw_imu')),
         last_input_wall={}, last_input_stamp={}, pending_clouds=deque(), aligned=True,
+        alignment_source='configured_transform',
         height_aligned=False, apply_initial_pose=Mock(), local_odom_pub=Mock(),
         odom_pub=Mock(), tf=Mock(), drain_clouds=Mock(), get_logger=Mock())
 
@@ -54,6 +55,27 @@ def test_disabled_gates_publish_high_performance_motion_and_large_pose_change():
     assert node.counts['odometry'] == 2 and node.counts['rejected_odometry'] == 0
     assert node.aligned and node.motion.fault is None
     assert node.odom_pub.publish.call_args.args[0].pose.pose.position.x == 200.
+
+
+def test_fresh_map_starts_at_first_footprint_and_keeps_measured_displacement():
+    node = adapter()
+    node.alignment_source = 'local_mapping_origin'
+    msg = measured_odom()
+    msg.pose.pose.position.y = -0.2
+    msg.pose.pose.position.z = -0.4
+    msg.pose.pose.orientation.z = msg.pose.pose.orientation.w = np.sqrt(0.5)
+    SensorAdapter.odometry(node, msg)
+    start = node.odom_pub.publish.call_args.args[0].pose.pose
+    assert (start.position.x, start.position.y, start.position.z) == pytest.approx((0., 0., 0.))
+    assert start.orientation.z == pytest.approx(0.)
+    assert node.local_odom_pub.publish.call_args.args[0].pose.pose.position.x == 100.
+
+    msg.header.stamp.nanosec = 20_000_000
+    msg.pose.pose.position.y += 0.4
+    msg.pose.pose.position.z += 0.1
+    SensorAdapter.odometry(node, msg)
+    later = node.odom_pub.publish.call_args.args[0].pose.pose.position
+    assert (later.x, later.y, later.z) == pytest.approx((0.4, 0., 0.1))
 
 
 @pytest.mark.parametrize('motion,inertial', [(True, False), (False, True)])

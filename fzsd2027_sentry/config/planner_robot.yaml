@@ -36,7 +36,7 @@ pan:
   iter_threshold: 0.1
   dune_checkpoint: ../app/model/fzsd2026_sentry_3d/model_2000.pth
 adjust:
-  q_s: 2.0
+  q_s: 2.55
   p_u: 1.0
   eta: 12.0
   d_max: 0.65

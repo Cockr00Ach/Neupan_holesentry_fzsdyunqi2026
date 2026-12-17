@@ -9,7 +9,11 @@ class StationaryImuInit {
   struct Sample { double t; Eigen::Vector3d acc, gyro; };
   std::deque<Sample> samples;
   Eigen::Vector3d mean_acc=Eigen::Vector3d::Zero(), mean_gyro=Eigen::Vector3d::Zero();
-  void clear() { samples.clear(); }
+  const char *waiting_reason = "collecting continuous IMU samples";
+  void clear() {
+    samples.clear();
+    waiting_reason = "collecting continuous IMU samples";
+  }
   bool observe(double t, const Eigen::Vector3d &acc, const Eigen::Vector3d &gyro, double seconds) {
     if (!std::isfinite(t) || !acc.allFinite() || !gyro.allFinite()) { clear(); return false; }
     if (!samples.empty() && t<=samples.back().t) return false;
@@ -23,7 +27,16 @@ class StationaryImuInit {
     double av=0.,gv=0.;
     for (const auto &s:samples) { av+=(s.acc-mean_acc).squaredNorm(); gv+=(s.gyro-mean_gyro).squaredNorm(); }
     // MID360 acceleration is in g, angular velocity in rad/s.
-    return mean_acc.norm()>.85 && mean_acc.norm()<1.15 && mean_gyro.norm()<.02 &&
-      std::sqrt(av/samples.size())<.03 && std::sqrt(gv/samples.size())<.03;
+    if (!(mean_gyro.norm() < .02)) {
+      waiting_reason = "angular velocity too high; hold the chassis and gimbal still";
+      return false;
+    }
+    const double acc_norm = mean_acc.norm();
+    if (!(acc_norm > .85 && acc_norm < 1.15 &&
+          std::sqrt(av/samples.size()) < .03 && std::sqrt(gv/samples.size()) < .03)) {
+      waiting_reason = "acceleration or vibration too high; hold the chassis and gimbal still";
+      return false;
+    }
+    return true;
   }
 };

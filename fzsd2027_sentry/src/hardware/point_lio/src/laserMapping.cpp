@@ -435,7 +435,7 @@ int main(int argc, char ** argv)
       [](const sensor_msgs::msg::PointCloud2::SharedPtr msg) { standard_pcl_cbk(msg); });
   }
   auto sub_imu =
-    nh->create_subscription<sensor_msgs::msg::Imu>(imu_topic, rclcpp::SensorDataQoS(), imu_cbk);
+    nh->create_subscription<sensor_msgs::msg::Imu>(imu_topic, rclcpp::SensorDataQoS().keep_last(200), imu_cbk);
   auto pub_laser_cloud_full_res =
     nh->create_publisher<sensor_msgs::msg::PointCloud2>("cloud_registered", 20);
   auto pub_laser_cloud_full_res_body =
@@ -447,6 +447,7 @@ int main(int argc, char ** argv)
     nh->create_publisher<nav_msgs::msg::Odometry>("aft_mapped_to_init", 20);
   auto pub_path = nh->create_publisher<nav_msgs::msg::Path>("path", 20);
   auto tf_broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(nh);
+  std::deque<std::pair<double, PointCloudXYZI::Ptr>> stationary_seed_scans;
 
   //------------------------------------------------------------------------------------------------------
   signal(SIGINT, SigHandle);
@@ -472,6 +473,7 @@ int main(int argc, char ** argv)
         is_first_frame = true;
         flg_reset = false;
         init_map = false;
+        stationary_seed_scans.clear();
 
         {
           ivox_.reset(new IVoxType(ivox_options_));
@@ -527,6 +529,19 @@ int main(int argc, char ** argv)
 
       /*** downsample the feature points in a scan ***/
       t1 = omp_get_wtime();
+      if (p_imu->imu_need_init_ && p_imu->stationary_init_seconds > 0. && !enable_prior_pcd) {
+        // Keep only scans fully inside the tail of the stationary IMU window.
+        // A single MID360 packet is sparse, and the next packet can otherwise
+        // pull roll/pitch away from gravity on the very first LiDAR update.
+        const double window_start = Measures.lidar_last_time -
+          std::min(0.6, p_imu->stationary_init_seconds);
+        while (!stationary_seed_scans.empty() && stationary_seed_scans.front().first < window_start) {
+          stationary_seed_scans.pop_front();
+        }
+        if (!Measures.lidar->empty() && Measures.lidar_beg_time >= window_start) {
+          stationary_seed_scans.emplace_back(Measures.lidar_beg_time, Measures.lidar);
+        }
+      }
       p_imu->Process(Measures, feats_undistort);
       if (space_down_sample) {
         downSizeFilterSurf.setInputCloud(feats_undistort);
@@ -557,8 +572,13 @@ int main(int argc, char ** argv)
           kf_input.x_.rot = rot_init;
           kf_output.x_.rot = rot_init;
           if (p_imu->stationary_init_seconds>0.) {
-            kf_input.x_.bg=p_imu->initial_gyro_bias();
-            kf_output.x_.bg=p_imu->initial_gyro_bias();
+            kf_input.x_.bg = p_imu->initial_gyro_bias();
+            kf_output.x_.bg = p_imu->initial_gyro_bias();
+            // Align gravity and zero the measured acceleration residual at rest.
+            const V3D rest_accel = -rot_init.transpose() * kf_input.x_.gravity;
+            const V3D accel_bias = p_imu->mean_acc * (G_m_s2 / acc_norm) - rest_accel;
+            kf_input.x_.ba = accel_bias;
+            kf_output.x_.ba = accel_bias;
             kf_output.x_.omg.setZero();
           }
           // kf_input.x_.rot; //.normalize();
@@ -570,14 +590,30 @@ int main(int argc, char ** argv)
       }
       /*** initialize the map ***/
       if (!init_map) {
-        feats_down_world->resize(feats_undistort->size());
-        for (int i = 0; i < feats_undistort->size(); i++) {
-          {
-            pointBodyToWorld(&(feats_undistort->points[i]), &(feats_down_world->points[i]));
+        const auto append_seed = [&](const PointCloudXYZI & scan) {
+          for (const auto & point : scan) {
+            PointType world_point;
+            pointBodyToWorld(&point, &world_point);
+            init_feats_world->push_back(world_point);
           }
-        }
-        for (const auto & point : *feats_down_world) {
-          init_feats_world->points.emplace_back(point);
+        };
+        if (stationary_seed_scans.empty()) {
+          append_seed(*feats_undistort);
+        } else {
+          for (const auto & seed : stationary_seed_scans) {
+            append_seed(*seed.second);
+          }
+          const auto seed_point_count = init_feats_world->size();
+          // Repeated returns within one map voxel make every subsequent
+          // nearest-neighbor search more expensive without adding coverage.
+          PointCloudXYZI filtered_seed;
+          downSizeFilterMap.setInputCloud(init_feats_world);
+          downSizeFilterMap.filter(filtered_seed);
+          downSizeFilterMap.setInputCloud(PointCloudXYZI::ConstPtr());
+          init_feats_world->swap(filtered_seed);
+          RCLCPP_INFO(LOGGER, "Gravity-aligned initial map: %zu scans, %zu returns, %zu voxel points",
+                      stationary_seed_scans.size(), seed_point_count, init_feats_world->size());
+          stationary_seed_scans.clear();
         }
 
         if (init_feats_world->size() >= init_map_size) {
@@ -605,8 +641,8 @@ int main(int argc, char ** argv)
       t2 = omp_get_wtime();
 
       /*** iterated state estimation ***/
-      crossmat_list.reserve(feats_down_size);
-      pbody_list.reserve(feats_down_size);
+      crossmat_list.resize(feats_down_size);
+      pbody_list.resize(feats_down_size);
       // pbody_ext_list.reserve(feats_down_size);
 
       for (size_t i = 0; i < feats_down_body->size(); i++) {

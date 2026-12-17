@@ -48,7 +48,7 @@ export ROS_DOMAIN_ID=0
 ./build/aaa_yq
 ```
 
-录包命令（在 fzsd2027_sentry 目录另开终端运行）：
+可选录包命令（在 fzsd2027_sentry 目录另开终端运行）：
 
 ```bash
 export ROS_DOMAIN_ID=0
@@ -58,10 +58,16 @@ export ROS_DOMAIN_ID=0
 再进入这个fzsd2027目录：
 
 ```bash
+cd /home/rm/Neupan_holesentry_fzsdyunqi2026/fzsd2027_sentry
 ./stop_robot.sh
+./stop_mid360.sh
 export ROS_DOMAIN_ID=0
-./run_tj_nav.sh --with-mid360 --mapping --rviz --webpage
+./run_tj_nav.sh --with-mid360 --mapping --rviz --no-web
 ```
+
+`--with-mid360` 先启动雷达驱动，确认 IMU 和点云连续、实时到达至少 2 秒后，才启动 Point-LIO 和输入适配器，避免驱动初始化期间的 IMU 间断锁住定位。期间保持车体放稳，等待静止 IMU 初始化完成。建图模式自动将本轮 `/neupan_map` 接入全局规划；地图中确认的墙体持续参与规划，未知区域允许规划通过。当前正式配置限速 0.6 m/s。
+
+`Waiting for Odometry and navigation sensor PointCloud2` 是启动器的等待提示。若持续没有车体和点云，检查 `run/robot/logs/sensors.log`；正常应出现 `MID360 streams stable` 和 `Stationary IMU initialized`。运行中真正的传感器时间断流仍会锁定并停车，需要修复数据源后重启。
 
 界面按参数选择，建图和导航都适用：
 

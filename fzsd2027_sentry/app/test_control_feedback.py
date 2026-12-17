@@ -1,5 +1,6 @@
 """Field regressions: guards must brake, fresh poses must stop a finished goal."""
 from collections import deque
+from types import SimpleNamespace
 from unittest.mock import Mock
 import math
 import numpy as np
@@ -26,6 +27,39 @@ def test_deliberately_parallel_motion_remains_available(bridge):
     bridge.guard_preserve_direction=True
     bridge._publish_action(np.array([[0.],[.6]]))
     np.testing.assert_allclose(published_world(bridge),[0,.6],atol=1e-9)
+
+
+@pytest.mark.parametrize('yaw', [0., math.pi / 2, -0.6])
+@pytest.mark.parametrize('side', [-1., 1.])
+def test_side_obstacle_limits_cross_track_speed_after_guard(bridge, yaw, side):
+    bridge.robot_state[:, 0] = [0., 0., yaw]
+    bridge.footprint_radius = .30
+    bridge.planner.ipath = SimpleNamespace(point_index=0)
+    bridge.side_obstacle_max_lateral_speed = .20
+    bridge._side_obstacle_sample = (bridge.monotonic_time, np.array([[0.], [side * .55]]))
+    guard = Mock(return_value=np.array([.30, -side * .40]))
+    bridge.global_planner = SimpleNamespace(constrain_velocity=guard)
+
+    bridge._publish_action(np.array([[.45], [-side * .50]]))
+
+    guard.assert_called_once()
+    np.testing.assert_allclose(published_world(bridge), [.15, -side * .20], atol=1e-9)
+    msg = bridge.cmd_pub.publish.call_args.args[0]
+    np.testing.assert_allclose(bridge._filtered_cmd[:2], [msg.twist.linear.x, msg.twist.linear.y])
+
+
+@pytest.mark.parametrize('age,hit', [(.3, [0., .55]), (.0, [.55, .0]), (.0, [0., .85])])
+def test_stale_frontal_or_distant_obstacle_does_not_limit_side_speed(bridge, age, hit):
+    bridge.robot_state[:, 0] = [0., 0., 0.]
+    bridge.footprint_radius = .30
+    bridge.planner.ipath = SimpleNamespace(point_index=0)
+    bridge.side_obstacle_max_lateral_speed = .20
+    bridge._side_obstacle_sample = (bridge.monotonic_time - age, np.array(hit)[:, None])
+    bridge.parameters['local_guard_enabled'] = False
+
+    bridge._publish_action(np.array([[.30], [-.40]]))
+
+    np.testing.assert_allclose(published_world(bridge), [.30, -.40], atol=1e-9)
 
 
 @pytest.mark.parametrize('desired,safe',[([.4,-.2],[.1,-.2]),([-.4,.2],[-.4,.1]),([.4,.2],[0,.2])])
@@ -82,3 +116,15 @@ def test_short_reference_refresh_obeys_replan_interval_before_building_again(bri
     assert not bridge._update_reference_path(reason='rolling window')
     assert not bridge._update_reference_path(reason='segment finished')
     bridge._build_waypoints.assert_not_called()
+
+
+def test_waiting_fresh_cloud_is_processed_before_control_stale_stop(bridge):
+    prepare_external_control_cycle(bridge)
+    bridge._pending_pointcloud=deque([object()],maxlen=12)
+    bridge._cloud_stamp=99.
+    bridge._publish_stop=Mock()
+    bridge.process_pending_pointcloud=Mock(side_effect=lambda:setattr(bridge,'_cloud_stamp',100.))
+    bridge._control_loop()
+    bridge.process_pending_pointcloud.assert_called_once()
+    bridge._publish_stop.assert_not_called()
+    bridge._publish_action.assert_called_once()

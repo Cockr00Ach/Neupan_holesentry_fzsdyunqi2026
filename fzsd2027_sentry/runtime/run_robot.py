@@ -195,6 +195,8 @@ def main():
                 str(APP/('mapping.rviz' if args.mapping else 'neupan.rviz')),*remap],optional=True)
         if not args.no_web:
             print(f'UI: {url}'+(' (opening browser)' if args.webpage else ' (use --webpage to open browser)'),flush=True)
+        if args.with_mid360:
+            print('MID360 初始化期间请保持底盘和云台静止。标定进度见 '+str(logs/'sensors.log'),flush=True)
         print('Waiting for Odometry and navigation sensor PointCloud2. Logs: '+str(logs),flush=True)
         if args.with_mid360 and map_path:
             print('Existing-map navigation requires map alignment: publish /initialpose or configure a verified initial_map_pose.',flush=True)

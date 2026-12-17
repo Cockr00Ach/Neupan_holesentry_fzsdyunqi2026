@@ -34,25 +34,9 @@ void ImuProcess::Reset()
 
 void ImuProcess::Set_init(Eigen::Vector3d & tmp_gravity, Eigen::Matrix3d & rot)
 {
-  /** 1. initializing the gravity, gyro bias, acc and gyro covariance
-   ** 2. normalize the acceleration measurenments to unit gravity **/
-  // V3D tmp_gravity = - mean_acc / mean_acc.norm() * G_m_s2; // state_gravity;
-  M3D hat_grav;
-  hat_grav << 0.0, gravity_(2), -gravity_(1), -gravity_(2), 0.0, gravity_(0), gravity_(1),
-    -gravity_(0), 0.0;
-  double align_norm = (hat_grav * tmp_gravity).norm() / gravity_.norm() / tmp_gravity.norm();
-  double align_cos = gravity_.transpose() * tmp_gravity;
-  align_cos = align_cos / gravity_.norm() / tmp_gravity.norm();
-  if (align_norm < 1e-6) {
-    if (align_cos > 1e-6) {
-      rot = Eye3d;
-    } else {
-      rot = -Eye3d;
-    }
-  } else {
-    V3D align_angle = hat_grav * tmp_gravity / (hat_grav * tmp_gravity).norm() * acos(align_cos);
-    rot = Exp(align_angle(0), align_angle(1), align_angle(2));
-  }
+  // R_world_imu must map measured down to configured world down, including
+  // when the sensor is mounted upside down.
+  rot = Eigen::Quaterniond::FromTwoVectors(tmp_gravity, gravity_).toRotationMatrix();
 }
 
 void ImuProcess::IMU_init(const MeasureGroup & meas, int & N)
@@ -88,9 +72,8 @@ void ImuProcess::IMU_init(const MeasureGroup & meas, int & N)
 void ImuProcess::Process(const MeasureGroup & meas, PointCloudXYZI::Ptr cur_pcl_un_)
 {
   if (imu_en) {
-    if (meas.imu.empty()) return;
-
     if (imu_need_init_) {
+      if (meas.imu.empty()) return;
       {
         /// The very first lidar frame
         if (stationary_init_seconds>0.) {
@@ -107,7 +90,8 @@ void ImuProcess::Process(const MeasureGroup & meas, PointCloudXYZI::Ptr cur_pcl_
           }
           static rclcpp::Clock init_clock;
           RCLCPP_WARN_THROTTLE(logger,init_clock,2000,
-            "Waiting for stationary IMU calibration");
+            "Waiting for %.1f s of stationary IMU calibration: %s",
+            stationary_init_seconds, stationary.waiting_reason);
           return;
         }
         IMU_init(meas, init_iter_num);

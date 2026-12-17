@@ -56,6 +56,9 @@ import math
 import os
 import sys
 import time
+from array import array
+from contextlib import nullcontext
+from threading import Lock
 
 import yaml
 from collections import deque
@@ -171,7 +174,7 @@ def resolve_path(path: str, base_dir: str) -> str:
     return os.path.abspath(path)
 
 
-from command_direction import preserve_direction
+from command_direction import limit_nearby_side_velocity, preserve_direction
 from corridor import limits as corridor_limits,bilateral_obstacles
 from approach import speed_limit as approach_speed_limit
 from tracking_diagnostics import snapshot as tracking_snapshot
@@ -281,6 +284,7 @@ class NeuPANBridge(Node):
         self.declare_parameter('global_map', '')
         self.declare_parameter('global_unknown_is_obstacle', True)
         self.declare_parameter('use_live_global_map', False)
+        self.declare_parameter('independent_pointcloud_reception', False)
         self.declare_parameter('inflation_radius', 0.45)
         self.declare_parameter('route_preferred_clearance',0.0)
         self.declare_parameter('adaptive_route_clearance',False)
@@ -292,6 +296,7 @@ class NeuPANBridge(Node):
         self.declare_parameter('max_linear_accel', 2.0)      # m/s^2, 0 = no limit
         self.declare_parameter('max_angular_accel', 8.0)     # rad/s^2, 0 = no limit
         self.declare_parameter('lateral_deadband', 0.0)
+        self.declare_parameter('side_obstacle_max_lateral_speed', 0.0)
         self.declare_parameter('torch_threads', 1)
         self.declare_parameter('map_guard_enabled', True)
         self.declare_parameter('map_guard_margin', 0.30)
@@ -389,6 +394,10 @@ class NeuPANBridge(Node):
         self.max_linear_accel = float(self.get_parameter('max_linear_accel').value)
         self.max_angular_accel = float(self.get_parameter('max_angular_accel').value)
         self.lateral_deadband = float(self.get_parameter('lateral_deadband').value)
+        self.side_obstacle_max_lateral_speed = float(
+            self.get_parameter('side_obstacle_max_lateral_speed').value)
+        if not math.isfinite(self.side_obstacle_max_lateral_speed) or self.side_obstacle_max_lateral_speed < 0.:
+            raise ValueError('side_obstacle_max_lateral_speed must be finite and nonnegative')
 
         self.global_planner = None
         self.use_live_global_map = bool(self.get_parameter('use_live_global_map').value)
@@ -504,6 +513,7 @@ class NeuPANBridge(Node):
         self.robot_state = None      # np (3, 1): x, y, yaw in the map frame
         self.robot_odom = None       # np (3, 1): x, y, yaw in the odom frame
         self.obstacle_points = None  # np (3, N): ground-referenced map frame
+        self._side_obstacle_sample = None
         self.goal = None             # np (3, 1) in the map frame
         self.arrived = False
         self._manual_path = False    # true after /initial_path: keep the drawn route
@@ -578,7 +588,13 @@ class NeuPANBridge(Node):
         if not math.isfinite(self.pointcloud_processing_rate) or self.pointcloud_processing_rate<0.:
             raise ValueError('pointcloud_processing_rate must be finite and nonnegative')
         self._pending_pointcloud=deque(maxlen=12)
-        self.create_subscription(PointCloud2, points_topic, self.receive_pointcloud, cloud_qos)
+        self._pointcloud_queue_lock=Lock()
+        cloud_group=None
+        if self.pointcloud_processing_rate>0. and bool(self.get_parameter('independent_pointcloud_reception').value):
+            self._pointcloud_receive_group=MutuallyExclusiveCallbackGroup()
+            cloud_group=self._pointcloud_receive_group
+        self.create_subscription(PointCloud2, points_topic, self.receive_pointcloud, cloud_qos,
+                                 callback_group=cloud_group)
         if self.pointcloud_processing_rate>0.:
             self._pointcloud_timer=self.create_timer(1./self.pointcloud_processing_rate,self.process_pending_pointcloud)
         if bool(self.get_parameter('independent_odometry_reception').value):
@@ -2045,26 +2061,39 @@ class NeuPANBridge(Node):
         else:
             # Bound raw history to 12 frames (0.24s at the real 50Hz rate).
             # A scan may arrive before its odometry in another DDS stream.
-            self._pending_pointcloud.append(msg)
+            with getattr(self,'_pointcloud_queue_lock',nullcontext()):
+                self._pending_pointcloud.append(msg)
 
     def process_pending_pointcloud(self):
         self._consume_pending_odometry()
         pending=self._pending_pointcloud
-        if not pending or self.robot_state is None:return
+        if self.robot_state is None:return
+        # The independent receiver only appends messages. Drain atomically,
+        # then release its lock before any geometry/filter/planner work.
+        with getattr(self,'_pointcloud_queue_lock',nullcontext()):
+            batch=list(pending)
+            pending.clear()
+        if not batch:return
         now=self.get_clock().now().nanoseconds*1e-9
         # Use the newest alignable scan, not a FIFO and not an always-future
         # latest scan which can starve processing while odometry catches up.
-        for index in range(len(pending)-1,-1,-1):
-            msg=pending[index]
+        valid=[]
+        for msg in batch:
             stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
             age=now-stamp
-            if age>.8 or age<-.1:
-                del pending[index]
-                continue
+            if -.1<=age<=.8:valid.append(msg)
+        selected=None
+        remaining=valid
+        for index in range(len(valid)-1,-1,-1):
+            msg=valid[index]
+            stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
             if pose_at_time(self._scan_pose_history,stamp) is None:continue
-            for _ in range(index+1):pending.popleft()
-            self.pointcloud_callback(msg)
-            return
+            selected=msg;remaining=valid[index+1:]
+            break
+        with getattr(self,'_pointcloud_queue_lock',nullcontext()):
+            retained=(remaining+list(pending))[-pending.maxlen:]
+            pending.clear();pending.extend(retained)
+        if selected is not None:self.pointcloud_callback(selected)
 
     def pointcloud_callback(self, msg: PointCloud2):
         if self.robot_state is None:
@@ -2198,9 +2227,12 @@ class NeuPANBridge(Node):
 
         if not np.any(keep):
             self.obstacle_points = None
+            self._side_obstacle_sample = None
             return
 
         cloud = np.vstack([px[keep], py[keep], height[keep]])
+        if getattr(self, 'side_obstacle_max_lateral_speed', 0.) > 0.:
+            self._side_obstacle_sample = (stamp, cloud[:2])
         # The live occupancy/stop guard sees ALL valid collision returns.
         # Bounded neural inputs must not erase a one-return pole by stride.
         self._update_local_grid(cloud)
@@ -2398,6 +2430,10 @@ class NeuPANBridge(Node):
 
     def _control_loop(self):
         self._consume_pending_odometry()
+        if getattr(self,'_pending_pointcloud',None):
+            now=self.get_clock().now().nanoseconds*1e-9
+            if self._cloud_stamp is None or now-self._cloud_stamp>.25:
+                self.process_pending_pointcloud()
         if self.robot_state is None:
             self.get_logger().info('waiting for odometry...', throttle_duration_sec=2.0)
             self._publish_stop(force_velocity=True)
@@ -2704,6 +2740,21 @@ class NeuPANBridge(Node):
             self._local_velocity_guard_at = now
         return self._local_velocity_guard,period
 
+    def _limit_side_obstacle_velocity(self, world_velocity):
+        limit = getattr(self, 'side_obstacle_max_lateral_speed', 0.)
+        sample = getattr(self, '_side_obstacle_sample', None)
+        if limit <= 0. or sample is None or np.linalg.norm(world_velocity) <= limit:
+            return world_velocity
+        stamp, points = sample
+        age = self.get_clock().now().nanoseconds * 1e-9 - stamp
+        path = self.planner.initial_path
+        if not -.1 <= age <= .25 or path is None or len(path) < 2:
+            return world_velocity
+        index = min(self.planner.ipath.point_index, len(path) - 1)
+        local_path = np.asarray([p[:2, 0] for p in path[max(0, index - 2):index + 4]])
+        return limit_nearby_side_velocity(world_velocity, self.robot_state[:2, 0], local_path,
+                                          points, self.footprint_radius + .5, limit)
+
     def _publish_action(self, action: np.ndarray):
         """Publish the planner action.
 
@@ -2748,6 +2799,7 @@ class NeuPANBridge(Node):
             vx, vy, wz = self._smooth_command(
                 (vx, vy, wz),
                 (self.max_linear_accel, self.max_linear_accel, self.max_angular_accel), frame_yaw=yaw)
+            world_cmd = np.array([c * vx - s * vy, s * vx + c * vy])
             guard,source,margin,delay = None,None,0.,.15
             if self.global_planner is not None:
                 if bool(self.get_parameter('map_guard_enabled').value):
@@ -2763,7 +2815,6 @@ class NeuPANBridge(Node):
                 # interval; include that latency in the same braking contract.
                 delay += period
             if guard is not None:
-                world_cmd = np.array([c * vx - s * vy, s * vx + c * vy])
                 safe = guard.constrain_velocity(
                     self.robot_state[:2, 0], world_cmd, self.robot_velocity_world,
                     footprint_radius=getattr(self, 'footprint_radius',
@@ -2778,9 +2829,12 @@ class NeuPANBridge(Node):
                         self._map_guard_count += 1
                     else:
                         self._local_guard_count = getattr(self,'_local_guard_count',0)+1
-                vx, vy = c * safe[0] + s * safe[1], -s * safe[0] + c * safe[1]
-                # The next filter cycle starts from what was actually published.
-                self._filtered_cmd[:2] = [vx, vy]
+                world_cmd = safe
+            if self.robot_state is not None:
+                world_cmd = self._limit_side_obstacle_velocity(world_cmd)
+            vx, vy = c * world_cmd[0] + s * world_cmd[1], -s * world_cmd[0] + c * world_cmd[1]
+            # The next filter cycle starts from what was actually published.
+            self._filtered_cmd[:2] = [vx, vy]
             cmd.twist.linear.x = vx
             cmd.twist.linear.y = vy
             cmd.twist.angular.z = wz
@@ -2854,7 +2908,9 @@ class NeuPANBridge(Node):
         msg.info.origin.position.y = float(planner.origin[1])
         msg.info.origin.orientation.w = 1.0
         # PGM row zero is north; OccupancyGrid row zero is the south edge.
-        msg.data = cells[::-1].ravel().tolist()
+        # A typed int8 array bypasses per-cell Python validation. Converting
+        # 480k cells through a list used to block the control callback group.
+        msg.data = array('b',cells[::-1].tobytes())
         self.global_map_pub.publish(msg)
 
     def _publish_visualization(self, info):
