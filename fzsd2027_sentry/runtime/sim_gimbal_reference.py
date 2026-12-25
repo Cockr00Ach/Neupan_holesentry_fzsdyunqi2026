@@ -46,9 +46,11 @@ def main():
         t=stamp(m)
         if not joint or time.monotonic()-joint['wall']>.3:return
         latest.update(wall=time.monotonic())
-        # Simulator truth arrives at 1 kHz; navigation needs 100 Hz, diagnostics
-        # 10 Hz. Avoid flooding every UI consumer with physics-rate JSON.
-        if previous and 0 <= t-previous['t'] < .01:return
+        # Simulator truth arrives at 1 kHz. The navigation bridge and heading
+        # servo run at 10/50 Hz, so retaining 50 Hz is enough for the simulated
+        # feedback path and avoids spending a full CPU core on repeated scipy
+        # pose conversions.
+        if previous and 0 <= t-previous['t'] < .02:return
         q=m.pose.pose.orientation
         body=Rotation.from_quat([q.x,q.y,q.z,q.w])
         nav=body*Rotation.from_euler('z',joint['angle'])

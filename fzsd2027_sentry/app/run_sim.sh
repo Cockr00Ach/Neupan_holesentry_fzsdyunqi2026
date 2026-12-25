@@ -363,7 +363,10 @@ if [ "$START_BRIDGE" = 1 ]; then
     fi
     if [ "$FOLLOW_TRAVEL" = 1 ]; then EXTRA_ARGS="$EXTRA_ARGS -p simulation_travel_heading:=true"; fi
     if [ -n "$SIM_SPEED" ]; then
-        EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=$SIM_SPEED -p max_linear_accel:=$SIM_ACCEL -p cmd_filter_tau:=0.16 -p control_rate:=20.0"
+        # NeuPAN's solve is synchronous. Ten fresh solves per second keeps the
+        # planning callback below the sensor backlog while the command bridge
+        # continues publishing the latest command at its own rate.
+        EXTRA_ARGS="$EXTRA_ARGS -p max_linear_speed:=$SIM_SPEED -p max_linear_accel:=$SIM_ACCEL -p cmd_filter_tau:=0.16 -p control_rate:=10.0"
     fi
     if [ "$FIELD_SIM" = 1 ]; then EXTRA_ARGS="$EXTRA_ARGS -p publish_tf:=true"; fi
     if [ "$START_SLAM" = 1 ]; then

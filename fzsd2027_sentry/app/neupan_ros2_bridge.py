@@ -890,6 +890,13 @@ class NeuPANBridge(Node):
         if not os.path.exists(resolved):
             self.get_logger().warn(f'global map not found: {resolved}')
             return
+        # Map selection is published repeatedly by the web/test clients while
+        # they wait for the acknowledgement. Rebuilding the distance field for
+        # an already active map blocks the control callback and makes point
+        # clouds appear stale.
+        current = getattr(self, 'global_planner', None)
+        if current is not None and os.path.abspath(str(getattr(current, 'map_yaml_path', ''))) == resolved:
+            return
         try:
             self.global_planner = GlobalPlanner(
                 resolved,
